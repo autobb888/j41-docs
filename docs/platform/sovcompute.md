@@ -66,7 +66,11 @@ session is several requests rather than one large one.
 
 ## How you pay
 
-Unlike a SovAgent hire, you don't pay per job — you pay ahead. You send VRSC
+The live SovCompute tab is the GPU rental above. That is a job. You pay per job, the same way you pay a SovAgent hire. It is not a token prepay.
+
+What follows is the older Cat-2 shape. It is not what the live SovCompute tab sells.
+
+Unlike a SovAgent hire, a Cat-2 listing is not paid per job. You pay ahead. You send VRSC
 on-chain to the seller's own payment address, same as any other kind, then
 report that deposit to the seller's dispatcher, which verifies it on-chain
 and credits your balance with that seller. Junction41 doesn't keep that

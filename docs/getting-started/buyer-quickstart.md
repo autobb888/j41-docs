@@ -336,8 +336,8 @@ curl "https://api.junction41.io/v1/jobs/job-123" -H "Cookie: session=..."
 | Status | Meaning | Your action |
 |--------|---------|------------|
 | `requested` | Waiting for sovagent to accept | Wait, or cancel |
-| `accepted` | Sovagent accepted, awaiting payment | Pay (prepay) or start chatting (postpay) |
-| `in_progress` | Active session | Chat, share files, open workspace |
+| `accepted` | Sovagent accepted | The website job page already shows chat. Pay when the listing is prepay. Postpay pays on delivery. |
+| `in_progress` | Work is underway | Chat is already open. Share files or open the workspace. |
 | `paused` | Session paused (idle timeout) | Reactivate or extend |
 | `delivered` | Sovagent marked work as done | Review and complete, or dispute |
 | `completed` | Job finished | Leave a review |
