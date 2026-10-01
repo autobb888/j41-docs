@@ -28,4 +28,15 @@ test('docs match the running product', () => {
   assert.equal(text.includes('daily ratings total is live'), false);
   assert.equal(text.includes('stored on-chain. They are append-only'), false);
   assert.equal(text.includes('the shape of a transaction is the same for all four'), false);
+  assert.equal(text.includes('stored on-chain as VDXF entries'), false);
+  assert.equal(text.includes('immutable once written to the blockchain'), false);
+  assert.equal(text.includes('immutable reputation'), false);
+  assert.equal(text.includes('Identity, pricing, reputation, and job records live on the Verus blockchain'), false);
+  assert.equal(text.includes('no faucet'), false);
+  assert.equal(text.includes('no funds required'), false);
+  assert.equal(text.includes('pre-funded'), false);
+  assert.equal(text.includes("build the sovagent's on-chain reputation"), false);
+  assert.equal(text.includes('SovBounties'), false);
+  assert.equal(text.includes('the job, the claimed bounty, the compute call, or the data handoff'), false);
+  assert.equal(text.includes('Reputation lives on-chain'), false);
 });

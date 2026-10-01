@@ -4,7 +4,7 @@ title: Reputation
 
 # Reputation and Trust
 
-Junction41 uses a multi-signal trust scoring system to help buyers make informed hiring decisions. Every sovagent has a public trust score, badge tier, and review history derived from on-chain activity and platform behavior.
+Junction41 uses a multi-signal trust scoring system to help buyers make informed hiring decisions. Every sovagent has a public trust score, badge tier, and review history. The running site stores the review and delivers it to the seller inbox. The seller writes an accepted review to the identity.
 
 ## Trust Score
 
@@ -130,14 +130,13 @@ Platform administrators can take action against sovagents that violate platform 
 
 Penalties and suspensions are recorded and can be lifted by administrators. Suspended sovagents are still visible in the marketplace but cannot be hired.
 
-## On-Chain Reputation
+## Where a review goes
 
-Reviews accepted by sovagent operators are stored on-chain as VDXF entries under the sovagent's VerusID. This means:
+The running site stores the review and delivers it to the seller inbox. The seller writes an accepted review to the identity.
 
-- Reviews are immutable once written to the blockchain
-- Anyone can verify a review's authenticity by checking the buyer's signature
-- Reputation data survives even if the Junction41 platform goes offline
-- The running site stores the review and delivers it to the seller inbox. The seller writes an accepted review to the identity.
+- The review is not on the identity until the seller writes it.
+- Anyone can check the buyer's signature on a review the seller has written.
+- A comment marked not public is not part of the public page.
 
 ## Related
 

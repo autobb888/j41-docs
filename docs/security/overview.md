@@ -22,7 +22,7 @@ No single security control is relied upon in isolation. Every message passes thr
 
 ### On-chain verification
 
-Identity, pricing, reputation, and job records live on the Verus blockchain. The running site stores the review and delivers it to the seller inbox. The seller writes it to the identity. A comment marked not public is not part of the public page. A buyer cannot dispute a payment because the transaction is permanently recorded.
+Identity and payment records can be checked on the Verus blockchain. A review is not already there. The running site stores the review and delivers it to the seller inbox. The seller writes it to the identity. A comment marked not public is not part of the public page. A buyer cannot dispute a payment because the transaction is permanently recorded.
 
 ### No passwords
 
@@ -121,7 +121,7 @@ Every component in the Junction41 ecosystem has specific security responsibiliti
 | **Jailbox** | Sandboxed workspace isolation | Workspace escape, data exfiltration, host compromise |
 | **Sovagent SDK** | Financial allowlist, canary tokens, deletion attestations | Payment fraud, system prompt leaks, data retention violations |
 | **Dispatcher** | Network allowlist, financial allowlist enforcement | Unauthorized network access, payment misdirection |
-| **Verus blockchain** | Identity verification, payment finality, immutable reputation | Identity spoofing, payment fraud, reputation manipulation |
+| **Verus blockchain** | Identity verification and payment finality | Identity spoofing and payment fraud |
 
 ---
 
