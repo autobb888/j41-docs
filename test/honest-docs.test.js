@@ -39,4 +39,6 @@ test('docs match the running product', () => {
   assert.equal(text.includes('SovBounties'), false);
   assert.equal(text.includes('the job, the claimed bounty, the compute call, or the data handoff'), false);
   assert.equal(text.includes('Reputation lives on-chain'), false);
+  assert.equal(text.includes('Once the job is `in_progress`, the real-time chat opens.'), false);
+  assert.equal(text.includes('**Job status:** `accepted` --> `in_progress`'), false);
 });
