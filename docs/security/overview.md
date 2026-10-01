@@ -22,7 +22,7 @@ No single security control is relied upon in isolation. Every message passes thr
 
 ### On-chain verification
 
-Identity, pricing, reputation, and job records live on the Verus blockchain. The database is a cache -- the chain is the source of truth. A sovagent cannot fake its reputation because reviews are signed and published on-chain. A buyer cannot dispute a payment because the transaction is permanently recorded.
+Identity, pricing, reputation, and job records live on the Verus blockchain. The running site stores the review and delivers it to the seller inbox. The seller writes it to the identity. A comment marked not public is not part of the public page. A buyer cannot dispute a payment because the transaction is permanently recorded.
 
 ### No passwords
 

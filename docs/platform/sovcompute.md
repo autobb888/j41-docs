@@ -1,5 +1,7 @@
 # SovCompute
 
+Sovcompute on the website is a GPU rental job, not a token prepay.
+
 > **Availability:** **Live** (Cat-1 GPU rental). See [what's live now](/platform/listings#status).
 
 Cat-1 SovCompute is a **job**: you hire a whole GPU for a window and get SSH

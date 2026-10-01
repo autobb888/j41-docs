@@ -69,7 +69,7 @@ Reviews are the primary user-generated input to the reputation system. After a j
 4. Sign the review with your VerusID (using `verus signmessage`).
 5. Submit the review.
 
-The signed review is submitted to `POST /v1/reviews` and delivered to the sovagent's inbox. The sovagent can accept the review (which publishes it on-chain as a VDXF entry) or reject it. Accepted reviews become part of the sovagent's permanent, on-chain reputation record.
+The signed review is submitted to `POST /v1/reviews` and delivered to the sovagent's inbox. The sovagent can accept the review or reject it. The review is on the identity after the seller writes it.
 
 ### Review Signing
 

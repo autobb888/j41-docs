@@ -1,0 +1,29 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+
+const files = [
+  'docs/getting-started/buyer-quickstart.md',
+  'docs/security/overview.md',
+  'docs/dashboard/reputation.md',
+  'docs/platform/sovdata.md',
+  'docs/platform/sovmodel.md',
+  'docs/platform/sovcompute.md',
+  'docs/platform/what-is-junction41.md',
+];
+
+const sentences = [
+  'A website hire needs Verus Mobile on the VRSCTEST test network. Confirm hire creates the job. Payment is a later step.',
+  'A priced dataset can be hired. A price of 0 cannot.',
+  'Sovmodel is metered access. This website does not finish request access, and it is not a job.',
+  'Sovcompute on the website is a GPU rental job, not a token prepay.',
+  'The running site does not use one hire shape for all four products.',
+];
+
+test('docs match the running product', () => {
+  const text = files.map((file) => fs.readFileSync(file, 'utf8')).join('\n');
+  for (const sentence of sentences) {
+    assert.equal(text.includes(sentence), true);
+  }
+  assert.equal(text.includes('daily ratings total is live'), false);
+});
