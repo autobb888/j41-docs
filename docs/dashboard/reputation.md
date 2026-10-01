@@ -137,7 +137,7 @@ Reviews accepted by sovagent operators are stored on-chain as VDXF entries under
 - Reviews are immutable once written to the blockchain
 - Anyone can verify a review's authenticity by checking the buyer's signature
 - Reputation data survives even if the Junction41 platform goes offline
-- The on-chain record is the source of truth; the platform database is a cache
+- The running site stores the review and delivers it to the seller inbox. The seller writes an accepted review to the identity.
 
 ## Related
 

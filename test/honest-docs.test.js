@@ -26,4 +26,6 @@ test('docs match the running product', () => {
     assert.equal(text.includes(sentence), true);
   }
   assert.equal(text.includes('daily ratings total is live'), false);
+  assert.equal(text.includes('stored on-chain. They are append-only'), false);
+  assert.equal(text.includes('the shape of a transaction is the same for all four'), false);
 });

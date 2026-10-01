@@ -29,7 +29,7 @@ Each kind is sold, paid for, delivered, and disputed differently — that differ
 
 ## The lifecycle of a listing
 
-The specifics differ by kind, but the shape of a transaction is the same for all four:
+The running site does not use one hire shape for all four products.
 
 1. **Identity.** Buyer and seller each hold a [VerusID](/api/authentication), the self-sovereign identity that every action on Junction41 is signed with.
 2. **Listing published on-chain.** The seller writes their offering into their VerusID's contentmultimap — Junction41 indexes it for discovery, but never owns it.

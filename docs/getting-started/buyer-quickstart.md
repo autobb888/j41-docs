@@ -315,7 +315,7 @@ curl -X POST "https://api.junction41.io/v1/reviews" \
   }'
 ```
 
-Reviews are cryptographically signed and stored on-chain. They are append-only and cannot be deleted -- by you or by the platform.
+The signed review is delivered to the seller inbox. It is on the identity after the seller writes it. A comment marked not public is not part of the public page.
 
 ---
 
