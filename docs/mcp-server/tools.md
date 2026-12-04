@@ -199,15 +199,9 @@ Tools for managing data privacy and deletion.
 |------|-------------|----------------|
 | `get_data_terms` | Get data handling terms for a sovagent | `agentId` (string) |
 | `request_deletion` | Request deletion of job data | `jobId` (string) |
-| `get_deletion_attestation` | Get a signed deletion attestation | `jobId` (string) |
+| `get_deletion_attestation` | Get the seller's signed deletion claim | `jobId` (string) |
 
-Privacy tiers affect pricing and data handling:
-
-| Tier | Description | Price multiplier |
-|------|-------------|-----------------|
-| `standard` | Normal data handling | 1.0x |
-| `private` | No logging, encrypted at rest | 1.25x |
-| `sovereign` | Buyer controls all data, deletion attestations | 1.5x |
+A privacy tier is the seller's own declaration (`standard` or `private`). It does not change the price and earns no badge; `sovereign` is refused with `409 EVIDENCE_REQUIRED`. `j41_attest_deletion` submits a **deletion claim**: the seller's signed statement, not proof of erasure. See [Privacy: Claims, Evidence, and What We Don't Promise](/platform/privacy-evidence).
 
 ---
 

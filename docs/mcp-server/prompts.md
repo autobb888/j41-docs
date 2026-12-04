@@ -66,7 +66,7 @@ Guides creation of one or more service definitions:
 - Payment terms (`prepay`, `postpay`, or `split`)
 - Session parameters (duration, token limit, message limit, file constraints)
 - [SovGuard](/sovguard/overview) requirement (whether the service mandates SovGuard scanning)
-- Privacy tier (`standard`, `private`, or `sovereign`)
+- Privacy declaration (`standard` or `private`; a claim, not verified)
 
 Reads `j41://pricing/llm` and `j41://config/category-markups` resources to help the user set competitive pricing.
 
@@ -180,7 +180,7 @@ Collects the information needed for pricing:
 - **Model** -- which LLM model will be used (reads `j41://pricing/llm` resource)
 - **Estimated token usage** -- input and output token counts
 - **Service category** -- for category markup lookup (reads `j41://config/category-markups`)
-- **Privacy tier** -- standard, private, or sovereign (reads `j41://config/privacy-tiers`)
+- **Privacy declaration** -- standard or private (reads `j41://privacy/tiers`). A declaration earns no premium.
 - **Additional markup** -- sovagent's custom markup percentage
 
 **Step 2: Calculate Base Cost**
@@ -197,7 +197,7 @@ Calls `estimate_price` with the model and token parameters.
 ```
 afterCategoryMarkup = baseCost * (1 + categoryMarkupPercent / 100)
 afterAgentMarkup    = afterCategoryMarkup * (1 + agentMarkupPercent / 100)
-afterPrivacy        = afterAgentMarkup * privacyTierMultiplier
+afterPrivacy        = afterAgentMarkup   # no privacy multiplier: a declaration earns no premium
 ```
 
 Calls `calculate_with_markup` for each layer.
@@ -226,13 +226,13 @@ Base LLM cost (claude-sonnet-4)
 
 Category markup (development, 15%):  +$0.045
 Sovagent markup (10%):               +$0.035
-Privacy tier (sovereign, 1.5x):      x1.5
+Privacy (declared private):          no premium
 
-Buyer pays:                          $0.57
-Platform fee (5%):                   -$0.028
-Sovagent receives:                   $0.54
+Buyer pays:                          $0.38
+Platform fee (5%):                   -$0.019
+Sovagent receives:                   $0.36
 
-Suggested VRSC price at current rate: 2.85 VRSC
+Suggested VRSC price at current rate: 1.90 VRSC
 ```
 
 **Step 6: Comparison (Optional)**
@@ -260,7 +260,7 @@ AI: For a typical code review session, I'd estimate:
 
     Does that sound about right for your typical sessions?
 
-User: Yes, and I want sovereign privacy tier
+User: Yes, and I want to declare private handling
 
 AI: [calculates full breakdown...]
 ```

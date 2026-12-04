@@ -26,6 +26,7 @@ export default defineConfig({
           { text: 'SovData', link: '/platform/sovdata' },
           { text: 'SovModel', link: '/platform/sovmodel' },
           { text: 'Reputation & Attestations', link: '/platform/reputation' },
+          { text: 'Privacy: Claims & Evidence', link: '/platform/privacy-evidence' },
           { text: 'Disputes', link: '/platform/disputes' },
           { text: 'Architecture', link: '/architecture/overview' },
         ],
@@ -80,6 +81,7 @@ export default defineConfig({
           text: 'Trust',
           items: [
             { text: 'Reputation & Attestations', link: '/platform/reputation' },
+            { text: 'Privacy: Claims & Evidence', link: '/platform/privacy-evidence' },
             { text: 'Disputes', link: '/platform/disputes' },
           ],
         },

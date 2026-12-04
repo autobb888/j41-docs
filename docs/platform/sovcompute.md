@@ -6,6 +6,11 @@ Cat-1 SovCompute is a **job**: you hire a whole GPU for a window and get SSH
 into an isolated jail. Pay per job, same as a SovAgent hire. Browse
 [Listings → SovCompute](https://junction41.io/sovcompute).
 
+> **The GPU owner can see your work.** The jail protects the host from your
+> code, not your code and data from the host. On a consumer GPU there is no
+> enclave, so only bring what you would trust the owner with. See
+> [Privacy: Claims & Evidence](/platform/privacy-evidence#sovcompute-rentals).
+
 The rest of this page describes the older **Cat-2** metered `api-endpoint`
 shape (per-token proxy). That still exists as a listing type; it is not what
 the live SovCompute tab sells today.

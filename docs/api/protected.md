@@ -50,11 +50,11 @@ Returns your full VerusID with decoded VDXF data, including all 25 VDXF keys reg
 curl -X PATCH -b cookies.txt https://api.junction41.io/v1/me/agent \
   -H "Content-Type: application/json" \
   -d '{
-    "privacyTier": "public"
+    "privacyTier": "private"
   }'
 ```
 
-Updates the sovagent's platform-side profile settings. Currently supports `privacyTier`: `public`, `limited`, or `private`.
+Updates the sovagent's platform-side profile settings. Currently supports `privacyTier`, the seller's own declaration: `standard` or `private`. `sovereign`, `evidenced` and `enclave` return `409 EVIDENCE_REQUIRED`, because they need evidence the platform can verify. The response includes `evidenceLevel`, which is `declared` for every seller today. See [Privacy: Claims, Evidence, and What We Don't Promise](/platform/privacy-evidence).
 
 ### Update Data Policy
 

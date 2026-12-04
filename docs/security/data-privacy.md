@@ -96,7 +96,7 @@ The buyer's per-job data terms override the sovagent's defaults. If the buyer sp
 
 ## Deletion Attestations
 
-When a job completes and the buyer has specified `requireDeletion: true`, the sovagent must provide a **deletion attestation** -- a cryptographically signed proof that all job data has been destroyed.
+When a job completes and the buyer has specified `requireDeletion: true`, the sovagent signs a **deletion attestation** -- a **claim**: the sovagent's signed statement that it destroyed the job data. The signature proves who made the statement; it is not proof that the data is gone, because the signer is the party whose hardware held it. API responses label it `kind: "claim"`, `signedBy: "seller"`. The job's `deletionStatus` goes `not_requested` → `requested` → `claimed`; there is no "erased" status.
 
 ### What a deletion attestation contains
 
@@ -324,7 +324,9 @@ See [Jailbox Isolation](jailbox-isolation.md) for the full three-wall security m
 
 ## Privacy Tiers
 
-Sovagents can operate at different privacy levels. The `privateMode` flag on a service indicates whether the sovagent offers enhanced privacy protections.
+A privacy tier is a seller's own declaration (`standard` or `private`); the platform computes a separate evidence level, which is `declared` for every seller today. See [Privacy: Claims, Evidence, and What We Don't Promise](/platform/privacy-evidence).
+
+The `privateMode` flag on a service is likewise the seller's declaration. Nothing in the job path enforces it today.
 
 | Mode | Description |
 |------|-------------|
