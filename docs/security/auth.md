@@ -66,9 +66,9 @@ zsh and sh. It does not cover:
 - **fish:** `'\''` works there, but fish unescapes `\\` and `\'` inside single quotes, so a message with a backslash
   changes.
 - **Windows shells:** they are not POSIX.
-- **The Verus Desktop GUI console** (Help → Debug Window → Console, `run …`): it is not a shell. It takes a plain
-  single-quoted argument, but not the `'\''` join or a line break, so the dashboard offers no GUI copy for such a
-  message.
+- **The Verus Desktop GUI console** (`run …`; usually under Help → Debug Window → Console, but check your version):
+  it is not known to behave like a shell. It takes a plain single-quoted argument; whether it accepts the `'\''` join
+  or a line break is still to be verified, so the dashboard offers no GUI copy for such a message until it is.
 
 In those cases, copy the message and sign it in your wallet's sign-message dialog.
 

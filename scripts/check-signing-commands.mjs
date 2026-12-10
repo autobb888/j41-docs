@@ -7,6 +7,7 @@
 //      line with an unquoted ; & | ` $( > or < is refused and never run (fix round 1, M-5), and bash runs with a
 //      scrubbed environment.
 //   3. The quoting example in docs/security/auth.md round-trips through bash (and POSIX sh) to the message it states.
+//      It goes through the same unquotedMeta refusal as rule 2 before any shell sees it (Task 6).
 // shellQuote below is the docs' copy of the rule the backend (src/utils/shell-quote.ts) and dashboard
 // (src/utils/shellQuote.js) apply; the hostile cases cover $, backtick, \, !, ', ", a newline and non-ASCII text.
 import fs from 'node:fs';
@@ -102,18 +103,33 @@ for (const file of walk(DOCS)) {
 if (examples === 0) fail('found no signmessage examples in code blocks: the check is not looking where it should');
 
 // 3. The worked quoting example in security/auth.md: the stated message and its quoted command agree in bash and sh.
-const auth = fs.readFileSync(path.join(DOCS, 'security/auth.md'), 'utf8');
-const stated = auth.match(/<!-- quoting-example-message: (.+?) -->/);
-const shown = auth.match(/^(verus -testnet signmessage 'myagent@' .+)$/m);
-if (!stated || !shown) fail('security/auth.md: the quoting example (message comment + command) is missing');
-else {
+// The command is refused, never run, if it has an unquoted ; & | ` $( > or < (the rule 2 guard; Task 6).
+export function checkQuotingExample(text, run = argvOf) {
+  const out = [];
+  const stated = text.match(/<!-- quoting-example-message: (.+?) -->/);
+  const shown = text.match(/^(verus -testnet signmessage 'myagent@' .+)$/m);
+  if (!stated || !shown) return ['security/auth.md: the quoting example (message comment + command) is missing'];
+  const meta = unquotedMeta(shown[1]);
+  if (meta) return [`security/auth.md quoting example: refusing to run it with an unquoted ${meta}: ${shown[1]}`];
   const message = JSON.parse(stated[1]);
   for (const shell of ['bash', 'sh']) {
-    const argv = argvOf(shown[1], shell);
-    if (argv[1] !== message) fail(`security/auth.md quoting example: ${shell} signs ${JSON.stringify(argv[1])}, not ${JSON.stringify(message)}`);
+    let argv;
+    try { argv = run(shown[1], shell); } catch (e) { out.push(`security/auth.md quoting example: ${shell} could not run it: ${e.message}`); continue; }
+    if (argv[1] !== message) out.push(`security/auth.md quoting example: ${shell} signs ${JSON.stringify(argv[1])}, not ${JSON.stringify(message)}`);
   }
-  if (shown[1] !== `verus -testnet signmessage 'myagent@' ${shellQuote(message)}`) fail('security/auth.md quoting example is not the shellQuote form');
+  if (shown[1] !== `verus -testnet signmessage 'myagent@' ${shellQuote(message)}`) out.push('security/auth.md quoting example is not the shellQuote form');
+  return out;
 }
+
+// The guard itself: a tampered example is refused and never reaches a shell.
+{
+  let ran = 0;
+  const tampered = '<!-- quoting-example-message: "x" -->\nverus -testnet signmessage \'myagent@\' \'x\'; touch /tmp/pwned\n';
+  const got = checkQuotingExample(tampered, () => { ran++; return []; });
+  if (ran !== 0 || !got.some((m) => m.includes('refusing to run'))) fail(`rule 3 ran a tampered example (${ran} runs): ${got.join('; ')}`);
+}
+
+for (const m of checkQuotingExample(fs.readFileSync(path.join(DOCS, 'security/auth.md'), 'utf8'))) fail(m);
 
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 console.log(`signing commands: ${examples} examples parse in bash; quoting rule round-trips ${HOSTILE.length} hostile cases`);
