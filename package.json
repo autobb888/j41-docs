@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vitepress dev docs",
-    "build": "vitepress build docs",
+    "build": "vitepress build docs && node scripts/check-authenticity-page.mjs",
     "preview": "vitepress preview docs",
     "check:authenticity": "node scripts/check-authenticity-page.mjs"
   },
