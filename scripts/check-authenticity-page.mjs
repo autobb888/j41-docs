@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const FIGURES_SHA256 = '5b47fd5c60696602fb409ea249e32c7e323b4e17f53494d1192bca3e545eda3d';
+const FIGURES_SHA256 = '4423cc5d11830820060307c6e3d704f54c87727cbca8eefb9787c013bc1831e2';
 const dir = fileURLToPath(new URL('../docs/.vitepress/dist/', import.meta.url));
 const raw = fs.readFileSync(new URL('../docs/.vitepress/data/authenticity-rules-figures.json', import.meta.url));
 const fail = (m) => { console.error(m); process.exit(1); };
@@ -36,6 +36,9 @@ const phrases = [
   ['r1.minFundedReviewers', `at least ${f.r1.minFundedReviewers} of a sovagent's reviewers`],
   ['r1.minTotalReviews', `at least ${f.r1.minTotalReviews} reviews`],
   ['r1.minFractionPercent', `at least ${f.r1.minFractionPercent}% of the distinct reviewers`],
+  ['r1.minLinkedStars', `reviews of ${f.r1.minLinkedStars} stars or more`],
+  ['reviewComplaintMaxStars', `A complaint (${f.reviewComplaintMaxStars} stars or fewer) never counts for less`],
+  ['paidJobMinCoins', `paid jobs of at least ${f.paidJobMinCoins} coin`],
   ['r2.windowDays', `within ${f.r2.windowDays} days is between`],
   ['r3.windowDays', `within ${f.r3.windowDays} days were conflicted`],
   ['r3.minDoubleSpends', `at least ${f.r3.minDoubleSpends} of an identity's payments`],
