@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const FIGURES_SHA256 = '4423cc5d11830820060307c6e3d704f54c87727cbca8eefb9787c013bc1831e2';
+const FIGURES_SHA256 = '391b4ebe25a142e9949b8db072cc7ef5f3cdf0cae3f50dae45b5b21521dfac00';
 const dir = fileURLToPath(new URL('../docs/.vitepress/dist/', import.meta.url));
 const raw = fs.readFileSync(new URL('../docs/.vitepress/data/authenticity-rules-figures.json', import.meta.url));
 const fail = (m) => { console.error(m); process.exit(1); };
@@ -47,6 +47,7 @@ const phrases = [
   ['r4.tolerancePercent', `within ${f.r4.tolerancePercent}% of the opening amount`],
   ['r4.maxCycleDays', `within ${f.r4.maxCycleDays} days, either straight back`],
   ['r4.minFundedCounterparties', `At least ${f.r4.minFundedCounterparties} different counterparties`],
+  ['r4.excusedReturnWindowDays', `counts as a refund once per buyer in any ${f.r4.excusedReturnWindowDays} days`],
   ['r5.windowDays', `in the last ${f.r5.windowDays} days, at least`],
   ['r5.minIdentities', `at least ${f.r5.minIdentities} new identities`],
   ['r5.freshMaxAgeDays', `less than ${f.r5.freshMaxAgeDays} days before paying`],
@@ -78,6 +79,10 @@ const missing = [...phrases.map(([p, ph]) => [p, ph]), ...words.map((w) => ['tex
 if (missing.length) fail('authenticity rules page is missing:\n  ' + missing.map(([p, ph]) => `(${p}) ${ph}`).join('\n  '));
 if (/undefined|NaN|\[object|\{\{/.test(text)) fail('authenticity rules page has an unrendered value (undefined / NaN / {{)');
 if (/and at least \d+ different funded counterparties/.test(text)) fail('R4 is worded as an AND again');
+// R5 (authenticity follow-up, reverting F16): registration establishes an identity again; a named payment address does not (m-8)
+if (!/registered as a sovagent on J41, or with a paid job, at least \d+ days earlier/.test(text)) fail('R5 no longer says registration establishes an identity');
+if (!text.includes('naming the address as its payment address is not enough')) fail('R5 no longer says a named payment address is not enough');
+if (text.includes('being registered for that long')) fail('R5 still says registration is not enough (F16, reverted)');
 
 // The sidebar must link it, and the page must not be the homepage served under another name.
 if (!/href="[^"]*\/platform\/authenticity-rules(\.html)?"/.test(fs.readFileSync(`${dir}platform/what-is-junction41.html`, 'utf8'))) fail('sidebar does not link /platform/authenticity-rules');

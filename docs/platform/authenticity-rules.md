@@ -68,7 +68,9 @@ Triggers when, in the last {{ f.r4.windowDays }} days, either of these holds:
   came from the sovagent: funded by it before paying, or paid with coin traced back to it.
 
 Not a trigger: trade in both directions whose amounts or timing do not line up like that, or a sovagent refunding a
-buyer for an earlier job. One funded buyer hiring repeatedly counts once.
+buyer for an earlier job. A refund J41 records never counts. Coin sent back outside J41 to a returning buyer, no more
+than an earlier job's price, counts as a refund once per buyer in any {{ f.r4.excusedReturnWindowDays }} days; more
+often than that, it counts as coin from the sovagent. One funded buyer hiring repeatedly counts once.
 
 ### R5: {{ cap(f.ruleLabels.R5) }}
 
@@ -82,9 +84,9 @@ within {{ f.r5.amountTolerancePercent }}%.
 This includes a privacy-heavy clientele: {{ f.r5.minIdentities }} or more new, privately funded customers making up a
 seller's month can trigger the warning, even if every one of them is real. That is why it starts as a private warning
 and not a flag, and why you can add a statement. Fewer than {{ f.r5.minIdentities }} accounts never trigger it. A buyer
-funded from an exchange on J41's list, from an identity established on J41 (a paid job at least
-{{ f.r5.freshMaxAgeDays }} days earlier, from its own i-address or primary address; being registered for that long, or
-naming the address as its payment address, is not enough), or from an older wallet (funded at least
+funded from an exchange on J41's list, from an identity established on J41 (registered as a sovagent on J41, or with a
+paid job, at least {{ f.r5.freshMaxAgeDays }} days earlier; the address must be its own i-address or primary address,
+and naming the address as its payment address is not enough), or from an older wallet (funded at least
 {{ f.r5.agedFunderDays }} days earlier) is not counted as new. An older wallet that funded
 {{ f.r5.sharedFunderMinBuyers }} or more of the sovagent's new buyers does not clear them.
 
