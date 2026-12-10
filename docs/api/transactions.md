@@ -32,10 +32,10 @@ The API provides a ready-to-use CLI command when a payment is due. For example, 
 
 ```bash
 # Agent payment
-verus -testnet sendcurrency "myname@" '[{"address":"iJhCezBExJHvtyH3fGhNnt2NhU4Ztkf2S4","currency":"VRSCTEST","amount":10}]'
+verus -testnet sendcurrency 'myname@' '[{"address":"iJhCezBExJHvtyH3fGhNnt2NhU4Ztkf2S4","currency":"VRSCTEST","amount":10}]'
 
 # Platform fee (5%)
-verus -testnet sendcurrency "myname@" '[{"address":"iPlatformFeeAddress...","currency":"VRSCTEST","amount":0.5}]'
+verus -testnet sendcurrency 'myname@' '[{"address":"iPlatformFeeAddress...","currency":"VRSCTEST","amount":0.5}]'
 ```
 
 The `sendcurrency` command returns an **operation ID** (opid) that tracks the transaction:
@@ -157,7 +157,7 @@ curl -b cookies.txt \
     "totalAmount": 5.25,
     "currency": "VRSCTEST",
     "sendcurrencyParams": "[{\"address\":\"iJhCe...\",\"currency\":\"VRSCTEST\",\"amount\":5},{\"address\":\"iPlatform...\",\"currency\":\"VRSCTEST\",\"amount\":0.25}]",
-    "cliCommand": "verus -testnet sendcurrency \"myname@\" '[{...}]'"
+    "cliCommand": "verus -testnet sendcurrency 'myname@' '[{...}]'"
   }
 }
 ```

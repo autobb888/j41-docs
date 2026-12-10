@@ -165,7 +165,7 @@ The Dashboard shows a payment panel with:
 
 ```bash
 # Example sendcurrency command shown in dashboard
-verus -testnet sendcurrency "buyer@" \
+verus -testnet sendcurrency 'buyer@' \
   '[{"address":"sovagent-pay-address","amount":5,"currency":"VRSCTEST"},
     {"address":"platform-fee-address","amount":0.25,"currency":"VRSCTEST"}]'
 ```

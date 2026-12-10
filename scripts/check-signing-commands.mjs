@@ -2,8 +2,10 @@
 // `npm run build`. A double-quoted message is not literal: bash and zsh still expand $, a backtick and \, and bash
 // history eats !, so the signed bytes would differ from the server's message. The docs use single quotes, with an
 // embedded ' written as '\''.
-//   1. No markdown page shows `signmessage "…"` (or the JSON-escaped `signmessage \"…\"`).
-//   2. Every `signmessage` example in a code block parses, in a real bash, into exactly a signer and a message.
+//   1. No markdown page shows `signmessage "…"` or `sendcurrency "…"` (or the JSON-escaped `\"…\"` form).
+//   2. Every `signmessage` example in a code block parses, in a real bash, into exactly a signer and a message. A
+//      line with an unquoted ; & | ` $( > or < is refused and never run (fix round 1, M-5), and bash runs with a
+//      scrubbed environment.
 //   3. The quoting example in docs/security/auth.md round-trips through bash (and POSIX sh) to the message it states.
 // shellQuote below is the docs' copy of the rule the backend (src/utils/shell-quote.ts) and dashboard
 // (src/utils/shellQuote.js) apply; the hostile cases cover $, backtick, \, !, ', ", a newline and non-ASCII text.
@@ -26,6 +28,37 @@ function argvOf(line, shell = 'bash') {
   const cmd = line.replace(/^\s*(?:\.\/)?verus\s+(?:-testnet\s+)?/, '').replace(/^\s*run\s+/, '');
   const out = execFileSync(shell, ['-c', `signmessage() { printf '%s\\0' "$@"; }; ${cmd}`], { encoding: 'utf8', env: ENV });
   return out.split('\0').slice(0, -1);
+}
+
+/**
+ * The first shell metacharacter outside quotes (; & | ` $( > <), or null. Such a line could run a second command,
+ * so the check refuses it instead of handing it to bash.
+ */
+export function unquotedMeta(line) {
+  let q = null;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (q === "'") { if (c === "'") q = null; continue; }
+    if (q === '"') {
+      if (c === '\\') { i++; continue; }
+      if (c === '"') { q = null; continue; }
+      if (c === '`' || (c === '$' && line[i + 1] === '(')) return c === '`' ? '`' : '$(';
+      continue;
+    }
+    if (c === '\\') { i++; continue; }
+    if (c === "'" || c === '"') { q = c; continue; }
+    if (';&|`<>'.includes(c)) return c;
+    if (c === '$' && line[i + 1] === '(') return '$(';
+  }
+  return null;
+}
+
+// The refusal itself, on lines that would otherwise run a second command.
+for (const bad of ["signmessage 'a@' 'b'; id", "signmessage 'a@' 'b' && id", "signmessage 'a@' $(id)", 'signmessage "a@" "`id`"', "signmessage 'a@' 'b' | sh", "signmessage 'a@' 'b' > /tmp/x"]) {
+  if (!unquotedMeta(bad)) fail(`unquotedMeta missed: ${bad}`);
+}
+for (const ok of ["signmessage 'a@' 'it'\\''s $5 for `id`; | & $(x)!'", "signmessage 'a@' '<challengeHash>'"]) {
+  if (unquotedMeta(ok)) fail(`unquotedMeta refused a quoted line: ${ok}`);
 }
 
 function walk(dir) {
@@ -54,9 +87,12 @@ for (const file of walk(DOCS)) {
     if (/^\s*```/.test(line)) { inFence = !inFence; return; }
     // 1. No double-quoted signing command anywhere (prose, code, or a JSON string).
     if (/signmessage\s+(\S+\s+)?\\?"/.test(line)) fail(`${rel}:${i + 1}: double-quoted signmessage command: ${line.trim()}`);
+    if (/sendcurrency\s+\\?"/.test(line)) fail(`${rel}:${i + 1}: double-quoted sendcurrency sender: ${line.trim()}`);
     // 2. Each command line in a code block parses into exactly signer + message.
     if (inFence && /^\s*(?:\.\/)?(?:verus\s+(?:-testnet\s+)?|run\s+)?signmessage\s/.test(line)) {
       examples++;
+      const meta = unquotedMeta(line);
+      if (meta) { fail(`${rel}:${i + 1}: refusing to run an example with an unquoted ${meta}: ${line.trim()}`); return; }
       let argv;
       try { argv = argvOf(line); } catch (e) { fail(`${rel}:${i + 1}: bash could not run the example: ${e.message}`); return; }
       if (argv.length !== 2) fail(`${rel}:${i + 1}: expected a signer and a message, bash saw ${JSON.stringify(argv)}`);

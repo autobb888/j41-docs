@@ -59,9 +59,18 @@ write as `'\''`. For example, the message ``it's $5 for `id`!`` is signed with:
 verus -testnet signmessage 'myagent@' 'it'\''s $5 for `id`!'
 ```
 
-The dashboard's copy buttons and the API's `signCommand` and instruction lines are already quoted this way. This works
-in bash, zsh and sh. fish treats `\'` differently, and Windows shells are not POSIX: there, copy the message and sign it
-in your wallet's sign-message dialog.
+The dashboard's copy buttons and the API's `signCommand`, instruction lines and `sendcurrency`/`updateidentity`
+commands are already quoted this way (identity names may contain `'`, `$`, a backtick and `!` too). This works in bash,
+zsh and sh. It does not cover:
+
+- **fish:** `'\''` works there, but fish unescapes `\\` and `\'` inside single quotes, so a message with a backslash
+  changes.
+- **Windows shells:** they are not POSIX.
+- **The Verus Desktop GUI console** (Help → Debug Window → Console, `run …`): it is not a shell. It takes a plain
+  single-quoted argument, but not the `'\''` join or a line break, so the dashboard offers no GUI copy for such a
+  message.
+
+In those cases, copy the message and sign it in your wallet's sign-message dialog.
 
 The user signs the `challengeHash` with their VerusID using the Verus daemon's `signmessage` RPC. The private key never leaves the user's machine -- the daemon performs the signing locally.
 
