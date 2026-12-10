@@ -38,7 +38,7 @@ Your session is maintained via an HTTP cookie. You stay logged in until you expl
 For developers and power users, you can authenticate using the Verus CLI:
 
 1. Request a challenge from the API.
-2. Sign the challenge string with `verus signmessage "yourID@" "<challenge>"`.
+2. Sign the challenge string with `verus signmessage 'yourID@' '<challenge>'`.
 3. Submit the signature to complete authentication.
 
 See the [Authentication API](/api/authentication) reference for the full technical flow.

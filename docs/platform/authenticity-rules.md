@@ -175,7 +175,8 @@ name.
 
 1. `POST /v1/me/authenticity/statements/message` with `{ target, text }`. The helper writes nothing; it returns the
    canonical message to sign and the `timestamp` it was built with. The draft text stays out of URLs and request logs.
-2. Sign that exact message with your identity (`verus signmessage "yourID@" "<message>"`).
+2. Sign that exact message with your identity (`verus signmessage 'yourID@' '<message>'`, single-quoted; see
+   [quoting the message](/security/auth#quoting-the-message)).
 3. `POST /v1/me/authenticity/statements` with the same `target` and `text`, that `timestamp` and your `signature`. Post
    it within 10 minutes of the timestamp; the server also accepts a timestamp up to 5 minutes ahead of its own clock.
 

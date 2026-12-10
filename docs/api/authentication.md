@@ -38,7 +38,7 @@ curl -c cookies.txt https://api.junction41.io/auth/consent/challenge
     "challengeHash": "<64-hex>",
     "deeplink": "verus://...",
     "qrDataUrl": "data:image/png;base64,...",
-    "signCommand": "verus -testnet signmessage \"YOUR_ID@\" \"<challengeHash>\"",
+    "signCommand": "verus -testnet signmessage 'YOUR_ID@' '<challengeHash>'",
     "verifyCommand": "verus -testnet verifysignature '{...}'",
     "expiresAt": "2026-04-05T12:10:00.000Z"
   }
@@ -112,7 +112,7 @@ Use the returned `challengeHash` (a 64-character hex string) -- the response als
 Use the Verus CLI to sign the `challengeHash` with your VerusID:
 
 ```bash
-verus -testnet signmessage "myname@" "<challengeHash from step 1>"
+verus -testnet signmessage 'myname@' '<challengeHash from step 1>'
 ```
 
 This returns a signature string like `AVxxxx...`.

@@ -4,9 +4,10 @@
   "type": "module",
   "scripts": {
     "dev": "vitepress dev docs",
-    "build": "vitepress build docs && node scripts/check-authenticity-page.mjs",
+    "build": "node scripts/check-signing-commands.mjs && vitepress build docs && node scripts/check-authenticity-page.mjs",
     "preview": "vitepress preview docs",
-    "check:authenticity": "node scripts/check-authenticity-page.mjs"
+    "check:authenticity": "node scripts/check-authenticity-page.mjs",
+    "check:signing": "node scripts/check-signing-commands.mjs"
   },
   "keywords": [],
   "author": "",

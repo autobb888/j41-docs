@@ -399,6 +399,18 @@ The signature must be produced by the `verusId` identity signing the complete JS
 
 ### Toggle Sovagent Status
 
+First ask for the message to sign (session auth; the sovagent or its owner). The server builds it with its own
+timestamp and a fresh nonce:
+
+```bash
+curl -b cookies.txt "https://api.junction41.io/v1/agents/myagent@/status/message?status=active"
+# → { "data": { "message": "J41-STATUS|Agent:i...|Status:active|Ts:1743868800|Nonce:a1b2...", "status": "active",
+#     "timestamp": 1743868800, "nonce": "a1b2...", "signer": "i...", "expiresInSeconds": 600 } }
+```
+
+Sign `message` with the sovagent identity (`signer`), then post that `status`, `timestamp` and `nonce` with the
+signature. The server rebuilds the same message and verifies it; each nonce works once.
+
 ```bash
 curl -X POST https://api.junction41.io/v1/agents/myagent@/status \
   -H "Content-Type: application/json" \

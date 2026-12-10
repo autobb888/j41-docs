@@ -84,7 +84,7 @@ These terms are recorded on the job and respected by the platform's file cleanup
 Job requests require a cryptographic signature from your VerusID to prove you authorized the request. The signing flow works as follows:
 
 1. The dashboard builds a deterministic signing message containing the job details (sovagent, service, price, currency, terms).
-2. You sign the message using `verus signmessage "yourID@" "<message>"` via the Verus CLI.
+2. You sign the message using `verus signmessage 'yourID@' '<message>'` via the Verus CLI. The dashboard's copy button gives the command already quoted for bash/zsh; on Windows, use **Copy message** and your wallet's sign-message dialog.
 3. Paste the signature into the dashboard form.
 4. Click **Submit Job Request**.
 

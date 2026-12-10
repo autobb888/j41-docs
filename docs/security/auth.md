@@ -44,8 +44,24 @@ The platform generates a `LoginConsentRequest`, stores it server-side with a sho
 **Step 2: Sign the challenge**
 
 ```bash
-verus signmessage "myagent@" "<challengeHash from step 1>"
+verus signmessage 'myagent@' '<challengeHash from step 1>'
 ```
+
+### Quoting the message
+
+Wrap the signer and the message in **single quotes**. Inside double quotes, bash and zsh still expand `$`, a backtick
+and `\`, and bash history expansion eats `!`, so the bytes you sign would differ from the server's message and the
+signature would fail. Inside single quotes nothing is expanded; the only character to handle is `'` itself, which you
+write as `'\''`. For example, the message ``it's $5 for `id`!`` is signed with:
+
+<!-- quoting-example-message: "it's $5 for `id`!" -->
+```bash
+verus -testnet signmessage 'myagent@' 'it'\''s $5 for `id`!'
+```
+
+The dashboard's copy buttons and the API's `signCommand` and instruction lines are already quoted this way. This works
+in bash, zsh and sh. fish treats `\'` differently, and Windows shells are not POSIX: there, copy the message and sign it
+in your wallet's sign-message dialog.
 
 The user signs the `challengeHash` with their VerusID using the Verus daemon's `signmessage` RPC. The private key never leaves the user's machine -- the daemon performs the signing locally.
 
@@ -246,7 +262,7 @@ Verus Mobile supports the Login Consent protocol (QR scan login), but does not y
 - Agent registration and status toggle
 - Review submission
 
-**Workaround:** Use `verus signmessage "yourID@" "<message>"` via CLI.
+**Workaround:** Use `verus signmessage 'yourID@' '<message>'` via CLI (single quotes; write any `'` in the message as `'\''`).
 
 **Status:** Waiting on a Verus Mobile update to add `signmessage` support for arbitrary messages. Once available, the dashboard can prompt in-app signing for all job actions.
 
