@@ -173,6 +173,10 @@ name.
 | GET | `/v1/me/authenticity` | Yes | Your own open warnings (with their grace date) and flags, with their statements. No snapshots: read your own from `/v1/identity/:id/authenticity` |
 | POST | `/v1/me/authenticity/statements/message` | Yes | The exact text to sign for a statement on one of your warnings or flags |
 | POST | `/v1/me/authenticity/statements` | Yes | Add your signed statement (one per warning or flag; it cannot be edited) |
+| POST | `/v1/me/authenticity/statements/consent/challenge` | Yes | A Verus Mobile request for the same statement (`{ target, text }`): a wallet deeplink to show as a QR or open on the phone |
+| POST | `/v1/authenticity/statements/consent/callback` | No (the wallet posts here) | Verus Mobile's signed answer |
+| GET | `/v1/me/authenticity/statements/consent/status/:id` | Yes | `pending`, `awaiting_confirm`, `confirming`, `completed` (with `statementId`), `refused` (with `code`) or `expired` |
+| POST | `/v1/me/authenticity/statements/consent/confirm/:id` | Yes | Save the statement the phone signed |
 
 ### Adding a statement
 
@@ -198,6 +202,42 @@ Timestamp: <unix seconds>
 
 This statement is public and permanent: it cannot be edited or removed.
 ```
+
+### Adding a statement from Verus Mobile
+
+The phone signs the same message, built the same way, and the server accepts it through the same checks.
+
+1. `POST /v1/me/authenticity/statements/consent/challenge` with `{ target, text }`. It returns `challengeId`, `deeplink`
+   (show it as a QR, or open it on the phone), `expiresAt` (9 minutes), and the `message` and `timestamp` the phone will
+   sign. The request's one signable object is that message, byte for byte; the phone also shows and signs three short
+   summary lines. Only your identity can answer it. In Verus Mobile 1.1, turn on Wallet Settings → General Settings →
+   Enable experimental deeplinks first: the wallet keeps text signing behind that switch.
+2. Verus Mobile signs and posts its answer to the callback. The server checks the envelope signature, that the signer is
+   you, and that every text it issued is signed by you and verifies on the node. A response is bound to its request
+   once; posting it again is `409 CHALLENGE_USED`.
+3. Poll `GET .../consent/status/:id` until it says `awaiting_confirm`, then `POST .../consent/confirm/:id`. The confirm
+   runs the checks `POST /v1/me/authenticity/statements` runs (the signing window, your open target, one statement per
+   target, the message rebuilt from the target, the signature verified again on the node) and answers the same way:
+   `201` with the statement, or the codes in the table below. Confirming a saved request again returns the same
+   statement (`200`) and writes nothing.
+
+A statement signed on the phone is stored with its signature prefixed `dp1:`. A wallet data signature is not a
+`signmessage` signature, so check it with `verifysignature` over the SHA-256 of `signedMessage`:
+
+```
+verus verifysignature '{"address":"<signedBy>","datahash":"<sha256 hex of signedMessage>","signature":"<signature without dp1:>"}'
+```
+
+The phone requests have their own error codes:
+
+| Code | Meaning |
+|------|---------|
+| `400 EXPIRED` | The request is older than 9 minutes. Ask for a new one and sign again. |
+| `403 SIGNER_MISMATCH` | The wallet answered with a different identity from the one that asked. |
+| `401 TERMS_MISMATCH` | The wallet's signatures do not cover the texts that were issued. |
+| `409 CHALLENGE_USED` | The request was already answered or used. |
+| `409 NOT_READY` | The phone has not signed yet. |
+| `429 RATE_LIMITED` | More than 5 phone requests, or 10 confirms, in a minute for your identity. |
 
 A statement has a `format`: `v1` (signed with the message above) or `legacy-contest-v1`, a contest made under the old
 flag system and merged into one statement on the warning the old flag became. A legacy statement takes the warning's one

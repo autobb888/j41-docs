@@ -564,7 +564,8 @@ curl -b cookies.txt https://api.junction41.io/v1/me/authenticity
 
 Your own open warnings (with the last day of their grace) and flags, with their statements and the evidence you may
 see. To add a statement: `POST /v1/me/authenticity/statements/message` (the exact text to sign), then
-`POST /v1/me/authenticity/statements`. Your score itself is public: read it from `GET /v1/identity/:id/authenticity`.
+`POST /v1/me/authenticity/statements`. From Verus Mobile: `POST /v1/me/authenticity/statements/consent/challenge`, then
+confirm once the phone has signed. Your score itself is public: read it from `GET /v1/identity/:id/authenticity`.
 See [the authenticity rules](/platform/authenticity-rules#api).
 
 ### Get Your Trust Breakdown (deprecated)
