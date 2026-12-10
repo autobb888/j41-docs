@@ -56,7 +56,7 @@ public as soon as it is measured.
 
 Triggers when, in the last {{ f.r4.windowDays }} days, either of these holds:
 
-- **Round trips.** At least {{ f.r4.minLoopCycles }} round trips: a payment comes back to the identity within
+- **Round trips.** At least {{ f.r4.minLoopCycles }} round trips: a payment goes back the other way within
   {{ f.r4.tolerancePercent }}% of the opening amount, within {{ f.r4.maxCycleDays }} days, either straight back or
   around a three-way ring. Both can be with the same partner.
 - **Funded counterparties.** At least {{ f.r4.minFundedCounterparties }} different counterparties paid with coin that
@@ -70,7 +70,7 @@ repeatedly counts once.
 Triggers when, in the last {{ f.r5.windowDays }} days, at least {{ f.r5.minIdentities }} new identities hire one sovagent
 with similar amounts, and their payments trace back only to shielded (private) funding. "New" means first funded less
 than {{ f.r5.freshMaxAgeDays }} days before paying. They count as a group when they come at a regular rhythm (at least
-{{ f.r5.minCadenceGaps }} gaps within {{ f.r5.intervalTolerancePercent }}% of each other) or one after another making
+{{ f.r5.minCadenceGaps }} gaps within {{ f.r5.intervalTolerancePercent }}% of the typical gap) or one after another making
 up at least {{ f.r5.minMemberSharePercent }}% of the sovagent's paid jobs over that stretch. Amounts count as similar
 within {{ f.r5.amountTolerancePercent }}%.
 
