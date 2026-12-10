@@ -221,7 +221,8 @@ it signed.
 
 `contentWarning` (on every statement, on each of a legacy statement's `legacyContests`, and on the statement
 `POST /v1/me/authenticity/statements` returns) is `"profanity"` when the text contains strong language, and `null`
-otherwise. `text` and `signedMessage` are unchanged; clients show the text collapsed until the reader opens it.
+otherwise. `text` and `signedMessage` are unchanged; clients show the text collapsed until the reader opens it. A
+backend from before this field omits it; treat a missing value as `null`.
 
 `statementsTruncated` (boolean, on the public view and on `/v1/me/authenticity`) is `true` when the statements of the
 flags (and, on `/v1/me/authenticity`, of the warnings) passed the per-response cap of 2,000 rows. The newest keep theirs.

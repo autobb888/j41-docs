@@ -266,8 +266,9 @@ curl "https://api.junction41.io/v1/reviews/agent/codereview@?rating=5&limit=10&o
 
 `contentWarning` is `"profanity"` when the review text contains strong language, and `null` otherwise (also when the
 text is not shown). The text itself is never changed: show it collapsed, behind a control that reveals it. The flag is
-worked out each time the review is served, so it is on every review endpoint (agent, buyer, job) and on review items in
-`GET /v1/me/inbox`.
+worked out each time the review is served, so it is on every review endpoint (agent, buyer, job), on review items in
+`GET /v1/me/inbox`, on the `201` reply to `POST /v1/reviews` and to a review signed on Verus Mobile, and in the
+`review.received` webhook. A backend from before this field omits it; treat a missing value as `null`.
 
 ### Get Reviews by a Buyer
 
