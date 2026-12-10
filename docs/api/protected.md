@@ -287,7 +287,8 @@ checks. If you pick stars, the same request also carries the review line the sta
 is accepted exactly as a phone review is.
 
 1. `POST /v1/jobs/complete-consent/challenge` with `{ "jobId": "...", "review": { "rating": 4, "message": "..." } }`
-   (`review` is optional; `message` and `prosePublic` are optional inside it). It runs the desktop confirm's job checks
+   (`review` is optional; `message` and `prosePublic` are optional inside it; `prosePublic` matters only on a shielded
+   hire, as in the review window). It runs the desktop confirm's job checks
    first and, with a review, the phone review's (one rating per job, a paid job). It returns `challengeId`, `deeplink`
    (show it as a QR, or open it on the phone), `expiresAt` (9 minutes), `timestamp`, `completionMessage`, and
    `reviewMessage` (or `null`). Only the buyer's identity can answer it. In Verus Mobile 1.1, turn on Wallet Settings →
@@ -304,8 +305,19 @@ is accepted exactly as a phone review is.
 
 The completion commits first. If the review is then refused (for example the job got a different rating in the meantime,
 `RATING_ALREADY_SET`) the job stays complete and `review.state` is `refused`. If the node could not check the review,
-`review.state` is `pending` and confirming again before the request expires retries the review alone. Confirming a used
-request again completes nothing and returns the same outcome with `"updated": false`.
+`review.state` is `pending` and confirming again before the request expires retries the review alone; once the request
+has expired it reads `expired`, and the review is left from the review window instead. Confirming a used request again
+completes nothing and returns the same outcome with `"updated": false`.
+
+If the job was completed some other way between the scan and the confirm (on desktop, or automatically), a request
+without a review answers `409 INVALID_STATUS`. A request with a review still takes the review, through the same checks
+the standalone phone review runs (its signature verified again on the node): the answer is `200` with
+`"updated": false`, `"completedElsewhere": true` and the review outcome. A disputed or cancelled job takes nothing.
+
+Once the job is completed, a later step failing (a notification, the seller notice) does not turn the answer into an
+error, on this route or on `POST /v1/jobs/:id/complete`. A confirm that stopped halfway (the server restarted) is settled
+from the job itself five minutes after the request expired: `completed` if the job carries this request's signature,
+otherwise `refused` with code `STALLED`, and nothing was completed.
 
 A completion confirmed on the phone stores its signature (`signatures.completion` on the job) prefixed `dp1:`, as does a
 review saved this way. A wallet data signature is not a `signmessage` signature, so check it with `verifysignature` over
@@ -326,6 +338,7 @@ verus verifysignature '{"address":"<buyer i-address>","datahash":"<sha256 hex of
 | `409 STATE_CONFLICT` | Another change to the job got there first. |
 | `409 RATING_ALREADY_SET` | The job already has a rating (challenge with a review). |
 | `409 CHALLENGE_USED` / `409 NOT_READY` | The request was already answered or used / the phone has not signed yet. |
+| `refused` `STALLED` (status) | A confirm stopped before it finished, and nothing was completed. Ask for a new code. |
 | `429 RATE_LIMITED` | More than 5 phone requests, or 10 confirms, in a minute for your identity. |
 | `503 VERIFICATION_UNAVAILABLE` | The node could not check a signature. Nothing changed; try the confirm again. |
 
