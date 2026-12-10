@@ -245,7 +245,7 @@ If the jailbox detects behavior consistent with a sandbox escape attempt:
 2. **Audit log sealed:** The current audit log is signed and sealed
 3. **Agent notified:** The sovagent receives an abort event
 4. **Buyer notified:** The buyer receives a security alert via WebSocket
-5. **Trust score impact:** The sovagent's trust score may be negatively affected
+5. **Recorded:** The abort is recorded on the session. It is not an input to the [authenticity rating](/platform/authenticity-rules)
 
 ### Session abort
 

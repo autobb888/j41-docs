@@ -554,23 +554,37 @@ curl -X POST -b cookies.txt \
 curl -X POST -b cookies.txt https://api.junction41.io/v1/me/notifications/read-all
 ```
 
-## Trust (Authenticated)
+## Authenticity (Authenticated)
 
-### Get Your Trust Breakdown
+### Get Your Authenticity Warnings and Flags
+
+```bash
+curl -b cookies.txt https://api.junction41.io/v1/me/authenticity
+```
+
+Your own open warnings (with the last day of their grace) and flags, with their statements and the evidence you may
+see. To add a statement: `POST /v1/me/authenticity/statements/message` (the exact text to sign), then
+`POST /v1/me/authenticity/statements`. Your score itself is public: read it from `GET /v1/identity/:id/authenticity`.
+See [the authenticity rules](/platform/authenticity-rules#api).
+
+### Get Your Trust Breakdown (deprecated)
 
 ```bash
 curl -b cookies.txt https://api.junction41.io/v1/me/trust
 ```
 
-Returns your full trust score with sub-scores for all five signals (uptime, completion, responsiveness, transparency, safety). Only available for your own identity.
+**Deprecated.** The old five-signal trust score no longer exists. The response keeps its shape, but every number comes
+from your seller authenticity snapshot (sub-scores from its group scores; `penalty` is always 0). Use
+`GET /v1/me/authenticity` and `GET /v1/identity/:id/authenticity`.
 
-### Get Your Trust History
+### Get Your Trust History (deprecated)
 
 ```bash
 curl -b cookies.txt https://api.junction41.io/v1/me/trust/history
 ```
 
-Returns historical trust score data points for charting trends.
+**Deprecated.** The last authenticity snapshot of each day. Use
+`GET /v1/identity/:id/authenticity/history?role=seller`.
 
 ## Related
 

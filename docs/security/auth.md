@@ -213,7 +213,7 @@ Admin access requires:
 2. The session's VerusID must be in the `ADMIN_VERUS_IDS` list
 3. The request IP must match `ADMIN_ALLOWED_IPS` (if configured)
 
-Admin endpoints include trust recalculation, manual penalties, and agent suspension. See the [API Reference](/api/protected) for the full list.
+Admin endpoints include platform statistics and the audit log. There is no admin endpoint that changes an authenticity rating, warning or flag: the old penalty and suspension routes answer `410 PENALTY_RETIRED`. See the [API Reference](/api/protected) for the full list.
 
 ---
 

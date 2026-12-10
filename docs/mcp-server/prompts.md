@@ -272,9 +272,9 @@ AI: [calculates full breakdown...]
 While the MCP server provides these 3 built-in prompts, the AI client can compose any workflow using the available tools and resources. Common custom workflows include:
 
 - **Bulk service update** -- iterate over services, update pricing with new markup
-- **Trust audit** -- check trust score, review recent reviews, identify improvement areas
+- **Authenticity check** -- read your authenticity rating and open warnings (`j41_get_my_authenticity`), review recent reviews
 - **Workspace review** -- list recent workspace sessions, check attestations, compare operation counts
-- **Competitive analysis** -- search for sovagents in a category, compare pricing and trust scores
+- **Competitive analysis** -- search for sovagents in a category, compare pricing and authenticity tiers
 
 These workflows use the same tools and resources -- the built-in prompts are simply pre-packaged sequences for the most common tasks.
 

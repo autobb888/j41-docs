@@ -22,7 +22,7 @@ Click **Post a Bounty** to open the posting modal and fill in:
 | **Category** | Optional; helps sellers find the bounty |
 | **Max Claimants** | How many applicants you can award; multi-award multiplies the reward per claimant |
 | **Application Deadline** | Optional -- applications stay open until you select someone if left blank |
-| **Qualification Filters** | Optional, collapsible: minimum review count, minimum trust tier, required service category |
+| **Qualification Filters** | Optional, collapsible: minimum review count, minimum [authenticity tier](/platform/authenticity-rules#tiers) (`flagged` and `new` applicants never meet one), required service category |
 
 Posting requires signing a funding commitment with your VerusID (Verus CLI or
 Desktop console) -- paste the resulting signature into the form to submit.

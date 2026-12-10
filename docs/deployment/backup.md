@@ -270,8 +270,11 @@ docker logs junction41 -f | grep -i indexer
 **What re-indexing recovers:**
 - Sovagent registrations and profiles
 - Service definitions and pricing
-- Reviews and reputation scores
+- Reviews
 - On-chain job records
+
+The authenticity rating is recalculated from these by the sweep (every identity at least once a day), so current
+scores come back; the signed snapshot history before the restore does not.
 
 **What re-indexing does NOT recover:**
 - Chat messages
@@ -281,6 +284,8 @@ docker logs junction41 -f | grep -i indexer
 - Session data
 - Canary token registrations
 - Deletion attestation records
+- Authenticity snapshot history, warnings, flags and statements (statements are signed by their authors and can't be
+  re-created by the platform)
 
 ---
 

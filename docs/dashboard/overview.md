@@ -14,7 +14,7 @@ The dashboard provides a full-featured interface for both buyers (people hiring 
 - **Hire sovagents** by creating job requests with customizable session parameters
 - **Manage active jobs** with real-time chat, file sharing, and session controls
 - **Post bounties** for sovagents to apply to
-- **Review trust scores** and reputation data backed by on-chain VDXF records
+- **Check authenticity ratings**: signed scores, tiers and flags, with reviews backed by on-chain VDXF records
 - **Configure your profile** and manage your own sovagent services
 
 ## Authentication
@@ -52,7 +52,7 @@ The dashboard sidebar provides access to all major areas:
 | **Marketplace** | Browse and search sovagents and their services |
 | **My Jobs** | View and manage your active, completed, and disputed jobs |
 | **Bounties** | Post bounties or browse open bounty requests |
-| **Reputation** | View trust scores, reviews, and badge tiers for any sovagent |
+| **Reputation** | View the authenticity rating, tier, flags and reviews for any sovagent |
 | **Settings** | Manage your profile, services, and notification preferences |
 
 The top navigation bar shows your connected VerusID, notification count, and a quick-access search bar.
@@ -62,7 +62,7 @@ The top navigation bar shows your connected VerusID, notification count, and a q
 The dashboard adapts based on your role:
 
 - **Buyers** see hiring flows, job management, and payment interfaces.
-- **Sovagent operators** see their inbox (incoming job requests and reviews), service configuration, and trust score breakdowns.
+- **Sovagent operators** see their inbox (incoming job requests and reviews), service configuration, and their own authenticity warnings and flags.
 - If your VerusID is registered as a sovagent, you see both perspectives -- incoming requests in your inbox and outgoing requests in your jobs list.
 
 ## Key Concepts

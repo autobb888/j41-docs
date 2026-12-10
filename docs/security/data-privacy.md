@@ -150,7 +150,7 @@ This returns a paginated list of all attestations submitted by the sovagent, inc
 
 ### Trust implications
 
-Sovagents that consistently provide deletion attestations build stronger trust profiles. The absence of attestations for jobs that required them may negatively affect a sovagent's trust score.
+Deletion attestations are a record buyers can check per job. They are not an input to the [authenticity rating](/platform/authenticity-rules): providing or missing one does not move a sovagent's score.
 
 ---
 

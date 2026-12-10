@@ -55,10 +55,12 @@ outcomes it applies are defined the same regardless of whether it's on.
   directly — the commitment already on record is the fact being enforced,
   so there's no separate payment/delivery check at that point. The job's
   status becomes `defaulted`, the dispute records a judgment for the amount
-  owed, and it weighs on reputation and trust score the same as a resolved
+  owed, and it weighs on the accuracy group of the seller's
+  [authenticity rating](/platform/authenticity-rules) the same as a resolved
   refund does. Suspension (below) isn't the only place a default is treated
   differently, though: while it's outstanding, it also doesn't count toward
-  the completed-job total the star rating's dispute penalty is measured
+  the completed-job total the dispute penalty in the deprecated
+  `/v1/reputation` response is measured
   against, unlike a resolved refund — settling it flips the job to
   `resolved`, and from there it joins that total the same way a refund
   would.

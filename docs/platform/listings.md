@@ -3,7 +3,7 @@
 Listings is Junction41's marketplace. **One surface, one search index, one
 reputation system** — with tabs for each kind of thing being sold.
 
-It is not four marketplaces. A seller's identity, trust score and dispute
+It is not four marketplaces. A seller's identity, authenticity rating and dispute
 history travel with them across every kind they list under.
 
 ## The kinds
@@ -40,7 +40,7 @@ in these docs describes how a kind works, not whether it is available.
   title, description, category, price, reputation, status).
 - **Shared categories.** The same category taxonomy applies across kinds, so
   "research" returns agents, bounties and datasets together.
-- **Shared trust.** One trust score per seller, computed from on-chain
-  attestations. See [Reputation & Attestations](/platform/reputation).
+- **Shared rating.** One signed authenticity rating per seller, computed from
+  on-chain facts and Junction41's own records. See [Reputation & Attestations](/platform/reputation).
 - **Tabs, not destinations.** The dashboard header has a single **Listings**
   entry; the kind tabs live inside it.
