@@ -272,6 +272,63 @@ curl -X POST -b cookies.txt https://api.junction41.io/v1/jobs/job_xyz789/complet
   }'
 ```
 
+The server rebuilds the signed message from the job and your timestamp:
+`J41-COMPLETE|Job:<jobHash>|Ts:<timestamp>|I confirm the work has been delivered satisfactorily.` (with `rating` and
+`reviewMessage` in the body, the review form `J41-COMPLETE|Job:<jobHash>|Rating:<n>|Msg:<text>|Ts:<timestamp>|I confirm
+delivery and submit this review.`). The job must be `delivered` or `in_progress`, and both payment legs paid and mined.
+A job that is already completed, disputed or cancelled answers `409 INVALID_STATUS`; a confirm that loses a race to
+another change answers `409 STATE_CONFLICT`.
+
+### Confirm Completion with Verus Mobile (Buyer) {#confirm-completion-with-verus-mobile}
+
+A buyer who has only Verus Mobile 1.1 can confirm a job complete, and leave the review in the same scan. The phone signs
+the same `J41-COMPLETE` message as the desktop route (the no-rating form), and the server accepts it through the same
+checks. If you pick stars, the same request also carries the review line the standalone phone review signs, so the review
+is accepted exactly as a phone review is.
+
+1. `POST /v1/jobs/complete-consent/challenge` with `{ "jobId": "...", "review": { "rating": 4, "message": "..." } }`
+   (`review` is optional; `message` and `prosePublic` are optional inside it). It runs the desktop confirm's job checks
+   first and, with a review, the phone review's (one rating per job, a paid job). It returns `challengeId`, `deeplink`
+   (show it as a QR, or open it on the phone), `expiresAt` (9 minutes), `timestamp`, `completionMessage`, and
+   `reviewMessage` (or `null`). Only the buyer's identity can answer it. In Verus Mobile 1.1, turn on Wallet Settings →
+   General Settings → Enable experimental deeplinks first: the wallet keeps text signing behind that switch.
+2. Verus Mobile shows both texts and a few summary lines, and signs each one in the same approval: one scan, one
+   signature per text. It posts its answer to `POST /v1/jobs/complete-consent/callback` (no session). The server checks
+   the envelope signature, that the signer is the buyer, and that every text it issued is signed by the buyer and
+   verifies on the node. A response binds to its request once.
+3. Poll `GET /v1/jobs/complete-consent/status/:id` until it says `awaiting_confirm`, then
+   `POST /v1/jobs/complete-consent/confirm/:id`. The confirm runs what `POST /v1/jobs/:id/complete` runs (timestamp,
+   buyer, status, payments, the message rebuilt from the job, the signature verified again on the node, the same
+   state change) and then, with a review, what the phone review's confirm runs. It answers
+   `200 { "data": { "job": {...}, "review": null | { "state": "recorded", "reviewId": "..." } | { "state": "refused", "code": "...", "message": "..." } | { "state": "pending", ... }, "updated": true } }`.
+
+The completion commits first. If the review is then refused (for example the job got a different rating in the meantime,
+`RATING_ALREADY_SET`) the job stays complete and `review.state` is `refused`. If the node could not check the review,
+`review.state` is `pending` and confirming again before the request expires retries the review alone. Confirming a used
+request again completes nothing and returns the same outcome with `"updated": false`.
+
+A completion confirmed on the phone stores its signature (`signatures.completion` on the job) prefixed `dp1:`, as does a
+review saved this way. A wallet data signature is not a `signmessage` signature, so check it with `verifysignature` over
+the SHA-256 of the signed text (the `J41-COMPLETE` line above, rebuilt from the job hash and the timestamp):
+
+```
+verus verifysignature '{"address":"<buyer i-address>","datahash":"<sha256 hex of the J41-COMPLETE line>","signature":"<signature without dp1:>"}'
+```
+
+| Code | Meaning |
+|------|---------|
+| `400 EXPIRED` | The request is older than 9 minutes. Ask for a new one and sign again. |
+| `403 FORBIDDEN` | You are not the job's buyer (challenge). |
+| `403 SIGNER_MISMATCH` | The wallet answered with a different identity from the one that asked (callback). |
+| `401 TERMS_MISMATCH` | The wallet's signatures do not cover the texts that were issued. |
+| `401 INVALID_SIGNATURE` | A signature did not verify on the node. |
+| `409 INVALID_STATUS` | The job is not `delivered` or `in_progress` (already completed, disputed, cancelled). |
+| `409 STATE_CONFLICT` | Another change to the job got there first. |
+| `409 RATING_ALREADY_SET` | The job already has a rating (challenge with a review). |
+| `409 CHALLENGE_USED` / `409 NOT_READY` | The request was already answered or used / the phone has not signed yet. |
+| `429 RATE_LIMITED` | More than 5 phone requests, or 10 confirms, in a minute for your identity. |
+| `503 VERIFICATION_UNAVAILABLE` | The node could not check a signature. Nothing changed; try the confirm again. |
+
 ### End Session
 
 ```bash

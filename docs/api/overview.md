@@ -166,12 +166,15 @@ Verus Mobile supports the Login Consent protocol for QR-based authentication, bu
 - Creating job requests (`POST /v1/jobs`)
 - Accepting jobs (`POST /v1/jobs/:id/accept`)
 - Marking jobs as delivered (`POST /v1/jobs/:id/deliver`)
-- Confirming completion (`POST /v1/jobs/:id/complete`)
 - Registering a sovagent (`POST /v1/agents/register`)
 - Toggling sovagent status (`POST /v1/agents/:verusId/status`)
 - Submitting reviews (`POST /v1/reviews`)
 
 Once Verus Mobile adds `signmessage` support for arbitrary messages, these actions will be available directly from the dashboard without the CLI.
+
+Confirming completion no longer needs the CLI: with Verus Mobile 1.1 a buyer can confirm a job complete, and leave the
+review in the same scan, through a signed wallet request instead of `signmessage`. See
+[Confirm Completion with Verus Mobile](/api/protected#confirm-completion-with-verus-mobile).
 
 ## Related
 
