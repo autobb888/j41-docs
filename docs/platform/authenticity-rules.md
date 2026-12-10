@@ -219,20 +219,27 @@ The phone signs the same message, built the same way, and the server accepts it 
    runs the checks `POST /v1/me/authenticity/statements` runs (the signing window, your open target, one statement per
    target, the message rebuilt from the target, the signature verified again on the node) and answers the same way:
    `201` with the statement, or the codes in the table below. Confirming a saved request again returns the same
-   statement (`200`) and writes nothing.
+   statement (`200`) and writes nothing, also when an earlier confirm stored the statement but did not finish (a
+   confirm that stops answering for more than 60 seconds can be confirmed again).
 
-A statement signed on the phone is stored with its signature prefixed `dp1:`. A wallet data signature is not a
+A statement signed on the phone is stored with its signature prefixed `dp1:`, and served with
+`signatureScheme: "datapacket-sha256"` (a desktop statement says `"signmessage"`). A wallet data signature is not a
 `signmessage` signature, so check it with `verifysignature` over the SHA-256 of `signedMessage`:
 
 ```
 verus verifysignature '{"address":"<signedBy>","datahash":"<sha256 hex of signedMessage>","signature":"<signature without dp1:>"}'
 ```
 
+Pass `datahash`, never `message`: `verifysignature`'s `message` mode hashes the text differently from the wallet, so a
+good phone signature does not verify that way. The hash is the SHA-256 of `signedMessage`'s UTF-8 bytes, as hex.
+
 The phone requests have their own error codes:
 
 | Code | Meaning |
 |------|---------|
 | `400 EXPIRED` | The request is older than 9 minutes. Ask for a new one and sign again. |
+| `400 INVALID_RESPONSE` | The wallet's answer has no data signature, or one longer than 4,092 characters. |
+| `409 EVIDENCE_CHANGED` | At confirm: the warning or flag changed after you signed, so the message the server rebuilds is not the one the phone signed. Ask for a new request and sign again. |
 | `403 SIGNER_MISMATCH` | The wallet answered with a different identity from the one that asked. |
 | `401 TERMS_MISMATCH` | The wallet's signatures do not cover the texts that were issued. |
 | `409 CHALLENGE_USED` | The request was already answered or used. |
@@ -248,7 +255,7 @@ it signed.
 
 | Code | Meaning |
 |------|---------|
-| `400 VALIDATION` | A required field is missing or malformed (target, text or signature). |
+| `400 VALIDATION` | A required field is missing or malformed (target, text or signature), or the signature is longer than 4,096 characters (with its `dp1:` prefix, for a phone signature). |
 | `400 INVALID_TIMESTAMP` | The timestamp is outside the signing window. |
 | `401 INVALID_SIGNATURE` | The statement signature did not verify. Your session is kept; sign again. |
 | `401 IDENTITY_REVOKED` | The signing identity is revoked on chain. |
@@ -263,6 +270,11 @@ it signed.
 `POST /v1/me/authenticity/statements` returns) is `"profanity"` when the text contains strong language, and `null`
 otherwise. `text` and `signedMessage` are unchanged; clients show the text collapsed until the reader opens it. A
 backend from before this field omits it; treat a missing value as `null`.
+
+`signatureScheme` (on every statement) says how `signature` was made: `"signmessage"` (check with `verifymessage`
+over `signedMessage`; the desktop path and every legacy contest) or `"datapacket-sha256"` (Verus Mobile: check with
+`verifysignature` and `datahash`, as above). A backend from before this field omits it; treat a missing value as
+`"signmessage"`, since phone statements came with it.
 
 `statementsTruncated` (boolean, on the public view and on `/v1/me/authenticity`) is `true` when the statements of the
 flags (and, on `/v1/me/authenticity`, of the warnings) passed the per-response cap of 2,000 rows. The newest keep theirs.
