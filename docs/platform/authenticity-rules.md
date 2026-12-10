@@ -127,6 +127,9 @@ becomes. It carries over if the same pattern is raised again within {{ f.warning
 lapsing or the flag clearing; after longer, a new episode starts without it. A statement never removes a flag; only the
 evidence clearing does.
 
+A statement (or a review) that contains strong language is shown collapsed, with a "Show anyway" button. Nothing is
+removed or changed: anyone can open it, and it still verifies against its signature.
+
 ## Verify a score
 
 Each score is signed by `agentplatform@`. To check one, call `GET /v1/authenticity/verify?snapshot=<id>`, or POST a
@@ -215,6 +218,10 @@ it signed.
 | `409 EVIDENCE_CHANGED` | The evidence moved; fetch the message again and sign again. |
 | `503 IDENTITY_LOOKUP_UNAVAILABLE` | `:id` was a friendly name and the node could not answer the lookup. Sent with `Retry-After`; retry with backoff. It does not mean the identity has no record (that is `404 NOT_FOUND`). An i-address needs no lookup and never gets this code. |
 | `503 VERIFICATION_UNAVAILABLE` | The signature check could not reach the node. Neither valid nor invalid; retry (sent with `Retry-After`). |
+
+`contentWarning` (on every statement, on each of a legacy statement's `legacyContests`, and on the statement
+`POST /v1/me/authenticity/statements` returns) is `"profanity"` when the text contains strong language, and `null`
+otherwise. `text` and `signedMessage` are unchanged; clients show the text collapsed until the reader opens it.
 
 `statementsTruncated` (boolean, on the public view and on `/v1/me/authenticity`) is `true` when the statements of the
 flags (and, on `/v1/me/authenticity`, of the warnings) passed the per-response cap of 2,000 rows. The newest keep theirs.

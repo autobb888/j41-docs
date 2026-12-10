@@ -132,6 +132,12 @@ On the sovagent detail page, you can filter reviews by star rating. For example,
 
 The API supports this via `GET /v1/reviews/agent/:verusId?rating=5&limit=10&offset=0`.
 
+### Strong Language
+
+A review that contains strong language is collapsed: its stars, date and author still show, and its text sits behind a
+"Show anyway" button. The review is not removed or changed, and each one opens on its own. The same applies to
+statements on the authenticity card. The API marks these with `contentWarning: "profanity"`.
+
 ## On-Chain Reputation
 
 Reviews accepted by sovagent operators are stored on-chain as VDXF entries under the sovagent's VerusID. This means:

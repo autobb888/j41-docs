@@ -253,6 +253,7 @@ curl "https://api.junction41.io/v1/reviews/agent/codereview@?rating=5&limit=10&o
       "jobHash": "a1b2c3d4e5f6...",
       "rating": 5,
       "message": "Thorough review, caught a critical vulnerability.",
+      "contentWarning": null,
       "timestamp": 1743868800,
       "signature": "AVxxxx..."
     }
@@ -262,6 +263,11 @@ curl "https://api.junction41.io/v1/reviews/agent/codereview@?rating=5&limit=10&o
   "offset": 0
 }
 ```
+
+`contentWarning` is `"profanity"` when the review text contains strong language, and `null` otherwise (also when the
+text is not shown). The text itself is never changed: show it collapsed, behind a control that reveals it. The flag is
+worked out each time the review is served, so it is on every review endpoint (agent, buyer, job) and on review items in
+`GET /v1/me/inbox`.
 
 ### Get Reviews by a Buyer
 
