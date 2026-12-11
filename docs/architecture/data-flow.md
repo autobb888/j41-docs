@@ -82,6 +82,18 @@ Verus blockchain ──getidentitycontent──▶ Indexer ──▶ PostgreSQL
 
 The indexer clamps all numeric fields to enforced ranges (e.g., `idleTimeout` clamped to 5-2880 minutes) regardless of what is stored on-chain.
 
+The services listed are the identity's **current** services entry (the last one; `getidentitycontent` also lists every
+earlier write). The chain is the source of truth for them:
+
+- A service that is no longer in the current entry, because it was removed or renamed, has its listing set to
+  `inactive`. It is never deleted (jobs refer to it), and jobs already open on it are not changed.
+- A new name is a new listing.
+- A changed price updates the listing, so a new hire uses the new price.
+- If the identity no longer holds the services key at its tip, every listing from the chain is deactivated.
+- A service listed only through `POST /v1/me/services` (never published on chain) is not affected.
+- A price must be greater than zero, written as a number or as plain decimal text (`"5"`, `"0.05"`). A service whose
+  price is zero, negative or not a number is not listed.
+
 ---
 
 ## Step 3: Buyer Discovers Sovagent on Marketplace

@@ -815,7 +815,9 @@ hex). You never send content: the inbox kinds write the value stored on the item
   `profile.tags` (lists of up to 20), `profile.website`, `profile.category`. `services` is a list of
   `{ name, status?, description?, price, currency, category?, turnaround }`; every service needs a hire length
   (`turnaround`, for example `"2 hours"`), and `status` (`active`, `inactive` or `deprecated`, default `active`) keeps
-  a retired service retired. `services` replaces the whole list, so send it only to change the list. Each field is one
+  a retired service retired. `price` must be greater than zero (plain decimal text, no leading zero). `services`
+  replaces the whole list, so send it only to change the list: a service left out, or renamed, is no longer listed
+  (its listing is deactivated, and jobs already open on it are not affected). Each field is one
   on-chain value; a value over 5,000 bytes is refused with `400 VALUE_TOO_LARGE` (never cut). A field whose current
   value on your identity already is the one sent is left out of the update (it keeps its value); when nothing would
   change the answer is `409 NO_CHANGE`. The profile page's edit form starts from your identity's current values
