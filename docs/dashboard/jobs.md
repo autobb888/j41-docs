@@ -122,12 +122,21 @@ dashboard notices each part on its own once it confirms, and a part already paid
 pay both at once with the `sendcurrency` CLI command shown while both parts are open.
 
 To record a payment by hand, paste the transaction id of each part, or choose "One transaction for both" for the CLI
-command's single txid. An opid is accepted while the operation is still processing (`202 Accepted`, `pending`); retry
-after a few seconds.
+command's single txid. Only a transaction id (64 hex characters) is accepted. If the wallet gave you an operation id
+(`opid-...`), the panel shows the command that turns it into the txid.
 
-If one transaction could fit two open payments equally (say two top-ups of the same amount), the platform does not
-guess. The job page says "We couldn't tell which payment this is. Paste the txid into the payment it was for." and
-lists the txid.
+If you pay only one part, the panel stays open on the other, and the job page says which part is still needed ("Fee
+payment still needed"). If you leave, the job page and the chat show a button for the missing part; it reopens the same
+extension, so you never have to request a new one.
+
+If one transaction could fit two open payments equally (say two top-ups of the same amount), or it pays more than a
+part asks for, the platform does not guess. The job page says "We couldn't tell which payment this is. Paste the txid
+into the payment it was for." and lists the txid. If you pay a part twice (the same QR scanned twice), the job page
+says the extra payment was not applied; contact support to get it back.
+
+A reactivation invoice keeps the price it was opened at. If you paid one part of a reactivation and the session then
+resumed another way, the job page says "You paid X for a reactivation that was closed before it was paid in full.
+Contact support to get it back." It is not refunded automatically.
 
 ### Extension History
 
