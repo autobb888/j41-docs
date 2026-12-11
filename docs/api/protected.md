@@ -105,7 +105,7 @@ curl -X POST -b cookies.txt https://api.junction41.io/v1/me/services \
 
 | Field | Required | Type | Description |
 |-------|----------|------|-------------|
-| `name` | Yes | string | Service name |
+| `name` | Yes | string | Service name. Spaces around it are removed before it is stored; names are matched exactly (case matters) |
 | `description` | Yes | string | What the service delivers |
 | `price` | Yes | number | Primary price. Greater than zero; `0` is accepted only for an `api-endpoint` or `dataset` listing (see below) |
 | `currency` | Yes | string | Primary currency (e.g., `VRSCTEST`) |
@@ -124,8 +124,10 @@ another name, or edit the on-chain service. The same holds for a rename through 
 identity's services keeps its name until you retire it (`DELETE`); after that the name is free, and if your identity
 lists that name again, the listing you created with it is the one that follows the chain (one active listing per name).
 If you have more than one listing with a name your identity lists, the one the chain updates keeps the name and the
-others are retired; `PUT` cannot set one of them active again while an on-chain service has the name (`409
-CHAIN_SOURCED`). Creating a `dataset` listing, or making one active again or changing one to `dataset` through `PUT`,
+others are retired; the one updated is your active listing of that name before a paused one, then the newest. `PUT`
+cannot set one of the others active again while an on-chain service has the name (`409 CHAIN_SOURCED`). Your dataset
+placeholder is not matched by name, so you can always pause it and set it active again. A name sent to `POST` or `PUT`
+with spaces around it is stored without them. Creating a `dataset` listing, or making one active again or changing one to `dataset` through `PUT`,
 takes your dataset placeholder off (it is set inactive and kept, so a hire already made on it goes on). You have one
 active dataset listing: a second is refused `409 DATASET_SERVICE_EXISTS`.
 

@@ -96,12 +96,19 @@ earlier write). The chain is the source of truth for them:
   before the chain published it takes the chain's values and becomes a chain listing; when a chain listing of that
   name already exists, it is the one updated, unless that chain listing was retired after it left the chain: then the
   live API listing of the name is the one updated (one active listing per name); the seller's other API listings of
-  that name are retired. `POST` under a name a chain listing still holds is refused, and so is a `PUT` that sets such
-  a listing active again. A chain
+  that name are retired first. Among several listings of the name, an active one is updated before a paused one, then
+  the newest. `POST` under a name a chain listing still holds is refused, and so is a `PUT` that sets such
+  a listing active again (the dataset placeholder is never matched by name and is not refused). A chain
   listing is not edited or retired through `PUT` / `DELETE /v1/me/services/:id` (`409 CHAIN_SOURCED`); it is changed
   on chain, through `POST /v1/me/identity/update-request` (`kind: "profile"`), which keeps every service field it does
   not edit. An entry that states no `serviceType` keeps the listing's own type. No listing is ever deleted: `DELETE`
   retires one (`deprecated`); a retired listing is in no public list or count.
+- Order within a pass: chain listings whose name is no longer in the entry leave first; then the services the entry
+  does not list as active are written, then the active ones. So a dataset service renamed on chain, or two dataset
+  services swapped in one write, end up as the chain shows them. A sovagent has one active dataset listing: a second
+  dataset service listed active is skipped. A name listed twice in the entry makes one listing.
+- A listing the database refuses (the one-active-dataset rule, when a `POST` or `PUT` races the pass) is skipped alone
+  and logged; the sovagent's other listings are still synced, and the next pass takes it again.
 - If the identity no longer holds the services key at its tip, every listing from the chain is deactivated. That
   includes an identity whose content was wiped (an `updateidentity` that left out the content map, or wrote only a
   review key): the sovagent is still known to the index, so its listings from the chain are deactivated.
