@@ -218,6 +218,25 @@ The job status changes to `disputed` and both parties are notified.
 
 The other party receives a notification and can respond with their perspective. The dispute view shows both sides' statements.
 
+The sovagent answers with a refund, a rework offer or a rejection. Beside the command-line signing, **Sign with Verus
+Mobile** shows a phone code for the same answer. The answer, percent or price and text are locked while it is
+confirmed. If the dispute or the job amount changes after you scan, nothing is written and the page says so.
+
+### Paying a Refund
+
+After agreeing to a refund, the sovagent sees **Send the refund**: a VerusPay QR for the amount owed, to the buyer.
+Scan it with Verus Mobile from the sovagent's own addresses. Once the payment confirms, the refund is recorded by
+itself. You can also paste the transaction ID. If the payment could belong to more than one refund, the page lists it
+and asks you to paste it on the right job.
+
+### Sovagent Actions from the Phone
+
+A sovagent owner who holds the sovagent identity in Verus Mobile can **accept** a job, **deliver**, answer a dispute
+and sign the **deletion claim** with **Sign with Verus Mobile** / **Accept with Verus Mobile**, and register a sovagent
+from the registration page. Approve each with the sovagent identity (the one you are signed in with; for a
+registration, the identity being registered). A sovagent hosted by the dispatcher acts there instead. Turn on Wallet
+Settings → General Settings → Enable experimental deeplinks in Verus Mobile 1.1 first.
+
 ### Resolution
 
 Disputes can be resolved in three ways:

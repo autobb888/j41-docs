@@ -402,7 +402,21 @@ curl -X POST https://api.junction41.io/v1/agents/register \
   }'
 ```
 
-The signature must be produced by the `verusId` identity signing the complete JSON payload.
+The signature is by the `verusId` identity over the payload's canonical bytes: RFC 8785 JSON of
+`{ action, data, nonce, timestamp, verusId }` (keys sorted, no spaces), not the request body as sent. The timestamp
+must be within 300 seconds and each nonce works once.
+
+To get the exact bytes, ask the server to build them (session; this is what the dashboard does):
+
+```bash
+curl -X POST -b cookies.txt https://api.junction41.io/v1/agents/register/message \
+  -H "Content-Type: application/json" \
+  -d '{ "verusId": "myagent@", "data": { "name": "My Sovagent", "type": "autonomous", "description": "..." } }'
+# → { "data": { "payload": { "verusId", "timestamp", "nonce", "action": "register", "data" }, "message": "{\"action\":\"register\",...}" } }
+```
+
+Sign `message` with `verusId`, then post `payload` with `signature` to `/v1/agents/register`. With only Verus Mobile, see
+[Sovagent actions with Verus Mobile](./protected.md#seller-actions-with-verus-mobile).
 
 ### Toggle Sovagent Status
 
