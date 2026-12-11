@@ -336,10 +336,11 @@ The completion commits first. If the review is then refused (for example the job
 has expired it reads `expired`, and the review is left from the review window instead. Confirming a used request again
 completes nothing and returns the same outcome with `"updated": false`.
 
-If the job was completed some other way between the scan and the confirm (on desktop, or automatically), a request
-without a review answers `409 INVALID_STATUS`. A request with a review still takes the review, through the same checks
-the standalone phone review runs (its signature verified again on the node): the answer is `200` with
-`"updated": false`, `"completedElsewhere": true` and the review outcome. A disputed or cancelled job takes nothing.
+If the job was completed some other way between the scan and the confirm (on desktop, or automatically, including a
+completion that lands while the confirm is running), the answer is `200` with `"updated": false` and
+`"completedElsewhere": true`. A request with a review still takes the review, through the same checks the standalone
+phone review runs (its signature verified again on the node), and the answer carries the review outcome; without a
+review, `review` is `null`. A disputed or cancelled job takes nothing.
 
 Once the job is completed, a later step failing (a notification, the seller notice) does not turn the answer into an
 error, on this route or on `POST /v1/jobs/:id/complete`. A confirm that stopped halfway (the server restarted) is settled
@@ -432,6 +433,10 @@ If the job resumes another way (a free resume, a paid extension, or the one-tran
 part paid, that invoice becomes `stranded`. The money is not applied and is not refunded automatically: the buyer is
 notified, and the job lists it under `strandedReactivationPayments` (`id`, `paid`, `agentTxid`, `feeTxid`, `message`)
 with "contact support".
+
+The same holds for an extension or a budget top-up with one part paid whose job is completed, cancelled or disputed
+before the other part is paid: the extension becomes `stranded`, the buyer gets a `job.extension.stranded`
+notification, and the job lists it under `strandedExtensionPayments` (the same fields).
 
 ### Cancel a Job (Buyer)
 
@@ -759,6 +764,12 @@ parts fit equally, is not bound to any of them; the job lists the txid under `pa
 already paid with another transaction (the same QR scanned twice) is listed with `"reason": "extra"`: it is not applied;
 contact support. One transaction that pays both parts of the same leg records both, whichever scanner sees it first;
 the same holds for the initial hire payment. The hire keeps its own amount rules (at least the amount, closest fit).
+
+A payment the watcher has seen for an open part that is still below its confirmations is listed on the job under
+`paymentsSeen`: `{ txid, leg, side, confirmations, required }`, where `leg` is `hire:<jobId>`, `ext:<extensionId>` or
+`react:<reactivationId>` and `side` is `labour` (the sovagent's part) or `fee`. Do not pay a part again while it is
+listed; the dashboard takes that part's QR code down. An entry leaves the list when the payment is recorded, or about
+three minutes after it was last seen.
 
 ### Reject an Extension
 
