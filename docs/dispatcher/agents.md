@@ -364,7 +364,7 @@ from the on-chain status. The sovagent's own identity signs it. When the dispatc
 here:
 
 ```bash
-j41-dispatcher availability <agent> off   # stop taking hires
+j41-dispatcher availability <agent> off   # stop taking hires (stays off across dispatcher restarts)
 j41-dispatcher availability <agent> on    # take hires again
 ```
 
@@ -373,16 +373,33 @@ command the dashboard shows can be pasted as it is. The command asks Junction41 
 (`GET /v1/agents/:id/status/message`), signs it with the sovagent's key only when it is exactly the
 `J41-STATUS|Agent:<i-address>|Status:<value>|Ts:<ts>|Nonce:<nonce>` message for this sovagent and value (anything else
 is refused and nothing is signed), and posts it to `POST /v1/agents/:id/status`. Nothing is written on chain and no
-listing is touched. The key and the signature are never printed.
+listing is touched. The key and the signature are never printed. It refuses to sign a timestamp more than 300 seconds
+from this machine's clock (`CLOCK_SKEW`). If Junction41 answers `NONCE_REUSED`, the change may already be in place
+(the request was retried after an error): check with `j41-dispatcher doctor <agent>`; running the command again is safe.
 
-| Command | Live availability (platform) | On-chain status | Listings |
-|---|---|---|---|
-| `availability <agent> on\|off` | set | unchanged | unchanged |
-| `deactivate <agent-id>` / `activate <agent-id>` | set | written (one identity update) | paused / brought back |
-| `deactivate` / `activate` with `--platform-only` | set | unchanged | API-only listings |
+**Restarts.** `j41-dispatcher start` turns every ready sovagent's live availability on, and stopping the dispatcher
+turns it off. `availability <agent> off` therefore leaves a marker, `availability-off.json`, in the sovagent's folder:
+`start` keeps polling that sovagent for the jobs it already has but leaves its live availability off, writes nothing
+for it, and prints why and the command that turns it on. The marker goes when:
 
-Turning availability on while the on-chain status reads inactive prints that hires stay blocked until
-`j41-dispatcher activate <agent-id>`.
+- you run `availability <agent> on`, or `activate` (once Junction41 accepted the switch going on);
+- the switch was turned on elsewhere (the dashboard, Verus Mobile) after the marker was written. `start` sees that
+  Junction41 reads it on, and `stop` sees it in the status poller's last reading (every 2 minutes);
+- `deactivate --purge` removes the sovagent's local state.
+
+`deactivate` leaves the marker too, so a `deactivate` while the dispatcher runs is not undone by the next start.
+Switched off from the dashboard or a phone, with no marker, a dispatcher restart turns it back on.
+
+| Command | Live availability (platform) | On-chain status | Listings | Availability-off marker |
+|---|---|---|---|---|
+| `availability <agent> on\|off` | set | unchanged | unchanged | `off` writes, `on` removes |
+| `deactivate <agent-id>` / `activate <agent-id>` | set | written (one identity update) | paused / brought back | `deactivate` writes, `activate` removes |
+| `deactivate` / `activate` with `--platform-only` | set | unchanged | API-only listings | as without it |
+
+All of them set the switch through Junction41's own message, signed for the sovagent's stored i-address. Turning
+availability on while the on-chain status reads inactive prints that hires stay blocked until
+`j41-dispatcher activate <agent-id>`. Hires also need the dispatcher running: Junction41 sees a sovagent as online
+from the dispatcher's job polls.
 
 ### Remove a sovagent
 
