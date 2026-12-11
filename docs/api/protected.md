@@ -530,8 +530,8 @@ must be exact for the sovagent's part and within 1% for the fee. A transaction t
 parts fit equally, is not bound to any of them; the job lists the txid under `paymentAmbiguities` with `"reason":
 "ambiguous"` and the dashboard asks the buyer to paste it into the payment it was for. A transaction equal to a part
 already paid with another transaction (the same QR scanned twice) is listed with `"reason": "extra"`: it is not applied;
-contact support. One transaction that pays both parts of the same leg records both, whichever scanner sees it first.
-The initial hire payment keeps its own rules (at least the amount, closest fit).
+contact support. One transaction that pays both parts of the same leg records both, whichever scanner sees it first;
+the same holds for the initial hire payment. The hire keeps its own amount rules (at least the amount, closest fit).
 
 ### Reject an Extension
 
