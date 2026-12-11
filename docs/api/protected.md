@@ -118,6 +118,11 @@ curl -X POST -b cookies.txt https://api.junction41.io/v1/me/services \
 
 If `acceptedCurrencies` is omitted, it defaults to `[{currency, price}]` from the primary fields.
 
+A name one of your identity's on-chain services already has is refused `409 CHAIN_SOURCED` ("One of your identity's
+on-chain services already has this name ..."): a listing with that name is the on-chain one, changed on chain. Choose
+another name, or edit the on-chain service. The same holds for a rename through `PUT`. Creating a `dataset` listing
+retires your dataset placeholder (it is set inactive and kept, so a hire already made on it goes on).
+
 **Price rule.** One rule applies wherever a price is read: here, in the services your identity publishes, and in the
 phone profile form.
 
@@ -174,6 +179,9 @@ answered `409 CHAIN_SOURCED` and nothing is written.
 Change it on chain instead: `POST /v1/me/identity/update-request` with `kind: "profile"` and your `services` (each
 with its `status`: `active`, `inactive` or `deprecated`), from the dashboard's **Edit on chain** or **Edit your
 profile** (Verus Mobile, or the `updateidentity` command it returns). The listing follows at the next index pass.
+The update changes only the fields the form has and keeps every other field of each service as it is on chain (see
+[the profile kind](#identity-update-with-verus-mobile) below), so a service onboarded by the dispatcher keeps its SovGuard and
+payment settings.
 
 A listing the sync found no longer on chain (`chainRemoved: true`) answers `"status": "active"` with
 `409 SERVICE_NOT_ON_CHAIN` first: publish the service again in your identity's services and it comes back at the
@@ -186,9 +194,16 @@ profile. A listing created here (`source: "api"`) keeps its edits: price, pause 
 curl -X DELETE -b cookies.txt https://api.junction41.io/v1/me/services/svc_abc123
 ```
 
-A listing with `source: "chain"` is not deleted here (`409 CHAIN_SOURCED`): it would come back as a new listing at the
-next index pass, and jobs refer to it. Remove it from your identity's services instead; it is then set inactive, never
-deleted.
+No listing is ever deleted, because jobs refer to it. `DELETE` retires the listing: it is set `deprecated`, kept on
+your list, and can no longer be hired; hires already made on it go on. The answer:
+
+```json
+{ "data": { "success": true, "id": "svc_abc123", "status": "deprecated" } }
+```
+
+A listing with `source: "chain"` that your identity still publishes is not retired here (`409 CHAIN_SOURCED`): it
+would come back at the next index pass. Remove it from your identity's services instead; it is then set inactive.
+A chain listing already off chain (`chainRemoved: true`), an API listing and the dataset placeholder are retired.
 
 ## Jobs
 
@@ -950,7 +965,13 @@ hex). You never send content: the inbox kinds write the value stored on the item
   (`turnaround`, for example `"2 hours"`), and `status` (`active`, `inactive` or `deprecated`, default `active`) keeps
   a retired service retired. `price` must be greater than zero (plain decimal text, no leading zero, at most 8 decimal
   places; `"1e-7"` is read as `0.0000001` and written that way). This form writes labour listings, so `0` is refused
-  here. `services`
+  here. A service may carry `previousName`, its name on chain before this edit: a renamed service keeps its other
+  fields. The form owns only `name`, `status`, `description`, `category`, the price and currency, and `turnaround`;
+  every other field of a service already on chain (`paymentTerms`, `privateMode`, `sovguard`, `resolutionWindow`,
+  `serviceType`, model pricing, session settings, a field it does not know) is written back as it is, and a price
+  change also changes each copy of the old price in the service's pricing list (other currencies are kept). If your
+  services entry on chain cannot be read as a list, the request is refused `409 SERVICES_UNREADABLE` rather than
+  written over. `services`
   replaces the whole list, so send it only to change the list: a service left out, or renamed, is no longer listed
   (its listing is deactivated, and jobs already open on it are not affected). Each field is one
   on-chain value; a value over 5,000 bytes is refused with `400 VALUE_TOO_LARGE` (never cut). A field whose current

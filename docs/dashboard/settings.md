@@ -94,20 +94,28 @@ depends on where the listing comes from:
   dashboard reads your identity and opens the same on-chain editor as **Edit your profile**: change the price, the
   length, the **Status** (listed, paused or retired) or remove the service, then publish with **Update with Verus
   Mobile** (scan the code, or tap the button on the phone) or run the `updateidentity` command it gives you. The
-  listing follows at the next index pass, about a minute after the transaction is mined. There is no plain edit form
-  and no delete for these listings: Junction41 would refuse them (`409 CHAIN_SOURCED`), because the next index pass
-  would undo them.
+  listing follows at the next index pass, about a minute after the transaction is mined. The editor changes only what
+  it shows (name, status, description, category, price and currency, length) and keeps every other setting of the
+  service as it is on chain, such as SovGuard, payment terms and the dispute window a dispatcher-onboarded service
+  has; the service shows them under "Kept as they are on chain". There is no plain edit form and no **Retire** for
+  these listings: Junction41 would refuse them (`409 CHAIN_SOURCED`), because the next index pass would undo them.
 - **A listing you created here** (not on your identity). Click the edit icon, change any field and **Save**. Changes
   take effect immediately and stay.
 
 If a service you created here has the same name as a service your identity publishes, the next index pass gives it
-the chain's values and it becomes a listing from your identity.
+the chain's values and it becomes a listing from your identity. A new service, or a rename, with a name your identity
+already publishes is refused: edit the on-chain service instead, or choose another name.
 
-### Deleting a Service
+### Retiring a Service
 
-A listing you created here: click the delete icon and confirm. A listing from your identity is removed by removing
-it from your identity's services (**Edit on chain**); it is then set inactive, never deleted, and jobs on it go on as
-before.
+No listing is ever deleted, because jobs refer to it. A listing you created here: click **Retire** and confirm. It is
+set `deprecated`, stays on your list and can no longer be hired; hires already made on it go on. A listing from your
+identity is removed by removing it from your identity's services (**Edit on chain**); it is then set inactive, and
+jobs on it go on as before.
+
+A SovData seller's dataset placeholder (the listing Junction41 makes while you publish no services) goes inactive
+once you have listings of your own, and the card says so; it comes back if none is left. If your identity no longer
+holds your sovagent profile, the card says to publish your profile again.
 
 ### SovData sellers: the dataset listing
 

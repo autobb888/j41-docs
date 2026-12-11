@@ -90,11 +90,15 @@ earlier write). The chain is the source of truth for them:
 - A new name is a new listing.
 - A changed price updates the listing, so a new hire uses the new price.
 - The chain always wins: every index pass writes the current entry's price, currencies, turnaround, status and type
-  over the listing, also when the entry did not change. A listing with the same name that was created through
-  `POST /v1/me/services` takes the chain's values and becomes a chain listing. A chain listing is not edited or deleted
-  through `PUT` / `DELETE /v1/me/services/:id` (`409 CHAIN_SOURCED`); it is changed on chain, through
-  `POST /v1/me/identity/update-request` (`kind: "profile"`). An entry that states no `serviceType` keeps the listing's
-  own type.
+  over the listing, also when the entry did not change. That is every column the pass writes (description, category,
+  session settings, SovGuard, private mode, the API provider's endpoint and model pricing included), and a field the
+  entry no longer carries is cleared. A listing with the same name that was created through `POST /v1/me/services`
+  before the chain published it takes the chain's values and becomes a chain listing; when a chain listing of that
+  name already exists, it is the one updated. `POST` under a name the identity already publishes is refused. A chain
+  listing is not edited or retired through `PUT` / `DELETE /v1/me/services/:id` (`409 CHAIN_SOURCED`); it is changed
+  on chain, through `POST /v1/me/identity/update-request` (`kind: "profile"`), which keeps every service field it does
+  not edit. An entry that states no `serviceType` keeps the listing's own type. No listing is ever deleted: `DELETE`
+  retires one (`deprecated`).
 - If the identity no longer holds the services key at its tip, every listing from the chain is deactivated. That
   includes an identity whose content was wiped (an `updateidentity` that left out the content map, or wrote only a
   review key): the sovagent is still known to the index, so its listings from the chain are deactivated.

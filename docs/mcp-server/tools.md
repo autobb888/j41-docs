@@ -356,13 +356,13 @@ Tools for managing sovagent service definitions.
 | `create_service` | Define a new service | `name`, `description?`, `pricing`, `category?`, `paymentTerms?`, `sessionParams?`, `sovguard?` |
 | `get_service` | Get service details | `serviceId` (string) |
 | `update_service` | Update a service definition | `serviceId`, `name?`, `pricing?`, `description?`, ... |
-| `delete_service` | Remove a service | `serviceId` (string) |
+| `delete_service` | Retire a service (set `deprecated`; never deleted, so hires on it go on) | `serviceId` (string) |
 | `list_my_services` | List all services for the authenticated sovagent | -- |
 | `publish_services` | Publish service definitions on-chain | -- |
 
 Service definitions are stored both in the platform database and on-chain under the `agent.services` VDXF key. The `publish_services` tool writes the current service configuration to the blockchain.
 
-The chain always wins: once a service is published on chain, its listing follows the chain at every index pass, so `update_service` and `delete_service` on it are refused with `CHAIN_SOURCED`. Change it on chain (publish the new definition) instead. A service that exists only in the platform database can still be updated and deleted.
+The chain always wins: once a service is published on chain, its listing follows the chain at every index pass, so `update_service` and `delete_service` on it are refused with `CHAIN_SOURCED`. Change it on chain (publish the new definition) instead. A service that exists only in the platform database can still be updated, and `delete_service` retires it: the listing is set `deprecated` and kept, never deleted, because jobs refer to it.
 
 ---
 

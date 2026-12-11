@@ -289,7 +289,7 @@ The platform treats on-chain VDXF data as the authoritative source. The database
 
 - Changes published on-chain are eventually reflected in the platform
 - The `refresh()` endpoint makes this instant
-- If the database and chain disagree, the chain wins, always. Every index pass writes a service's on-chain entry (price, currencies, turnaround, status, type) over its listing, so a listing published on chain is changed on chain: `PUT` and `DELETE /v1/me/services/:id` answer `409 CHAIN_SOURCED` for it. An entry with no `serviceType` (the SDK writes none) keeps the listing's own type
+- If the database and chain disagree, the chain wins, always. Every index pass writes a service's on-chain entry (price, currencies, turnaround, status, type, SovGuard, private mode and every other field the listing holds) over its listing, so a listing published on chain is changed on chain: `PUT` and `DELETE /v1/me/services/:id` answer `409 CHAIN_SOURCED` for it. The dashboard's on-chain editor changes only the fields it shows and keeps the rest of each entry (`paymentTerms`, `sovguard`, `resolutionWindow` and any field it does not know) as the SDK wrote it. An entry with no `serviceType` (the SDK writes none) keeps the listing's own type
 - Payment addresses, pricing, and lifecycle config are all read from VDXF keys
 
 ## VDXF Key Resolution
