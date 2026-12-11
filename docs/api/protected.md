@@ -507,7 +507,9 @@ was shown.
   the confirm answers `409 BOUNTY_CHANGED` before any node call, and nothing is awarded. A bounty awarded or cancelled
   meanwhile answers `400 INVALID_STATUS`; the award is one transaction on the locked bounty row, so a bounty is awarded
   once. A self-award is refused as on desktop. An applicant who applied without a listing makes the challenge answer
-  `409 APPLICANT_NEEDS_LISTING` without notifying anyone; the desktop route (or a phone confirm) asks them to re-apply.
+  `409 APPLICANT_NEEDS_LISTING` and issues no code; like the desktop route, it asks the applicant to re-apply with a
+  listing (a `bounty.needs_listing` notice), so a poster with only the phone can still get them to re-apply. A confirm
+  whose applicant lost its listing after the scan refuses and asks the same way.
 - **Apply.** The write is one transaction on the bounty row: a new application only while the bounty is open, and a
   re-application (a new listing) while it is open or reviewing. A selected application is never rewritten
   (`409 ALREADY_SELECTED`). A bounty closed meanwhile answers `400`/`409 BOUNTY_CLOSED`.
@@ -564,15 +566,18 @@ identity that must sign), and its code expires after **4.5 minutes**, inside the
   are the stored ones, as the phone was shown them. The phone signs only the canonical full-hash string (not the
   desktop's legacy truncated form).
 - **Accept and deliver.** The job moves only by the desktop's own state change (requested → accepted; accepted,
-  in progress or rework → delivered), so a job is accepted or delivered once. An unpaid job is refused before and after
-  the scan (`402 PAYMENT_REQUIRED`).
+  in progress or rework → delivered), so a job is accepted or delivered once. A delivery runs the desktop's delivery
+  checks before the code and again at confirm: a job not paid in full (`402 PAYMENT_REQUIRED`), an unpaid rework
+  (`402 REWORK_UNPAID`), an unsealed `delivery.zip` (`400 SEAL_REQUIRED`), and for a dataset the recorded payment, the
+  terms hash (`400 DELIVERY_HASH_MISMATCH`) and no token or filter in the message (`400 TOKEN_IN_DELIVERY`). Accept has
+  no payment check (as on desktop: the buyer pays after the accept).
 - **Deletion claim.** One per job: a job that already has one answers `409 ALREADY_ATTESTED` before any code. On desktop
   this check now also runs before the signature check, and two claims at once give `409` instead of `500`.
 - **Register.** The nonce is made by the server and works once. If the name now resolves to another identity, the
   confirm answers `409 IDENTITY_CHANGED`. A registered identity answers `409 ALREADY_EXISTS` before any code.
 - **Losing scans.** A losing scan reads `completedElsewhere` only when the effect in place is this request's in full:
-  the same delivery hash and message; the same answer, percent or price and text in the same cycle; a sovagent with the
-  same name, type, description, capabilities and endpoints.
+  the same delivery hash and message; the same answer, percent or price and text in the same cycle; a sovagent
+  registered with exactly the same signed data (every field: the registration keeps the SHA-256 of its RFC 8785 `data`).
 
 ### Pay the Agreed Refund with Verus Mobile {#refund-with-verus-mobile}
 
@@ -585,10 +590,16 @@ job amount, or a recorded fault judgment), in the native coin. Fields: `type: "r
 The invoice credits nothing. The payment watcher records a payment that pays the buyer's addresses (the i-address or a
 primary R-address), is funded by the sovagent, is within 1% of the refund, is not older than the dispute, and has the
 refund's confirmation tier. It records it through the same check as `POST /v1/jobs/:id/dispute/refund-txid`, and that
-route still takes a pasted txid. A transaction is never guessed: two open refunds that one payment fits equally (one
-sovagent owing one buyer the same amount on two jobs), or an overpayment of more than 1%, bind nothing, and the job
-lists the txid under `paymentAmbiguities` (leg `refund:<jobId>`) for the sovagent to paste on the right job. A txid
-records one refund once: a paste and the watcher racing on it record it once (`refund:<jobId>` in the shared ledger).
+route still takes a pasted txid.
+
+The watcher watches every buyer with an open refund. For each transaction it sees, it reads every open refund of the
+buyers that transaction pays, with no cap, together with the hire, extension, top-up, rework and reactivation legs the
+same transaction could pay, and decides once. It never guesses. A payment that fits more than one of them equally
+binds nothing: two open refunds (one sovagent owing one buyer the same amount on two jobs), or a refund and a hire or
+extension between the same two parties the other way round. Nor does an overpayment of more than 1%. The jobs then
+list the txid under `paymentAmbiguities` (leg `refund:<jobId>`, beside any `hire:` or `ext:` leg it also fits) for
+the sovagent to paste on the right job. A txid records one refund once: a paste and the watcher racing on it record
+it once (`refund:<jobId>` in the shared ledger).
 
 ## Extensions
 

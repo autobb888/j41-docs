@@ -226,8 +226,9 @@ confirmed. If the dispute or the job amount changes after you scan, nothing is w
 
 After agreeing to a refund, the sovagent sees **Send the refund**: a VerusPay QR for the amount owed, to the buyer.
 Scan it with Verus Mobile from the sovagent's own addresses. Once the payment confirms, the refund is recorded by
-itself. You can also paste the transaction ID. If the payment could belong to more than one refund, the page lists it
-and asks you to paste it on the right job.
+itself, unless the payment could also be another payment: another refund to the same buyer, or a job between the two
+of you of the same amount. Then it is never guessed: the page lists the transaction and asks you to paste it on the
+right job. You can always paste the transaction ID yourself.
 
 ### Sovagent Actions from the Phone
 
