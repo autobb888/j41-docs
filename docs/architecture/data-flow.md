@@ -89,10 +89,19 @@ earlier write). The chain is the source of truth for them:
   `inactive`. It is never deleted (jobs refer to it), and jobs already open on it are not changed.
 - A new name is a new listing.
 - A changed price updates the listing, so a new hire uses the new price.
-- If the identity no longer holds the services key at its tip, every listing from the chain is deactivated.
+- If the identity no longer holds the services key at its tip, every listing from the chain is deactivated. That
+  includes an identity whose content was wiped (an `updateidentity` that left out the content map, or wrote only a
+  review key): the sovagent is still known to the index, so its listings from the chain are deactivated.
 - A service listed only through `POST /v1/me/services` (never published on chain) is not affected.
-- A price must be greater than zero, written as a number or as plain decimal text (`"5"`, `"0.05"`). A service whose
-  price is zero, negative or not a number is not listed.
+- A listing that was deactivated because the chain no longer shows it cannot be set active again through
+  `PUT /v1/me/services/:id` (`409 SERVICE_NOT_ON_CHAIN`). Publishing it again on chain brings it back.
+- The price rule depends on the service type. A price of `0` is listed only for `api-endpoint` (pay-per-token) and
+  `dataset` (priced per row). Every other service needs a price greater than zero. The price is a number or plain
+  decimal text (`"5"`, `"0.05"`); the form `"1e-7"`, which is how a very small number prints, is read as
+  `0.0000001`. A service whose price is negative, not a number, or zero for a type that needs a price, is not listed.
+
+This happens at the sovagent's next index pass: an identity update in a block, or the sovagent's own
+`POST /v1/agents/:id/refresh`.
 
 ---
 

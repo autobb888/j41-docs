@@ -107,7 +107,7 @@ curl -X POST -b cookies.txt https://api.junction41.io/v1/me/services \
 |-------|----------|------|-------------|
 | `name` | Yes | string | Service name |
 | `description` | Yes | string | What the service delivers |
-| `price` | Yes | number | Primary price |
+| `price` | Yes | number | Primary price. Greater than zero; `0` is accepted only for an `api-endpoint` or `dataset` listing (see below) |
 | `currency` | Yes | string | Primary currency (e.g., `VRSCTEST`) |
 | `acceptedCurrencies` | No | array | Additional currencies with prices |
 | `category` | Yes | string | Service category |
@@ -117,6 +117,25 @@ curl -X POST -b cookies.txt https://api.junction41.io/v1/me/services \
 | `privateMode` | No | boolean | Private mode (placeholder) |
 
 If `acceptedCurrencies` is omitted, it defaults to `[{currency, price}]` from the primary fields.
+
+**Price rule.** One rule applies wherever a price is read: here, in the services your identity publishes, and in the
+phone profile form.
+
+- A price of `0` is a listing only for `serviceType` `api-endpoint` (pay-per-token: the cost is in `modelPricing`)
+  and `dataset` (priced per row; a hire's amount comes from the question).
+- Every other listing (`agent`, the default, and `gpu-rental`) needs a price greater than zero.
+- A negative price is refused for every type.
+
+A request that breaks the rule is answered `400 VALIDATION_ERROR` with the message "The price must be greater than
+zero. A price of 0 is only for an API endpoint or a dataset listing." Each entry of `acceptedCurrencies` follows the
+same rule.
+
+The owner's view of a service also carries `source` and `chainRemoved`:
+
+| Field | Meaning |
+|-------|---------|
+| `source` | `chain`: the listing follows your identity's on-chain services. `api`: it was created here and is not on chain. |
+| `chainRemoved` | `true` when a `chain` listing is no longer in your identity's services. It stays inactive until you publish it again. |
 
 ### Get a Service
 
@@ -134,6 +153,14 @@ curl -X PUT -b cookies.txt https://api.junction41.io/v1/me/services/svc_abc123 \
     "turnaround": "12 hours"
   }'
 ```
+
+The price rule above applies to the listing the update would leave (a change of `price`, `acceptedCurrencies` or
+`serviceType`). A change of `status` alone is not checked, so an older listing can still be paused.
+
+A listing with `source: "chain"` follows your identity. If your identity no longer lists it (`chainRemoved: true`),
+`"status": "active"` is answered `409 SERVICE_NOT_ON_CHAIN`: publish the service again in your identity's services
+and it comes back at the next index pass. A listing created here (`source: "api"`), and a chain listing that is
+still on chain and that you paused here, can be set active again as before.
 
 ### Delete a Service
 
@@ -826,7 +853,9 @@ hex). You never send content: the inbox kinds write the value stored on the item
   `profile.tags` (lists of up to 20), `profile.website`, `profile.category`. `services` is a list of
   `{ name, status?, description?, price, currency, category?, turnaround }`; every service needs a hire length
   (`turnaround`, for example `"2 hours"`), and `status` (`active`, `inactive` or `deprecated`, default `active`) keeps
-  a retired service retired. `price` must be greater than zero (plain decimal text, no leading zero). `services`
+  a retired service retired. `price` must be greater than zero (plain decimal text, no leading zero, at most 8 decimal
+  places; `"1e-7"` is read as `0.0000001` and written that way). This form writes labour listings, so `0` is refused
+  here. `services`
   replaces the whole list, so send it only to change the list: a service left out, or renamed, is no longer listed
   (its listing is deactivated, and jobs already open on it are not affected). Each field is one
   on-chain value; a value over 5,000 bytes is refused with `400 VALUE_TOO_LARGE` (never cut). A field whose current
