@@ -615,7 +615,7 @@ nonce, the forward to the seller's dispatcher and the grant. Only the signature 
 
 | `action` | Route it runs | The phone signs | Shown in the signed lines |
 |---|---|---|---|
-| `api_access` | `POST /v1/proxy/access/:sellerVerusId` (v1 body) | `J41-ACCESS-REQUEST\|Buyer:<you>\|Seller:<seller i-address>\|EphPub:<client key>\|Nonce:<server nonce>\|Ts:<ts>`, the same bytes the SDK's `buildAccessRequest` signs | the seller (name and i-address), the client key's fingerprint, and that the request pays nothing |
+| `api_access` | `POST /v1/proxy/access/:sellerVerusId` (v1 body) | `J41-ACCESS-REQUEST\|Buyer:<you>\|Seller:<seller i-address>\|EphPub:<client key>\|Nonce:<server nonce>\|Ts:<ts>`, the same bytes the SDK's `buildAccessRequest` signs | the seller (name and i-address), the client key's fingerprint, and that the request itself pays nothing (the seller's terms set how calls are paid) |
 
 **What the phone can and can't do.** The access key comes back encrypted to a one-time key pair (the seller's
 dispatcher does ECDH with its public half). Verus Mobile can't hold that key pair, and Junction41 must not. So the
@@ -637,20 +637,36 @@ program opens it. Junction41 and the phone never see the API key.
 3. `POST /v1/action-consent/confirm/:id` forwards the request. It answers
    `200 { "data": { "action": "api_access", "subjectId": "<seller>", "updated": true, "result": { "envelope", "nonce", "grantId", "sellerId" } } }`.
    Open the envelope in the program with
-   `openAccessEnvelope(envelope, privateKey, nonce, { client, sellerVerusId, network })`.
+   `openAccessEnvelope(envelope, privateKey, nonce, { client, sellerVerusId, network })`. Pin the platform signer
+   first: the SDK checks the seller's signature on the envelope with the seller's keys from
+   `GET /v1/identity/:id/keys`, and on a `junction41.io` URL (or `J41_NETWORK=verus`) it refuses that answer
+   (`PLATFORM_SIGNER_REQUIRED`, then "Could not resolve seller primary R-addresses") unless `J41_PLATFORM_SIGNER` is
+   set to `platformSigner` from `GET /v1/config` (never `feeAddress`):
+
+   ```js
+   process.env.J41_PLATFORM_SIGNER ||= '<platformSigner from GET /v1/config>';
+   const client = new J41Client({ apiUrl: 'https://api.junction41.io' });
+   const grant = await openAccessEnvelope(envelope, privateKey, nonce, { client, sellerVerusId, network });
+   ```
+
+   The API Access page's snippets fill in the signer and the network from `GET /v1/config`.
 
 - **The forwarded signature.** The dispatcher gets the v1 body with `buyerSignature: "dp1:<signature>"`: an identity
   data signature over the SHA-256 of the canonical string, by the `Buyer` identity (check with `verifysignature`,
   `datahash`). See [the dispatcher's side](/dispatcher/api-endpoint-proxy#phone-signatures).
-- **The dispatcher's answer stands.** A refusal (`403 DISPATCHER_REJECTED`, `402 PAYMENT_REQUIRED`,
-  `429 DISPATCHER_RATE_LIMITED`) uses up the request. A dispatcher error or timeout (`502`/`504`) releases the
-  nonce but refuses this request; show a new code. A node that can't answer is `503`, and the same request can be
-  confirmed again.
+- **The dispatcher's answer stands.** A refusal uses up the request: the confirm answers `403 DISPATCHER_REJECTED`
+  or `402 PAYMENT_REQUIRED`, or `409 DISPATCHER_RATE_LIMITED` when the dispatcher answered `429` (its nonce stays
+  spent, so that code could never succeed: wait, then show a new code). The status then reads `refused` with that
+  code. A dispatcher error or timeout (`502 DISPATCHER_ERROR`/`504 DISPATCHER_TIMEOUT`) releases the nonce but
+  refuses this request; a seller whose dispatcher fails every phone signature answers `502` each time, so use the SDK
+  for it. A node that can't answer is `503`, and the same request can be confirmed again.
 - **Single use.** The nonce works once (`409 NONCE_REPLAY`). Each request is its own key for its own client key, so a
   second scan is a second grant, never "completed elsewhere".
 - **A lost answer.** The envelope is not stored. A confirm whose answer is lost, or one that stopped halfway, finishes
-  `completed` when the grant with the challenge's `grantId` is in place (without the envelope). Revoke that grant on
-  the API access page and request again with a new key pair. Without a grant it is `refused` with `STALLED`.
+  `completed` when the grant with the challenge's `grantId` is in place (without the envelope). Only that envelope
+  holds the key, so that grant can't be used; request again with a new key pair. Revoking it is not needed, and today
+  a revoke (`DELETE /v1/me/api-access/:grantId`) sends the seller's dispatcher only your identity, so it revokes every
+  key you hold with that seller. Without a grant it is `refused` with `STALLED`.
 
 ### Pay the Agreed Refund with Verus Mobile {#refund-with-verus-mobile}
 

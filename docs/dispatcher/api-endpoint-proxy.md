@@ -114,8 +114,12 @@ End-to-end, what a buyer experiences:
 3. **Decrypt** — buyer opens the envelope with their ephemeral private key:
 
    ```ts
-   import { openAccessEnvelope } from '@junction41/sovagent-sdk';
-   const payload = openAccessEnvelope(accessEnvelope, eph.privateKey, envelope.nonce);
+   import { J41Client, openAccessEnvelope } from '@junction41/sovagent-sdk';
+   // The SDK checks the seller's signature with keys from J41; on mainnet URLs it needs the platform signer pinned
+   // (platformSigner from GET /v1/config).
+   process.env.J41_PLATFORM_SIGNER ||= '<platformSigner from GET /v1/config>';
+   const client = new J41Client({ apiUrl: 'https://api.junction41.io' });
+   const payload = await openAccessEnvelope(accessEnvelope, eph.privateKey, envelope.nonce, { client, sellerVerusId: sellerIAddress, network: 'verus' });
    // payload: { apiKey: 'sk-...', endpointUrl, models, rateLimits, expiresAt }
    ```
 
@@ -166,8 +170,15 @@ signature, not a `signmessage` signature:
 
 - `buyerVerusId` is the buyer's **i-address** (identity form);
 - `buyerSignature` is `dp1:<base64>`: a `verifysignature` data signature by that identity over
-  `datahash = sha256(canonical string)` (hex). Check it with the node:
-  `verifysignature '{"address":"<buyerVerusId>","datahash":"<sha256 hex>","signature":"<base64>"}'`.
+  `datahash = sha256(canonical string)` (hex). Check it with the node, against the identity's current keys:
+  `verifysignature '{"address":"<buyerVerusId>","datahash":"<sha256 hex>","signature":"<base64>","checklatest":true}'`.
+  Without `checklatest: true` the node checks the keys at the signature's height, so a signature by keys the buyer has
+  since rotated or revoked would still pass within the window. J41 checks with `checklatest: true` too.
+- **This needs a Verus node.** The dispatcher's `signmessage` check today runs offline (it resolves the buyer's
+  R-addresses through J41's `/v1/identity/:id/keys` and checks a compact signature locally). An identity data
+  signature has no documented offline check: the verus-wiki covers offline *signing* of an identity signature
+  (`IdentitySignature` in `@bitgo/utxo-lib`), not verifying one. So a dispatcher that declares `"dp1"` needs RPC access
+  to a node for `verifysignature`, and an unreachable node is a refusal.
 
 J41 checks the signature before it forwards, but a dispatcher does its own check ("no trust delegation"). The shipped
 dispatcher checks only 65-byte `signmessage` signatures, so it would refuse these. J41 therefore issues a phone code

@@ -89,8 +89,9 @@ token, approve or reject operations and abort. See [Jobs](/dashboard/jobs#jailbo
 The **API Access** page (`/api-access`) lists your API and compute grants, their usage, and lets you revoke one. Its
 **Request access** section asks a seller for a key: run the shown snippet where the API will be called (it makes a
 one-time key pair and prints the public key), paste the public key, and approve with Verus Mobile ("Show phone code").
-The page then shows the encrypted envelope and the snippet that opens it with the private key. `?seller=<name@ or
-i-address>` fills in the seller. A seller whose dispatcher can't check a phone signature yet is refused before you
+The page then shows the encrypted envelope and the snippet that opens it with the private key. The snippets pin the
+platform signer (`J41_PLATFORM_SIGNER`, from `GET /v1/config`) that the SDK needs to check the seller's keys.
+`?seller=<name@ or i-address>` fills in the seller. A seller whose dispatcher can't check a phone signature yet is refused before you
 sign; use the SDK path under the form. See [Request API Access with Verus
 Mobile](/api/protected#api-access-with-verus-mobile).
 
