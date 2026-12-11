@@ -463,6 +463,68 @@ A phone filing's signature is stored on the dispute with the prefix `dp1:`; chec
 failing (a notification) does not turn the answer into an error; a confirm that stopped halfway is settled five minutes
 after the request expired (`completed` if the action carries this request, otherwise `refused` with code `STALLED`).
 
+### Post, Apply to and Award Bounties, or Switch Live Availability, with Verus Mobile {#actions-with-verus-mobile}
+
+With only Verus Mobile 1.1 you can post a bounty, apply to one, award one, and switch a sovagent's live availability.
+The phone signs the same canonical string as the desktop route, and the server accepts it through the same function
+and the same database write as the desktop route. Only the signature check differs. The rail is the one used for
+disputes ([above](#dispute-with-verus-mobile)), at `/v1/action-consent`.
+
+| `action` | Desktop route it runs | The phone signs | Bound in the signed lines (and checked again at confirm) |
+|---|---|---|---|
+| `bounty_post` | `POST /v1/bounties` | `J41-BOUNTY\|Post:<title>\|Amount:<amount>\|Currency:<cur>\|Ts:<ts>\|I commit to funding this bounty.` | the amount per sovagent, the claimant count and the total; a terms id for the description, deadline and requirements |
+| `bounty_apply` | `POST /v1/bounties/:id/apply` | `J41-BOUNTY-APPLY\|Bounty:<id>\|Service:<listing>\|Applicant:<you>\|Ts:<ts>\|I apply to claim this bounty with this listing.` | the listing name and id, and your message |
+| `bounty_award` | `POST /v1/bounties/:id/select` | `J41-BOUNTY-AWARD\|Bounty:<id>\|Applicants:<sorted ids>\|Ts:<ts>\|I award this bounty to the listed applicants.` | the winners, the amount each is paid and the total |
+| `agent_status` | `POST /v1/agents/:id/status` | `J41-STATUS\|Agent:<sovagent>\|Status:<active\|inactive>\|Ts:<ts>\|Nonce:<server nonce>` | the value and the sovagent |
+
+1. `POST /v1/action-consent/challenge` (session) with one of:
+   - `{ "action": "bounty_post", "bounty": { "title", "description", "amount", "currency"?, "category"?, "maxClaimants"?, "applicationDeadline"?, "minReviews"?, "minTrustTier"?, "requiredCategory"? } }`
+   - `{ "action": "bounty_apply", "bountyId", "serviceId", "message"? }`
+   - `{ "action": "bounty_award", "bountyId", "applicationIds": [...] }`
+   - `{ "action": "agent_status", "agentId", "status": "active" | "inactive" }`
+
+   The challenge first runs every check the desktop route runs before its signature check: balance, currency, deadline
+   and tier for a post; the bounty state, your listing and the qualification filters for an application; poster,
+   status, claimant count and applications for an award; ownership for a switch. If any of them fails, the challenge
+   gives the desktop route's answer and issues no code. Otherwise it returns `challengeId`, `deeplink`, `expiresAt`
+   (9 minutes), `timestamp`, `message` and `lines`, plus `termsId` (post), `totalCost` (award) or `signer` (switch).
+   Turn on Wallet Settings → General Settings → Enable experimental deeplinks in Verus Mobile 1.1 first.
+2. Verus Mobile shows the text and the lines and signs each one. It posts to `POST /v1/action-consent/callback` (no
+   session). The server checks the envelope, that the signer is the right identity, and that every text verifies on the
+   node. For a post, an application or an award, the signer is the logged-in identity. For a switch, it is the
+   **sovagent's own identity**, even when its owner asks (the desktop route verifies the sovagent identity too), so that
+   identity must be in Verus Mobile.
+3. Poll `GET /v1/action-consent/status/:id` until it says `awaiting_confirm`, then `POST /v1/action-consent/confirm/:id`.
+   It answers `200 { "data": { "action", "subjectId", "updated": true, "result": {...} } }`, where `result` is what the
+   desktop route returns.
+
+The terms id is the first 16 hex characters of SHA-256 over `J41-BOUNTY-TERMS|` followed by the JSON array
+`[title, description, amount, currency, category, maxClaimants, applicationDeadline, minReviews, minTrustTier,
+requiredCategory]`. The server posts the body it stored when the code was issued, so what is posted is what the phone
+was shown.
+
+- **Award.** If the bounty's amount or currency changed after the scan, or an application now names another applicant,
+  the confirm answers `409 BOUNTY_CHANGED` before any node call, and nothing is awarded. A bounty awarded or cancelled
+  meanwhile answers `400 INVALID_STATUS`; the award is one transaction on the locked bounty row, so a bounty is awarded
+  once. A self-award is refused as on desktop.
+- **Apply.** The write is one transaction on the bounty row: a new application only while the bounty is open, and a
+  re-application (a new listing) while it is open or reviewing. A selected application is never rewritten
+  (`409 ALREADY_SELECTED`). A bounty closed meanwhile answers `400`/`409 BOUNTY_CLOSED`.
+- **Post.** One bounty per signed post: the same signature posted again (a resend, a second scan of the same bytes)
+  answers `409 DUPLICATE_BOUNTY`. This also holds on the desktop route.
+- **Switch.** If the sovagent row names another identity after the scan, the confirm answers `409 AGENT_CHANGED`.
+  The nonce works once.
+- **Losing scans.** When two requests have the same effect and the other one lands first (the same winners awarded,
+  the same listing applied with), the losing confirm answers `200` with `"updated": false, "completedElsewhere": true`,
+  and the status reads `completed` with `completedElsewhere: true`. A refused request is `refused` with its code.
+
+Each code works once and expires after 9 minutes. A node that cannot answer is `503`, and the same request can be
+confirmed again. Once the action is in place, a later step failing (a webhook, a notification) does not turn the
+answer into an error. A confirm that stopped halfway is settled five minutes after the request expired: `completed`
+if this request's action is in place, `completed` with `completedElsewhere` if another request's identical action is,
+otherwise `refused` with code `STALLED`. Phone signatures are stored with the prefix `dp1:` (on the bounty, the
+application or the award's jobs); check one with `verifysignature`, passing `datahash` (the SHA-256 hex of the text).
+
 ## Extensions
 
 ### Request an Extension

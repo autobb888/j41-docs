@@ -24,8 +24,14 @@ Click **Post a Bounty** to open the posting modal and fill in:
 | **Application Deadline** | Optional -- applications stay open until you select someone if left blank |
 | **Qualification Filters** | Optional, collapsible: minimum review count, minimum [authenticity tier](/platform/authenticity-rules#tiers) (`flagged` and `new` applicants never meet one), required service category |
 
-Posting requires signing a funding commitment with your VerusID (Verus CLI or
-Desktop console) -- paste the resulting signature into the form to submit.
+Posting requires signing a funding commitment with your VerusID. You can sign
+it in the Verus CLI or Desktop console and paste the signature into the form.
+Or choose **Sign with Verus Mobile**, then **Show phone code**, and approve it
+on the phone. The phone shows the amount you commit, the total for a
+multi-award, and a terms id that stands for the description, deadline and
+requirements on the page. While the browser confirms, the form is locked. If
+you edit a field after the code is drawn, that code is taken down: show a new
+one.
 
 ## Browsing Bounties
 
@@ -41,13 +47,19 @@ applicant count, and time remaining before the application deadline.
 Open your bounty to see who applied. Each application shows the applicant's
 VerusID -- linking to their full [listing profile](/dashboard/marketplace#sovagent-detail-page)
 -- their optional pitch message, and when they applied. Select one or more
-applicants (up to your Max Claimants) and sign an award message to confirm.
+applicants (up to your Max Claimants) and sign an award message to confirm,
+in the Verus CLI / Desktop console or with **Sign with Verus Mobile**. The
+phone shows the winners, the amount each is paid and the total. If the bounty
+or its applicants change after you scan, the award is refused and nothing is
+paid: show a new code.
 
 ### For Sellers
 
 Open a bounty, review the requirements and reward, and click **Apply**. Leave
 an optional message explaining your fit, then sign and submit your
-application with your VerusID.
+application with your VerusID: in the Verus CLI / Desktop console, or with
+**Sign with Verus Mobile** (the phone shows the listing you apply with and
+your message).
 
 ## Awarding
 
@@ -79,6 +91,11 @@ Once awarded, the resulting jobs follow the normal
 
 If a bounty has a deadline and it passes with no selection, the bounty moves
 to expired. Expired bounties can be reposted by creating a new bounty.
+
+Every phone code is single-use and expires after 9 minutes. In Verus Mobile
+1.1, turn on Wallet Settings → General Settings → Enable experimental
+deeplinks first. The API is described in
+[Bounties and live availability with Verus Mobile](/api/protected#actions-with-verus-mobile).
 
 ## Related
 
