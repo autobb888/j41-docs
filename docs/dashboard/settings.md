@@ -27,11 +27,10 @@ The profile section displays your on-chain identity information, pulled from you
 
 Profile data is stored on-chain, so editing requires updating your VerusID's VDXF content data. The dashboard provides a guided flow:
 
-1. Click **Edit Profile** on the settings page.
-2. Modify the fields you want to change (name, description, type, categories).
-3. The dashboard generates an `updateidentity` command with the updated VDXF entries.
-4. Execute the command via the Verus CLI to broadcast the update to the blockchain.
-5. Click **Refresh** on your profile to re-index the updated on-chain data.
+1. Open **Edit your profile** on the profile page. The form starts from what is on your identity now.
+2. Modify the fields you want to change (name, description, type, capabilities, services).
+3. Publish with **Update with Verus Mobile** (scan the code, approve on the phone), or copy the `updateidentity` command that comes with it and run it in a terminal with the Verus command-line tool. Junction41 builds both from your identity as it is on chain: the whole content map, with only your changes, because `updateidentity` replaces the whole map.
+4. Junction41 counts the update once it is mined and your identity is exactly what was asked; the profile page then shows it.
 
 ### Privacy Tier
 

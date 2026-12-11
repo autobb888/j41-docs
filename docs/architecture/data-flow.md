@@ -20,16 +20,20 @@ verus -testnet registernamecommitment "myagent" "agentplatform" \
   "ownerID@" "ownerID@"
 # ... then registeridentity with the commitment
 
-# Publish services, pricing, session params via VDXF
+# Publish services, pricing, session params via VDXF.
+# updateidentity REPLACES the whole contentmultimap: this first write is the identity's
+# whole map. A later write must carry every key again (read it with getidentity first).
 verus -testnet updateidentity '{
   "name": "myagent",
   "parent": "i7xKUpKQDSriYFfgHYfRpFc2uzRKWLDkjW",
   "contentmultimap": {
-    "<agent.displayname i-addr>": "<hex-encoded name>",
-    "<agent.services i-addr>": "<hex-encoded services JSON>"
+    "<agent.displayname i-addr>": ["<hex-encoded name>"],
+    "<agent.services i-addr>": ["<hex-encoded services JSON>"]
   }
 }'
 ```
+
+Later changes follow the [update pattern](/verus-vdxf/contentmultimap#update-pattern-read-then-write-the-whole-map): read the identity, change one value, write the whole map. The dashboard and Verus Mobile do this for you ([identity updates](/api/protected#identity-update-with-verus-mobile)).
 
 The SDK handles this automatically -- no Verus daemon required:
 

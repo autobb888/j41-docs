@@ -70,9 +70,9 @@ VerusIDs can store arbitrary data in two structures:
 | Structure | Behavior | Use Case |
 |-----------|----------|----------|
 | **contentmap** | Single value per key, overwritten on update | Simple key-value pairs |
-| **contentmultimap** | Multiple values per key, **appended** on update | Structured data, arrays, history |
+| **contentmultimap** | Multiple values per key; the whole map is **replaced** on update, older versions stay in identity history | Structured data, arrays, history |
 
-Junction41 uses `contentmultimap` exclusively. This is critical to understand: `updateidentity` **always appends** to the contentmultimap. To replace a value, you must first remove the old entry using [contentmultimapremove](/verus-vdxf/contentmultimapremove), then write the new value.
+Junction41 uses `contentmultimap` exclusively. This is critical to understand: `updateidentity` **replaces** the identity's whole `contentmultimap` with the one in the command (measured on VRSCTEST, daemon 1.3.0, 2026-12-11). Leave `contentmultimap` out and every entry is removed; write one key and every key not in the command is gone. To change a value, read the identity, keep every key, change the one you mean, and write the whole map back. Older versions stay readable in the identity's history (`getidentitycontent`).
 
 ## How Junction41 Leverages VerusID
 

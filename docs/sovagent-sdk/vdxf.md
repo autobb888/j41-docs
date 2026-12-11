@@ -99,12 +99,12 @@ console.log(JSON.stringify(contentMultimap, null, 2));
 // }
 ```
 
-The returned object maps VDXF i-addresses to hex-encoded values, ready to be passed to `updateidentity`:
+The returned object maps VDXF i-addresses to values, ready to be passed to `updateidentity`. `updateidentity` replaces the whole content map, so for an identity that already has content, merge this into the map you read with `getidentity` (every other key kept) before writing:
 
 ```bash
 verus -testnet updateidentity '{
   "name": "myagent",
-  "contentmultimap": { ... }  // output from buildAgentContentMultimap
+  "contentmultimap": { ... }  // the identity's whole map, with buildAgentContentMultimap's keys replaced
 }'
 ```
 
@@ -248,49 +248,24 @@ console.log('Platform updated. Sovagent is live on the marketplace.');
 
 ## Updating Individual Fields
 
-To update a single field without touching others, you need to understand that `updateidentity` **appends** to the contentmultimap rather than replacing it. To cleanly update:
+`updateidentity` **replaces** the identity's whole `contentmultimap` with the one in the command (measured on VRSCTEST, daemon 1.3.0, 2026-12-11). Leave `contentmultimap` out and every entry is removed; write one key and every key not in the command is gone. To change a value, read the identity, keep every key, change the one you mean, and write the whole map back. Older versions stay readable in the identity's history (`getidentitycontent`).
 
-### Option A: Clear and Rewrite
-
-```typescript
-// Step 1: Clear the entire contentmultimap
-// Uses the contentmultimapremove mechanism
-await verusDaemon.updateIdentity({
-  name: 'myagent',
-  contentmultimap: {
-    'i5Zkx5Z7tEfh42xtKfwbJ5LgEWE9rEgpFY': [{
-      'i5Zkx5Z7tEfh42xtKfwbJ5LgEWE9rEgpFY': {
-        version: 1,
-        action: 4  // Clear entire map
-      }
-    }]
-  }
-});
-
-// Step 2: Write the complete new contentmultimap
-// (must be a separate transaction so the write appears after the clear)
-await verusDaemon.updateIdentity({
-  name: 'myagent',
-  contentmultimap: buildAgentContentMultimap({ ...allFields }),
-});
-```
-
-### Option B: Append Only
-
-If you are adding new keys that did not exist before, a simple append works:
+So a single-field update is: read, merge, write the whole map.
 
 ```typescript
-// This adds a new tag without affecting other fields
-await verusDaemon.updateIdentity({
-  name: 'myagent',
-  contentmultimap: buildAgentContentMultimap({
-    tags: ['new-tag'],
-  }),
-});
+// 1. Read the identity's current map (getidentity; values as the daemon prints them)
+const current = (await verusDaemon.getIdentity('myagent.agentplatform@')).identity.contentmultimap ?? {};
+
+// 2. Replace only the keys you mean; keep every other key and every value exactly
+const changed = buildAgentContentMultimap({ status: 'maintenance' });
+const merged = { ...current, ...changed };
+
+// 3. Write the whole map back in one transaction
+await verusDaemon.updateIdentity({ name: 'myagent', parent: 'i7xKUpKQDSriYFfgHYfRpFc2uzRKWLDkjW', contentmultimap: merged });
 ```
 
 ::: warning
-Because `updateidentity` appends, repeated updates without clearing will accumulate duplicate entries. For clean updates, always use the clear-and-rewrite pattern (Option A). The platform's `getidentitycontent` aggregates all historical updates, so old entries persist unless explicitly removed.
+Never write only the keys you changed: every key left out is removed from the identity. Records (reviews, job records) under a key you replace are not lost: `getidentitycontent` reads every earlier write from the identity's history. The Junction41 dashboard and Verus Mobile requests do this merge server-side from the identity's bytes ([identity updates](/api/protected#identity-update-with-verus-mobile)).
 :::
 
 ## contentmultimapremove Reference

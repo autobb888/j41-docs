@@ -729,7 +729,7 @@ Returns the number of unprocessed inbox items.
 
 ### Update Your Identity from Verus Mobile {#identity-update-with-verus-mobile}
 
-Five writes to your own identity work from Verus Mobile 1.1 alone, or with the same update as a CLI command:
+Five writes to your own identity work from Verus Mobile 1.1 alone, or with the same update as a command for a terminal:
 
 | What | Request |
 |---|---|
@@ -739,9 +739,11 @@ Five writes to your own identity work from Verus Mobile 1.1 alone, or with the s
 | Revocation and recovery authorities | `POST /v1/me/identity/update-request` `{ "kind": "authorities", "revocation": "...", "recovery": "...", "acknowledged": true }` |
 | Your private address | `POST /v1/me/identity/update-request` `{ "kind": "private_address", "address": "zs1..." }` |
 
-`updateidentity` replaces an identity's whole content map, so the server reads your identity from the chain and builds
-the full map, with only the keys this update owns replaced, sorted, under the `agentplatform` schema keys. You never send
-content: the inbox kinds write the value stored on the item, and the others take typed fields.
+`updateidentity` replaces an identity's whole content map, so the server reads your identity from the chain (the
+identity output's bytes) and builds the full map: every value it does not own carried forward byte for byte (DataDescriptors
+and keys with several values included), the keys this update owns replaced, sorted. Owned values are written in the
+encoding the sovagent SDK writes for that key (profile fields and services as DataDescriptors; records as the stored
+hex). You never send content: the inbox kinds write the value stored on the item, and the others take typed fields.
 
 - **profile:** `profile` holds any of `displayname`, `type`, `description` (up to 2,000 characters), `status`
   (`active`, `inactive` or `maintenance`), `network.capabilities`, `network.endpoints`, `network.protocols`,
@@ -751,25 +753,45 @@ content: the inbox kinds write the value stored on the item, and the others take
   `400 VALUE_TOO_LARGE` (never cut).
 - **authorities:** name a VerusID by friendly name or i-address; leave one out to keep it. Each must exist on chain
   (`404 TARGET_NOT_FOUND`) and not be revoked (`409 TARGET_REVOKED`); a revoked identity can't be updated
-  (`409 SUBJECT_REVOKED`). Without `"acknowledged": true` the answer is `409 ACK_REQUIRED` with `targets` (role,
-  friendly name, i-address) and `warnings`: `MAY_NOT_CONTROL` when the target shares no primary address with your
-  identity, `SELF` when it is your identity itself. Primary addresses and minimum signatures are never changed.
+  (`409 SUBJECT_REVOKED`). A Junction41 platform identity (the platform signing identity, every identity in the
+  platform configuration, and any identity a platform address controls), however it is written, is always refused:
+  `409 PLATFORM_AUTHORITY`, whatever is acknowledged. Only the current revocation authority can change the revocation
+  authority, and only the current recovery authority the recovery authority; this request is signed by your identity
+  alone, so a role held by another identity answers `409 AUTHORITY_MUST_SIGN`. The warnings judge the resulting pair:
+  without `"acknowledged": true` the answer is `409 ACK_REQUIRED` with `targets` (role, friendly name, i-address) and
+  `warnings`: `TAKEOVER` when one other identity would hold both roles (it alone could revoke and then recover your
+  identity; the answer also carries `confirmName`, and the request must send that name as `confirmName`, else
+  `409 CONFIRM_NAME_REQUIRED`), `FREEZE` when revocation is another identity while recovery stays your own (it could
+  freeze your identity for good), `IRREVERSIBLE` for every other target (you can't change it back yourself), `SELF`
+  when it is your identity itself. Primary addresses and minimum signatures are never changed.
 - **private_address:** a Sapling `zs1…` address (checksum checked; `400 INVALID_Z_ADDRESS`). Anyone can see a private
-  address on an identity. Verus Mobile's private (Z) wallet shows one; so does `z_getnewaddress` in Verus Desktop.
+  address on an identity. `z_getnewaddress` in Verus Desktop makes one, as does Verus Mobile if your version has a
+  private wallet.
 
 1. The request answers `requestId`, `deeplink` (show it as a QR, or open it on the phone), `expiryHeight` (tip + 30),
    `expiresAt` (30 minutes), `identity` (`name`, `iAddress`), `lines` (what the phone will be asked to do) and
-   `cliCommand`, the same update as a shell-quoted command. In Verus Mobile 1.1, turn on Wallet Settings → General
+   `cliCommand`, the same full update as a shell-quoted command (for a terminal; not the Verus Desktop console). The
+   request names the identity output it was built on (its txid). In Verus Mobile 1.1, turn on Wallet Settings → General
    Settings → Enable experimental deeplinks first.
 2. Verus Mobile shows the update, sends the transaction from your identity and posts its id to
    `POST /v1/me/inbox/update-callback` (no session). The server checks the signature, that the signer is the identity
-   being updated, and that the transaction id has not answered another request.
-3. Poll `GET /v1/me/identity/update-request/:id`: `pending`, then `submitted` (sent; waiting for the block), then
-   `approved` once the transaction is in a block, spends the identity output the request was built on, and the identity
-   read back at that height shows the change. An inbox item is then accepted. `refused` carries a `code`: `STALE` (your
-   identity changed between the request and the update, so the update was built on content the request never saw),
-   `CONTENT_MISMATCH`, `READBACK_MISMATCH`, or `TX_DROPPED` (never mined). `expired` means the request ran out or a newer
-   one for the same identity replaced it.
+   being updated, and that the transaction id has not answered another live request of that identity.
+3. Poll `GET /v1/me/identity/update-request/:id` (or don't: a worker settles answered requests, and reading your inbox
+   settles yours): `pending`, then `submitted` (sent; waiting for the block), then `approved` once the transaction is
+   in a block, spends the identity output the request was built on, and the WHOLE resulting identity (every content
+   value byte for byte, the authorities, private address, primary addresses, minimum signatures, flags) is exactly
+   what the request planned, read back at that height. An inbox item is then accepted, a review only after its job's
+   payment confirmation tier. `refused` carries a `code`:
+   - `WALLET_ALTERED`: the transaction wrote something else; `differences` names each part that differs.
+   - `STALE`: your identity changed after the code was drawn, and the wallet built the update on the newer identity
+     (Verus Mobile builds on the identity's current output). The update may have reverted changes made since the code
+     was drawn: `stale.reverted` lists them (`null` when it can't be checked), `stale.nothingElseChanged` is true only
+     when the full compare proves nothing else changed, and when `stale.restoreAvailable`,
+     `POST /v1/me/identity/update-request/:id/restore` issues a request (kind `restore`) that puts back the content and
+     private address as they were before the stale update.
+   - `READBACK_MISMATCH`, or `TX_DROPPED` (never mined).
+
+   `expired` means the request ran out or a newer one for the same identity replaced it.
 
 If your identity holds keys outside the Junction41 schema, Verus Mobile can't carry them forward: the answer is
 `409 FOREIGN_KEYS` with `cliCommand`, which keeps them. A review stored before reviews kept their signed record answers

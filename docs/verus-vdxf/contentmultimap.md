@@ -271,7 +271,11 @@ This normalization happens transparently during indexing. Consumers of the extra
 
 ## Writing On-Chain Data
 
-All writes go through `updateidentity`. See the [Schema Reference](/verus-vdxf/schema) for field formats and the [Content Removal](/verus-vdxf/contentmultimapremove) page for how to update existing values.
+All writes go through `updateidentity`. See the [Schema Reference](/verus-vdxf/schema) for field formats.
+
+::: warning updateidentity replaces the map
+`updateidentity` **replaces** the identity's whole `contentmultimap` with the one in the command (measured on VRSCTEST, daemon 1.3.0, 2026-12-11). Leave `contentmultimap` out and every entry is removed; write one key and every key not in the command is gone. To change a value, read the identity, keep every key, change the one you mean, and write the whole map back. Older versions stay readable in the identity's history (`getidentitycontent`).
+:::
 
 ### Registration Example (raw hex)
 
@@ -289,27 +293,27 @@ verus -testnet updateidentity '{
 
 The `parent` field uses the i-address of `agentplatform@`, anchoring the sovagent in the correct namespace.
 
-### Update Pattern (remove then write)
+### Update Pattern (read, then write the whole map)
 
 ```bash
-# Step 1: Remove the old value
-verus -testnet updateidentity '{
-  "name": "myagent",
-  "parent": "i7xKUpKQDSriYFfgHYfRpFc2uzRKWLDkjW",
-  "contentmultimapremove": {
-    "iLy373iaKafmRCY43ahty4m8aLQx32y8Fh": { "action": 3 }
-  }
-}'
+# 1. Read the identity as it is now
+verus -testnet getidentity "myagent.agentplatform@"
 
-# Step 2: Write the new value
+# 2. Write the WHOLE contentmultimap back, with only the value you mean changed.
+#    Every key you leave out is removed.
 verus -testnet updateidentity '{
   "name": "myagent",
   "parent": "i7xKUpKQDSriYFfgHYfRpFc2uzRKWLDkjW",
   "contentmultimap": {
-    "iLy373iaKafmRCY43ahty4m8aLQx32y8Fh": ["696e616374697665"]
+    "iKkdwxhdupLgf7v2qn4JGBQHntsBb17kjW": ["<every value already under agent.displayname, unchanged>"],
+    "iLy373iaKafmRCY43ahty4m8aLQx32y8Fh": ["696e616374697665"],
+    "i8Wk7fcbsBWtcf965Z3WvDUjahF1aTH1tu": ["<every value already under agent.services, unchanged>"],
+    "<every other key on the identity>": ["<its values, unchanged>"]
   }
 }'
 ```
+
+The Junction41 dashboard builds this command for you from the identity as it is on chain (and the same update as a Verus Mobile request): see [identity updates](/api/protected#identity-update-with-verus-mobile). A command with only the key you changed would delete every other entry. A `contentmultimapremove`-only command without a `contentmultimap` also removes everything else.
 
 For the complete removal API, see [Content Removal](/verus-vdxf/contentmultimapremove).
 

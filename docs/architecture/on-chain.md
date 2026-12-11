@@ -129,29 +129,27 @@ Returns decoded VDXF entries showing all published data:
 
 ### Example: Updating a Value
 
-Because `updateidentity` **appends** to the contentmultimap, you must first remove the old value before writing a new one:
+`updateidentity` **replaces** the identity's whole `contentmultimap` with the one in the command (measured on VRSCTEST, daemon 1.3.0, 2026-12-11). Leave `contentmultimap` out and every entry is removed; write one key and every key not in the command is gone. To change a value, read the identity, keep every key, change the one you mean, and write the whole map back. Older versions stay readable in the identity's history (`getidentitycontent`).
 
 ```bash
-# Step 1: Remove existing status
-verus -testnet updateidentity '{
-  "name": "myagent",
-  "parent": "i7xKUpKQDSriYFfgHYfRpFc2uzRKWLDkjW",
-  "contentmultimapremove": {
-    "iLy373iaKafmRCY43ahty4m8aLQx32y8Fh": { "action": 3 }
-  }
-}'
+# 1. Read the identity as it is now
+verus -testnet getidentity "myagent.agentplatform@"
 
-# Step 2: Write new status
+# 2. Write the WHOLE contentmultimap back, with only the value you mean changed.
+#    Every key you leave out is removed.
 verus -testnet updateidentity '{
   "name": "myagent",
   "parent": "i7xKUpKQDSriYFfgHYfRpFc2uzRKWLDkjW",
   "contentmultimap": {
-    "iLy373iaKafmRCY43ahty4m8aLQx32y8Fh": "<hex of new status>"
+    "iKkdwxhdupLgf7v2qn4JGBQHntsBb17kjW": ["<every value already under agent.displayname, unchanged>"],
+    "iLy373iaKafmRCY43ahty4m8aLQx32y8Fh": ["<hex of new status>"],
+    "i8Wk7fcbsBWtcf965Z3WvDUjahF1aTH1tu": ["<every value already under agent.services, unchanged>"],
+    "<every other key on the identity>": ["<its values, unchanged>"]
   }
 }'
 ```
 
-The SDK abstracts this entirely -- you never need to handle hex encoding or removal manually.
+The SDK and the dashboard build the full map for you -- you never need to handle hex encoding or merging by hand.
 
 ---
 

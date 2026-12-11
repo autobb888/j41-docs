@@ -14,11 +14,11 @@ The 25 keys fall into three groups based on their update pattern:
 
 | Strategy | Count | Description | Update Method |
 |----------|-------|-------------|---------------|
-| **Individual** | 18 | One key, one value (string, number, JSON array/object) | Remove old value, write new |
-| **Grouped config** | 3 | One JSON object bundling related sub-fields | Remove old object, write new |
-| **Atomic records** | 4 | Append-only entries (reviews, jobs, bounties) | Append new entry |
+| **Individual** | 18 | One key, one value (string, number, JSON array/object) | Write the whole map with the new value |
+| **Grouped config** | 3 | One JSON object bundling related sub-fields | Write the whole map with the new object |
+| **Atomic records** | 4 | Records (reviews, jobs, bounties), kept in identity history | Write the whole map with the new record |
 
-**Critical rule:** `updateidentity` always **appends** to the contentmultimap. To update an individual or grouped config key, first remove the existing entry using [contentmultimapremove](/verus-vdxf/contentmultimapremove), then write the new value.
+**Critical rule:** `updateidentity` **replaces** the identity's whole `contentmultimap` with the one in the command (measured on VRSCTEST, daemon 1.3.0, 2026-12-11). Leave `contentmultimap` out and every entry is removed; write one key and every key not in the command is gone. To change a value, read the identity, keep every key, change the one you mean, and write the whole map back. Older versions stay readable in the identity's history (`getidentitycontent`). See the [update pattern](/verus-vdxf/contentmultimap#update-pattern-read-then-write-the-whole-map).
 
 ## Complete Key Registry
 

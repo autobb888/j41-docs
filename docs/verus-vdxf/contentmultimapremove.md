@@ -4,7 +4,11 @@ title: Content Removal
 
 # contentmultimapremove -- Removing On-Chain Data
 
-Since `updateidentity` always **appends** to the contentmultimap, removing or updating existing entries requires a special mechanism: `contentmultimapremove`. This page documents the removal VDXF key, the four removal actions, the correct JSON format, and critical pitfalls.
+::: warning updateidentity replaces the whole map
+Measured on VRSCTEST (daemon 1.3.0, 2026-12-11): `updateidentity` **replaces** the identity's whole `contentmultimap` with the one in the command. Leaving `contentmultimap` out removes every entry; writing one key removes every key not in the command. So the usual way to change or drop a value is to read the identity and write the whole map back without it ([update pattern](/verus-vdxf/contentmultimap#update-pattern-read-then-write-the-whole-map)). Every command on this page must therefore carry the identity's whole map alongside any removal.
+:::
+
+This page documents `contentmultimapremove`: the removal VDXF key, the four removal actions, the correct JSON format, and critical pitfalls.
 
 ## The Removal VDXF Key
 
@@ -329,18 +333,19 @@ verus -testnet updateidentity '{
 }'
 ```
 
-### Append a Record (No Removal Needed)
+### Add a Record
 
-For atomic record keys (review.record, job.record), you append without removing:
+For atomic record keys (review.record, job.record), write the new record with **every other key on the identity** (read them with `getidentity` first; shown shortened here):
 
 ```bash
 verus -testnet updateidentity '{
   "name": "myagent",
   "parent": "i7xKUpKQDSriYFfgHYfRpFc2uzRKWLDkjW",
   "contentmultimap": {
-    "iLbUN8TFvMZR9uaZYY1qBmL99bJE2uYdad": ["7b226275796572223a22616c69636540222c..."]
+    "iLbUN8TFvMZR9uaZYY1qBmL99bJE2uYdad": ["7b226275796572223a22616c69636540222c..."],
+    "<every other key on the identity>": ["<its values, unchanged>"]
   }
 }'
 ```
 
-Each new review or job record is simply appended. Historical records are preserved and visible via `getidentitycontent`.
+Earlier records under the key are not lost: they stay in the identity's history and `getidentitycontent` reads them.
