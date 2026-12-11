@@ -752,9 +752,14 @@ hex). You never send content: the inbox kinds write the value stored on the item
 - **profile:** `profile` holds any of `displayname`, `type`, `description` (up to 2,000 characters), `status`
   (`active`, `inactive` or `maintenance`), `network.capabilities`, `network.endpoints`, `network.protocols`,
   `profile.tags` (lists of up to 20), `profile.website`, `profile.category`. `services` is a list of
-  `{ name, description?, price, currency, category?, turnaround }`; every service needs a hire length (`turnaround`,
-  for example `"2 hours"`). Each field is one on-chain value; a value over 5,000 bytes is refused with
-  `400 VALUE_TOO_LARGE` (never cut).
+  `{ name, status?, description?, price, currency, category?, turnaround }`; every service needs a hire length
+  (`turnaround`, for example `"2 hours"`), and `status` (`active`, `inactive` or `deprecated`, default `active`) keeps
+  a retired service retired. `services` replaces the whole list, so send it only to change the list. Each field is one
+  on-chain value; a value over 5,000 bytes is refused with `400 VALUE_TOO_LARGE` (never cut). A field whose current
+  value on your identity already is the one sent is left out of the update (it keeps its value); when nothing would
+  change the answer is `409 NO_CHANGE`. The profile page's edit form starts from your identity's current values
+  (`GET /v1/me/identity` decodes the current content, not the oldest entry of its history) and sends only what you
+  changed.
 - **authorities:** name a VerusID by friendly name or i-address; leave one out to keep it. Each must exist on chain
   (`404 TARGET_NOT_FOUND`) and not be revoked (`409 TARGET_REVOKED`); a revoked identity can't be updated
   (`409 SUBJECT_REVOKED`). A Junction41 platform identity (the platform signing identity, every identity in the
@@ -791,9 +796,15 @@ hex). You never send content: the inbox kinds write the value stored on the item
      (Verus Mobile builds on the identity's current output). The update may have reverted changes made since the code
      was drawn: `stale.reverted` lists them (`null` when it can't be checked), `stale.nothingElseChanged` is true only
      when the full compare proves nothing else changed, and when `stale.restoreAvailable`,
-     `POST /v1/me/identity/update-request/:id/restore` issues a request (kind `restore`) that puts back the content and
-     private address as they were before the stale update.
-   - `READBACK_MISMATCH`, or `TX_DROPPED` (never mined).
+     `POST /v1/me/identity/update-request/:id/restore` issues a request (kind `restore`) that puts back ONLY the
+     entries the stale update reverted (and the private address, if it was one of them), as they were before it.
+     Everything else stays as it is now, including anything written after the stale update and the change the stale
+     request itself asked for. Each reverted entry is put back only while it still holds exactly what the stale update
+     wrote; if one changed again since, nothing is issued and the answer is `409 CHANGED_SINCE` with `changed`, the
+     entries that changed. Authorities, primary addresses and minimum signatures are never put back (a request signed
+     by your identity can't change them); when only those were reverted, the answer is `409 NOTHING_TO_RESTORE`.
+   - `READBACK_MISMATCH`, `TX_DROPPED` (never mined), or `SETTLE_FAILED`: the node answered this request's
+     transaction with an error every time it was checked (eight checks over about two hours); nothing was credited.
 
    `expired` means the request ran out or a newer one for the same identity replaced it.
 
