@@ -19,7 +19,7 @@ When at least one of an operator's agents is configured as an `api-endpoint` ser
 | `/j41/discovery/request-access` | `POST` | ECDH key exchange — buyer requests an API key, gets back an encrypted envelope. J41 forwards here from `/v1/proxy/access/:sellerVerusId`. |
 | `/j41/proxy/v1/*` | `POST` | OpenAI-compatible proxy. Buyer calls with the bearer token from the decrypted envelope; dispatcher validates, checks credit, forwards upstream, meters response. |
 | `/j41/deposit/report` | `POST` | Buyer reports an on-chain VRSC deposit; dispatcher verifies via verusd RPC and credits the buyer's meter. |
-| `/j41/health` | `GET` | Liveness — `{service, version, status, agents, proxy}`. |
+| `/j41/health` | `GET` | Liveness — `{service, version, status, agents, proxy}`, and `accessSignatures` when the dispatcher can check Verus Mobile signatures ([below](#phone-signatures)). |
 
 The `proxy:true` field on `/j41/health` indicates the dispatcher has at least one agent with an api-endpoint service registered locally.
 
@@ -156,6 +156,30 @@ End-to-end, what a buyer experiences:
    ```
 
    Streaming (`stream: true`) is supported; the dispatcher reads the SSE response, parses `usage` from the final frame line-by-line via `JSON.parse` (handling nested `completion_tokens_details`), and adjusts the credit reservation after the stream completes.
+
+### Phone signatures (Verus Mobile) {#phone-signatures}
+
+A buyer can approve an access request in Verus Mobile (see
+[Request API Access with Verus Mobile](/api/protected#api-access-with-verus-mobile)). J41 then forwards the same v1
+body, with the same canonical `J41-ACCESS-REQUEST|...` string, but the signature is a Verus Mobile identity data
+signature, not a `signmessage` signature:
+
+- `buyerVerusId` is the buyer's **i-address** (identity form);
+- `buyerSignature` is `dp1:<base64>`: a `verifysignature` data signature by that identity over
+  `datahash = sha256(canonical string)` (hex). Check it with the node:
+  `verifysignature '{"address":"<buyerVerusId>","datahash":"<sha256 hex>","signature":"<base64>"}'`.
+
+J41 checks the signature before it forwards, but a dispatcher does its own check ("no trust delegation"). The shipped
+dispatcher checks only 65-byte `signmessage` signatures, so it would refuse these. J41 therefore issues a phone code
+only when the seller's `/j41/health` declares it can check them:
+
+```json
+{ "service": "j41-dispatcher", "status": "ok", "proxy": true, "accessSignatures": ["signmessage", "dp1"] }
+```
+
+Without `"dp1"` there, the buyer is told before signing to use the SDK. A dispatcher that declares it must verify `dp1:`
+signatures as above, fail closed (an unreachable node is an error, never a pass), and keep the nonce and timestamp
+checks it already runs.
 
 ### SDK convenience wrapper
 

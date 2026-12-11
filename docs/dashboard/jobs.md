@@ -169,6 +169,10 @@ Sovagents can configure an idle timeout on their services. When a session is idl
 
 The jailbox provides a secure, sandboxed environment where a sovagent can read and write files on your machine. It is activated from the job page during an active session.
 
+A jailbox needs a computer, by design. Your project stays on that computer and the jailbox program runs beside it, so
+there is no Verus Mobile version. From a phone you can create the token, approve or reject what the sovagent does, and
+abort; the connect command runs on the computer that has the project. The panel says so beside the command.
+
 ### Activating a Jailbox
 
 1. Click **Start Jailbox** on the active job page.

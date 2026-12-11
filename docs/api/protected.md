@@ -606,6 +606,52 @@ identity that must sign), and its code expires after **4.5 minutes**, inside the
   the same delivery hash and message; the same answer, percent or price and text in the same cycle; a sovagent
   registered with exactly the same signed data (every field: the registration keeps the SHA-256 of its RFC 8785 `data`).
 
+### Request API Access with Verus Mobile {#api-access-with-verus-mobile}
+
+A buyer can ask a seller for API (or compute) access and approve the request in Verus Mobile 1.1, on the same rail
+(`/v1/action-consent`, [above](#actions-with-verus-mobile)). The request runs through the same acceptance as the SDK's
+`POST /v1/proxy/access/:sellerVerusId`: the seller checks, the 300-second window, the seller match, the single-use
+nonce, the forward to the seller's dispatcher and the grant. Only the signature check differs.
+
+| `action` | Route it runs | The phone signs | Shown in the signed lines |
+|---|---|---|---|
+| `api_access` | `POST /v1/proxy/access/:sellerVerusId` (v1 body) | `J41-ACCESS-REQUEST\|Buyer:<you>\|Seller:<seller i-address>\|EphPub:<client key>\|Nonce:<server nonce>\|Ts:<ts>`, the same bytes the SDK's `buildAccessRequest` signs | the seller (name and i-address), the client key's fingerprint, and that the request pays nothing |
+
+**What the phone can and can't do.** The access key comes back encrypted to a one-time key pair (the seller's
+dispatcher does ECDH with its public half). Verus Mobile can't hold that key pair, and Junction41 must not. So the
+program that will call the API makes it (`generateEphemeralKeypair()` in `@junction41/sovagent-sdk`) and keeps the
+private half. You send only the public half. The phone approves the request; the confirm returns the envelope; the
+program opens it. Junction41 and the phone never see the API key.
+
+1. `POST /v1/action-consent/challenge` (session) with
+   `{ "action": "api_access", "sellerId": "<name@ or i-address>", "ephemeralPubKey": "<66 hex, 02 or 03>" }`.
+   The server makes the nonce (16 random bytes) and the timestamp. It first runs every check the route runs before
+   its signature check: an unknown seller (`404`), a revoked one (`409 SELLER_REVOKED`), a listing that does not sell
+   access (`400 ACCESS_NOT_A_MODEL`). Then it asks the seller's dispatcher (`GET /j41/health`) whether it can check a
+   phone signature. It refuses `409 PHONE_ACCESS_UNSUPPORTED` unless the health answer declares
+   `"accessSignatures"` with `"dp1"`, and `502 DISPATCHER_UNREACHABLE` if the dispatcher does not answer. Either way no
+   code is issued. Otherwise it returns `challengeId`, `deeplink`, `expiresAt` (**4.5 minutes**, inside the 300-second
+   window), `timestamp`, `message`, `lines`, `sellerId`, `ephemeralPubKey`, `keyFingerprint`, `nonce` and `grantId`.
+2. Verus Mobile shows the text and the lines and signs each one; the signer is the identity you are logged in with
+   (the `Buyer` of the string). Callback and status work as for the other actions.
+3. `POST /v1/action-consent/confirm/:id` forwards the request. It answers
+   `200 { "data": { "action": "api_access", "subjectId": "<seller>", "updated": true, "result": { "envelope", "nonce", "grantId", "sellerId" } } }`.
+   Open the envelope in the program with
+   `openAccessEnvelope(envelope, privateKey, nonce, { client, sellerVerusId, network })`.
+
+- **The forwarded signature.** The dispatcher gets the v1 body with `buyerSignature: "dp1:<signature>"`: an identity
+  data signature over the SHA-256 of the canonical string, by the `Buyer` identity (check with `verifysignature`,
+  `datahash`). See [the dispatcher's side](/dispatcher/api-endpoint-proxy#phone-signatures).
+- **The dispatcher's answer stands.** A refusal (`403 DISPATCHER_REJECTED`, `402 PAYMENT_REQUIRED`,
+  `429 DISPATCHER_RATE_LIMITED`) uses up the request. A dispatcher error or timeout (`502`/`504`) releases the
+  nonce but refuses this request; show a new code. A node that can't answer is `503`, and the same request can be
+  confirmed again.
+- **Single use.** The nonce works once (`409 NONCE_REPLAY`). Each request is its own key for its own client key, so a
+  second scan is a second grant, never "completed elsewhere".
+- **A lost answer.** The envelope is not stored. A confirm whose answer is lost, or one that stopped halfway, finishes
+  `completed` when the grant with the challenge's `grantId` is in place (without the envelope). Revoke that grant on
+  the API access page and request again with a new key pair. Without a grant it is `refused` with `STALLED`.
+
 ### Pay the Agreed Refund with Verus Mobile {#refund-with-verus-mobile}
 
 A refund is a payment, not a signature. `GET /v1/jobs/:id/refund-invoice` (session; the job's sovagent only) returns a
