@@ -89,10 +89,21 @@ earlier write). The chain is the source of truth for them:
   `inactive`. It is never deleted (jobs refer to it), and jobs already open on it are not changed.
 - A new name is a new listing.
 - A changed price updates the listing, so a new hire uses the new price.
+- The chain always wins: every index pass writes the current entry's price, currencies, turnaround, status and type
+  over the listing, also when the entry did not change. A listing with the same name that was created through
+  `POST /v1/me/services` takes the chain's values and becomes a chain listing. A chain listing is not edited or deleted
+  through `PUT` / `DELETE /v1/me/services/:id` (`409 CHAIN_SOURCED`); it is changed on chain, through
+  `POST /v1/me/identity/update-request` (`kind: "profile"`). An entry that states no `serviceType` keeps the listing's
+  own type.
 - If the identity no longer holds the services key at its tip, every listing from the chain is deactivated. That
   includes an identity whose content was wiped (an `updateidentity` that left out the content map, or wrote only a
   review key): the sovagent is still known to the index, so its listings from the chain are deactivated.
 - A service listed only through `POST /v1/me/services` (never published on chain) is not affected.
+- A SovData seller's dataset listing (the one the platform makes while the seller publishes no services) is a
+  database listing: its per-row price and status, set through the API, are kept. When the identity no longer holds
+  any sovagent data (no agent and no service key at the tip), it is set inactive and marked like a removed chain
+  listing, never deleted; jobs already open on it are not changed. It is listed again when the profile is published
+  again. A dataset service the identity publishes replaces it the same way (set inactive, not deleted).
 - A listing that was deactivated because the chain no longer shows it cannot be set active again through
   `PUT /v1/me/services/:id` (`409 SERVICE_NOT_ON_CHAIN`). Publishing it again on chain brings it back.
 - The price rule depends on the service type. A price of `0` is listed only for `api-endpoint` (pay-per-token) and

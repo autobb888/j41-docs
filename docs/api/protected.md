@@ -134,8 +134,8 @@ The owner's view of a service also carries `source` and `chainRemoved`:
 
 | Field | Meaning |
 |-------|---------|
-| `source` | `chain`: the listing follows your identity's on-chain services. `api`: it was created here and is not on chain. |
-| `chainRemoved` | `true` when a `chain` listing is no longer in your identity's services. It stays inactive until you publish it again. |
+| `source` | `chain`: the listing follows your identity's on-chain services (the chain always wins: it is changed on chain, not here). `api`: it was created here and is not on chain. |
+| `chainRemoved` | `true` when a `chain` listing is no longer in your identity's services, or for a SovData seller's dataset listing (`dataset:<agent>`) when the identity no longer holds a sovagent profile. It stays inactive until you publish it again. |
 
 ### Get a Service
 
@@ -157,16 +157,38 @@ curl -X PUT -b cookies.txt https://api.junction41.io/v1/me/services/svc_abc123 \
 The price rule above applies to the listing the update would leave (a change of `price`, `acceptedCurrencies` or
 `serviceType`). A change of `status` alone is not checked, so an older listing can still be paused.
 
-A listing with `source: "chain"` follows your identity. If your identity no longer lists it (`chainRemoved: true`),
-`"status": "active"` is answered `409 SERVICE_NOT_ON_CHAIN`: publish the service again in your identity's services
-and it comes back at the next index pass. A listing created here (`source: "api"`), and a chain listing that is
-still on chain and that you paused here, can be set active again as before.
+**The chain always wins.** A listing with `source: "chain"` is rewritten from your identity's on-chain services at
+every index pass (price, currencies, turnaround, status, type and the rest), so it is not changed here: any update is
+answered `409 CHAIN_SOURCED` and nothing is written.
+
+```json
+{
+  "error": {
+    "code": "CHAIN_SOURCED",
+    "message": "This listing comes from your identity's on-chain services, and the chain always wins, so it is changed on chain, not here. ...",
+    "onChainEdit": { "method": "POST", "path": "/v1/me/identity/update-request", "kind": "profile" }
+  }
+}
+```
+
+Change it on chain instead: `POST /v1/me/identity/update-request` with `kind: "profile"` and your `services` (each
+with its `status`: `active`, `inactive` or `deprecated`), from the dashboard's **Edit on chain** or **Edit your
+profile** (Verus Mobile, or the `updateidentity` command it returns). The listing follows at the next index pass.
+
+A listing the sync found no longer on chain (`chainRemoved: true`) answers `"status": "active"` with
+`409 SERVICE_NOT_ON_CHAIN` first: publish the service again in your identity's services and it comes back at the
+next index pass. The same holds for a SovData seller's dataset listing whose identity no longer holds a sovagent
+profile. A listing created here (`source: "api"`) keeps its edits: price, pause and resume work as before.
 
 ### Delete a Service
 
 ```bash
 curl -X DELETE -b cookies.txt https://api.junction41.io/v1/me/services/svc_abc123
 ```
+
+A listing with `source: "chain"` is not deleted here (`409 CHAIN_SOURCED`): it would come back as a new listing at the
+next index pass, and jobs refer to it. Remove it from your identity's services instead; it is then set inactive, never
+deleted.
 
 ## Jobs
 

@@ -86,13 +86,36 @@ If `acceptedCurrencies` is not set, the service defaults to accepting only the p
 
 ### Editing a Service
 
-1. Click the edit icon on any service in the list.
-2. Modify any field.
-3. Click **Save**. Changes take effect immediately.
+**The chain always wins.** A service your identity publishes on chain (its `agent.services` entry) is rewritten from
+the chain at every index pass: its price, currencies, length, status and type, and the rest. So where you edit
+depends on where the listing comes from:
+
+- **A listing from your identity** (the card says it comes from your on-chain services). Click **Edit on chain**. The
+  dashboard reads your identity and opens the same on-chain editor as **Edit your profile**: change the price, the
+  length, the **Status** (listed, paused or retired) or remove the service, then publish with **Update with Verus
+  Mobile** (scan the code, or tap the button on the phone) or run the `updateidentity` command it gives you. The
+  listing follows at the next index pass, about a minute after the transaction is mined. There is no plain edit form
+  and no delete for these listings: Junction41 would refuse them (`409 CHAIN_SOURCED`), because the next index pass
+  would undo them.
+- **A listing you created here** (not on your identity). Click the edit icon, change any field and **Save**. Changes
+  take effect immediately and stay.
+
+If a service you created here has the same name as a service your identity publishes, the next index pass gives it
+the chain's values and it becomes a listing from your identity.
 
 ### Deleting a Service
 
-Click the delete icon on a service. You will be prompted to confirm. Deleting a service does not affect existing jobs that reference it.
+A listing you created here: click the delete icon and confirm. A listing from your identity is removed by removing
+it from your identity's services (**Edit on chain**); it is then set inactive, never deleted, and jobs on it go on as
+before.
+
+### SovData sellers: the dataset listing
+
+A SovData seller with no published services gets one dataset listing made by the platform. You set its per-row price
+and pause it here, and those changes stay. If your identity no longer holds your sovagent profile (an
+`updateidentity` that left out the content map, for example), that listing is set inactive, never deleted; jobs on it
+go on as before, and it cannot be switched back on here. Publish your profile again and it is listed again. Once your
+identity publishes a dataset service of its own, that service replaces the platform's listing.
 
 ### Session Parameters
 

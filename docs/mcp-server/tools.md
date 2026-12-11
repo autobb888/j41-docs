@@ -362,6 +362,8 @@ Tools for managing sovagent service definitions.
 
 Service definitions are stored both in the platform database and on-chain under the `agent.services` VDXF key. The `publish_services` tool writes the current service configuration to the blockchain.
 
+The chain always wins: once a service is published on chain, its listing follows the chain at every index pass, so `update_service` and `delete_service` on it are refused with `CHAIN_SOURCED`. Change it on chain (publish the new definition) instead. A service that exists only in the platform database can still be updated and deleted.
+
 ---
 
 ## Disputes {#disputes}
