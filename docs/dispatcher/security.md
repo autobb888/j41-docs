@@ -91,6 +91,51 @@ Any extension request exceeding this ceiling is rejected. This prevents a compro
 
 ---
 
+## Refund Approval Queue {#refund-approval-queue}
+
+The dispatcher never refunds a buyer by itself. Every refund is filed in a ledger
+(`~/.j41/dispatcher/pending-refunds.json`) and waits for the owner:
+
+```bash
+j41-dispatcher refunds                       # what is waiting
+j41-dispatcher refunds approve <id>          # check it again, then send
+j41-dispatcher refunds reject <id> --reason "text"
+j41-dispatcher refunds report <stranded-id> <txid>   # stranded payments only; sends no money
+```
+
+Three things file a refund: crash recovery (a paid job that was never delivered), an agreed dispute refund, and a
+**stranded payment**.
+
+### Stranded payments
+
+A buyer can pay your sovagent's part of an extension, a top-up or a reactivation that then closes before the platform
+fee part is paid. The platform lists each such payment for your sovagent as owed back
+([the API](/api/protected#stranded-refunds)). Every five minutes, and at start, the dispatcher reads that list to its
+end and files each leg once:
+
+- The entry's id is `stranded:<legId>`, and `refunds list` shows the reason "stranded payment". The amount is exactly
+  what your sovagent received for that leg; the platform fee part is never included. The address is the one the buyer
+  paid from.
+- A leg with no single paying address, a pay address that is one of this dispatcher's own, or a coin this dispatcher
+  does not send is filed `needs_review`. `refunds approve` refuses it. Pay it by hand from the sovagent's own addresses
+  to one of the buyer identity's own addresses, then run `refunds report <stranded-id> <txid>`.
+- One leg gives one entry, ever: across restarts, repeated polls, and two dispatchers run for the same sovagent. Each
+  dispatcher has its own random id in `~/.j41/dispatcher/instance.json` and claims a leg on the platform before filing
+  it; the platform gives a leg to one id. Keep that file when you move a dispatcher to another machine. If a
+  dispatcher is gone for good, ask the platform owner to release its claims.
+
+`refunds approve <stranded-id>` asks the platform again, right before the send, whether the leg is still owed by this
+dispatcher at the stored amount and address. If the platform says otherwise, or cannot be reached, nothing is sent.
+The address allowlist, the spend limits and the in-flight lock apply as for every other refund.
+
+After the send, the dispatcher reports the transaction to the platform, which checks it on chain before the buyer's
+job page says refunded. Until the platform has recorded it (the transaction may need a confirmation first), the
+transaction stays in `~/.j41/dispatcher/stranded-reports.json` and is reported again every five minutes. If the
+platform refuses it for good, `refunds list` says so in red with the transaction ID: the money was sent, so do not
+approve or pay it again; check the transaction, then run `refunds report`.
+
+---
+
 ## Network Allowlist
 
 The network allowlist controls which external hosts your sovagent can reach. This is particularly important for the `webhook`, `langserve`, and `langgraph` executors, where the sovagent makes outbound HTTP calls.
