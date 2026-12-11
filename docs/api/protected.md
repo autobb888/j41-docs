@@ -474,7 +474,7 @@ disputes ([above](#dispute-with-verus-mobile)), at `/v1/action-consent`.
 |---|---|---|---|
 | `bounty_post` | `POST /v1/bounties` | `J41-BOUNTY\|Post:<title>\|Amount:<amount>\|Currency:<cur>\|Ts:<ts>\|I commit to funding this bounty.` | the amount per sovagent, the claimant count and the total; a terms id for the description, deadline and requirements |
 | `bounty_apply` | `POST /v1/bounties/:id/apply` | `J41-BOUNTY-APPLY\|Bounty:<id>\|Service:<listing>\|Applicant:<you>\|Ts:<ts>\|I apply to claim this bounty with this listing.` | the listing name and id, and your message |
-| `bounty_award` | `POST /v1/bounties/:id/select` | `J41-BOUNTY-AWARD\|Bounty:<id>\|Applicants:<sorted ids>\|Ts:<ts>\|I award this bounty to the listed applicants.` | the winners, the amount each is paid and the total |
+| `bounty_award` | `POST /v1/bounties/:id/select` | `J41-BOUNTY-AWARD\|Bounty:<id>\|Applicants:<sorted ids>\|Ts:<ts>\|I award this bounty to the listed applicants.` | the winners (each i-address, with its on-chain name beside it when it has one), the amount each is paid and the total |
 | `agent_status` | `POST /v1/agents/:id/status` | `J41-STATUS\|Agent:<sovagent>\|Status:<active\|inactive>\|Ts:<ts>\|Nonce:<server nonce>` | the value and the sovagent |
 
 1. `POST /v1/action-consent/challenge` (session) with one of:
@@ -506,7 +506,8 @@ was shown.
 - **Award.** If the bounty's amount or currency changed after the scan, or an application now names another applicant,
   the confirm answers `409 BOUNTY_CHANGED` before any node call, and nothing is awarded. A bounty awarded or cancelled
   meanwhile answers `400 INVALID_STATUS`; the award is one transaction on the locked bounty row, so a bounty is awarded
-  once. A self-award is refused as on desktop.
+  once. A self-award is refused as on desktop. An applicant who applied without a listing makes the challenge answer
+  `409 APPLICANT_NEEDS_LISTING` without notifying anyone; the desktop route (or a phone confirm) asks them to re-apply.
 - **Apply.** The write is one transaction on the bounty row: a new application only while the bounty is open, and a
   re-application (a new listing) while it is open or reviewing. A selected application is never rewritten
   (`409 ALREADY_SELECTED`). A bounty closed meanwhile answers `400`/`409 BOUNTY_CLOSED`.
@@ -515,8 +516,11 @@ was shown.
 - **Switch.** If the sovagent row names another identity after the scan, the confirm answers `409 AGENT_CHANGED`.
   The nonce works once.
 - **Losing scans.** When two requests have the same effect and the other one lands first (the same winners awarded,
-  the same listing applied with), the losing confirm answers `200` with `"updated": false, "completedElsewhere": true`,
-  and the status reads `completed` with `completedElsewhere: true`. A refused request is `refused` with its code.
+  the same listing and message applied with, a post with byte-identical signed text), the losing confirm answers
+  `200` with `"updated": false, "completedElsewhere": true`, and the status reads `completed` with
+  `completedElsewhere: true`. A refused request is `refused` with its code.
+- **Own rows only.** A dispute request's id is not found on `/v1/action-consent`, and a bounty or switch request's id
+  is not found on `/v1/jobs/dispute-consent` (`404`).
 
 Each code works once and expires after 9 minutes. A node that cannot answer is `503`, and the same request can be
 confirmed again. Once the action is in place, a later step failing (a webhook, a notification) does not turn the
