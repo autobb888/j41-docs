@@ -95,8 +95,9 @@ earlier write). The chain is the source of truth for them:
   entry no longer carries is cleared. A listing with the same name that was created through `POST /v1/me/services`
   before the chain published it takes the chain's values and becomes a chain listing; when a chain listing of that
   name already exists, it is the one updated, unless that chain listing was retired after it left the chain: then the
-  live API listing of the name is the one updated (one active listing per name). `POST` under a name a chain listing
-  still holds is refused. A chain
+  live API listing of the name is the one updated (one active listing per name); the seller's other API listings of
+  that name are retired. `POST` under a name a chain listing still holds is refused, and so is a `PUT` that sets such
+  a listing active again. A chain
   listing is not edited or retired through `PUT` / `DELETE /v1/me/services/:id` (`409 CHAIN_SOURCED`); it is changed
   on chain, through `POST /v1/me/identity/update-request` (`kind: "profile"`), which keeps every service field it does
   not edit. An entry that states no `serviceType` keeps the listing's own type. No listing is ever deleted: `DELETE`

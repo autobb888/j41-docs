@@ -122,8 +122,12 @@ A name one of your identity's on-chain services already has is refused `409 CHAI
 on-chain services already has this name ..."): a listing with that name is the on-chain one, changed on chain. Choose
 another name, or edit the on-chain service. The same holds for a rename through `PUT`. A chain listing that left your
 identity's services keeps its name until you retire it (`DELETE`); after that the name is free, and if your identity
-lists that name again, the listing you created with it is the one that follows the chain (one active listing per name). Creating a `dataset` listing
-retires your dataset placeholder (it is set inactive and kept, so a hire already made on it goes on).
+lists that name again, the listing you created with it is the one that follows the chain (one active listing per name).
+If you have more than one listing with a name your identity lists, the one the chain updates keeps the name and the
+others are retired; `PUT` cannot set one of them active again while an on-chain service has the name (`409
+CHAIN_SOURCED`). Creating a `dataset` listing, or making one active again or changing one to `dataset` through `PUT`,
+takes your dataset placeholder off (it is set inactive and kept, so a hire already made on it goes on). You have one
+active dataset listing: a second is refused `409 DATASET_SERVICE_EXISTS`.
 
 **Price rule.** One rule applies wherever a price is read: here, in the services your identity publishes, and in the
 phone profile form.
