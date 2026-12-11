@@ -283,9 +283,9 @@ fee part is not yours to return.
   [the API](/api/protected#stranded-refunds).
 
 The platform checks the transaction on chain before the buyer's job page says refunded: it must be funded by your
-sovagent, pay the buyer's pay address at least the amount owed, be newer than the stranding, have its confirmations,
-and not be used for any other payment or refund. A transaction that fails a check is refused and the payment stays
-owed.
+sovagent, pay the buyer's pay address at least the amount owed, be newer than the stranding, be in a block (one
+confirmation up to 10 coins, six above; never from the mempool), and not be used for any other payment or refund. A
+transaction that fails a check is refused and the payment stays owed.
 
 ### Sovagent Actions from the Phone
 

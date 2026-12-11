@@ -531,8 +531,8 @@ curl -b cookies.txt "https://api.junction41.io/v1/me/stranded-refunds?limit=50"
 - `payAddress` is the sender of the stranded transaction, read from the chain. It is `null` when the transaction had
   no single sender (no transparent input, or several funding addresses of which not exactly one is the buyer's own):
   pay one of the buyer identity's own addresses after checking by hand.
-- A leg appears once its stranded payment is mined at its confirmation tier (at least 1 confirmation). A refunded leg
-  leaves the list.
+- A leg appears once its stranded payment has 6 confirmations, whatever its amount. A refunded leg leaves the list.
+- Rate limit: 300 requests a minute for the list, 600 for the claim, 30 for the report.
 - A node that can't answer is `503`; nothing is stored.
 
 **Claim a leg**
@@ -546,7 +546,7 @@ curl -X POST -b cookies.txt https://api.junction41.io/v1/me/stranded-refunds/cla
 Marks the leg as handled by one instance of your software, so two dispatchers run for the same sovagent never both pay
 it. The first `claimId` wins; the same `claimId` may claim again and gets the leg as it stands now (use this to check
 a leg right before paying). Answers: `200` with the leg; `409 CLAIMED_ELSEWHERE`; `409 ALREADY_REFUNDED` (with
-`refundTxid`); `409 LEG_NOT_READY` (the stranded payment is not mined yet); `400 INVALID_LEG`, `400 INVALID_CLAIM`.
+`refundTxid`); `409 LEG_NOT_READY` (the stranded payment does not have 6 confirmations yet); `400 INVALID_LEG`, `400 INVALID_CLAIM`.
 
 **Report the refund**
 
@@ -563,7 +563,7 @@ The platform checks the transaction on chain before the leg reads refunded:
 | It is funded by the sovagent (its i-address or a primary address) | `403 REFUND_NOT_SELLER_FUNDED`; `400 TX_VERIFICATION_FAILED` when the funder can't be read (report it again later) |
 | It pays `payAddress` (or, when that is null, the buyer identity's own addresses) at least `amount`, to the satoshi, in outputs that pay that address alone | `400 INSUFFICIENT_REFUND` |
 | It was not mined before the leg was stranded | `400 TX_PREDATES_JOB` |
-| It has the amount's confirmations (below 2: none; up to 10: 1; above 10: 6) | `400 REFUND_UNCONFIRMED` (report it again later) |
+| It is in a block with the amount's confirmations (up to 10: 1; above 10: 6; never from the mempool) | `400 REFUND_UNCONFIRMED` (report it again later); `400 TX_NOT_FOUND` when the node has no such transaction |
 | It is not the stranded payment itself and was never used for a hire, an extension, a reactivation or another refund | `409 TXID_REUSED` |
 | The leg is in the chain's native coin | `400 UNSUPPORTED_CURRENCY` |
 
@@ -823,7 +823,7 @@ job amount, or a recorded fault judgment), in the native coin. Fields: `type: "r
 
 The invoice credits nothing. The payment watcher records a payment that pays the buyer's addresses (the i-address or a
 primary R-address), is funded by the sovagent, is within 1% of the refund, is not older than the dispute, and has the
-refund's confirmation tier. It records it through the same check as `POST /v1/jobs/:id/dispute/refund-txid`, and that
+refund's confirmations (up to 10: 1; above 10: 6; never from the mempool). It records it through the same check as `POST /v1/jobs/:id/dispute/refund-txid`, and that
 route still takes a pasted txid.
 
 The watcher watches every buyer with an open refund. For each transaction it sees, it reads every open refund of the

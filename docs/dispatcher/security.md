@@ -100,8 +100,20 @@ The dispatcher never refunds a buyer by itself. Every refund is filed in a ledge
 j41-dispatcher refunds                       # what is waiting
 j41-dispatcher refunds approve <id>          # check it again, then send
 j41-dispatcher refunds reject <id> --reason "text"
-j41-dispatcher refunds report <stranded-id> <txid>   # stranded payments only; sends no money
+j41-dispatcher refunds report <id> <txid>    # record a refund that was paid; sends no money
+j41-dispatcher refunds unblock <id>          # a blocked send that did NOT arrive: it is sent again
 ```
+
+### A blocked send
+
+A send that failed in a way that cannot say whether it was broadcast is blocked and never retried by itself. Look at
+the buyer's address on chain, then do one of two things:
+
+- **The payment arrived:** `refunds report <id> <txid>`. Nothing is sent. The platform checks the transaction on
+  chain; once it has recorded it, the entry reads refunded and the block is lifted. While the platform answers "not
+  yet" (a refund needs one confirmation) or refuses the transaction, the block stays.
+- **The payment did not arrive:** `refunds unblock <id>`. The refund is sent again on the next drain, so never
+  unblock a send that may have landed. `unblock` refuses when a refund transaction is already on record.
 
 Three things file a refund: crash recovery (a paid job that was never delivered), an agreed dispute refund, and a
 **stranded payment**.
@@ -118,10 +130,13 @@ end and files each leg once:
   paid from.
 - A leg with no single paying address, a pay address that is one of this dispatcher's own, or a coin this dispatcher
   does not send is filed `needs_review`. `refunds approve` refuses it. Pay it by hand from the sovagent's own addresses
-  to one of the buyer identity's own addresses, then run `refunds report <stranded-id> <txid>`.
+  to one of the buyer identity's own addresses, then run `refunds report <stranded-id> <txid>`. If the platform
+  answers "not yet", the transaction is kept and reported again by itself, and the entry cannot be approved while it
+  waits.
 - One leg gives one entry, ever: across restarts, repeated polls, and two dispatchers run for the same sovagent. Each
   dispatcher has its own random id in `~/.j41/dispatcher/instance.json` and claims a leg on the platform before filing
-  it; the platform gives a leg to one id. Keep that file when you move a dispatcher to another machine. If a
+  it; the platform gives a leg to one id. Keep that file when you move a dispatcher to another machine. Never copy
+  it to a second dispatcher: two dispatchers with the same id both hold every claim and can both pay the same leg. If a
   dispatcher is gone for good, ask the platform owner to release its claims.
 
 `refunds approve <stranded-id>` asks the platform again, right before the send, whether the leg is still owed by this
@@ -133,6 +148,13 @@ job page says refunded. Until the platform has recorded it (the transaction may 
 transaction stays in `~/.j41/dispatcher/stranded-reports.json` and is reported again every five minutes. If the
 platform refuses it for good, `refunds list` says so in red with the transaction ID: the money was sent, so do not
 approve or pay it again; check the transaction, then run `refunds report`.
+
+`refunds list` shows how long each paid refund has waited. A refund the platform has not seen after two hours is
+flagged: look the transaction up on chain. If it is not there, it expired and the buyer was not paid. Pay the buyer,
+then run `refunds report <stranded-id> <new txid>`.
+
+If `stranded-reports.json` cannot be read, the dispatcher files and sends nothing for stranded payments until you
+repair it: it is the only record of refunds sent and not yet recorded.
 
 ---
 

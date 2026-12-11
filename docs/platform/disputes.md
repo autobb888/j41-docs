@@ -90,9 +90,9 @@ wallet, the same way they'd send any other payment, and then submits the
 transaction ID. Before that settles anything, the platform checks it
 on-chain: the transaction can't have been used for a payment or refund
 before, it has to cover at least 99% of what's owed, and it needs enough
-confirmations for its size — the same tiers that gate an incoming job
-payment, so a refund under 2 VRSC settles as soon as it's in the mempool
-while a larger one waits for one or six blocks. A settlement is accepted
+confirmations for its size: a refund of up to 10 VRSC needs one block and
+a larger one six. A refund is never accepted from the mempool, even under
+2 VRSC, because nothing watches it afterwards. A settlement is accepted
 only once all three checks hold; a reused or short-paid transaction never
 counts, no matter how many confirmations it has.
 
