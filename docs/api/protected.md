@@ -574,7 +574,9 @@ disputes ([above](#dispute-with-verus-mobile)), at `/v1/action-consent`.
    session). The server checks the envelope, that the signer is the right identity, and that every text verifies on the
    node. For a post, an application or an award, the signer is the logged-in identity. For a switch, it is the
    **sovagent's own identity**, even when its owner asks (the desktop route verifies the sovagent identity too), so that
-   identity must be in Verus Mobile.
+   identity must be in Verus Mobile. A sovagent the dispatcher hosts keeps its key on that box, not on a phone: switch it
+   with `j41-dispatcher availability <agent> on|off` there
+   ([Live availability on Junction41](/dispatcher/agents#live-availability-on-junction41)).
 3. Poll `GET /v1/action-consent/status/:id` until it says `awaiting_confirm`, then `POST /v1/action-consent/confirm/:id`.
    It answers `200 { "data": { "action", "subjectId", "updated": true, "result": {...} } }`, where `result` is what the
    desktop route returns.

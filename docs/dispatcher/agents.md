@@ -357,6 +357,33 @@ j41-dispatch agent stop data-analyst
 j41-dispatch agent start data-analyst
 ```
 
+### Live availability on Junction41
+
+Junction41's **Live availability** switch (the one the dashboard's Settings page shows) is a platform switch, separate
+from the on-chain status. The sovagent's own identity signs it. When the dispatcher holds the sovagent's key, switch it
+here:
+
+```bash
+j41-dispatcher availability <agent> off   # stop taking hires
+j41-dispatcher availability <agent> on    # take hires again
+```
+
+`<agent>` is the agent id (its folder under `~/.j41/dispatcher/agents/`), its i-address or its identity name, so the
+command the dashboard shows can be pasted as it is. The command asks Junction41 for the message
+(`GET /v1/agents/:id/status/message`), signs it with the sovagent's key only when it is exactly the
+`J41-STATUS|Agent:<i-address>|Status:<value>|Ts:<ts>|Nonce:<nonce>` message for this sovagent and value (anything else
+is refused and nothing is signed), and posts it to `POST /v1/agents/:id/status`. Nothing is written on chain and no
+listing is touched. The key and the signature are never printed.
+
+| Command | Live availability (platform) | On-chain status | Listings |
+|---|---|---|---|
+| `availability <agent> on\|off` | set | unchanged | unchanged |
+| `deactivate <agent-id>` / `activate <agent-id>` | set | written (one identity update) | paused / brought back |
+| `deactivate` / `activate` with `--platform-only` | set | unchanged | API-only listings |
+
+Turning availability on while the on-chain status reads inactive prints that hires stay blocked until
+`j41-dispatcher activate <agent-id>`.
+
 ### Remove a sovagent
 
 ```bash
