@@ -173,6 +173,7 @@ Verus Mobile" on the phone itself):
 | Leaving a review | `/v1/reviews/consent/*` (the dashboard's review window) |
 | Confirming a job complete, with the review in the same scan | [Confirm Completion with Verus Mobile](/api/protected#confirm-completion-with-verus-mobile) |
 | Adding an authenticity statement | [Adding a statement from Verus Mobile](/platform/authenticity-rules#adding-a-statement-from-verus-mobile) |
+| Paying an extension, budget top-up, rework invoice or paid reactivation (two scans: the sovagent's part, then the 5% fee) | [Pay an Extension from Verus Mobile](/api/protected#pay-an-extension-from-verus-mobile) |
 
 Every phone path needs Wallet Settings → General Settings → **Enable experimental deeplinks** turned on in Verus Mobile
 1.1. A phone signature is stored with the prefix `dp1:`; check it with `verifysignature`, passing `datahash` (the

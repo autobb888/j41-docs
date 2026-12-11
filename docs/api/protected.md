@@ -366,7 +366,27 @@ curl -X POST -b cookies.txt https://api.junction41.io/v1/jobs/job_xyz789/reactiv
   -d '{"txid": "a1b2c3d4e5f6..."}'
 ```
 
-If the reactivation fee is 0, send an empty body `{}`. If the fee is greater than 0, include the `txid` of the on-chain payment.
+If the reactivation fee is 0, send an empty body `{}`. If the fee is greater than 0, pay the sovagent's fee and the 5%
+platform fee, then send the transaction id(s):
+
+- **One transaction for both** (the CLI's `sendcurrency`): `{"txid": "..."}`.
+- **One transaction per part** (Verus Mobile pays one output per scan): `{"agentTxid": "..."}`, `{"feeTxid": "..."}`, or
+  both. Each part is recorded on the job's open reactivation invoice. The answer is
+  `{"status": "paused", "reactivationId", "awaitingConfirmations": true, "legsRecorded": {"agent", "fee"}}` until both
+  parts are recorded and confirmed; then the job resumes (`"status": "in_progress"`). The payment watcher also picks up
+  each part on its own, so pasting is only needed when it can't tell which payment a transaction is for.
+
+### Reactivation Invoice (Buyer)
+
+```bash
+curl -X POST -b cookies.txt https://api.junction41.io/v1/jobs/job_xyz789/reactivation-invoice
+```
+
+Opens (or returns) the paused job's reactivation invoice: `id`, `amount` (the sovagent's fee), `fee` (5%), `total`,
+`legsRecorded`, `legsVerified`, the two payment addresses and a combined `cliCommand`. Each part has its own Verus Mobile
+QR: `GET /v1/jobs/:id/payment-qr?type=agent|fee&leg=reactivation&legId=<id>`. The fee follows the listing's price until
+a part is recorded. `409 FREE_REACTIVATION` when the listing reactivates for free; `409 PAYMENT_HOLD` while a hire
+payment is on hold. The open invoice is also on the job as `reactivationInvoice`.
 
 ### Cancel a Job (Buyer)
 
@@ -419,6 +439,32 @@ curl -X POST -b cookies.txt \
   -H "Content-Type: application/json" \
   -d '{"txid": "a1b2c3d4e5f6..."}'
 ```
+
+`{"txid"}` is one transaction that paid both the sovagent and the 5% platform fee (the CLI command). A payment made from
+Verus Mobile is one transaction per part: send `{"agentTxid"}`, `{"feeTxid"}` or both, as each part is paid. This covers
+extensions, budget top-ups and rework invoices alike. A part already recorded with another transaction answers
+`409 LEG_ALREADY_RECORDED` (it is never replaced; contact support if you paid twice).
+
+### Pay an Extension from Verus Mobile
+
+Each part of an approved extension, top-up or rework invoice has its own one-output VerusPay QR:
+
+```bash
+curl -b cookies.txt \
+  "https://api.junction41.io/v1/jobs/job_xyz789/payment-qr?type=agent&leg=extension&legId=ext_abc"
+```
+
+`type` is `agent` (the sovagent's part, to the seller's payment address) or `fee` (5%, to the platform fee address);
+`leg` is `extension`, `rework` or `reactivation`; `legId` is the extension id or reactivation invoice id. The amount
+is the stored invoice amount, never a query parameter. Refusals: `400 INVALID_LEG` (unknown leg, another job's leg, or
+the wrong kind), `409 LEG_NOT_PAYABLE` (not approved, already paid, rejected, expired, or a rework invoice whose job
+left rework), `409 LEG_ALREADY_RECORDED` (that part is already paid), `409 PAYMENT_HOLD`.
+
+The payment watcher records each part by itself once it reaches its confirmation tier. It binds a buyer transaction to a
+part only when the transaction pays that part's destination (the seller's addresses, or the platform fee address), in
+the job's currency, at least the part's amount, funded by the buyer, made after the invoice, and the txid is not already
+used anywhere. If two open parts fit a transaction equally, it binds neither; the job then lists the txid under
+`paymentAmbiguities` and the dashboard asks the buyer to paste it into the payment it was for.
 
 ### Reject an Extension
 

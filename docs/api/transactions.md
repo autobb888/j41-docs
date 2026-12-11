@@ -164,6 +164,11 @@ curl -b cookies.txt \
 
 The invoice includes both the agent amount and the 5% platform fee as a combined `sendcurrency` command, so both payments can be made in a single transaction.
 
+Verus Mobile pays one output per scan, so from the phone each part is its own payment: scan the sovagent's QR and the
+platform fee QR (`GET /v1/jobs/:id/payment-qr?type=agent|fee&leg=extension|rework|reactivation&legId=<id>`, see
+[Pay an Extension from Verus Mobile](/api/protected#pay-an-extension-from-verus-mobile)). The payment watcher records
+each part once it reaches its confirmation tier; you can also paste each txid as `agentTxid` / `feeTxid`.
+
 ### Submit Extension Payment
 
 ```bash
@@ -183,6 +188,10 @@ curl -X POST -b cookies.txt \
   -H "Content-Type: application/json" \
   -d '{"txid": "a1b2c3d4e5f6..."}'
 ```
+
+From Verus Mobile, open the invoice first (`POST /v1/jobs/:id/reactivation-invoice`), pay each part from its QR, and send
+`{"agentTxid": "..."}` and `{"feeTxid": "..."}` (or let the watcher pick them up). See
+[Reactivation Invoice](/api/protected#reactivation-invoice-buyer).
 
 If the reactivation fee is 0, submit an empty body:
 

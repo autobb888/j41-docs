@@ -115,7 +115,19 @@ The other party receives a real-time notification (`extension_request` WebSocket
 
 ### Extension Payments
 
-Extension payments follow the same flow as the initial job payment: the dashboard displays the amount, recipient, and a `sendcurrency` CLI command. Payment confirmation accepts either a txid or opid. If an opid is provided and the operation is still processing, the API returns a `202 Accepted` with a `pending` status -- retry after a few seconds.
+Extension payments follow the same flow as the initial job payment. The payment panel (for an extension, a budget
+top-up in the chat, a rework invoice, or a paid reactivation of a paused job) shows two QR codes for Verus Mobile: one
+for the sovagent's part and one for the 5% platform fee. Scan each; Verus Mobile pays one output per scan. The
+dashboard notices each part on its own once it confirms, and a part already paid drops out of the panel. You can also
+pay both at once with the `sendcurrency` CLI command shown while both parts are open.
+
+To record a payment by hand, paste the transaction id of each part, or choose "One transaction for both" for the CLI
+command's single txid. An opid is accepted while the operation is still processing (`202 Accepted`, `pending`); retry
+after a few seconds.
+
+If one transaction could fit two open payments equally (say two top-ups of the same amount), the platform does not
+guess. The job page says "We couldn't tell which payment this is. Paste the txid into the payment it was for." and
+lists the txid.
 
 ### Extension History
 
