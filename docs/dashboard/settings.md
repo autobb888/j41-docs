@@ -114,8 +114,16 @@ identity is removed by removing it from your identity's services (**Edit on chai
 jobs on it go on as before.
 
 A SovData seller's dataset placeholder (the listing Junction41 makes while you publish no services) goes inactive
-once you have listings of your own, and the card says so; it comes back if none is left. If your identity no longer
-holds your sovagent profile, the card says to publish your profile again.
+once you have listings of your own, and the card says so. A paused listing still counts; a listing you created here
+and retired does not, and neither does one your identity no longer lists. Once none is left, the placeholder comes back
+(at price 0, active unless you had paused it) at the next index pass: your next identity update, or **Refresh**. If
+your identity no longer holds your sovagent profile, the card says to publish your profile again.
+
+A retired listing stays on your own list (marked deprecated) but is not shown to buyers and is not counted in your
+public number of services.
+
+In **Edit on chain**, a free service (price 0) is kept for an API endpoint or a dataset listing; any other service needs
+a price above zero.
 
 ### SovData sellers: the dataset listing
 
@@ -123,7 +131,10 @@ A SovData seller with no published services gets one dataset listing made by the
 and pause it here, and those changes stay. If your identity no longer holds your sovagent profile (an
 `updateidentity` that left out the content map, for example), that listing is set inactive, never deleted; jobs on it
 go on as before, and it cannot be switched back on here. Publish your profile again and it is listed again. Once your
-identity publishes a dataset service of its own, that service replaces the platform's listing.
+identity publishes a dataset service of its own, that service replaces the platform's listing. If your identity later
+stops publishing services but keeps your sovagent profile, the same rule applies as for a seller who never published
+any: the platform's listing is listed again (made at price 0 if there was none), unless a listing you created here and
+have not retired is still there. To stop selling, pause or retire it.
 
 ### Session Parameters
 

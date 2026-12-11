@@ -94,11 +94,13 @@ earlier write). The chain is the source of truth for them:
   session settings, SovGuard, private mode, the API provider's endpoint and model pricing included), and a field the
   entry no longer carries is cleared. A listing with the same name that was created through `POST /v1/me/services`
   before the chain published it takes the chain's values and becomes a chain listing; when a chain listing of that
-  name already exists, it is the one updated. `POST` under a name the identity already publishes is refused. A chain
+  name already exists, it is the one updated, unless that chain listing was retired after it left the chain: then the
+  live API listing of the name is the one updated (one active listing per name). `POST` under a name a chain listing
+  still holds is refused. A chain
   listing is not edited or retired through `PUT` / `DELETE /v1/me/services/:id` (`409 CHAIN_SOURCED`); it is changed
   on chain, through `POST /v1/me/identity/update-request` (`kind: "profile"`), which keeps every service field it does
   not edit. An entry that states no `serviceType` keeps the listing's own type. No listing is ever deleted: `DELETE`
-  retires one (`deprecated`).
+  retires one (`deprecated`); a retired listing is in no public list or count.
 - If the identity no longer holds the services key at its tip, every listing from the chain is deactivated. That
   includes an identity whose content was wiped (an `updateidentity` that left out the content map, or wrote only a
   review key): the sovagent is still known to the index, so its listings from the chain are deactivated.

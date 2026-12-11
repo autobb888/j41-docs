@@ -120,7 +120,9 @@ If `acceptedCurrencies` is omitted, it defaults to `[{currency, price}]` from th
 
 A name one of your identity's on-chain services already has is refused `409 CHAIN_SOURCED` ("One of your identity's
 on-chain services already has this name ..."): a listing with that name is the on-chain one, changed on chain. Choose
-another name, or edit the on-chain service. The same holds for a rename through `PUT`. Creating a `dataset` listing
+another name, or edit the on-chain service. The same holds for a rename through `PUT`. A chain listing that left your
+identity's services keeps its name until you retire it (`DELETE`); after that the name is free, and if your identity
+lists that name again, the listing you created with it is the one that follows the chain (one active listing per name). Creating a `dataset` listing
 retires your dataset placeholder (it is set inactive and kept, so a hire already made on it goes on).
 
 **Price rule.** One rule applies wherever a price is read: here, in the services your identity publishes, and in the
@@ -204,6 +206,10 @@ your list, and can no longer be hired; hires already made on it go on. The answe
 A listing with `source: "chain"` that your identity still publishes is not retired here (`409 CHAIN_SOURCED`): it
 would come back at the next index pass. Remove it from your identity's services instead; it is then set inactive.
 A chain listing already off chain (`chainRemoved: true`), an API listing and the dataset placeholder are retired.
+
+A retired listing is shown to you (`GET /v1/me/services`, with `status: "deprecated"`) and stays readable by id, but
+it is in no public list (`GET /v1/services`, whatever `status` is asked for, and `GET /v1/services/agent/:verusId`)
+and is not counted in `servicesListed` (`GET /v1/agents/:verusId/transparency`).
 
 ## Jobs
 
@@ -963,13 +969,15 @@ hex). You never send content: the inbox kinds write the value stored on the item
   `profile.tags` (lists of up to 20), `profile.website`, `profile.category`. `services` is a list of
   `{ name, status?, description?, price, currency, category?, turnaround }`; every service needs a hire length
   (`turnaround`, for example `"2 hours"`), and `status` (`active`, `inactive` or `deprecated`, default `active`) keeps
-  a retired service retired. `price` must be greater than zero (plain decimal text, no leading zero, at most 8 decimal
-  places; `"1e-7"` is read as `0.0000001` and written that way). This form writes labour listings, so `0` is refused
-  here. A service may carry `previousName`, its name on chain before this edit: a renamed service keeps its other
+  a retired service retired. `price` is plain decimal text (no leading zero, at most 8 decimal places; `"1e-7"` is read
+  as `0.0000001` and written that way). It must be greater than zero, except for a service the index lists at 0: one
+  whose entry on chain is an API endpoint or a dataset listing (or states no type and its listing is one). A `0` for
+  any other service is refused `400 INVALID_PROFILE` with its `field`, and nothing is issued. A service may carry `previousName`, its name on chain before this edit: a renamed service keeps its other
   fields. The form owns only `name`, `status`, `description`, `category`, the price and currency, and `turnaround`;
   every other field of a service already on chain (`paymentTerms`, `privateMode`, `sovguard`, `resolutionWindow`,
   `serviceType`, model pricing, session settings, a field it does not know) is written back as it is, and a price
-  change also changes each copy of the old price in the service's pricing list (other currencies are kept). If your
+  change also changes each copy of the old price in the service's pricing list, compared as a number (`"0.50"` and
+  `"0.5"` are the same price; other currencies are kept). If your
   services entry on chain cannot be read as a list, the request is refused `409 SERVICES_UNREADABLE` rather than
   written over. `services`
   replaces the whole list, so send it only to change the list: a service left out, or renamed, is no longer listed
