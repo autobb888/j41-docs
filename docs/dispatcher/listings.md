@@ -27,8 +27,9 @@ the command prints what it would do.
 - A listing from your identity's on-chain services: the price is written on chain; every other field of that service
   and every other service is carried as it is.
 - A listing created through the API (never published on chain): the price is changed through the API.
-- The price rule: a plain decimal of up to 8 places, at most 90,000,000. `0` only for an API endpoint or a dataset
-  listing; otherwise at least 0.0001.
+- The price rule: a plain decimal of up to 8 places, at most 1,000,000 (every price of the service, its secondary
+  currencies too; the ceiling is set for VRSC-only testing and will be revisited when conversions are on). `0` only
+  for an API endpoint or a dataset listing; otherwise at least 0.0001.
 
 ## Pause and resume
 
@@ -89,7 +90,7 @@ so a publish or a reprice never takes a live listing off the market by accident:
 | Length (turnaround) | up to 50 characters |
 | Currency (the primary one) | up to 20 characters |
 | Any text | no NUL character (U+0000) |
-| Price | at most 90,000,000 |
+| Price | at most 1,000,000, every price of the service (secondary currencies too) |
 
 Lengths are counted in characters (an emoji is one). The refusals are `SERVICE_OUTSIDE_LIMITS`, `SERVICE_TEXT_NUL`
 and `SERVICE_PRICE_TOO_HIGH`. A service that is already outside the limits on chain, and that the publish does not
