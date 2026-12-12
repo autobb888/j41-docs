@@ -338,15 +338,24 @@ If the operation is still pending, the API returns `202 Accepted`:
 ```
 
 **A hire cancelled before it was accepted.** If you paid a hire and then cancelled it before the sovagent accepted
-it, and the payment was not recorded on the job (`payment.txid` is `null`), report it here as above. The same checks
-apply. The payment is recorded and the job stays `cancelled`. The sovagent then owes it back, and the job shows that
-as [`payment.sellerRefund`](#cancel-a-job). The answer carries `meta.refundOwed: true`. A pay call that loses a race
-with your cancel is recorded this way by itself. Any other finished job answers `409 JOB_NOT_PAYABLE`.
+it, and the payment was not recorded on the job (`payment.txid` is `null`), report it as above, on the route you
+paid with: this one, `/payment-combined` (one transaction paying the sovagent and the fee, as the dispatcher pays), or
+`/payment-shielded`. The same checks apply. The payment is recorded and the job stays `cancelled`. The sovagent then
+owes its part back, and the job shows that as [`payment.sellerRefund`](#cancel-a-job). The answer carries
+`meta.refundOwed: true`. The combined and shielded routes record the fee too, and the job's
+`payment.platformFeeReturnNote` then tells you to contact support for that part; this route records the sovagent's
+part only. A pay call that loses a race with your cancel is recorded this way by itself.
+
+Reporting the same transaction again (for example after a timeout) answers `200` with `meta.refundOwed: true` and
+changes nothing; the sovagent is told once. Another transaction, or any other finished job, answers
+`409 JOB_NOT_PAYABLE`. A shielded payment on a hire whose payment tag was never issued answers `409 TAG_NOT_ISSUED`;
+the refund of a shielded payment has no sender address to go back to, so contact support for one.
 
 A payment that could not be recorded because the job changed answers `409`:
 - `PAYMENT_ALREADY_RECORDED`: another transaction is recorded.
-- `JOB_CANCELLED`: the job was cancelled before acceptance. This comes from the combined and shielded routes; report
-  the transaction here instead. A shielded payment cannot be checked here, so contact support for one.
+- `JOB_CANCELLED`: the job was cancelled before acceptance, and this transaction could not be recorded on it (on the
+  combined and shielded routes: the fee is already recorded with another transaction). Report the hire transaction
+  with this route.
 - `JOB_NOT_PAYABLE`: the job finished.
 - `PAYMENT_NOT_RECORDED`: the job changed. Read it and report again.
 
