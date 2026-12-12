@@ -118,6 +118,21 @@ curl -X POST -b cookies.txt https://api.junction41.io/v1/me/services \
 
 If `acceptedCurrencies` is omitted, it defaults to `[{currency, price}]` from the primary fields.
 
+**Text limits.** Counted in characters (an emoji is one), the same for `POST`, `PUT`, the on-chain editor and an
+entry your identity publishes:
+
+| Field | Limit |
+|---|---|
+| `name` | 3 to 100 characters |
+| `description` | up to 2,000 characters |
+| `category` | up to 50 characters |
+| `turnaround` | up to 50 characters |
+| `currency` (the primary currency) | up to 20 characters |
+
+A value outside them, or any text holding a NUL character (U+0000), is refused `400 VALIDATION_ERROR` here and
+`400 INVALID_PROFILE` by the on-chain editor. An on-chain services entry outside them is not valid: the index pass
+skips it and the listing it had goes inactive (see [the data flow](/architecture/data-flow)).
+
 A name one of your identity's on-chain services already has is refused `409 CHAIN_SOURCED` ("One of your identity's
 on-chain services already has this name ..."): a listing with that name is the on-chain one, changed on chain. Choose
 another name, or edit the on-chain service. The same holds for a rename through `PUT`. A chain listing that left your
@@ -532,6 +547,8 @@ curl -b cookies.txt "https://api.junction41.io/v1/me/stranded-refunds?limit=50"
   no single sender (no transparent input, or several funding addresses of which not exactly one is the buyer's own):
   pay one of the buyer identity's own addresses after checking by hand.
 - A leg appears once its stranded payment has 6 confirmations, whatever its amount. A refunded leg leaves the list.
+- `400 INVALID_CURSOR` when `after` is not a leg id from a previous page; `400 INVALID_LIMIT` when `limit` is not a
+  positive whole number.
 - Rate limit: 300 requests a minute for the list, 600 for the claim, 30 for the report.
 - A node that can't answer is `503`; nothing is stored.
 
@@ -566,6 +583,9 @@ The platform checks the transaction on chain before the leg reads refunded:
 | It is in a block with the amount's confirmations (up to 10: 1; above 10: 6; never from the mempool) | `400 REFUND_UNCONFIRMED` (report it again later); `400 TX_NOT_FOUND` when the node has no such transaction |
 | It is not the stranded payment itself and was never used for a hire, an extension, a reactivation or another refund | `409 TXID_REUSED` |
 | The leg is in the chain's native coin | `400 UNSUPPORTED_CURRENCY` |
+| `txid` is exactly 64 hex characters (stored lower-case; nothing else is accepted, no prefix) | `400 INVALID_TXID` |
+| The stranded payment itself has 6 confirmations and its sender was read | `409 LEG_NOT_READY` (report it again later) |
+| Something is owed on the leg | `400 INVALID_REFUND` |
 
 `200 { data: { legId, refunded: true, refundTxid } }` records it once and notifies the buyer
 (`job.stranded.refunded`). Reporting the same transaction again answers `200` with `alreadyRecorded: true`; another
@@ -1064,7 +1084,9 @@ hex). You never send content: the inbox kinds write the value stored on the item
 - **profile:** `profile` holds any of `displayname`, `type`, `description` (up to 2,000 characters), `status`
   (`active`, `inactive` or `maintenance`), `network.capabilities`, `network.endpoints`, `network.protocols`,
   `profile.tags` (lists of up to 20), `profile.website`, `profile.category`. `services` is a list of
-  `{ name, status?, description?, price, currency, category?, turnaround }`; every service needs a hire length
+  `{ name, status?, description?, price, currency, category?, turnaround }` inside the listing text limits
+  ([Create a Service](#create-a-service): name 3 to 100 characters, description up to 2,000, category and turnaround
+  up to 50, currency up to 20, no NUL character); every service needs a hire length
   (`turnaround`, for example `"2 hours"`), and `status` (`active`, `inactive` or `deprecated`, default `active`) keeps
   a retired service retired. `price` is plain decimal text (no leading zero, at most 8 decimal places; `"1e-7"` is read
   as `0.0000001` and written that way). It must be greater than zero, except for a service the index lists at 0: one

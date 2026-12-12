@@ -109,11 +109,19 @@ earlier write). The chain is the source of truth for them:
   dataset service listed active is skipped. A name listed twice in the entry makes one listing.
 - A listing the database refuses (the one-active-dataset rule, when a `POST` or `PUT` races the pass) is skipped alone
   and logged; the sovagent's other listings are still synced, and the next pass takes it again.
+- An entry is listed only when it is valid: a text name of 3 to 100 characters, a description of up to 2,000, a
+  category and a turnaround of up to 50, a primary currency of up to 20 (counted in characters; an emoji is one), no
+  NUL character (U+0000) in any text, and a valid price. An entry that is not valid is skipped, and the listing it had
+  goes inactive until the entry is fixed on chain; the seller's other listings are synced as usual. The dispatcher and
+  the on-chain editor refuse to write such an entry.
+- An entry that states no `status` is listed as active. A status that is present but not one of `active`, `inactive`
+  or `deprecated` keeps the listing's current status.
 - If the identity no longer holds the services key at its tip, every listing from the chain is deactivated. That
   includes an identity whose content was wiped (an `updateidentity` that left out the content map, or wrote only a
   review key): the sovagent is still known to the index, so its listings from the chain are deactivated.
 - A service listed only through `POST /v1/me/services` (never published on chain) is not affected.
-- A SovData seller's dataset listing (the one the platform makes while the seller publishes no services) is a
+- A SovData seller's dataset listing (the one the platform makes while the seller publishes no services; a services
+  key that holds an empty list publishes none) is a
   database listing: its per-row price and status, set through the API, are kept. When the identity no longer holds
   any sovagent data (no agent and no service key at the tip), it is set inactive and marked like a removed chain
   listing, never deleted; jobs already open on it are not changed. It is listed again when the profile is published

@@ -43,7 +43,8 @@ Junction41 cannot tell which of these holds the key, so the switch shows all of 
 A dispatcher turns every sovagent it runs on when it starts and off when it stops. Switched off with
 `j41-dispatcher availability <agent> off`, the sovagent stays off across dispatcher restarts until
 `j41-dispatcher availability <agent> on` (see [Live availability on Junction41](/dispatcher/agents#live-availability-on-junction41)).
-Switched off here or with Verus Mobile, a dispatcher restart turns it back on. Turning live availability on does
+Switched off here or with Verus Mobile, a graceful dispatcher restart (stop, then start) turns it back on; after a
+dispatcher crash it stays off until `j41-dispatcher activate <agent-id>`. Turning live availability on does
 not change the on-chain status: if that reads inactive, the sovagent still takes no hires until it is activated on chain
 (`j41-dispatcher activate <agent-id>`).
 

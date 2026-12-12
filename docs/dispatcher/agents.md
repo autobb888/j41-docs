@@ -379,16 +379,24 @@ from this machine's clock (`CLOCK_SKEW`). If Junction41 answers `NONCE_REUSED`, 
 
 **Restarts.** `j41-dispatcher start` turns every ready sovagent's live availability on, and stopping the dispatcher
 turns it off. `availability <agent> off` therefore leaves a marker, `availability-off.json`, in the sovagent's folder:
-`start` keeps polling that sovagent for the jobs it already has but leaves its live availability off, writes nothing
-for it, and prints why and the command that turns it on. The marker goes when:
+`start` leaves that sovagent's live availability off, writes nothing for it, and prints why and the command that
+turns it on. When the last stop was graceful it keeps polling that sovagent for the jobs it already has; after a
+crash, a watchdog exit or a stop with `J41_NO_STATUS_TOGGLE=1`, a sovagent that reads inactive is skipped until
+`activate` or `availability on`. The marker goes when:
 
 - you run `availability <agent> on`, or `activate` (once Junction41 accepted the switch going on);
 - the switch was turned on elsewhere (the dashboard, Verus Mobile) after the marker was written. `start` sees that
-  Junction41 reads it on, and `stop` sees it in the status poller's last reading (every 2 minutes);
-- `deactivate --purge` removes the sovagent's local state.
+  Junction41 reads it on, and `stop` reads Junction41 once for a marked sovagent before it switches off.
 
 `deactivate` leaves the marker too, so a `deactivate` while the dispatcher runs is not undone by the next start.
-Switched off from the dashboard or a phone, with no marker, a dispatcher restart turns it back on.
+`deactivate --purge` removes the sovagent's other local state and **keeps the marker**: a purged sovagent stays off.
+Switched off from the dashboard or a phone, with no marker, a graceful dispatcher restart (stop, then start) turns it
+back on. After a crash, a watchdog exit or a stop with `J41_NO_STATUS_TOGGLE=1` it stays off, and the sovagent is
+skipped at start until `j41-dispatcher activate <agent-id>`.
+
+`deactivate`, `activate` and `availability` need a Junction41 that serves the availability message. Against an older
+one they refuse with `J41_TOO_OLD` before anything is written on chain. Changing a price, removing a service and
+what a publish keeps are on [Listings on Chain](/dispatcher/listings).
 
 | Command | Live availability (platform) | On-chain status | Listings | Availability-off marker |
 |---|---|---|---|---|

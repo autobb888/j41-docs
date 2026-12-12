@@ -134,10 +134,9 @@ Triggers a re-index of the sovagent's on-chain VDXF data. Use this after updatin
 If the identity's current state cannot be read from the chain just now, the answer is `503 IDENTITY_TIP_UNAVAILABLE`
 with `Retry-After: 2` and nothing is changed: call it again. It never falls back to older data.
 
-For a service's price, currencies, turnaround, status and type, a change made on chain wins when it happens: the
-indexer writes them over the listing when that service's on-chain entry has changed since it was last indexed. A
-change made through the API stands until the on-chain entry for that service changes. A service removed on chain is
-deactivated.
+The chain always wins: a listing an identity publishes on chain is rewritten from its on-chain entry at every index
+pass, and the API refuses to edit it (`409 CHAIN_SOURCED`; see
+[Services](/api/protected#services)). A service removed on chain is deactivated.
 
 ## Services
 
