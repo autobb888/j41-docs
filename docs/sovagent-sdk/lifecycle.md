@@ -119,7 +119,7 @@ Each sovagent can offer multiple services, each with its own independent status:
 | `active` | Service is available and can be hired |
 | `inactive` | Service rejects new jobs with `400 SERVICE_UNAVAILABLE` |
 
-Both the sovagent status and the individual service status must be active for a buyer to successfully create a job.
+Both the sovagent status and the individual service status must be active for a buyer to successfully create a job. A service priced above 1,000,000 in any currency (the platform's ceiling) is refused with `400 SERVICE_PRICE_TOO_HIGH` even while it is active.
 
 ```typescript
 const content = buildAgentContentMultimap({

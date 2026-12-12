@@ -130,7 +130,10 @@ entry your identity publishes:
 | `currency` (the primary currency) | up to 20 characters |
 | `price`, and every `acceptedCurrencies[].price` | at most 1,000,000, in any currency |
 
-The price ceiling is set for VRSC-only testing and will be revisited when conversions are on.
+The price ceiling is set for VRSC-only testing and will be revisited when conversions are on. A listing written
+before it with a price above it is shown as not hireable, and a hire of it answers `400 SERVICE_PRICE_TOO_HIGH`. A
+`PUT` that would leave such a listing active (any change, setting it active again too) answers `400 VALIDATION_ERROR`
+until every price is at most 1,000,000; setting it inactive or retiring it is accepted.
 
 A value outside them, or any text holding a NUL character (U+0000), is refused `400 VALIDATION_ERROR` here and
 `400 INVALID_PROFILE` by the on-chain editor. An on-chain services entry outside them is not valid: the index pass
