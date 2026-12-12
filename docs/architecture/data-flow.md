@@ -105,8 +105,14 @@ earlier write). The chain is the source of truth for them:
   retires one (`deprecated`); a retired listing is in no public list or count.
 - Order within a pass: chain listings whose name is no longer in the entry leave first; then the services the entry
   does not list as active are written, then the active ones. So a dataset service renamed on chain, or two dataset
-  services swapped in one write, end up as the chain shows them. A sovagent has one active dataset listing: a second
-  dataset service listed active is skipped. A name listed twice in the entry makes one listing.
+  services swapped in one write, end up as the chain shows them. A sovagent has one active dataset listing. When the
+  entry lists two or more dataset services as active, the most recently pushed one is listed: the one new in the
+  latest write (not already active in the table: no listing yet, or a paused one); with several new in one write,
+  the last in the entry's list; with none new, the one already listed stays. Each other one is skipped and its
+  listing retired (kept with its id); one with no listing yet gets a retired listing, so the next pass knows it lost
+  and the listed one stays listed at every pass. A retired one is listed again when the listed one is paused or
+  removed on chain, or when it is itself paused and then listed again. A name listed twice in the entry makes one
+  listing.
 - A listing the database refuses (the one-active-dataset rule, when a `POST` or `PUT` races the pass) is skipped alone
   and logged; the sovagent's other listings are still synced, and the next pass takes it again.
 - An entry is listed only when it is valid: a text name of 3 to 100 characters, a description of up to 2,000, a

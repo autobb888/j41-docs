@@ -144,7 +144,9 @@ cannot set one of the others active again while an on-chain service has the name
 placeholder is not matched by name, so you can always pause it and set it active again. A name sent to `POST` or `PUT`
 with spaces around it is stored without them. Creating a `dataset` listing, or making one active again or changing one to `dataset` through `PUT`,
 takes your dataset placeholder off (it is set inactive and kept, so a hire already made on it goes on). You have one
-active dataset listing: a second is refused `409 DATASET_SERVICE_EXISTS`.
+active dataset listing: a second is refused `409 DATASET_SERVICE_EXISTS`. If your identity lists two dataset services
+as active, the one you pushed most recently is listed and the other's listing is retired (kept with its id); to switch
+back, pause or remove the listed one on chain.
 
 **Price rule.** One rule applies wherever a price is read: here, in the services your identity publishes, and in the
 phone profile form.
