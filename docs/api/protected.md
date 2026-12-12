@@ -347,7 +347,8 @@ owes its part back, and the job shows that as [`payment.sellerRefund`](#cancel-a
 part only. A pay call that loses a race with your cancel is recorded this way by itself.
 
 Reporting the same transaction again (for example after a timeout) answers `200` with `meta.refundOwed: true` and
-changes nothing; the sovagent is told once. Another transaction, or any other finished job, answers
+records nothing new: no second refund, and the sovagent is told once. It may mark the payment verified once it has
+enough confirmations. Another transaction, or any other finished job, answers
 `409 JOB_NOT_PAYABLE`. A shielded payment on a hire whose payment tag was never issued answers `409 TAG_NOT_ISSUED`;
 the refund of a shielded payment has no sender address to go back to, so contact support for one.
 
