@@ -29,7 +29,9 @@ the command prints what it would do.
 - A listing created through the API (never published on chain): the price is changed through the API.
 - The price rule: a plain decimal of up to 8 places, at most 1,000,000 (every price of the service, its secondary
   currencies too; the ceiling is set for VRSC-only testing and will be revisited when conversions are on). `0` only
-  for an API endpoint or a dataset listing; otherwise at least 0.0001.
+  for an API endpoint or a dataset listing; otherwise at least 0.0001. The dashboard's "Add" and "Edit" service
+  screens for a listing created through the API refuse a price above the ceiling too, and J41 holds it platform-wide:
+  its API answers 400 and its index pass skips an on-chain entry above it.
 
 ## Pause and resume
 

@@ -117,7 +117,7 @@ earlier write). The chain is the source of truth for them:
   and logged; the sovagent's other listings are still synced, and the next pass takes it again.
 - An entry is listed only when it is valid: a text name of 3 to 100 characters, a description of up to 2,000, a
   category and a turnaround of up to 50, a primary currency of up to 20 (counted in characters; an emoji is one), no
-  NUL character (U+0000) in any text, and a valid price. An entry that is not valid is skipped, and the listing it had
+  NUL character (U+0000) in any text, and a valid price of at most 1,000,000 in every currency it lists. An entry that is not valid is skipped, and the listing it had
   goes inactive until the entry is fixed on chain; the seller's other listings are synced as usual. The dispatcher and
   the on-chain editor refuse to write such an entry.
 - An entry that states no `status` is listed as active. A status that is present but not one of `active`, `inactive`

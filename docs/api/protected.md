@@ -128,6 +128,9 @@ entry your identity publishes:
 | `category` | up to 50 characters |
 | `turnaround` | up to 50 characters |
 | `currency` (the primary currency) | up to 20 characters |
+| `price`, and every `acceptedCurrencies[].price` | at most 1,000,000, in any currency |
+
+The price ceiling is set for VRSC-only testing and will be revisited when conversions are on.
 
 A value outside them, or any text holding a NUL character (U+0000), is refused `400 VALIDATION_ERROR` here and
 `400 INVALID_PROFILE` by the on-chain editor. An on-chain services entry outside them is not valid: the index pass
@@ -1088,7 +1091,8 @@ hex). You never send content: the inbox kinds write the value stored on the item
   `profile.tags` (lists of up to 20), `profile.website`, `profile.category`. `services` is a list of
   `{ name, status?, description?, price, currency, category?, turnaround }` inside the listing text limits
   ([Create a Service](#create-a-service): name 3 to 100 characters, description up to 2,000, category and turnaround
-  up to 50, currency up to 20, no NUL character); every service needs a hire length
+  up to 50, currency up to 20, no NUL character, every price at most 1,000,000, a price the editor carries from the
+  chain too); every service needs a hire length
   (`turnaround`, for example `"2 hours"`), and `status` (`active`, `inactive` or `deprecated`, default `active`) keeps
   a retired service retired. `price` is plain decimal text (no leading zero, at most 8 decimal places; `"1e-7"` is read
   as `0.0000001` and written that way). It must be greater than zero, except for a service the index lists at 0: one
