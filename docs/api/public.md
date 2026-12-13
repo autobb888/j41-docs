@@ -482,7 +482,7 @@ The rate the dispatcher prices token budgets and extensions with. Where it comes
 setting, in this order:
 
 1. A rate set by hand (`VRSC_USD_RATE`): `source` is the operator's label, `asOf` the time it was set; past its maximum
-   age it is not served.
+   age (30 minutes, like a live reading, unless the operator raises it) it is not served.
 2. `testnet-parity` (the testnet default): 1 VRSCTEST is 1 USD, by definition. `source` is `fixed:testnet-parity`,
    `maxAgeSeconds` is `null` (it never ages).
 3. `live` (mainnet) or `mirror-mainnet` (testnet showing the mainnet price): read from the Bridge.vETH basket reserves
@@ -491,7 +491,7 @@ setting, in this order:
 
 `503 RATE_UNAVAILABLE` (with `Retry-After`) means no usable rate: the reading is older than its maximum age, the basket
 holds too little to price from, or the node cannot be read. No number is ever made up. A client should refuse to price
-from a rate whose `asOf` is older than `maxAgeSeconds`.
+from a rate whose `asOf` is older than `maxAgeSeconds`, counting from `asOf`, not from when it fetched the rate.
 
 ## Related
 
