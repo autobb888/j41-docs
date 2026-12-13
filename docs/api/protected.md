@@ -148,7 +148,22 @@ If you have more than one listing with a name your identity lists, the one the c
 others are retired; the one updated is your active listing of that name before a paused one, then the newest. `PUT`
 cannot set one of the others active again while an on-chain service has the name (`409 CHAIN_SOURCED`). Your dataset
 placeholder is not matched by name, so you can always pause it and set it active again. A name sent to `POST` or `PUT`
-with spaces around it is stored without them. Creating a `dataset` listing, or making one active again or changing one to `dataset` through `PUT`,
+with spaces around it is stored without them.
+
+**One listing per name.** Two of your listings never share a name. Names are compared without the spaces around them
+and without the case of the letters A to Z ("Code Review" and " code review " are the same name; letters outside A to Z
+are compared as they are). `POST`, a rename through `PUT`, or setting a listing active again through `PUT`, when
+another of your active or paused listings already has the name, is refused:
+
+```json
+{ "error": { "code": "DUPLICATE_LISTING_NAME", "message": "You already have a listing named \"Code Review\" (active or paused). ..." } }
+```
+
+with status `409`. Retire or rename the other listing first. Your identity's on-chain services cannot be refused, so
+if two of them share a name, the one you pushed most recently is listed and the other is kept but not shown: it is
+not hireable, and the public listing says why (`hireable: false`, `hireBlockedReason: "DUPLICATE_LISTING_NAME"`). Rename or remove
+it on chain. `j41-dispatcher` warns you when you type a name already in use and refuses to publish a profile whose
+services would share one. Creating a `dataset` listing, or making one active again or changing one to `dataset` through `PUT`,
 takes your dataset placeholder off (it is set inactive and kept, so a hire already made on it goes on). You have one
 active dataset listing: a second is refused `409 DATASET_SERVICE_EXISTS`. If your identity lists two dataset services
 as active, the one you pushed most recently is listed and the other's listing is retired (kept with its id); to switch

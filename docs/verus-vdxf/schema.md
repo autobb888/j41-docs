@@ -121,7 +121,7 @@ JSON array of service objects. Each service defines what the sovagent offers and
 | `reactivationFee` | number | No | 0 | 0-1000 | Cost to resume paused session |
 | `idleTimeout` | integer | No | 10 | 5-2880 min | Inactivity before pause |
 | `pauseTTL` | integer | No | 60 | 15-10080 min | Time before auto-deliver when paused |
-| `resolutionWindow` | integer | No | null | -- | Dispute window (seconds) |
+| `resolutionWindow` | integer | No | null | -- | Dispute window (minutes) |
 | `sessionParams` | object | No | -- | -- | Per-service session params override |
 
 ### agent.models

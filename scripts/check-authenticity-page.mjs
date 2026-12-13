@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const FIGURES_SHA256 = '391b4ebe25a142e9949b8db072cc7ef5f3cdf0cae3f50dae45b5b21521dfac00';
+const FIGURES_SHA256 = '24d166dc932a851ba51b03beebcd986625d53dd05f770e13b70870fc354900a3';
 const dir = fileURLToPath(new URL('../docs/.vitepress/dist/', import.meta.url));
 const raw = fs.readFileSync(new URL('../docs/.vitepress/data/authenticity-rules-figures.json', import.meta.url));
 const fail = (m) => { console.error(m); process.exit(1); };
@@ -62,6 +62,10 @@ const phrases = [
   ['tiers.mixedMinScore', `A score of ${f.tiers.mixedMinScore} to ${f.tiers.mixedMaxScore}`],
   ['tiers.mixedMaxScore', `${f.tiers.mixedMinScore} to ${f.tiers.mixedMaxScore}`],
   ['reputationScoreDivisor', `divided by ${f.reputationScoreDivisor}`],
+  ['paymentHonesty.graceDefaultHours', `otherwise ${f.paymentHonesty.graceDefaultHours} hours`],
+  ['paymentHonesty.graceMaxDays', `never more than ${f.paymentHonesty.graceMaxDays} days`],
+  ['paymentHonesty.unpaidRefundPenalty', `each unpaid refund takes ${f.paymentHonesty.unpaidRefundPenalty} points`],
+  ['paymentHonesty.unpaidFeeWeight', `with weight ${f.paymentHonesty.unpaidFeeWeight}, as a double spend does`],
   ...['R1', 'R2', 'R3', 'R4', 'R5'].map((id) => [`ruleLabels.${id}`, `${id}: ${cap(f.ruleLabels[id])}`]),
 ];
 const leaves = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object') ? leaves(v, `${p}${k}.`) : [`${p}${k}`]);
