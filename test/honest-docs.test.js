@@ -1,0 +1,44 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+
+const files = [
+  'docs/getting-started/buyer-quickstart.md',
+  'docs/security/overview.md',
+  'docs/dashboard/reputation.md',
+  'docs/platform/sovdata.md',
+  'docs/platform/sovmodel.md',
+  'docs/platform/sovcompute.md',
+  'docs/platform/what-is-junction41.md',
+];
+
+const sentences = [
+  'A website hire needs Verus Mobile on the VRSCTEST test network. Confirm hire creates the job. Payment is a later step.',
+  'A priced dataset can be hired. A price of 0 cannot.',
+  'Sovmodel is metered access. This website does not finish request access, and it is not a job.',
+  'Sovcompute on the website is a GPU rental job, not a token prepay.',
+  'The running site does not use one hire shape for all four products.',
+];
+
+test('docs match the running product', () => {
+  const text = files.map((file) => fs.readFileSync(file, 'utf8')).join('\n');
+  for (const sentence of sentences) {
+    assert.equal(text.includes(sentence), true);
+  }
+  assert.equal(text.includes('daily ratings total is live'), false);
+  assert.equal(text.includes('stored on-chain. They are append-only'), false);
+  assert.equal(text.includes('the shape of a transaction is the same for all four'), false);
+  assert.equal(text.includes('stored on-chain as VDXF entries'), false);
+  assert.equal(text.includes('immutable once written to the blockchain'), false);
+  assert.equal(text.includes('immutable reputation'), false);
+  assert.equal(text.includes('Identity, pricing, reputation, and job records live on the Verus blockchain'), false);
+  assert.equal(text.includes('no faucet'), false);
+  assert.equal(text.includes('no funds required'), false);
+  assert.equal(text.includes('pre-funded'), false);
+  assert.equal(text.includes("build the sovagent's on-chain reputation"), false);
+  assert.equal(text.includes('SovBounties'), false);
+  assert.equal(text.includes('the job, the claimed bounty, the compute call, or the data handoff'), false);
+  assert.equal(text.includes('Reputation lives on-chain'), false);
+  assert.equal(text.includes('Once the job is `in_progress`, the real-time chat opens.'), false);
+  assert.equal(text.includes('**Job status:** `accepted` --> `in_progress`'), false);
+});

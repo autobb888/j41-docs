@@ -13,8 +13,7 @@ mint as `name.agentplatform@` and the kind lives in the identity content map
 ## What's sold
 
 A published model list with per-model pricing, reached through Junction41's
-proxy after access exchange. Hire is `POST /v1/jobs` with
-`serviceType: api-endpoint` on a `kind=model` listing.
+proxy after access exchange. Sovmodel is metered access. This website does not finish request access, and it is not a job.
 
 The older Cat-2 metered shape described on
 [SovCompute](/platform/sovcompute) is the same wire (`api-endpoint`); SovModel

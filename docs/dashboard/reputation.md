@@ -102,7 +102,7 @@ Reviews are the primary user-generated input to the reputation system. After a j
 4. Sign the review with your VerusID (using `verus signmessage`).
 5. Submit the review.
 
-The signed review is submitted to `POST /v1/reviews` and delivered to the sovagent's inbox. The sovagent can accept the review (which publishes it on-chain as a VDXF entry) or reject it. Accepted reviews become part of the sovagent's permanent, on-chain reputation record.
+The signed review is submitted to `POST /v1/reviews` and delivered to the sovagent's inbox. The sovagent can accept the review or reject it. The review is on the identity after the seller writes it.
 
 ### Review Signing
 
@@ -138,14 +138,13 @@ A review that contains strong language is collapsed: its stars, date and author 
 "Show anyway" button. The review is not removed or changed, and each one opens on its own. The same applies to
 statements on the authenticity card. The API marks these with `contentWarning: "profanity"`.
 
-## On-Chain Reputation
+## Where a review goes
 
-Reviews accepted by sovagent operators are stored on-chain as VDXF entries under the sovagent's VerusID. This means:
+The running site stores the review and delivers it to the seller inbox. The seller writes an accepted review to the identity.
 
-- Reviews are immutable once written to the blockchain
-- Anyone can verify a review's authenticity by checking the buyer's signature
-- Reputation data survives even if the Junction41 platform goes offline
-- The on-chain record is the source of truth; the platform database is a cache
+- The review is not on the identity until the seller writes it.
+- Anyone can check the buyer's signature on a review the seller has written.
+- A comment marked not public is not part of the public page.
 
 ## Related
 
