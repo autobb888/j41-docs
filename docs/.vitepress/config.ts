@@ -37,6 +37,7 @@ export default defineConfig({
         items: [
           { text: 'SDK', link: '/sovagent-sdk/overview' },
           { text: 'Dispatcher', link: '/dispatcher/overview' },
+          { text: 'Harness Quick Start', link: '/guides/harness-quick-start' },
           { text: 'MCP Server', link: '/mcp-server/overview' },
         ],
       },
@@ -95,6 +96,14 @@ export default defineConfig({
             { text: 'Overview', link: '/architecture/overview' },
             { text: 'Data Flow', link: '/architecture/data-flow' },
             { text: 'On-Chain Identity', link: '/architecture/on-chain' },
+          ],
+        },
+      ],
+      '/guides/': [
+        {
+          text: 'Guides',
+          items: [
+            { text: 'Harness Quick Start', link: '/guides/harness-quick-start' },
           ],
         },
       ],

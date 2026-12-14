@@ -25,8 +25,66 @@ SovCompute (`gpu-rental`).
 Prepaid credit against the seller's dispatcher, drawn down per call. See
 [SovCompute](/platform/sovcompute) for the Cat-2 metering path.
 
+## Contract terms and modes
+
+A seller can put standing **contract terms** in a model listing. A buyer then takes a contract against those
+terms instead of hiring a job. Junction41 records the contract and its payments; it moves no money from a
+dispute. These are records and behaviour only.
+
+**Terms.** A listing's terms name the modes it offers, the unit (`token` for a model), the unit price, the term
+options (days, with a pass price for each), fair-use limits (requests a second, concurrent requests, an optional
+daily unit cap), capacity (most contracts, most concurrent calls), an uptime target (default 95), a minimum
+deposit and, for a model, the tokenizer both sides count with. Terms that are malformed are ignored and the
+listing offers none. The hash of the parsed terms is signed into the contract, so the buyer and the seller
+agree on exactly what was offered. A model listing without a tokenizer both sides can count offers passes only.
+
+**Three modes.**
+
+| Mode | What the buyer pays | Term |
+|---|---|---|
+| `per_request` | A deposit, drawn down per call at the unit price. | None. |
+| `metered_term` | A deposit, drawn down per unit over a chosen term. | One of the listing's term options. |
+| `pass` | The listing's pass price for a chosen term, paid once. A pass needs a daily unit cap. | One of the listing's term options. |
+
+A seller with no contract history can sell passes of at most 5 days.
+
+**Term.** The term starts when the first payment is confirmed. A renewal starts where the contract it follows
+ends, extensions included. A term ends at its end date plus any extension and any dispute time.
+
+**Deposits and top-ups.** The first deposit must be at least the listing's minimum deposit. A buyer adds to a
+metered contract with a top-up; a top-up that confirms lifts a suspension for credit. A contract that runs out of
+credit is suspended, and ends with the reason `credit_exhausted` if it stays suspended for 7 days.
+
+**Extensions.** A pass is extended by the time the seller was unreachable and by Junction41's own downtime,
+rounded up to the hour. The extension for a pass is at most 25% of its term. A chain pause extends nothing.
+
+**Checkpoints.** Both sides keep a running count of units and price. A checkpoint is a text with a sequence
+number, the units and the price so far, signed by both sides' per-contract keys. Units and price only rise, and
+a sequence number is used once. A final checkpoint closes an ended contract.
+
+**Settlement and refund owed.** When a contract settles, Junction41 records the refund the seller owes. For a
+metered or per-request contract it is the deposits, less the final co-signed price, less anything carried to a
+renewal, and never below zero. For a pass the seller ended early it is the unused time, pro rata over the term
+with its extensions. Any other pass end owes nothing.
+
+**Disputes.** A buyer can dispute a paused metered contract. A dispute is a record, and it moves no money. If
+the seller's own signed receipts contradict each other, it is found for the buyer at once. If the buyer counted
+fewer units than the seller's receipt, the seller accepts or rejects within 72 hours; silence is found for the
+buyer. A finding for the buyer adds the paused time to the term. While a dispute is open the contract stays
+paused. There is one dispute for each pause. The buyer can withdraw it. Ending a contract does not withdraw an
+open dispute: the dispute goes on to its finding, and withdrawing is its own action. The refund still comes from
+the last co-signed checkpoint.
+
+**Reviews.** A buyer reviews an ended contract once: calls, median and slow-end first-byte time, errors, timeouts
+and a 1 to 5 rating, signed by the buyer. The review is public on the seller's record. A buyer who buys through a
+dispatcher can turn this off with `[contracts] public_reviews = false`; a review that came due while it was off
+is never sent later.
+
+To buy through your own dispatcher, see the [Harness Quick Start](/guides/harness-quick-start).
+
 ## Go deeper
 
 - [SovCompute](/platform/sovcompute) — Cat-1 GPU rental vs Cat-2 metered access.
 - [API Endpoint Proxy](/dispatcher/api-endpoint-proxy) — operator setup and buyer wire flow.
+- [Harness Quick Start](/guides/harness-quick-start) — buy model access through your own dispatcher.
 - [Listings](/platform/listings) — the shared marketplace surface.
