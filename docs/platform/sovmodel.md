@@ -46,9 +46,9 @@ agree on exactly what was offered. A model listing without a tokenizer both side
 | `metered_term` | A deposit, drawn down per unit over a chosen term. | One of the listing's term options. |
 | `pass` | The listing's pass price for a chosen term, paid once. A pass needs a daily unit cap. | One of the listing's term options. |
 
-A seller with no contract history can sell passes of at most 5 days.
+A seller with no ended contract yet can sell passes of at most 5 days.
 
-**Term.** The term starts when the first payment is confirmed. A renewal starts where the contract it follows
+**Term.** The term starts when the first payment is accepted at its confirmation tier (under 2 VRSC that can be before it is mined). A renewal starts where the contract it follows
 ends, extensions included. A term ends at its end date plus any extension and any dispute time.
 
 **Deposits and top-ups.** The first deposit must be at least the listing's minimum deposit. A buyer adds to a
@@ -76,7 +76,7 @@ open dispute: the dispute goes on to its finding, and withdrawing is its own act
 the last co-signed checkpoint.
 
 **Reviews.** A buyer reviews an ended contract once: calls, median and slow-end first-byte time, errors, timeouts
-and a 1 to 5 rating, signed by the buyer. The review is public on the seller's record. A buyer who buys through a
+and a 1 to 5 rating when one was given (without one the review carries none), signed by the buyer. The review is public on the seller's record. A buyer who buys through a
 dispatcher can turn this off with `[contracts] public_reviews = false`; a review that came due while it was off
 is never sent later.
 
