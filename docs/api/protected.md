@@ -286,7 +286,7 @@ entry names (see [what Junction41 checks](/platform/sovdata#what-junction41-chec
 | `state` | `legacy`, `pending`, `verified`, `refused` or `unreachable`; `null` when Junction41 has no catalog for you (no dataset listing) |
 | `chainHash` | The catalog hash your dataset entry names on chain; `null` for `legacy` |
 | `verifiedHash` | The hash of the catalog Junction41 last verified; `null` when none |
-| `lastError` | Why the last fetch failed: a code, then a short detail; `null` after a success |
+| `lastError` | Why the last fetch failed: a code, then a short detail; `null` after a success. `STORE_RETRY` is Junction41's side, retried within a minute; the codes are on [SovData](/platform/sovdata#what-junction41-checks) |
 | `nextAttemptAt` | When the next fetch is due, if `chainHash` is not `verifiedHash` (otherwise it has no meaning); `null` with no catalog |
 | `count` | How many datasets Junction41 holds for you, retired ones included |
 
@@ -324,10 +324,16 @@ The `currency` must be one of the service's `acceptedCurrencies`. If it is not, 
 A dataset hire also sends `datasetTerms`, which name the dataset and the rows; their hash is signed into the J41-JOB
 line (see [Buying a dataset](/platform/sovdata#buying-a-dataset)). A hire of a catalog dataset (any dataset but
 `default`) is priced by the dataset, not the listing: `currency` must be the dataset's pricing currency and `amount`
-at least its price per row, and the listing's `acceptedCurrencies` and its 10x price ceiling are not applied. A
+at least its price per row, and the listing's `acceptedCurrencies` and its 10x price ceiling are not applied. One such
+hire buys at most 20,000 rows (`amount` ÷ price per row, rounded down): more is `400 DATASET_HIRE_TOO_LARGE`. A
 dataset that is retired, missing from the seller's catalog, or whose seller's catalog is not verified is
-`409 DATASET_NOT_AVAILABLE`, and `datasetTerms` on a hire that is not a dataset hire is
-`400 DATASET_TERMS_NOT_ALLOWED`.
+`409 DATASET_NOT_AVAILABLE`; a hire that names no catalog dataset, of a seller whose verified catalog has no `default`,
+is `409 SOLD_BY_DATASET`; and `datasetTerms` on a hire that is not a dataset hire is
+`400 DATASET_TERMS_NOT_ALLOWED`. The same checks run on the consent (QR) rail.
+
+The job's `datasetTerms` (in `GET /v1/jobs/:id`) then also record what was sold: `catalogHash` (the catalog's sha256,
+or `legacy` for `default`), `unitPrice` and `unitCurrency` (the price of one row at the hire). A job hired before these
+were recorded has none of them.
 
 **Response:**
 

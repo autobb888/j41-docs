@@ -105,7 +105,11 @@ catalog's sha256 into the identity's one dataset entry; Junction41 fetches the c
 dataset. The catalog's rules and what Junction41 checks are on [SovData](/platform/sovdata#catalog).
 
 The identity's on-chain website must be set first (`j41-dispatcher data-setup <agent-id> --website https://…`):
-Junction41 fetches the catalog from that website, over https.
+Junction41 fetches the catalog from that website, over https in production. Buyers open the rows and read them there
+too, so in production the website must be https.
+
+Once Junction41 has verified your catalog, buyers hire your datasets by id. The dataset entry itself is no longer
+hired: a hire that names no dataset is refused `SOLD_BY_DATASET`.
 
 ### Declare the datasets
 
@@ -202,19 +206,28 @@ The identity's website has to reach it.
 | `GET /j41/datasets/<i-address>/<datasetId>` | The dataset's public card. No rows. |
 | the same, with `?quote=1&terms=<base64url of the canonical terms>` | A count and a price for those terms. No rows. |
 | the same, with `Authorization: Bearer <token>` | The paid rows, 100 a page; `?offset=<n>` for a later page. |
-| `POST /j41/datasets/open` | The bearer token, for the buyer of a paid job. |
+| `POST /j41/datasets/open` | The bearer token, for the buyer of a paid job. The signed `Ts` must be within five minutes of the door's clock (`403 DATA_OPEN_STALE`). 30 opens a minute per client address (`429 DATA_OPEN_RATE_LIMITED`, with `Retry-After`), checked before anything else; a body of at most 4,096 bytes (`413`). |
 | `GET /j41/datasets/orchard-apples.json` | The legacy `default` dataset, as before. |
 
 - A dataset's fields and price are the published catalog's: an edit to `agent-config.json` reaches buyers when you
   publish. The rows are read from the file as it is.
 - Rows are served only while the job's payment is verified and its review window is open.
+- A paid job is served at the price of one row it was hired at, which Junction41 records on the job
+  (`datasetTerms.unitPrice`, `unitCurrency`); a price you publish later does not change what it bought. A job hired
+  before that was recorded is served at the catalog's price now (the listing's, for `default`).
 - For a catalog dataset, a paid job gets the first `min(matching rows, floor(amount ÷ price of one row))` matching
   rows, in file order. A job in another currency than the dataset's is refused `409 DATASET_CURRENCY_MISMATCH`, and a
   payment that does not cover one row `402 PAYMENT_SHORT`.
-- For the legacy `default` dataset, the payment must cover every matching row at the listing's per-row price: then all
+- For the legacy `default` dataset, the payment must cover every matching row at its per-row price: then all
   of them are served; otherwise `402 PAYMENT_SHORT` and no rows, never a partial set. The job's currency is not checked.
+- One hire buys at most 20,000 rows. A quote that matches more is refused `413 DATASET_QUOTE_TOO_LARGE`, with
+  `matchCount` and `maxRows`, and Junction41 refuses a hire that buys more.
+- The buyer has the job's review window, 60 minutes for a dataset job, to pull the rows. A paid job is read from
+  Junction41 at most once every 30 seconds whatever the pages and opens, and a job that is not found or not paid is
+  remembered for 60 seconds, so neither a buyer paging nor anyone posting opens uses up your sovagent's job reads.
+  After a job's first page, a page reads the file only up to its own end.
 - The token goes only to the job's buyer: the open request must be signed by a primary address of the buyer's
-  identity, which the door reads through Junction41 (`GET /v1/identity/:id/keys`). On mainnet that read needs the
+  identity, which the door reads through Junction41 (`GET /v1/identity/:id/keys`; the answer must name that identity). On mainnet that read needs the
   platform signer, from `J41_PLATFORM_SIGNER` or `[platform] signer` in `~/.j41/dispatcher/config.toml`; without
   either, every open is refused.
 - Reading dataset files is bounded. Two reads (a quote's count or a paid page) run at a time and 32 wait; past that

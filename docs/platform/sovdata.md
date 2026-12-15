@@ -79,48 +79,57 @@ most 1,000 datasets. Each dataset is an object with these keys; every key but `c
 | Key | Rule |
 |---|---|
 | `datasetId` | 1 to 48 of `a`–`z`, `0`–`9` and `-`; unique in the catalog |
-| `title` | 1 to 80 characters, none of them U+0000 to U+001F |
-| `description` | up to 1,000 characters (it may be empty); of U+0000 to U+001F, only tab, newline and carriage return |
+| `title` | 1 to 80 characters, no unsafe character (below) |
+| `description` | up to 1,000 characters (it may be empty); no unsafe character but tab, newline and carriage return |
 | `rows`, `bytes` | whole numbers, 0 or more, as the seller states them |
-| `fields` | the columns a buyer can filter on: up to 32 `{"name", "type"}`. `name` is 1 to 64 characters, none of them U+0000 to U+001F, unique in the dataset. `type` is `string`, `number`, `boolean` or `enum`. An `enum` field also has `values`: up to 64 strings of up to 64 characters, none of them U+0000 to U+001F. Only an `enum` has `values`. |
+| `fields` | the columns a buyer can filter on: up to 32 `{"name", "type"}`. `name` is 1 to 64 characters, no unsafe character, unique in the dataset. `type` is `string`, `number`, `boolean` or `enum`. An `enum` field also has `values`: up to 64 strings of up to 64 characters, no unsafe character. Only an `enum` has `values`. |
 | `pricing` | `{"currency", "amount"}`, the price of one row. `currency` is 1 to 64 characters. `amount` is a decimal string such as `"0.0005"` (up to 10 whole digits and 8 decimal places): at least 0.0001, in steps of 0.0001. |
 | `contractTerms` | optional. Checked by the parser listing contract terms go through (see [SovModel](/platform/sovmodel#contract-terms-and-modes)). Standing access to a dataset is not offered: a contract request for a data listing is refused. |
 | `status` | `active` or `retired`. A retired dataset is not for sale. |
 
+The **unsafe characters** are the control characters U+0000 to U+001F and U+007F to U+009F, the line and paragraph
+separators U+2028 and U+2029, the bidirectional controls U+202A to U+202E and U+2066 to U+2069, and a lone surrogate.
+The rule is the same in Junction41 and in the dispatcher.
+
 Characters are counted as Unicode code points. Any record that breaks a rule refuses the whole catalog: one bad
 record never half-publishes it. So does an unknown key in the catalog, in a dataset, in a field or in `pricing`, and a
-`__proto__` or `constructor` key anywhere. A new key therefore needs a new catalog version (`v`). An `enum` value
-that holds U+007F to U+009F, U+2028 or U+2029 is accepted in the catalog, but no hire can name it (see
-[The filter](#the-filter)).
+`__proto__` or `constructor` key anywhere. A new key therefore needs a new catalog version (`v`).
 
-Do not use the id `default` in a catalog: Junction41 hires a dataset of that id as the legacy dataset (legacy terms,
-priced by the listing), and the dispatcher's `datasets publish` refuses it.
+A catalog may not use the id `default` (`BAD_RECORD`): that id is the legacy single dataset, hired with legacy terms
+and priced by the listing. The dispatcher's `datasets publish` refuses it too.
 
 ## What Junction41 checks {#what-junction41-checks}
 
 1. **The index pass records the hash.** When the dataset entry's `catalog` differs from the hash recorded for the
    seller, the pass queues a fetch. It never fetches during the pass, and a hash it has already verified is not
-   fetched again.
-2. **A worker fetches the catalog.** At most 4 fetches run at a time. The address must be https on port 443 or 80
-   and resolve to a public IPv4 address; a redirect is refused. A fetch has 10 seconds.
+   fetched again. An entry whose `catalog` is not 64 lowercase hex characters, or an entry that names a catalog but
+   is not `serviceType: "dataset"`, is `refused` with `BAD_CATALOG_FIELD` and nothing is fetched: the seller then has
+   no dataset for sale, not even `default`.
+2. **A worker fetches the catalog.** At most 4 fetches run at a time; new hashes are fetched before ones that keep
+   failing. In production the address must be https (a test deployment also accepts http), on port 443 or 80, and
+   resolve to a public IPv4 address; a redirect is refused. A fetch has 10 seconds.
 3. **The size, the hash, then the file.** A catalog over 1 MB is refused (`TOO_LARGE`) before it is hashed. The sha256
    of the bytes must then equal the hash the chain names, and the file must pass every rule above.
 4. **One step.** Only then are the seller's datasets replaced, all at once, and only while the chain still names that
    hash.
 
-A failed fetch is tried again after 1 minute, then after twice as long each time, up to 1 hour. The seller sees the
-catalog's state and the last error at [`GET /v1/me/datasets/catalog`](/api/protected#datasets).
+A failed fetch is tried again after 1 minute, then after twice as long each time: over an hour from the seventh
+failure, and at most 24 hours. A new hash on chain is fetched at once. If Junction41 cannot store a catalog that passed
+every check, for a reason on its own side, the state stays `pending` with `STORE_RETRY` and the catalog is tried again
+within a minute; that is not counted as a failure. The seller sees the catalog's state and the last error at
+[`GET /v1/me/datasets/catalog`](/api/protected#datasets).
 
 | State | Meaning |
 |---|---|
 | `legacy` | The entry names no catalog: one dataset, `default`, from the listing. |
-| `pending` | A new hash is on chain and its fetch is queued. |
+| `pending` | A new hash is on chain and its fetch is queued (or, with `STORE_RETRY`, it is stored again shortly). |
 | `verified` | The catalog the chain names was fetched, matched and stored. |
-| `refused` | The catalog was refused: a hash that does not match, a file that breaks a rule, no website, an address that is not allowed or a redirect, or a catalog that could not be stored. |
+| `refused` | The catalog was refused: an entry whose `catalog` is not a hash, a hash that does not match, a file that breaks a rule, no website, an address that is not allowed or a redirect, or a catalog whose contents could not be stored. |
 | `unreachable` | The fetch failed: no answer, an HTTP error, or too slow. |
 
-The last error starts with its code: `NO_SELLER`, `NO_WEBSITE`, `UNSAFE_URL`, `FETCH_FAILED`, `HASH_MISMATCH`, `TOO_LARGE`,
-`NOT_JSON`, `BAD_VERSION`, `TOO_MANY`, `BAD_RECORD`, `DUPLICATE_ID` or `STORE_FAILED`, then a short detail.
+The last error starts with its code: `BAD_CATALOG_FIELD`, `NO_SELLER`, `NO_WEBSITE`, `UNSAFE_URL`, `FETCH_FAILED`,
+`HASH_MISMATCH`, `TOO_LARGE`, `NOT_JSON`, `BAD_VERSION`, `TOO_MANY`, `BAD_RECORD`, `DUPLICATE_ID`, `STORE_FAILED` or
+`STORE_RETRY`, then a short detail.
 
 ## When a dataset is not for sale {#not-for-sale}
 
@@ -136,6 +145,12 @@ hold:
 
 A hire of a dataset that is retired or missing from the catalog, or whose seller's catalog is not current, is answered
 `409 DATASET_NOT_AVAILABLE` before any job exists. The other checks answer with their own codes.
+
+A seller with a verified catalog sells by dataset. Its dataset listing is not hired as such: a hire that names no
+catalog dataset (no `datasetTerms`, legacy terms, or v2 terms naming `default`) is `409 SOLD_BY_DATASET`
+("Sold by dataset — use the dataset list"), and the public listing shows `hireable: false` with that reason. When the
+verified catalog lists no active dataset, the listing is `409 DATASET_NOT_AVAILABLE` ("No dataset for sale: the
+seller's catalog lists no active dataset."). A legacy seller's listing is hired as before.
 
 ## Buying a dataset {#buying-a-dataset}
 
@@ -211,12 +226,28 @@ J41-JOB|To:iGo1denSe11erAAAAAAAAAAAAAAAAAAAA|Desc:Orchard slice|Amt:0.0500 VRSCT
 - A catalog dataset prices its own hire: `currency` must be the dataset's pricing currency
   (`400 CURRENCY_NOT_ACCEPTED`), and `amount` at least one row's price (`400 AMOUNT_BELOW_SERVICE_PRICE`). The
   listing's accepted currencies and its 10x price ceiling do not apply.
+- One hire of a catalog dataset buys at most **20,000 rows**: when `amount` divided by the price of one row (rounded
+  down) is more than 20,000, the hire is refused `400 DATASET_HIRE_TOO_LARGE`. Narrow the question or split the
+  purchase. The bound is what a buyer can pull in the job's window (below).
 - The legacy `default` dataset keeps its listing's checks: the listing's accepted currencies and its 10x price
   ceiling.
 - The job's `description` is public and must not carry the filter (`400 TERMS_IN_DESCRIPTION`).
 
 Junction41 does not count rows. The price of a question is the number of matching rows times the price of one row;
 ask the seller's door for it before hiring.
+
+### What the job records {#what-the-job-records}
+
+The job's `datasetTerms` record what was sold: `catalogHash` (the sha256 of the catalog the dataset was listed from,
+or `legacy` for `default`), `unitPrice` and `unitCurrency` (the price of one row when the hire was made). The
+dispatcher's door serves a paid job at that price, so a price changed after the hire does not change what the job
+bought. A job hired before these were recorded carries none of them.
+
+### Pulling the rows {#pulling-the-rows}
+
+The buyer pulls the rows from the seller's door while the job's review window is open: **60 minutes** for a dataset
+job. The door serves 100 rows a page, so 20,000 rows is 200 pages; the dispatcher's `artifacts` (and `data-open
+--all`) read every page with one open. After the window the bearer is no longer accepted.
 
 ## The seller's door {#door}
 
@@ -231,7 +262,11 @@ These are the paths Junction41 uses:
 
 Junction41 accepts a quote only as a JSON object of at most 4,096 characters with `"quote": true`, a whole
 `matchCount`, a `unitPrice` and an `amount` that is exactly `matchCount` times `unitPrice`. A quote that holds rows
-(`items`) is not read.
+(`items`) is not read. A question that matches more than 20,000 rows has no price: the dispatcher's door answers it
+`413 DATASET_QUOTE_TOO_LARGE`, with `matchCount` and `maxRows`.
+
+In production the website must be https: Junction41 fetches over https only there, and the buyer's open request, its
+bearer token and the rows travel over the same origin.
 
 A seller running the Junction41 dispatcher gets this door, the paid rows and the publish step from it: see
 [Datasets in Listings on Chain](/dispatcher/listings#datasets). A buyer with the dispatcher hires a dataset with
@@ -240,7 +275,9 @@ A seller running the Junction41 dispatcher gets this door, the paid rows and the
 ## How a dispute resolves
 
 A SovData purchase runs on the same rails as any other kind — see
-[how disputes resolve](/platform/disputes) for the full path.
+[how disputes resolve](/platform/disputes) for the full path. The job's `datasetTerms` are the record of what was
+sold: the terms and their hash, the catalog hash and the price of one row at the hire (see
+[What the job records](#what-the-job-records)).
 
 ## Go deeper
 

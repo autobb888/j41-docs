@@ -118,13 +118,20 @@ With no `--where` and no `--q`, a catalog dataset is bought whole. The rules for
 
 Before anything is signed, `hire` asks the seller's door for the price of the question: the matching rows times the
 price of one row. `--amount` must be exactly that price; any other amount is refused `DATASET_PRICE`, which names the
-price. A question that matches no row is refused `DATASET_NO_ROWS`. When the door asks to wait (`429` or `503` with a
+price. A question that matches no row is refused `DATASET_NO_ROWS`. One hire of a catalog dataset buys at most
+**20,000 rows** (what can be pulled in the job's window): an `--amount` that buys more is refused
+`DATASET_HIRE_TOO_LARGE`, and a question that matches more `DATASET_QUOTE_TOO_LARGE` (the seller's door refuses to
+price it too). Narrow the filter or split the purchase. When the door asks to wait (`429` or `503` with a
 `Retry-After` of 30 seconds or less), `hire` waits and asks again, three asks in all; otherwise the door's code is
 returned with `retryAfter`. The filter's hash is then signed into the hire line, and the hire is posted with the filter.
 
 Once the seller has accepted and the job is paid, `j41-dispatcher data-open <buyer-id> <job-id>` fetches the paid rows
-([what a payment buys](/dispatcher/listings#datasets)), 100 a page (`--offset <n>` for a later page); `artifacts <buyer-id> <job-id> --out <dir>` writes them
-to `dataset.json`.
+([what a payment buys](/dispatcher/listings#datasets)), 100 a page (`--offset <n>` for a later page, `--all` for every
+page); `artifacts <buyer-id> <job-id> --out <dir>` writes every page to `dataset.json`. `--all` and `artifacts` open
+once and read each page with that one bearer, waiting when the door asks (`Retry-After`). If a page fails, they stop
+with that page's code and say how many rows they had and where the next page starts (`fetched`, `nextOffset`);
+`artifacts` then writes nothing. **Pull the rows inside the job's review window: 60 minutes for a dataset job.**
+20,000 rows is 200 pages. After the window the door no longer serves them.
 
 ---
 
@@ -175,6 +182,8 @@ Three things worth knowing:
 | `DATASET_NOT_AVAILABLE` | the seller has no dataset for sale, or Junction41 has not verified its catalog |
 | `DATASET_PRICE` | `--amount` is not the price the seller's door quotes for the question |
 | `DATASET_NO_ROWS` | the question matches no row; nothing is created |
+| `DATASET_HIRE_TOO_LARGE` | `--amount` buys more than 20,000 rows of a catalog dataset |
+| `DATASET_QUOTE_TOO_LARGE` | the question matches more than 20,000 rows; narrow the filter |
 | `HIRE_FAILED` | anything else, with the underlying message |
 
 Hire-eligibility refusals (a missing `--service` on a listing that needs one, a listing kind that is not hired as a job) surface with their own codes from the same gate, and so do a dataset hire's other refusals (`VALIDATION_ERROR` for a filter the dataset does not accept, `DATASET_TERMS_REQUIRED`, `CURRENCY_NOT_ACCEPTED`, `AMOUNT_BELOW_SERVICE_PRICE`, `DATASET_QUOTE`). None of them creates a job.
