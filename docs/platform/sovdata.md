@@ -388,7 +388,8 @@ read in time; ask again later.
   signed.
 - **Unreceipted queries.** A query the buyer sent that ended with no receipt and no refusal, for example because the
   connection broke. The seller may have served it, so the buyer does not hold the loss against the seller: a checkpoint,
-  the closing one included, can charge for it. Each one the buyer signs for is then used up. A query refused before it
+  the closing one included, can charge for it. Each one the buyer signs for, or accepts by resuming at the seller's
+  count, is then used up. A query refused before it
   reached the seller is not one, nor is an answer of 400 or more. The owner sees the numbers on the contract
   (`unreceipted`: `open` and `paid`, in `j41-dispatcher contracts list --json`) and the event
   `contract.unreceipted_paid` when a checkpoint pays for one. If a later receipt arrives first, the contract still pauses
