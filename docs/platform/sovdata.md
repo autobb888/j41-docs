@@ -306,7 +306,8 @@ signed into the contract text (`Dataset:<id>`, `Kind:data`), and a renewal is fo
 Contracts are counted per dataset: against the capacity in that dataset's terms, and against a buyer's limits of one
 pending request and two active contracts on that dataset. A seller's datasets do not share these, so contracts on one
 dataset never fill another. When a seller's dispatcher answers a request that its capacity is full, only that request
-is refused (`seller_full`): the seller's other datasets still sell.
+is refused (`seller_full`): the seller's other datasets still sell. The one exception is a seller whose own Verus node has
+not confirmed another buyer's payment for over 10 minutes: every request to it is answered full until the node does.
 
 ### Requesting a contract
 
@@ -363,7 +364,7 @@ Nothing is charged for these:
 | `504 query_timeout` | Reading the dataset for this query passed 20 seconds (see below). |
 | `503 dataset_busy` | The seller's dispatcher is busy reading datasets for other requests: no turn came, or none within 30 seconds. Ask again after `Retry-After`. |
 | `503 dataset_unavailable` | The seller's dispatcher cannot read the dataset's file, its catalog or its configuration now. The query is not charged, and the contract stays live. |
-| `503 payment_unconfirmed` | The seller's dispatcher has not seen your payment on its own chain source yet. Ask again after `Retry-After`; do not pay again. |
+| `503 payment_unconfirmed` | The seller's dispatcher has not seen your payment on its own chain source yet. Ask again after `Retry-After`; do not pay again. Still so after an hour, the seller ends the contract (see [Ended by the seller](#ended-by-the-seller)). |
 | `503 seller_stopping` | The seller's dispatcher is restarting. Ask again after `Retry-After`. |
 | `429` | The contract's own limits: `rps`, `concurrency`, or `daily_cap` on a pass (with `Retry-After` until 00:00 UTC). `busy` when the seller's queue for this dataset is full, or a query waited 30 seconds for a turn. |
 | `402 no_credit` | A metered contract whose free balance is less than one query's price. |
@@ -425,6 +426,10 @@ any case within five minutes, and at its start. The seller's owner can also end 
 A catalog or configuration file that cannot be read, for example while it is being edited, ends nothing: queries are
 refused `503 dataset_unavailable` until it can be read again. If an end could not be sent, the dispatcher checks the
 dataset again before it sends it; if the dataset is served again, the contract goes on.
+
+A contract whose payment the seller's own Verus node has not shown for an hour is ended the same way, when nothing else
+pays for its calls. The seller's dispatcher sends no refund of that payment until its node shows it, or until the
+seller's owner approves it.
 
 The end is signed by the seller (`J41-CONTRACT-END`, `By:seller`, `Reason:seller_revoked`) and is made once. At
 settlement Junction41 refunds the buyer:

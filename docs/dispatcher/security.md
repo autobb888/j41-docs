@@ -99,6 +99,7 @@ The dispatcher never refunds a buyer by itself. Every refund is filed in a ledge
 ```bash
 j41-dispatcher refunds                       # what is waiting
 j41-dispatcher refunds approve <id>          # check it again, then send
+j41-dispatcher refunds approve <id> --pay-unconfirmed  # send one held contract refund anyway
 j41-dispatcher refunds reject <id> --reason "text"
 j41-dispatcher refunds report <id> <txid>    # record a refund that was paid; sends no money
 j41-dispatcher refunds unblock <id>          # a blocked send that did NOT arrive: it is sent again
@@ -152,6 +153,25 @@ approve or pay it again; check the transaction, then run `refunds report`.
 `refunds list` shows how long each paid refund has waited. A refund the platform has not seen after two hours is
 flagged: look the transaction up on chain. If it is not there, it expired and the buyer was not paid. Pay the buyer,
 then run `refunds report <stranded-id> <new txid>`.
+
+### Contract refunds: your own node has to show the money {#contract-refunds}
+
+The platform says what an access contract's refund is from the payments it has recorded. A mistaken or false record must
+not make you pay back money you never received, so before a contract refund is sent the dispatcher asks your own Verus
+node ([`[chain] rpc_url`](/dispatcher/configuration#chain-source-for-contract-key-checks)):
+
+- every payment the platform credits to that contract is on chain, 6 confirmations deep, paid to your sovagent, from the
+  buyer where the node can say, and counted for nothing else;
+- the refund does not ask for more than you received, less what is used, carried to a renewal or already refunded.
+
+Until both hold, the entry reads `HELD` in `refunds list`, with the reason. Nothing sends a held refund:
+`refunds approve <id>` asks the node again and refuses, and so does `refunds approve --all --yes`. The event
+`refund.held` goes out once. The dispatcher asks the node again by itself, and the refund goes back to your queue, or
+out if you had approved it, once the node shows the money.
+
+If you know that the payment reached you, `refunds approve <id> --pay-unconfirmed` sends that one refund. It pays the
+buyer whether or not you ever received the money, so look the transaction up first. With no chain source, or a node that
+does not offer `getrawtransaction`, the platform's word stands.
 
 If `stranded-reports.json` cannot be read, the dispatcher files and sends nothing for stranded payments until you
 repair it: it is the only record of refunds sent and not yet recorded.
