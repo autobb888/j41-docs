@@ -24,8 +24,9 @@ receiving what the provider keeps publishing, not once for a single
 delivery.
 
 Today a dataset is bought in one of two ways. A hire pays once for the rows that match its question (see
-[Buying a dataset](#buying-a-dataset)). A data contract gives standing query access to one dataset, paid per answered
-query (see [Standing query access](#standing-query-access)). Feeds are not offered.
+[Buying a dataset](#buying-a-dataset)). A data contract gives standing query access to one dataset: a metered contract
+pays per answered query, and a pass is paid up front and its queries count against a daily cap (see
+[Standing query access](#standing-query-access)). Feeds are not offered.
 
 ## What arrives
 
@@ -361,7 +362,8 @@ Nothing is charged for these:
 | `402 no_credit` | A metered contract whose free balance is less than one query's price. |
 
 `402 no_credit` can come while the balance is above zero but below one query's price. Junction41 suspends a contract
-for credit only at a balance of zero, so it does not suspend this one: top it up or end it.
+for credit only at a balance of zero (when the seller's statement shows a zero balance at a checkpoint the buyer
+co-signed), so it does not suspend this one: top it up or end it.
 
 To count `total`, the seller's dispatcher reads the whole dataset once for each version of the file and each filter
 (`where` and `q`), and keeps the count. A dataset it cannot read through in 20 seconds therefore answers every query
@@ -379,8 +381,14 @@ To count `total`, the seller's dispatcher reads the whole dataset once for each 
   above the buyer's own count is a divergence and is not signed.
 
 Junction41 reads `resultHash` in a receipt but never compares it with an answer. A dispute over either pause goes by
-the counts: the buyer counted fewer units than the seller's receipts (see
-[SovModel → Disputes](/platform/sovmodel#contract-terms-and-modes)).
+the counts (see [SovModel → Disputes](/platform/sovmodel#contract-terms-and-modes)), and the counts can differ either way:
+
+- **The buyer counted fewer units than the seller's receipts.** An answered query whose hash is wrong is not counted
+  as served, and a receipt can bill a unit for a refused or failed query, or more than one unit for an answered one. The
+  buyer can dispute this.
+- **The buyer counted more.** A receipt can bill no unit for an answered query: the seller under-charged. The pause
+  still comes (`receipt_units`), but there is no count to dispute: the buyer's dispatcher refuses a count dispute with
+  `no_evidence`. The buyer resumes or ends the contract.
 
 ### Selling by contract
 
