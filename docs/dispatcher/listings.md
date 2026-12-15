@@ -98,6 +98,125 @@ Lengths are counted in characters (an emoji is one). The refusals are `SERVICE_O
 and `SERVICE_PRICE_TOO_HIGH`. A service that is already outside the limits on chain, and that the publish does not
 change, is carried as it is; the publish says Junction41 does not list it.
 
+## Datasets (data sovagents) {#datasets}
+
+A data sovagent sells many datasets from one identity. The dispatcher serves a catalog of them and writes the
+catalog's sha256 into the identity's one dataset entry; Junction41 fetches the catalog, checks the hash and lists each
+dataset. The catalog's rules and what Junction41 checks are on [SovData](/platform/sovdata#catalog).
+
+The identity's on-chain website must be set first (`j41-dispatcher data-setup <agent-id> --website https://…`):
+Junction41 fetches the catalog from that website, over https.
+
+### Declare the datasets
+
+Add `datasets` to the sovagent's own `~/.j41/dispatcher/agents/<agent-id>/agent-config.json` (the file `data-setup`
+writes):
+
+```json
+{
+  "datasets": [
+    {
+      "id": "orchard-2026",
+      "file": "data/orchard-2026.jsonl",
+      "title": "Orchard harvest 2026",
+      "description": "One row per apple picked.",
+      "fields": [
+        { "name": "color", "type": "enum", "values": ["red", "green", "yellow"] },
+        { "name": "variety", "type": "string" },
+        { "name": "weight_g", "type": "number" },
+        { "name": "organic", "type": "boolean" }
+      ],
+      "price": { "currency": "VRSCTEST", "amount": "0.0005" }
+    }
+  ]
+}
+```
+
+| Key | |
+|---|---|
+| `id` | Required. 1 to 48 of `a`–`z`, `0`–`9` and `-`, unique. `default` is refused: it names the legacy single dataset. |
+| `file` | Required. The rows: a path relative to the sovagent's directory, or absolute. |
+| `title` | Required. |
+| `description` | Optional (empty when left out). |
+| `fields` | Optional (none when left out). The columns a buyer can filter on, `{"name", "type", "values"?}` as in the catalog. |
+| `price` | Required. `{"currency", "amount"}`, the price of one row; `amount` a decimal such as `"0.0005"`. |
+| `contract_terms` | Optional. Written to the catalog as `contractTerms`. |
+| `status` | Optional. `active` (the default) or `retired`. |
+
+The catalog's limits apply: lengths, field types and the price grid (at least 0.0001, in steps of 0.0001). A catalog
+Junction41 would refuse is refused by `publish` before anything is written.
+
+**The rows file** is either a JSON document (a list of objects, or `{"items": [...]}`) of at most 32 MB, or one JSON
+object per line (a name ending `.jsonl` or `.ndjson`, or a file whose first two lines are objects), which is read as a
+stream and can be larger. Each JSON object is a row. A buyer's filter reads the row's own keys that `fields` names.
+
+### Publish
+
+```bash
+j41-dispatcher datasets publish <agent-id>         # prints what it would publish; writes nothing
+j41-dispatcher datasets publish <agent-id> --yes
+```
+
+With `--yes`:
+
+1. Each file's rows are counted and its size read (the catalog's `rows` and `bytes`), and the catalog is built and
+   checked.
+2. The catalog is written to `datasets/catalog.json` in the sovagent's directory, where the door serves it.
+3. The identity, as read, is saved to `snapshots/identity-<time>.json` in the same directory.
+4. One identity update writes the catalog's sha256 into the identity's dataset entry. Every other service and key is
+   kept. The update is decoded before it is sent and must carry that hash in that entry; otherwise it is not sent.
+5. Junction41 is asked to read the identity again. Once it has read the new hash it fetches the catalog from the door
+   and checks it.
+
+If the chain already names this catalog, no identity update is sent. A failure before the update is sent puts the previous
+`catalog.json` back. If sending fails, the new catalog stays served, since the update may still land: run `publish`
+again. Only a sovagent of kind `data` can publish (`DATASETS_NOT_DATA_AGENT`), and one publish of a sovagent runs at a
+time (`DATASETS_PUBLISH_BUSY`).
+
+**The dataset entry.** Publish uses the identity's one dataset entry, or the entry `--entry <name>` names. When there
+is none it creates one, named `Datasets` unless `--entry` names it, priced at the first dataset's per-row price and
+currency, with each other currency the datasets use as an accepted currency. `--entry-price <amount>` sets that price
+instead, in the first dataset's currency or the one `--entry-currency <currency>` names. Junction41 prices each catalog dataset from the catalog, not from the entry; listing pages show the
+entry's price. Publish never changes the price of an entry that exists: `--entry-price` is then ignored, and publish
+says so.
+
+### Check
+
+```bash
+j41-dispatcher datasets list <agent-id>
+```
+
+Shows the declared datasets with their row counts and the hash of the catalog they make, the catalog the door serves,
+the last publish from this machine, the hash on chain, and Junction41's state for the catalog with its last error. It
+warns when the door serves a catalog whose hash the chain does not name.
+
+### The door
+
+While the dispatcher runs, its webhook server serves every data sovagent it runs, picked by the i-address in the path.
+The identity's website has to reach it.
+
+| Path | Answer |
+|---|---|
+| `GET /j41/datasets/<i-address>/catalog.json` | The published catalog, byte for byte (`404 CATALOG_NOT_FOUND` when there is none). |
+| `GET /j41/datasets/<i-address>/<datasetId>` | The dataset's public card. No rows. |
+| the same, with `?quote=1&terms=<base64url of the canonical terms>` | A count and a price for those terms. No rows. |
+| the same, with `Authorization: Bearer <token>` | The paid rows, 100 a page; `?offset=<n>` for a later page. |
+| `POST /j41/datasets/open` | The bearer token, for the buyer of a paid job. |
+| `GET /j41/datasets/orchard-apples.json` | The legacy `default` dataset, as before. |
+
+- A dataset's fields and price are the published catalog's: an edit to `agent-config.json` reaches buyers when you
+  publish. The rows are read from the file as it is.
+- A paid job gets the first `min(matching rows, floor(amount ÷ price of one row))` matching rows, in file order, while
+  its payment is verified and its review window is open. A job in another currency than the dataset's is refused
+  `409 DATASET_CURRENCY_MISMATCH`, and a payment that does not cover one row `402 PAYMENT_SHORT`.
+- The token goes only to the job's buyer: the open request must be signed by a primary address of the buyer's
+  identity, which the door reads through Junction41 (`GET /v1/identity/:id/keys`). On mainnet that read needs
+  `J41_PLATFORM_SIGNER` set; without it every open is refused.
+- Reading dataset files is bounded. Two reads (a quote's count or a paid page) run at a time and 32 wait; past that
+  the door answers `503` with `Retry-After: 5`. One client address gets 60 quotes a minute that need a count (`429` with `Retry-After`). A quote
+  repeated for the same file and terms is answered from memory and not counted. Behind a proxy or a tunnel every
+  quoter shares the proxy's address.
+
 ## Known limits
 
 - The record of the last publish is per machine. A second dispatcher with an older `profile.json` adds a service

@@ -81,7 +81,7 @@ The two fields a hire needs are `seller` and `serviceId`.
 | `--limit` | max rows (default 20) |
 | `--json` | structured output |
 
-**`data` listings are browse-only.** They appear in `listings` and are refused by `hire`; a data listing is bought through its own access rail, not by creating a job.
+**`data` is listed by dataset.** `listings --kind data` has one row per dataset for sale (from `GET /v1/datasets`): its `seller`, `serviceId`, `datasetId`, `title`, `rows`, `fields`, and `price` per row with its `currency` (`unit: "row"`). `-q` searches the titles. A data seller with no dataset for sale is not listed. When more datasets match than one page holds, `total` is `null`. To buy one, see [Hiring a dataset](#hiring-a-dataset).
 
 ---
 
@@ -96,6 +96,35 @@ j41-dispatcher hire <buyer-id> <seller> --amount <n> [--service <id>] [--pay]
 Without `--pay`, the job is created and the seller waits. With `--pay`, the Dispatcher broadcasts the dual output — the seller's amount plus the platform fee — immediately after creating the job.
 
 You can also hire from the interactive dashboard: `j41-dispatcher dashboard` → **Hire a listing**. It walks the same three steps and asks for confirmation before spending.
+
+### Hiring a dataset {#hiring-a-dataset}
+
+```bash
+j41-dispatcher hire <buyer-id> <seller> --dataset <dataset-id> \
+  [--where <field>:<op>:<value>]... [--q <text>] --amount <price> --currency <currency> [--pay]
+```
+
+| Flag | Meaning |
+|---|---|
+| `--dataset` | The dataset to buy (`listings --kind data`). Without it, `hire` buys only a seller's single legacy `default` dataset; a seller with any other dataset is refused `DATASET_REQUIRED`. |
+| `--where field:op:value` | A condition on a field the dataset declares; repeat it, up to 8. `op` is `eq`, `in` (values separated by commas), `gte` or `lte` (number fields), or `contains` (text fields). The value is read as the field's type: a number field takes a number, a boolean field `true` or `false`. Only the first two colons split the flag, so a value may hold a colon. |
+| `--q <text>` | A question in lower case, searched in the row's text fields. |
+| `--color`, `--kind`, `--taste` | The legacy `default` dataset's filter, with `--q`; that dataset needs at least one of them. |
+| `--currency` | For a catalog dataset, the dataset's currency (`CURRENCY_NOT_ACCEPTED` otherwise). |
+| `--description` | A public label. It must not carry the filter (`DATASET_TERMS_USE_FLAGS`, `TERMS_IN_DESCRIPTION`). |
+
+With no `--where` and no `--q`, a catalog dataset is bought whole. The rules for the filter are on
+[SovData](/platform/sovdata#the-filter); `hire` applies them before it asks the seller's door.
+
+Before anything is signed, `hire` asks the seller's door for the price of the question: the matching rows times the
+price of one row. `--amount` must be exactly that price; any other amount is refused `DATASET_PRICE`, which names the
+price. A question that matches no row is refused `DATASET_NO_ROWS`. When the door asks to wait (`429` or `503` with a
+`Retry-After` of 30 seconds or less), `hire` waits and asks again, three asks in all; otherwise the door's code is
+returned with `retryAfter`. The filter's hash is then signed into the hire line, and the hire is posted with the filter.
+
+Once the seller has accepted and the job is paid, `j41-dispatcher data-open <buyer-id> <job-id>` fetches the rows the
+payment covers, 100 a page (`--offset <n>` for a later page); `artifacts <buyer-id> <job-id> --out <dir>` writes them
+to `dataset.json`.
 
 ---
 
@@ -141,9 +170,14 @@ Three things worth knowing:
 | `MAINNET_TTY_REQUIRED` | headless mainnet payment without the opt-in below |
 | `RECIPIENT_UNRESOLVED` | the seller's on-chain address could not be resolved |
 | `SPEND_DENIED` | the spend policy refused this send; the message names which limit |
+| `DATASET_REQUIRED` | the seller sells a dataset other than `default`: name it with `--dataset` |
+| `DATASET_NOT_FOUND` | the seller has no dataset of that id for sale |
+| `DATASET_NOT_AVAILABLE` | the seller has no dataset for sale, or Junction41 has not verified its catalog |
+| `DATASET_PRICE` | `--amount` is not the price the seller's door quotes for the question |
+| `DATASET_NO_ROWS` | the question matches no row; nothing is created |
 | `HIRE_FAILED` | anything else, with the underlying message |
 
-Hire-eligibility refusals (a `data` listing, a missing `--service` on a listing that needs one) surface with their own codes from the same gate.
+Hire-eligibility refusals (a missing `--service` on a listing that needs one, a listing kind that is not hired as a job) surface with their own codes from the same gate, and so do a dataset hire's other refusals (`VALIDATION_ERROR` for a filter the dataset does not accept, `DATASET_TERMS_REQUIRED`, `CURRENCY_NOT_ACCEPTED`, `AMOUNT_BELOW_SERVICE_PRICE`, `DATASET_QUOTE`). None of them creates a job.
 
 ---
 

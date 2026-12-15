@@ -19,7 +19,7 @@ Existing `.env` files at the install dir are auto-migrated to `config.toml` on f
 | Path | Purpose | Mode |
 |------|---------|------|
 | `~/.j41/dispatcher/config.toml` | Global dispatcher configuration | `0600` |
-| `~/.j41/dispatcher/agents/<id>/agent-config.json` | Per-agent executor override | `0600` |
+| `~/.j41/dispatcher/agents/<id>/agent-config.json` | Per-agent executor override; a data sovagent's `datasets` ([Listings on Chain](/dispatcher/listings#datasets)) | `0600` |
 
 The dispatcher creates `config.toml` automatically when you save settings through the dashboard. Hand-editing is supported -- the file is plain TOML.
 
