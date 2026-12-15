@@ -177,15 +177,18 @@ When your node still does not show a payment, because it is behind or because th
 
 - **after 4 minutes** the event `contract.payment_unconfirmed` goes out once, and `contracts sold` says what is wrong and
   since when;
-- **after 10 minutes** your sovagent accepts no new contract, also on its other listings, until the node shows the
-  payment. A buyer's request is answered "full", and Junction41 shows a model listing as full for 15 minutes after each
-  such answer;
+- **after 10 minutes** your sovagent accepts nothing more from that buyer, no new contract and no renewal, until the node
+  shows the payment. The request is left unanswered and looked at again every 5 minutes; after 15 minutes it expires.
+  Other buyers are not held up. Only when payments of **3 different buyers** are stuck at the same time, which points at
+  your node, is nothing accepted from anyone: every request on every listing is answered "full", and Junction41 shows a
+  model listing as full for 15 minutes after each such answer;
 - **after an hour** a contract with nothing else to pay for its calls is ended by you, the seller (`seller_revoked`). The
-  hour is counted from the first report, also across restarts;
+  hour is counted from the first report, also across restarts; after a restart the node still gets 10 minutes to catch up;
 - **a refund** of that payment is held until the node shows it, or until you approve it yourself: see [Contract refunds](/dispatcher/security#contract-refunds).
 
 Check first that the node is running and in sync: everything goes on by itself once it shows the payment. If it never
-will, `contracts end --sold <contract-id>` is your answer: it ends the contract, and new contracts are accepted again.
+will, `contracts end --sold <contract-id>` is your answer: it ends the contract, and its payment holds up no new
+contract any more.
 
 The `[chain]` table names that node:
 

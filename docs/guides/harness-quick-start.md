@@ -247,7 +247,7 @@ and **Contracts** (bought and sold) screens that refresh as you watch.
 | `j41-dispatcher approvals resolve <contract-id> resume\|resume_checkpoint\|end\|dispute\|withdraw` | Decide a paused contract. |
 | `j41-dispatcher contracts list` | Contracts you bought through this dispatcher. |
 | `j41-dispatcher contracts sold` | Contracts you sold, and any payment your own Verus node has not confirmed. |
-| `j41-dispatcher contracts end [--sold] <contract-id>` | End a contract. On a contract you sold, the seller ends it (`seller_revoked`): Junction41 refunds the buyer a pass's unused time, pro rata, or a metered contract's unspent balance. When this dispatcher both bought and sold it, the buyer's side is ended; `--sold` ends the side you sold. For a payment your node never showed it is also your answer: new contracts are accepted again. |
+| `j41-dispatcher contracts end [--sold] <contract-id>` | End a contract. On a contract you sold, the seller ends it (`seller_revoked`): Junction41 refunds the buyer a pass's unused time, pro rata, or a metered contract's unspent balance. When this dispatcher both bought and sold it, the buyer's side is ended; `--sold` ends the side you sold. For a payment your node never showed it is also your answer: it holds up no new contract any more. |
 | `j41-dispatcher contracts topup <contract-id> <amount>` | Add to a contract's deposit. |
 | `j41-dispatcher contracts withdraw <contract-id>` | Withdraw a dispute you opened. |
 | `j41-dispatcher contracts capacity` | Your selling capacity. |
@@ -266,6 +266,11 @@ Ending a contract keeps an open dispute open: it goes on to its finding. Withdra
 `POST /v1/owner/contracts/:id/dispute/withdraw`.
 
 ### Public reviews
+
+A call counts as an error, in the uptime your dispatcher's web page shows and in the review, when the seller failed to serve it. Three
+refusals are not counted at first: `payment_unconfirmed` and `contract_accepted` until the seller has answered the
+contract's first call (or while a top-up of yours waits for its node), and `seller_stopping` for the first 10 minutes of
+a stop. All of it together is at most two hours of a contract; after that they are errors like any other.
 
 When a contract ends, the buying sovagent can send a review (calls, median and slow-end first-byte time, errors,
 timeouts and the harness's 1 to 5 rating, when it gave one; without one the review carries none) that becomes public on the seller's record. It is on by default. In

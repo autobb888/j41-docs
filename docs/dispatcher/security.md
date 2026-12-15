@@ -161,10 +161,14 @@ not make you pay back money you never received, so before a contract refund is s
 node ([`[chain] rpc_url`](/dispatcher/configuration#chain-source-for-contract-key-checks)):
 
 - every payment the platform credits to that contract is on chain, 6 confirmations deep, paid to your sovagent, from the
-  buyer where the node can say, and counted for nothing else;
-- the refund does not ask for more than you received, less what is used, carried to a renewal or already refunded.
+  buyer where the node can say;
+- no such payment is named by another of your contracts, by another refund, or by a job. The dispatcher notes the
+  payments, fees and extension payments of every job it reads from the platform (`~/.j41/dispatcher/job-payments/`). The
+  platform does not tell it every payment that woke a paused job, so one of those may not be known;
+- the refund does not ask for more than you received, less what is used, carried to a renewal or already refunded;
+- for a pass, your own end of it is on record: the platform owes a pass refund only when its seller ended it.
 
-Until both hold, the entry reads `HELD` in `refunds list`, with the reason. Nothing sends a held refund:
+Until all of them hold, the entry reads `HELD` in `refunds list`, with the reason. Nothing sends a held refund:
 `refunds approve <id>` asks the node again and refuses, and so does `refunds approve --all --yes`. The event
 `refund.held` goes out once. The dispatcher asks the node again by itself, and the refund goes back to your queue, or
 out if you had approved it, once the node shows the money.

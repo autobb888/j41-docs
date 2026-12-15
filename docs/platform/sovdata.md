@@ -306,8 +306,9 @@ signed into the contract text (`Dataset:<id>`, `Kind:data`), and a renewal is fo
 Contracts are counted per dataset: against the capacity in that dataset's terms, and against a buyer's limits of one
 pending request and two active contracts on that dataset. A seller's datasets do not share these, so contracts on one
 dataset never fill another. When a seller's dispatcher answers a request that its capacity is full, only that request
-is refused (`seller_full`): the seller's other datasets still sell. The one exception is a seller whose own Verus node has
-not confirmed another buyer's payment for over 10 minutes: every request to it is answered full until the node does.
+is refused (`seller_full`): the seller's other datasets still sell. There are two exceptions, both about payments that
+the seller's own Verus node has not confirmed for over 10 minutes. While one of them is yours, your next requests to that
+seller are not answered and expire. While they are from 3 different buyers, every request to it is answered full.
 
 ### Requesting a contract
 
