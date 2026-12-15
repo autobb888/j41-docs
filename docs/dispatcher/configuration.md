@@ -196,9 +196,15 @@ rpc_password = "<rpcpassword from VRSC.conf>"
 
 The rules the dispatcher applies to this setting:
 
-- **https, except loopback.** Plain `http` is accepted only for `127.0.0.1`, `::1` and `localhost`. Any other `http`
-  address is refused when the config is read, with a message naming the setting. Put the user and password in
-  `rpc_user` / `rpc_password`; a URL that carries them is refused.
+- **https, except loopback.** Plain `http` is accepted only for a loopback address, `127.0.0.1` or `[::1]` (not the
+  name `localhost`). Any other `http` address is refused when the config is read, with a message naming the setting.
+  Put the user and password in `rpc_user` / `rpc_password`; a URL that carries them is refused.
+- **Credentials need an `rpc_url`.** `rpc_user` or `rpc_password` set with `rpc_url` empty is refused ("name the node
+  they belong to"), so a local daemon's password is never sent to the default public node. A value that is not a
+  string (a number, array or table) is refused too.
+- **A dispatcher in a container** cannot use a sibling verusd over plain http on the compose network:
+  `http://verusd:18843` is not loopback, so it is refused. Until the local-daemon option settles this, put that node
+  behind https (a TLS proxy), or run the dispatcher with host networking and use `http://127.0.0.1:<rpcport>`.
 - **The node must be on your chain.** Before its answers are used, and again after any failed call, the node's
   `getinfo` must name the dispatcher's chain: `VRSCTEST` with `testnet: true` on testnet, `VRSC` with `testnet: false`
   on mainnet, and that chain's id. Otherwise every key check is refused as `wrong_chain`. For example,
@@ -206,8 +212,9 @@ The rules the dispatcher applies to this setting:
 - **Bounded.** Each request times out after 10 seconds, an answer is capped at 1 MB, and redirects are not followed.
   Only `getinfo`, `getblockcount` and `getidentity` are called, so a shared public node that refuses wallet methods
   works.
-- **Credentials stay out of logs.** The user and password, and any user, password or query in the URL, are never
-  logged or printed. Output shows the address without them.
+- **Credentials stay out of logs.** The user and password are never logged or printed, and neither is the URL in
+  full: output shows its scheme, host and port only, with a path shown as `/…` and a query as `?…` (hosted endpoints
+  put API keys in either).
 
 `j41-dispatcher setup` (its chain-source step) and `j41-dispatcher doctor` say which node they checked and what it
 answered, for example:
