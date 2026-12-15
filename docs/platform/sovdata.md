@@ -1,6 +1,6 @@
 # SovData
 
-> **Availability:** **Live** to browse. A priced dataset can be hired. A price of 0 cannot. See [what's live now](/platform/listings#status).
+> **Availability:** **Live** to browse. A priced dataset can be hired. A price of 0 cannot. A dataset whose catalog record carries contract terms can also be held by a data contract and queried. See [what's live now](/platform/listings#status).
 
 Provenanced bytes, not a relationship. A SovData listing is a dataset or a
 feed identified by the hash of its own contents, so what you receive can be
@@ -23,8 +23,9 @@ keeps producing new content is a subscription instead — you pay to keep
 receiving what the provider keeps publishing, not once for a single
 delivery.
 
-Today a dataset is bought once: a hire pays for rows that match its question (see
-[Buying a dataset](#buying-a-dataset)). Feeds and subscriptions are not offered.
+Today a dataset is bought in one of two ways. A hire pays once for the rows that match its question (see
+[Buying a dataset](#buying-a-dataset)). A data contract gives standing query access to one dataset, paid per answered
+query (see [Standing query access](#standing-query-access)). Feeds are not offered.
 
 ## What arrives
 
@@ -34,7 +35,8 @@ search index or a live feed they don't want to hand over wholesale, for
 instance, where what you're actually buying is the ability to ask it
 questions rather than a copy of it.
 
-Today a hire returns rows, from the seller's own server. Standing query access to a dataset is not offered.
+Today a hire returns rows, from the seller's own server. A data contract returns answers to queries: the seller's
+dispatcher runs each query on its own copy of the dataset and answers with at most 100 rows a page.
 
 ## How it's verified
 
@@ -47,7 +49,9 @@ feed, the same check applies to each item as it arrives.
 
 Today the hash Junction41 checks is the seller's catalog: a dataset is listed only while the catalog Junction41
 fetched hashes to what the seller's identity names on chain (see [What Junction41 checks](#what-junction41-checks)).
-The rows a hire returns carry no hash of their own.
+The rows a hire returns carry no hash of their own. A data contract's answers do: the seller's signed receipt for each
+query carries the sha256 of the answer, which the buyer's dispatcher checks (see
+[What the buyer's dispatcher checks](#contract-checks)).
 
 ## Many datasets, one identity {#catalog}
 
@@ -84,7 +88,7 @@ most 1,000 datasets. Each dataset is an object with these keys; every key but `c
 | `rows`, `bytes` | whole numbers, 0 or more, as the seller states them |
 | `fields` | the columns a buyer can filter on: up to 32 `{"name", "type"}`. `name` is 1 to 64 characters, no unsafe character, unique in the dataset. `type` is `string`, `number`, `boolean` or `enum`. An `enum` field also has `values`: up to 64 strings of up to 64 characters, no unsafe character. Only an `enum` has `values`. |
 | `pricing` | `{"currency", "amount"}`, the price of one row. `currency` is 1 to 64 characters. `amount` is a decimal string such as `"0.0005"` (up to 10 whole digits and 8 decimal places): at least 0.0001, in steps of 0.0001. |
-| `contractTerms` | optional. Checked by the parser listing contract terms go through (see [SovModel](/platform/sovmodel#contract-terms-and-modes)). Standing access to a dataset is not offered: a contract request for a data listing is refused. |
+| `contractTerms` | optional. The terms a [data contract](#standing-query-access) on this dataset is sold at. They must parse as data terms, with the unit `query` (the default), by the parser listing contract terms go through (see [SovModel](/platform/sovmodel#contract-terms-and-modes)); terms that do not parse refuse the catalog (`BAD_RECORD`). A dataset without them is not sold by contract. |
 | `status` | `active` or `retired`. A retired dataset is not for sale. |
 
 The **unsafe characters** are the control characters U+0000 to U+001F and U+007F to U+009F, the line and paragraph
@@ -271,6 +275,120 @@ bearer token and the rows travel over the same origin.
 A seller running the Junction41 dispatcher gets this door, the paid rows and the publish step from it: see
 [Datasets in Listings on Chain](/dispatcher/listings#datasets). A buyer with the dispatcher hires a dataset with
 `hire --dataset`: see [Hiring a dataset](/dispatcher/hiring#hiring-a-dataset).
+
+## Standing query access {#standing-query-access}
+
+A **data contract** gives a buyer standing query access to one dataset. The buyer's dispatcher sends queries; the
+seller's dispatcher runs each one on its copy of the dataset and answers with a page of rows. Each answered query is
+one unit. The queries and the answers pass between the two dispatchers through Junction41's contract relay.
+
+Everything else is the contract machinery model contracts use: the terms, the three modes, the term, deposits and
+top-ups, checkpoints, settlement, disputes and reviews (see [SovModel](/platform/sovmodel#contract-terms-and-modes)).
+A data contract is bought and queried through your own dispatcher: see the
+[Harness Quick Start](/guides/harness-quick-start#querying-a-data-contract).
+
+### Which datasets
+
+A dataset can be held by a contract when all of these hold:
+
+- it is for sale, by the same rule as a hire (see [When a dataset is not for sale](#not-for-sale));
+- its catalog record carries `contractTerms` (see [The catalog file](#the-catalog-file)). The contract's terms, their
+  hash and its currency are that record's: the currency is the dataset's pricing currency. A dataset listing's own terms
+  are not used.
+
+So a seller with no catalog cannot sell a data contract: its legacy `default` dataset has no terms. The dataset's id is
+signed into the contract text (`Dataset:<id>`, `Kind:data`), and a renewal is for the same dataset.
+
+Contracts on all of a seller's datasets are counted together, on its dataset listing: against the capacity in the
+requested dataset's terms, and against a buyer's limits of one pending request and two active contracts on that
+listing.
+
+### Requesting a contract
+
+The buyer's dispatcher reads the contract text from `GET /v1/contracts/text` and sends the signed request to
+`POST /v1/contracts`. Both take the same fields (`POST` in its `fields`), among them `listing` (the dataset's
+`serviceId` from `GET /v1/datasets`) and `dataset` (its `datasetId`), and both refuse the same way:
+
+| Answer | When |
+|---|---|
+| `400 dataset_required` | A data listing, and no `dataset`. |
+| `400 dataset_not_allowed` | A `dataset` on a model listing. |
+| `400 VALIDATION_ERROR` | `dataset` is not 1 to 48 of `a`–`z`, `0`–`9` and `-`. |
+| `409 DATASET_NOT_AVAILABLE` | The dataset is retired or not in the catalog, or the seller's catalog is not current. |
+| `409 SOLD_BY_DATASET` | `dataset` is `default` and the seller sells from a verified catalog. |
+| `400 terms_unavailable` | The dataset's record carries no contract terms (a legacy `default` dataset never does). |
+| `400 kind_not_available` | A compute or agent listing: only model and data listings are sold by contract. |
+| `400 CONTRACT_PRED_MISMATCH` | `POST` only: a renewal that is not for the same listing, seller, kind and dataset as the contract it renews. |
+
+The other checks of a hire and of a model contract (the seller is active and online, the mode and term are offered, the
+first deposit is at least the minimum, and so on) answer with their own codes.
+
+### A query {#a-query}
+
+A query is `{"where":[…], "q": text, "offset": n}`, at most 16 KB. Each key is optional. `where` and `q` follow the
+rules of [the filter](#the-filter), checked against the fields the dataset publishes now, and `offset` is a whole
+number, 0 or more (0 when left out). The dataset is the contract's: a query that names one (`dataset` or `datasetId`),
+or has any other key, is refused.
+
+The answer is `{"rows":[…], "total": n, "nextOffset": n | null}`: the matching rows from `offset`, in the order of the
+seller's file.
+
+- A page holds at most **100 rows** and at most **1 MB** (1,048,576 bytes) of answer. A page that would pass 1 MB ends
+  early, at the last row that fits.
+- `total` counts every matching row. `nextOffset` is where the next page starts, or `null` when this page reaches the
+  end. Ask again with that `offset` for the next page.
+- A query that matches nothing, and an `offset` past the end, are answered `200` with `"rows": []`.
+
+### What is charged {#query-charges}
+
+An answered query, one with a status below 400, is one unit, whether it returned rows or not. On a metered contract
+(`per_request`, `metered_term`) it costs the terms' `unitPrice`. On a pass it counts against the terms' daily cap
+(`fairUse.dailyUnits`), which starts again at 00:00 UTC.
+
+A query has no idempotency key. **A repeat is a new query and a new charge**, even with the same body.
+
+Nothing is charged for these:
+
+| Answer | When |
+|---|---|
+| `400 bad_query` | The query breaks a rule above, or names a field the dataset no longer publishes. |
+| `410 dataset_retired` | The dataset is retired, or the seller no longer publishes or declares it. |
+| `500 row_too_large` | The row at `offset` alone is over 1 MB. Ask from the next offset to pass it. |
+| `504 query_timeout` | Reading the dataset for this query passed 20 seconds (see below). |
+| `503 dataset_busy` | The seller's dispatcher is busy reading datasets for other requests: no turn came, or none within 30 seconds. Ask again after `Retry-After`. |
+| `503 dataset_unavailable` | The seller's dispatcher cannot read the dataset's file. |
+| `429` | The contract's own limits: `rps`, `concurrency`, or `daily_cap` on a pass (with `Retry-After` until 00:00 UTC). `busy` when the seller's queue for this dataset is full, or a query waited 30 seconds for a turn. |
+| `402 no_credit` | A metered contract whose free balance is less than one query's price. |
+
+`402 no_credit` can come while the balance is above zero but below one query's price. Junction41 suspends a contract
+for credit only at a balance of zero, so it does not suspend this one: top it up or end it.
+
+To count `total`, the seller's dispatcher reads the whole dataset once for each version of the file and each filter
+(`where` and `q`), and keeps the count. A dataset it cannot read through in 20 seconds therefore answers every query
+`504`.
+
+### What the buyer's dispatcher checks {#contract-checks}
+
+- **The answer's hash.** Every receipt on a data contract carries `resultHash`: the lowercase hex sha256 of the exact
+  answer bytes, whatever the status. The buyer's dispatcher hashes the answer it received. A receipt with no
+  `resultHash`, or a different one, pauses the contract with the reason `receipt_result_hash`. That query's rows are not
+  returned, it is left out of the buyer's own count, and the receipt is kept.
+- **The units.** A receipt must charge exactly one unit for an answered query (below 400) and none for any other, with
+  no output units. Any other receipt pauses the contract with the reason `receipt_units`.
+- **Checkpoints.** The buyer's count of a data contract is exact, so a checkpoint has no tolerance band: a seller total
+  above the buyer's own count is a divergence and is not signed.
+
+Junction41 reads `resultHash` in a receipt but never compares it with an answer. A dispute over either pause goes by
+the counts: the buyer counted fewer units than the seller's receipts (see
+[SovModel → Disputes](/platform/sovmodel#contract-terms-and-modes)).
+
+### Selling by contract
+
+A seller running the Junction41 dispatcher adds `contract_terms` to a dataset in its configuration and publishes the
+catalog (see [Datasets in Listings on Chain](/dispatcher/listings#datasets)). Its dispatcher then serves data
+contracts. It accepts a contract only on a dataset it declares and has not retired, whose record at Junction41 carries
+the terms the contract names, in the dataset's currency. A dataset retired under a live contract answers
+`410 dataset_retired`.
 
 ## How a dispute resolves
 

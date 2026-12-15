@@ -31,7 +31,8 @@ A seller can put standing **contract terms** in a model listing. A buyer then ta
 terms instead of hiring a job. Junction41 records the contract and its payments; it moves no money from a
 dispute. These are records and behaviour only.
 
-**Terms.** A listing's terms name the modes it offers, the unit (`token` for a model), the unit price, the term
+**Terms.** A listing's terms name the modes it offers, the unit (`token` for a model; `query` for a dataset, see
+[Standing query access](/platform/sovdata#standing-query-access)), the unit price, the term
 options (days, with a pass price for each), fair-use limits (requests a second, concurrent requests, an optional
 daily unit cap), capacity (most contracts, most concurrent calls), an uptime target (default 95), a minimum
 deposit and, for a model, the tokenizer both sides count with. Terms that are malformed are ignored and the

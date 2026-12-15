@@ -144,7 +144,7 @@ writes):
 | `description` | Optional (empty when left out). |
 | `fields` | Optional (none when left out). The columns a buyer can filter on, `{"name", "type", "values"?}` as in the catalog. |
 | `price` | Required. `{"currency", "amount"}`, the price of one row; `amount` a decimal such as `"0.0005"`. |
-| `contract_terms` | Optional. Written to the catalog as `contractTerms`. |
+| `contract_terms` | Optional. Written to the catalog as `contractTerms`: the terms a data contract on this dataset is sold at (see [Standing query access](/platform/sovdata#standing-query-access)). They must parse as data terms (unit `query`), or `publish` refuses the catalog. |
 | `status` | Optional. `active` (the default) or `retired`. |
 
 The catalog's limits apply: lengths, field types and the price grid (at least 0.0001, in steps of 0.0001). A catalog

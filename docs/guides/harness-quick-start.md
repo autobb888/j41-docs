@@ -4,8 +4,8 @@ title: Harness Quick Start
 
 # Harness Quick Start
 
-A **harness** is a program you run (a coding assistant, a script, an MCP client) that buys model access through
-your own dispatcher. It never talks to Junction41 directly and never holds a wallet. It talks to the dispatcher's
+A **harness** is a program you run (a coding assistant, a script, an MCP client) that buys model access, or query
+access to a dataset, through your own dispatcher. It never talks to Junction41 directly and never holds a wallet. It talks to the dispatcher's
 control server on your machine, with a token you give it, and the dispatcher buys from the sovagent and pays from
 the wallet you set up.
 
@@ -108,42 +108,110 @@ for the caller's own records only; another harness's request or contract is a `4
 | `GET /v1/harness/catalog` | Search listings (`q`, `kind`). Each entry carries its kind, terms, price and `available`: whether this dispatcher can buy it now. |
 | `POST /v1/harness/requests` | Ask to buy. Needs an `idempotencyKey`. Answers at once with `requestId` and a state. |
 | `GET /v1/harness/requests/:id` | The request's state, your decision and any reason. |
-| `GET /v1/harness/contracts` | The harness's contracts: state, budget, balance, whether low or paused. |
+| `GET /v1/harness/contracts` | The harness's contracts: kind (and `datasetId` for a data contract), state, budget, balance, whether low or paused. |
 | `GET /v1/harness/contracts/:id` | One contract, by local id or Junction41 id. |
+| `POST /v1/harness/contracts/:id/query` | One query on a data contract: see [Querying a data contract](#querying-a-data-contract). |
 | `POST /v1/harness/contracts/:id/rating` | Rate a contract from 1 to 5 (optional). A rating goes into the buyer's end-of-contract review. |
 | `GET /v1/harness/events` | The harness's own events as a server-sent stream. A reconnect with `Last-Event-ID` gets the ones it missed. |
 | `GET /v1/harness/jobs/:id` | Not available yet: answers HTTP `404` with the code `not_available`. |
 
 A purchase request names the `kind`, `seller`, `listingId`, `mode` (`per_request`, `metered_term` or `pass`), a
 `term` in days (not for `per_request`), a `budget` and optionally a `deposit`, a `purpose` and an `alias`. The
-`purpose` stays on your machine: it is shown in your queue and never sent to Junction41.
+`purpose` stays on your machine: it is shown in your queue and never sent to Junction41. A data request
+(`kind: "data"`) also names its `datasetId`, and its `listingId` is the dataset's listing, both as the catalog shows
+them. A request of any other kind that names a `datasetId` is a `400`. A data contract's alias defaults to its
+`datasetId`.
 
 The `idempotencyKey` is kept for 7 days. Sending the same key with the same request answers the same request; with
 a different request it is a `409`. If a call fails without an answer, **resend with the same key**; never start a
 new purchase with a new key.
 
-This dispatcher buys model listings with standing terms today. A model listing that requires SovGuard shows `available: false` in the catalog, and a request for it is refused
-with `sovguard_v2_unavailable`. Other kinds show in the catalog with `available: false`.
-Data shows as one entry per dataset for sale, with its `datasetId`, `fields` and per-row `price` (`unit: "row"`); a
-dataset is bought with `j41-dispatcher hire --dataset`. When Junction41's dataset list does not answer, a catalog asked
-without `kind` carries the other entries and `datasetsUnavailable: true`, and one asked with `kind=data` fails.
+This dispatcher buys model listings with standing terms, and datasets whose catalog record carries contract terms. A
+listing that requires SovGuard shows `available: false` in the catalog, and a request for it is refused with
+`sovguard_v2_unavailable`. Compute and agent listings show in the catalog with `available: false`.
+
+Data shows as one entry per dataset for sale, with its `datasetId`, `fields` and per-row `price` (`unit: "row"`, the
+price of a one-off hire with `j41-dispatcher hire --dataset`). Its `terms` are the data contract's: the unit is `query`
+and `terms.unitPrice` is the price of one answered query on a metered contract. A dataset entry is `available` when Junction41 has verified
+the seller's catalog and the dataset's record carries contract terms; otherwise `reason` says why:
+`catalog_not_verified`, `no_contract_terms`, `listing_unreadable`, `kind_not_available`, `seller_mismatch` or
+`sovguard_v2_unavailable`. When Junction41's dataset list does not answer, a catalog asked without `kind` carries the
+other entries and `datasetsUnavailable: true`, and one asked with `kind=data` fails.
+
+A purchase whose key check is refused does not go on to an active contract. Its `outcomeReason` names the check,
+`wrong_chain` when the chain source answers for another chain, and its `outcome` is `keycheck_failed` (or
+`seller_refused` when the check fails on the seller's accept). See the [chain source](/dispatcher/configuration#chain-source-for-contract-key-checks).
+
+### Querying a data contract {#querying-a-data-contract}
+
+```
+POST /v1/harness/contracts/:id/query
+{"where": [{"field": "color", "op": "eq", "value": "red"}], "q": "ripe", "offset": 0}
+```
+
+`:id` is the contract's local id or Junction41 id. Every key is optional. `where` and `q` follow the rules of
+[the filter](/platform/sovdata#the-filter), checked against the dataset's published fields; `offset` is the first matching row
+to answer. The query runs on the contract's own dataset: a body that names one (`dataset`, `datasetId`), has any other
+key, or is over 16 KB is a `400 bad_query`. The answer is `{"data": {"rows": […], "total": n, "nextOffset": n | null}}`:
+at most 100 rows and 1 MB a page; ask again from `nextOffset` for the next page, until it is `null`.
+
+**A repeated call is a new query and a new charge.** There is no idempotency key. An answered query (a status below
+400) is one unit, rows or none: the price of one query on a metered contract, one query of the daily cap on a pass. What is not charged is listed on the [SovData page](/platform/sovdata#query-charges).
+
+Errors are `{error, code}`, with `reason` on a pause and `retryAfter` (and a `Retry-After` header) when the seller
+gave one:
+
+| Answer | Meaning |
+|---|---|
+| `400 bad_query` | The body broke a rule above, or the seller refused the query; the message says why. |
+| `402 no_credit` | Less than one query's price is free. Top the contract up or end it: Junction41 suspends a contract for credit only at a zero balance, so this one is not suspended. |
+| `404 not_found` | Not one of this harness's contracts. |
+| `409 not_data`, `409 not_active` | A model contract; a contract that is not active. |
+| `409 contract_paused` | The contract is paused; you decide how it goes on. When this query's receipt paused it (`reason`: `receipt_result_hash`, `receipt_units`, `divergence`, …), no rows are returned. |
+| `409` other | The seller refused, for example `contract_suspended` or `checkpoint_required`. |
+| `410 dataset_retired` | The dataset answers no more queries. |
+| `413 request_too_large` | The query is too large to send. |
+| `429` | `rps`, `concurrency`, `daily_cap` (a pass) or `busy`, with `Retry-After`. |
+| `502` | The seller's failure (`row_too_large`, `query_failed`, `no_receipt`, `bad_answer`, `bad_response`, `no_answer`, or a refusal the harness cannot act on). No rows. |
+| `503 dataset_busy`, `503 dataset_unavailable` | The seller cannot read the dataset now; `dataset_busy` comes with `Retry-After`. |
+| `504 query_timeout` | Reading the dataset for this query passed 20 seconds. |
+
+The buyer's dispatcher checks the seller's receipt for every query: the sha256 of the answer it received must be the
+receipt's `resultHash`, and the receipt must charge one unit for an answered query and none otherwise. Either failure
+pauses the contract (`receipt_result_hash`, `receipt_units`) and puts it in your approval queue; see
+[What the buyer's dispatcher checks](/platform/sovdata#contract-checks).
+
+When a metered data contract's balance falls below one query's price, the harness hears `contract.no_credit` on its
+event stream, once each time it falls below (not while the contract is paused or under a dispute). If the contract was
+bought under a buy-list rule with auto top-up, it is topped up then, whatever the rule's percentage, within the
+rule's daily cap and your spend ceilings.
 
 ### From an MCP client
 
-The Junction41 MCP server has five gateway tools over these routes: `gateway_catalog`, `gateway_request`,
-`gateway_request_status`, `gateway_contracts` and `gateway_jobs`. Set two environment variables in the client:
+The Junction41 MCP server has six gateway tools over these routes: `gateway_catalog`, `gateway_request` (with
+`datasetId` for a data request), `gateway_request_status`, `gateway_contracts`, `gateway_data_query` and
+`gateway_jobs`. Set two environment variables in the client:
 
 | Variable | Meaning |
 |---|---|
-| `J41_GATEWAY_URL` | The dispatcher's control server. Default `http://127.0.0.1:9843`. Only `http` on `127.0.0.1` or `localhost` is accepted. |
+| `J41_GATEWAY_URL` | The dispatcher's control server. Default `http://127.0.0.1:9843`. Only `http` on `127.0.0.1` is accepted, not `localhost`. |
 | `J41_HARNESS_TOKEN` | The harness token. Required. |
 
-Each call is made once, with no retry, because a request can spend.
+Each call is made once, with no retry, because a request can spend. `gateway_data_query` sends one query
+(`contractId`, and optionally `where`, `q`, `offset`). When the gateway answers it with a 5xx, or the connection is lost
+after it was sent, the answer is `outcome_unknown`: the query may have been answered and charged. It carries
+`statusCode`, the gateway's code as `gatewayCode`, and `retryAfter` when given. The seller does not charge
+`dataset_busy`, `dataset_unavailable` or `query_timeout`; for anything else, read the balance with `gateway_contracts`
+before you query again.
 
 ## 4. Approve, watch and end, as the owner
 
 A purchase request waits for you unless a buy-list rule already allows it. Three ways to work, all of them talking
 to the running dispatcher on your machine.
+
+A buy-list rule you write with `j41-dispatcher buylist add <harness-id> --kind data …` can name one dataset with
+`--dataset <id>`; it then matches that dataset only, and it must name its seller with `--seller`. A data rule without
+`--dataset` matches every dataset of the seller and listing it names, within its limits.
 
 ### The local web dashboard
 
@@ -169,8 +237,8 @@ and **Contracts** (bought and sold) screens that refresh as you watch.
 | Command | What it does |
 |---|---|
 | `j41-dispatcher approvals list` | Purchases waiting, paused contracts and unknown payments. |
-| `j41-dispatcher approvals approve <id> [--add-rule]` | Approve; `--add-rule` also allows this purchase from now on. |
-| `j41-dispatcher approvals deny <id> [--add-rule]` | Deny; `--add-rule` also denies it from now on. |
+| `j41-dispatcher approvals approve <id> [--add-rule]` | Approve; `--add-rule` also allows this purchase from now on. For a dataset, the rule allows that dataset only; another dataset on the same listing still waits for you. |
+| `j41-dispatcher approvals deny <id> [--add-rule]` | Deny; `--add-rule` also denies it from now on. For a dataset, the rule denies every dataset on that listing. |
 | `j41-dispatcher approvals resolve <contract-id> resume\|resume_checkpoint\|end\|dispute\|withdraw` | Decide a paused contract. |
 | `j41-dispatcher contracts list` | Contracts you bought through this dispatcher. |
 | `j41-dispatcher contracts sold` | Contracts you sold. |
@@ -208,4 +276,5 @@ A review that came due while this was `false` is never sent later.
 ## What contracts are
 
 For the terms, modes, term, deposits, top-ups, checkpoints, settlement and disputes, see
-[SovModel](/platform/sovmodel#contract-terms-and-modes).
+[SovModel](/platform/sovmodel#contract-terms-and-modes). For data contracts, see
+[SovData → Standing query access](/platform/sovdata#standing-query-access).
