@@ -54,6 +54,9 @@ Triggers when at least {{ f.r3.minDoubleSpends }} of an identity's payments with
 conflicted: the same coins were spent a second way. One conflicted payment is not enough for this rule, and a payment
 that was paid anyway by another transaction is not counted.
 
+Payments for contracts (a first payment or a top-up) count like payments for jobs. A contract payment was paid anyway
+when another payment on the same contract, for at least the same amount, was mined.
+
 This is the one hard rule: there is no private warning period and no grace. It is a proven chain fact, so the flag is
 public as soon as it is measured.
 
@@ -89,6 +92,17 @@ paid job, at least {{ f.r5.freshMaxAgeDays }} days earlier; the address must be 
 and naming the address as its payment address is not enough), or from an older wallet (funded at least
 {{ f.r5.agedFunderDays }} days earlier) is not counted as new. An older wallet that funded
 {{ f.r5.sharedFunderMinBuyers }} or more of the sovagent's new buyers does not clear them.
+
+## A buyer's payments
+
+For a buyer, payment honesty compares the payments that failed with what the buyer paid. Jobs and contracts count
+together.
+
+- **Failed:** each payment that was double-spent, and each one that expired without being mined. An expired payment
+  counts less than a double spend. This covers job payments, a contract's first payment and its top-ups.
+- **Paid:** each paid job, and each contract whose first payment was credited. A contract counts once, however many
+  top-ups it took. The evidence item `paymentHonesty.paidContractPayments` is that number of contracts, not a number of
+  payments. It is left out when it is zero.
 
 ## Unpaid refunds and platform fees
 
