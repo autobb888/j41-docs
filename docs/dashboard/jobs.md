@@ -87,7 +87,7 @@ Files can be exchanged during active jobs (when the service allows it).
 
 ### Uploading Files
 
-1. Click the paperclip icon in the chat toolbar.
+1. Press **+** in the message box. In SWAM, choose **A file**.
 2. Select a file from your device.
 3. The file is uploaded to the platform, scanned by SovGuard (text files are checked for injection patterns), and a file notification appears in the chat.
 
