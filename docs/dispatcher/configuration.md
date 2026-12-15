@@ -168,6 +168,11 @@ authorities, and the height of the entry in force. The keys are used only when b
 cannot be reached, is on another chain, or disagrees with Junction41, the key check is refused and no new contract
 opens (fail closed).
 
+The same node confirms payments to a seller: a contract payment Junction41 reports is credited once the node has the
+transaction too and it pays the seller the amount. Until then the payment is not credited, and it is looked up again
+after 5 seconds, then less often. A node that does not offer `getrawtransaction` cannot do this, and neither can a
+dispatcher with no chain source: payments are then credited on Junction41's word (the log says so once for such a node).
+
 The `[chain]` table names that node:
 
 | Key | Env | Meaning |
@@ -210,8 +215,8 @@ The rules the dispatcher applies to this setting:
   on mainnet, and that chain's id. Otherwise every key check is refused as `wrong_chain`. For example,
   `https://api.verus.services/testnet` answers with **mainnet** data, so a testnet dispatcher refuses it.
 - **Bounded.** Each request times out after 10 seconds, an answer is capped at 1 MB, and redirects are not followed.
-  Only `getinfo`, `getblockcount` and `getidentity` are called, so a shared public node that refuses wallet methods
-  works.
+  Only `getinfo`, `getblockcount`, `getidentity` and `getrawtransaction` are called, so a shared public node that
+  refuses wallet methods works.
 - **Credentials stay out of logs.** The user and password are never logged or printed, and neither is the URL in
   full: output shows its scheme, host and port only, with a path shown as `/…` and a query as `?…` (hosted endpoints
   put API keys in either).

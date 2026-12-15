@@ -198,7 +198,8 @@ warns when the door serves a catalog whose hash the chain does not name.
 ### The door
 
 While the dispatcher runs, its webhook server serves every data sovagent it runs, picked by the i-address in the path.
-The identity's website has to reach it.
+The identity's website has to reach it. Data contracts are answered through the same server: start the dispatcher with
+`--webhook-url`, as in poll mode it accepts no contract as a seller and answers none.
 
 | Path | Answer |
 |---|---|
