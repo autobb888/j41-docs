@@ -109,7 +109,7 @@ j41-dispatcher hire <buyer-id> <seller> --dataset <dataset-id> \
 | `--dataset` | The dataset to buy (`listings --kind data`). Without it, `hire` buys only a seller's single legacy `default` dataset; a seller with any other dataset is refused `DATASET_REQUIRED`. |
 | `--where field:op:value` | A condition on a field the dataset declares; repeat it, up to 8. `op` is `eq`, `in` (values separated by commas), `gte` or `lte` (number fields), or `contains` (text fields). The value is read as the field's type: a number field takes a number, a boolean field `true` or `false`. Only the first two colons split the flag, so a value may hold a colon. |
 | `--q <text>` | A question in lower case, searched in the row's text fields. |
-| `--color`, `--kind`, `--taste` | The legacy `default` dataset's filter, with `--q`; that dataset needs at least one of them. |
+| `--color`, `--kind`, `--taste` | The legacy `default` dataset's filter. That dataset needs at least one of `--color`, `--kind`, `--taste` or `--q` (`--q` alone is enough). |
 | `--currency` | For a catalog dataset, the dataset's currency (`CURRENCY_NOT_ACCEPTED` otherwise). |
 | `--description` | A public label. It must not carry the filter (`DATASET_TERMS_USE_FLAGS`, `TERMS_IN_DESCRIPTION`). |
 
@@ -122,8 +122,8 @@ price. A question that matches no row is refused `DATASET_NO_ROWS`. When the doo
 `Retry-After` of 30 seconds or less), `hire` waits and asks again, three asks in all; otherwise the door's code is
 returned with `retryAfter`. The filter's hash is then signed into the hire line, and the hire is posted with the filter.
 
-Once the seller has accepted and the job is paid, `j41-dispatcher data-open <buyer-id> <job-id>` fetches the rows the
-payment covers, 100 a page (`--offset <n>` for a later page); `artifacts <buyer-id> <job-id> --out <dir>` writes them
+Once the seller has accepted and the job is paid, `j41-dispatcher data-open <buyer-id> <job-id>` fetches the paid rows
+([what a payment buys](/dispatcher/listings#datasets)), 100 a page (`--offset <n>` for a later page); `artifacts <buyer-id> <job-id> --out <dir>` writes them
 to `dataset.json`.
 
 ---

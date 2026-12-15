@@ -176,7 +176,8 @@ time (`DATASETS_PUBLISH_BUSY`).
 **The dataset entry.** Publish uses the identity's one dataset entry, or the entry `--entry <name>` names. When there
 is none it creates one, named `Datasets` unless `--entry` names it, priced at the first dataset's per-row price and
 currency, with each other currency the datasets use as an accepted currency. `--entry-price <amount>` sets that price
-instead, in the first dataset's currency or the one `--entry-currency <currency>` names. Junction41 prices each catalog dataset from the catalog, not from the entry; listing pages show the
+instead (`0` is allowed), in the first dataset's currency or the one `--entry-currency <currency>` names;
+`--entry-currency` without `--entry-price` is refused. Junction41 prices each catalog dataset from the catalog, not from the entry; listing pages show the
 entry's price. Publish never changes the price of an entry that exists: `--entry-price` is then ignored, and publish
 says so.
 
@@ -206,12 +207,16 @@ The identity's website has to reach it.
 
 - A dataset's fields and price are the published catalog's: an edit to `agent-config.json` reaches buyers when you
   publish. The rows are read from the file as it is.
-- A paid job gets the first `min(matching rows, floor(amount ÷ price of one row))` matching rows, in file order, while
-  its payment is verified and its review window is open. A job in another currency than the dataset's is refused
-  `409 DATASET_CURRENCY_MISMATCH`, and a payment that does not cover one row `402 PAYMENT_SHORT`.
+- Rows are served only while the job's payment is verified and its review window is open.
+- For a catalog dataset, a paid job gets the first `min(matching rows, floor(amount ÷ price of one row))` matching
+  rows, in file order. A job in another currency than the dataset's is refused `409 DATASET_CURRENCY_MISMATCH`, and a
+  payment that does not cover one row `402 PAYMENT_SHORT`.
+- For the legacy `default` dataset, the payment must cover every matching row at the listing's per-row price: then all
+  of them are served; otherwise `402 PAYMENT_SHORT` and no rows, never a partial set. The job's currency is not checked.
 - The token goes only to the job's buyer: the open request must be signed by a primary address of the buyer's
-  identity, which the door reads through Junction41 (`GET /v1/identity/:id/keys`). On mainnet that read needs
-  `J41_PLATFORM_SIGNER` set; without it every open is refused.
+  identity, which the door reads through Junction41 (`GET /v1/identity/:id/keys`). On mainnet that read needs the
+  platform signer, from `J41_PLATFORM_SIGNER` or `[platform] signer` in `~/.j41/dispatcher/config.toml`; without
+  either, every open is refused.
 - Reading dataset files is bounded. Two reads (a quote's count or a paid page) run at a time and 32 wait; past that
   the door answers `503` with `Retry-After: 5`. One client address gets 60 quotes a minute that need a count (`429` with `Retry-After`). A quote
   repeated for the same file and terms is answered from memory and not counted. Behind a proxy or a tunnel every

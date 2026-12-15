@@ -23,7 +23,7 @@ keeps producing new content is a subscription instead — you pay to keep
 receiving what the provider keeps publishing, not once for a single
 delivery.
 
-Today a dataset is bought once: a hire pays for the rows that match its question (see
+Today a dataset is bought once: a hire pays for rows that match its question (see
 [Buying a dataset](#buying-a-dataset)). Feeds and subscriptions are not offered.
 
 ## What arrives
@@ -102,9 +102,9 @@ priced by the listing), and the dispatcher's `datasets publish` refuses it.
    seller, the pass queues a fetch. It never fetches during the pass, and a hash it has already verified is not
    fetched again.
 2. **A worker fetches the catalog.** At most 4 fetches run at a time. The address must be https on port 443 or 80
-   and resolve to a public IPv4 address; a redirect is refused. A fetch has 10 seconds and at most 1 MB.
-3. **The hash, then the file.** The sha256 of the bytes must equal the hash the chain names. The file must then pass
-   every rule above.
+   and resolve to a public IPv4 address; a redirect is refused. A fetch has 10 seconds.
+3. **The size, the hash, then the file.** A catalog over 1 MB is refused (`TOO_LARGE`) before it is hashed. The sha256
+   of the bytes must then equal the hash the chain names, and the file must pass every rule above.
 4. **One step.** Only then are the seller's datasets replaced, all at once, and only while the chain still names that
    hash.
 
