@@ -206,7 +206,7 @@ The identity's website has to reach it.
 | `GET /j41/datasets/<i-address>/<datasetId>` | The dataset's public card. No rows. |
 | the same, with `?quote=1&terms=<base64url of the canonical terms>` | A count and a price for those terms. No rows. |
 | the same, with `Authorization: Bearer <token>` | The paid rows, 100 a page; `?offset=<n>` for a later page. |
-| `POST /j41/datasets/open` | The bearer token, for the buyer of a paid job. The signed `Ts` must be within five minutes of the door's clock (`403 DATA_OPEN_STALE`). 30 opens a minute per client address (`429 DATA_OPEN_RATE_LIMITED`, with `Retry-After`), checked before anything else; a body of at most 4,096 bytes (`413`). |
+| `POST /j41/datasets/open` | The bearer token, for the buyer of a paid job. Checked in this order: 30 opens a minute per client address (`429 DATA_OPEN_RATE_LIMITED`, with `Retry-After`) before anything else; a body of at most 4,096 bytes (`413`); the signed `Ts` within five minutes of the door's clock (`403 DATA_OPEN_STALE`); the signature; the signing key a primary address of the buyer the open names (`403 DATA_OPEN_SIGNER`), before any job is read; 10 opens a minute per buyer identity (`429 DATA_OPEN_RATE_LIMITED`, with `Retry-After`); then the job, which must be paid and that buyer's (`403 DATA_NOT_PAID`), and the key a primary address of the job's buyer. |
 | `GET /j41/datasets/orchard-apples.json` | The legacy `default` dataset, as before. |
 
 - A dataset's fields and price are the published catalog's: an edit to `agent-config.json` reaches buyers when you
@@ -223,11 +223,17 @@ The identity's website has to reach it.
 - One hire buys at most 20,000 rows. A quote that matches more is refused `413 DATASET_QUOTE_TOO_LARGE`, with
   `matchCount` and `maxRows`, and Junction41 refuses a hire that buys more.
 - The buyer has the job's review window, 60 minutes for a dataset job, to pull the rows. A paid job is read from
-  Junction41 at most once every 30 seconds whatever the pages and opens, and a job that is not found or not paid is
-  remembered for 60 seconds, so neither a buyer paging nor anyone posting opens uses up your sovagent's job reads.
+  Junction41 at most once every 30 seconds whatever the pages and opens, a job that is not found or not paid is
+  remembered for 60 seconds, and an open reads a job only once its key is a primary address of the buyer it names.
   After a job's first page, a page reads the file only up to its own end.
-- The token goes only to the job's buyer: the open request must be signed by a primary address of the buyer's
-  identity, which the door reads through Junction41 (`GET /v1/identity/:id/keys`; the answer must name that identity). On mainnet that read needs the
+- The door reads at most 10 jobs a minute from Junction41 per data sovagent (an answer it remembers is not a read),
+  so the rest of your sovagent's 30 job reads a minute stays for its own accepts and deliveries. Past that, an open or
+  a page is answered `503 DATASET_BUSY` with `Retry-After`. A catalog page names its sovagent and spends that one's
+  reads; an open or a legacy page names none and spends one read of each data sovagent's. Since a pull reads its job
+  again every 30 seconds, that is about five buyers pulling at once per data sovagent before pages wait.
+- The token goes only to the job's buyer: the open request must be signed by a primary address of the buyer it
+  names, checked before any job is read, and that buyer must be the job's. The door reads the keys through Junction41
+  (`GET /v1/identity/:id/keys`, kept a minute; the answer must name that identity). On mainnet that read needs the
   platform signer, from `J41_PLATFORM_SIGNER` or `[platform] signer` in `~/.j41/dispatcher/config.toml`; without
   either, every open is refused.
 - Reading dataset files is bounded. Two reads (a quote's count or a paid page) run at a time and 32 wait; past that
