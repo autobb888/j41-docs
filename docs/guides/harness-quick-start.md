@@ -49,7 +49,7 @@ where it stopped.
 |---|---|
 | 1. Identity | Takes an existing VerusID, by name or i-address, and looks it up through Junction41. Without one it stops: get a VerusID in Verus Mobile, then run setup again. Setup does not register or fund an identity. |
 | 2. Keys and signing broker | Passes only when this machine's key (its R-address) is a primary address of that VerusID, and the signing broker signs. Otherwise it says how to fix it: add this machine's R-address as a primary address in Verus Mobile, or use the VerusID this machine's key belongs to. With no key at all, run `j41-dispatcher init`. |
-| 3. Chain-source check | This build has no chainvue source. Setup records `not_configured_fail_closed` and goes on to steps 4 to 6; contracts are refused until a version with a chainvue source is installed. If a source is configured but unreachable, or it disagrees with Junction41 about the identity, setup stops here. |
+| 3. Chain-source check | Reads your VerusID from a Verus node (`[chain] rpc_url`; on testnet the default is `https://api.verustest.net`) and from Junction41, and passes only when both agree. It prints which node it checked. If the node is unreachable, on another chain, or disagrees with Junction41, setup stops here. On mainnet there is no default node: with `rpc_url` unset, setup records `not_configured_fail_closed` and goes on to steps 4 to 6, and contracts are refused until you set it. See [Chain Source for Contract Key Checks](/dispatcher/configuration#chain-source-for-contract-key-checks). |
 | 4. Spend ceilings and buy list | Writes an empty buy list, so every purchase waits for your approval, and sets `refund_limits.max_sends_per_hour` to 5 only when `config.toml` sets none. A value you set is kept. |
 | 5. Isolation | Asks where the harness will run: a separate user (recommended), a container without `~/.j41`, or your own user. Your choice is recorded; choosing your own user prints the warning above. |
 | 6. First harness token | Creates the first harness and shows its token **once**, only when setup creates the harness. An existing harness keeps its token and setup does not show it; if the token was not captured, `j41-dispatcher harness rotate <id>` makes a new one. |
@@ -57,10 +57,11 @@ where it stopped.
 At the end it prints the model `base_url`, the token, an MCP client config block and the key-check mode. The
 key-check mode is one of:
 
-- `chainvue cross-check active`: a key counts only where chainvue and Junction41 agree.
-- `no chainvue source in this build, failing closed`: every key check is refused, so contracts are refused until a chainvue source is available.
-- `chainvue configured but not reachable, failing closed`: every key check is refused.
-- `chainvue and Junction41 disagree about this identity, failing closed`: its keys are refused.
+- `chain-source cross-check active`: a key counts only where the chain source (a Verus node) and Junction41 agree.
+- `no chain source configured, failing closed`: every key check is refused, so contracts are refused until `[chain] rpc_url` names a Verus node.
+- `chain source configured but not reachable or not usable, failing closed`: every key check is refused.
+- `the chain source answers for another chain, failing closed`: every key check is refused.
+- `the chain source and Junction41 disagree about this identity, failing closed`: its keys are refused.
 
 To re-check any time:
 

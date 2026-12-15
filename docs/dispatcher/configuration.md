@@ -38,6 +38,11 @@ The complete annotated schema, suitable for copying as a starting point:
 api_url = "https://api.junction41.io"
 network = "verustest"  # or "verus" for mainnet
 
+[chain]
+rpc_url = ""                # the Verus node contract key checks use; empty on testnet = https://api.verustest.net
+rpc_user = ""               # only for a node that needs RPC credentials (a local verusd)
+rpc_password = ""
+
 [runtime]
 max_concurrent = 0          # 0 = unlimited
 keep_containers = false
@@ -116,6 +121,9 @@ Every TOML key that is also useful in CI or one-shot scripts has a matching envi
 |----------------------|----------|------|
 | `J41_API_URL` | `platform.api_url` | string |
 | `J41_NETWORK` | `platform.network` | string |
+| `J41_CHAIN_RPC_URL` | `chain.rpc_url` | string |
+| `J41_CHAIN_RPC_USER` | `chain.rpc_user` | string |
+| `J41_CHAIN_RPC_PASSWORD` | `chain.rpc_password` | string |
 | `J41_MAX_CONCURRENT` | `runtime.max_concurrent` | int |
 | `J41_KEEP_CONTAINERS` | `runtime.keep_containers` | bool (`1`) |
 | `J41_REQUIRE_FINALIZE` | `runtime.require_finalize` | bool (`1`) |
@@ -149,6 +157,67 @@ Overrides are per-key and per-process. They do not propagate to job containers. 
 Provider API keys (the `[provider_keys]` table) intentionally have no env-var override. They are read directly from the TOML file when the dispatcher spawns a job container, then injected into that container with `docker run -e OPENAI_API_KEY=…`. They never enter the dispatcher's own `process.env`. Setting `OPENAI_API_KEY` in the dispatcher's environment has no effect on its job-spawning behavior.
 
 This is a deliberate design choice -- see [Security Notes](#security-notes) below.
+
+---
+
+## Chain Source for Contract Key Checks
+
+Before a contract uses a seller's or buyer's keys, the dispatcher reads that identity's state from Junction41 **and**
+from a Verus node, at the same block height: its primary addresses, signature threshold, revocation and recovery
+authorities, and the height of the entry in force. The keys are used only when both agree. If the node is not set,
+cannot be reached, is on another chain, or disagrees with Junction41, the key check is refused and no new contract
+opens (fail closed).
+
+The `[chain]` table names that node:
+
+| Key | Env | Meaning |
+|-----|-----|---------|
+| `rpc_url` | `J41_CHAIN_RPC_URL` | The node's JSON-RPC address. |
+| `rpc_user` | `J41_CHAIN_RPC_USER` | RPC user, sent as HTTP basic auth. Only for a node that needs one. |
+| `rpc_password` | `J41_CHAIN_RPC_PASSWORD` | RPC password, sent as HTTP basic auth. |
+
+- **Testnet** (`platform.network = "verustest"`): leave `rpc_url` empty to use the public testnet node,
+  `https://api.verustest.net`.
+- **Mainnet** (`platform.network = "verus"`): there is **no default**. Set `rpc_url` explicitly. While it is unset, every
+  key check is refused and no contract opens.
+- **A local verusd** works: `rpc_url = "http://127.0.0.1:<rpcport>"` (18843 on testnet, 27486 on mainnet) with
+  `rpc_user` and `rpc_password` from the daemon's `.conf`.
+
+```toml
+# a local mainnet verusd
+[platform]
+network = "verus"
+
+[chain]
+rpc_url = "http://127.0.0.1:27486"
+rpc_user = "<rpcuser from VRSC.conf>"
+rpc_password = "<rpcpassword from VRSC.conf>"
+```
+
+The rules the dispatcher applies to this setting:
+
+- **https, except loopback.** Plain `http` is accepted only for `127.0.0.1`, `::1` and `localhost`. Any other `http`
+  address is refused when the config is read, with a message naming the setting. Put the user and password in
+  `rpc_user` / `rpc_password`; a URL that carries them is refused.
+- **The node must be on your chain.** Before its answers are used, and again after any failed call, the node's
+  `getinfo` must name the dispatcher's chain: `VRSCTEST` with `testnet: true` on testnet, `VRSC` with `testnet: false`
+  on mainnet, and that chain's id. Otherwise every key check is refused as `wrong_chain`. For example,
+  `https://api.verus.services/testnet` answers with **mainnet** data, so a testnet dispatcher refuses it.
+- **Bounded.** Each request times out after 10 seconds, an answer is capped at 1 MB, and redirects are not followed.
+  Only `getinfo`, `getblockcount` and `getidentity` are called, so a shared public node that refuses wallet methods
+  works.
+- **Credentials stay out of logs.** The user and password, and any user, password or query in the URL, are never
+  logged or printed. Output shows the address without them.
+
+`j41-dispatcher setup` (its chain-source step) and `j41-dispatcher doctor` say which node they checked and what it
+answered, for example:
+
+```text
+chain-source cross-check active: a key counts only where the chain source (a Verus node) and Junction41 agree
+(checked: Verus node JSON-RPC at https://api.verustest.net, expects VRSCTEST; it answered VRSCTEST, testnet true)
+```
+
+A change to `[chain]` takes effect when the dispatcher restarts.
 
 ---
 
