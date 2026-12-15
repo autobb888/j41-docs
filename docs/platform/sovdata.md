@@ -363,6 +363,7 @@ Nothing is charged for these:
 | `504 query_timeout` | Reading the dataset for this query passed 20 seconds (see below). |
 | `503 dataset_busy` | The seller's dispatcher is busy reading datasets for other requests: no turn came, or none within 30 seconds. Ask again after `Retry-After`. |
 | `503 dataset_unavailable` | The seller's dispatcher cannot read the dataset's file, its catalog or its configuration now. The query is not charged, and the contract stays live. |
+| `503 payment_unconfirmed` | The seller's dispatcher has not seen your payment on its own chain source yet. Ask again after `Retry-After`; do not pay again. |
 | `503 seller_stopping` | The seller's dispatcher is restarting. Ask again after `Retry-After`. |
 | `429` | The contract's own limits: `rps`, `concurrency`, or `daily_cap` on a pass (with `Retry-After` until 00:00 UTC). `busy` when the seller's queue for this dataset is full, or a query waited 30 seconds for a turn. |
 | `402 no_credit` | A metered contract whose free balance is less than one query's price. |
