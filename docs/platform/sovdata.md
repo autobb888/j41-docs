@@ -305,8 +305,8 @@ signed into the contract text (`Dataset:<id>`, `Kind:data`), and a renewal is fo
 
 Contracts are counted per dataset: against the capacity in that dataset's terms, and against a buyer's limits of one
 pending request and two active contracts on that dataset. A seller's datasets do not share these, so contracts on one
-dataset never fill another. When a seller's dispatcher answers a request that its capacity is full, Junction41 marks
-the whole dataset listing full for a while: its full answer names the listing, not a dataset.
+dataset never fill another. When a seller's dispatcher answers a request that its capacity is full, only that request
+is refused (`seller_full`): the seller's other datasets still sell.
 
 ### Requesting a contract
 
@@ -362,7 +362,7 @@ Nothing is charged for these:
 | `500 row_too_large` | The row at `offset` alone is over 1 MB. Ask from the next offset to pass it. |
 | `504 query_timeout` | Reading the dataset for this query passed 20 seconds (see below). |
 | `503 dataset_busy` | The seller's dispatcher is busy reading datasets for other requests: no turn came, or none within 30 seconds. Ask again after `Retry-After`. |
-| `503 dataset_unavailable` | The seller's dispatcher cannot read the dataset's file. |
+| `503 dataset_unavailable` | The seller's dispatcher cannot read the dataset's file, its catalog or its configuration now. The query is not charged, and the contract stays live. |
 | `429` | The contract's own limits: `rps`, `concurrency`, or `daily_cap` on a pass (with `Retry-After` until 00:00 UTC). `busy` when the seller's queue for this dataset is full, or a query waited 30 seconds for a turn. |
 | `402 no_credit` | A metered contract whose free balance is less than one query's price. |
 
@@ -417,7 +417,11 @@ answers `410 dataset_retired`, and its contracts are ended (below).
 The seller's dispatcher ends a live contract it can no longer serve: one on a dataset that is retired, dropped from its
 catalog or its configuration, or now over 32 MB. It ends it at the next query on it (which is answered `410`), and in
 any case within five minutes, and at its start. The seller's owner can also end any contract it sold with
-`j41-dispatcher contracts end <contract-id>`.
+`j41-dispatcher contracts end <contract-id>`, adding `--sold` when the same dispatcher also bought it.
+
+A catalog or configuration file that cannot be read, for example while it is being edited, ends nothing: queries are
+refused `503 dataset_unavailable` until it can be read again. If an end could not be sent, the dispatcher checks the
+dataset again before it sends it; if the dataset is served again, the contract goes on.
 
 The end is signed by the seller (`J41-CONTRACT-END`, `By:seller`, `Reason:seller_revoked`) and is made once. At
 settlement Junction41 refunds the buyer:

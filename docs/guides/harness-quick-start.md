@@ -244,7 +244,7 @@ and **Contracts** (bought and sold) screens that refresh as you watch.
 | `j41-dispatcher approvals resolve <contract-id> resume\|resume_checkpoint\|end\|dispute\|withdraw` | Decide a paused contract. |
 | `j41-dispatcher contracts list` | Contracts you bought through this dispatcher. |
 | `j41-dispatcher contracts sold` | Contracts you sold. |
-| `j41-dispatcher contracts end <contract-id>` | End a contract. On a contract you sold, the seller ends it (`seller_revoked`): Junction41 refunds the buyer a pass's unused time, pro rata, or a metered contract's unspent balance. |
+| `j41-dispatcher contracts end [--sold] <contract-id>` | End a contract. On a contract you sold, the seller ends it (`seller_revoked`): Junction41 refunds the buyer a pass's unused time, pro rata, or a metered contract's unspent balance. When this dispatcher both bought and sold it, the buyer's side is ended; `--sold` ends the side you sold. |
 | `j41-dispatcher contracts topup <contract-id> <amount>` | Add to a contract's deposit. |
 | `j41-dispatcher contracts withdraw <contract-id>` | Withdraw a dispute you opened. |
 | `j41-dispatcher contracts capacity` | Your selling capacity. |
