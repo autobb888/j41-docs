@@ -295,14 +295,18 @@ A dataset can be held by a contract when all of these hold:
 - it is for sale, by the same rule as a hire (see [When a dataset is not for sale](#not-for-sale));
 - its catalog record carries `contractTerms` (see [The catalog file](#the-catalog-file)). The contract's terms, their
   hash and its currency are that record's: the currency is the dataset's pricing currency. A dataset listing's own terms
-  are not used.
+  are not used;
+- its file is at most **32 MB** (33,554,432 bytes), what one query reads within its 20 seconds. The Junction41
+  dispatcher's `datasets publish` refuses a larger dataset that has `contract_terms`, and the seller's dispatcher refuses
+  a contract on one. A larger dataset is sold by one-off hire.
 
 So a seller with no catalog cannot sell a data contract: its legacy `default` dataset has no terms. The dataset's id is
 signed into the contract text (`Dataset:<id>`, `Kind:data`), and a renewal is for the same dataset.
 
-Contracts on all of a seller's datasets are counted together, on its dataset listing: against the capacity in the
-requested dataset's terms, and against a buyer's limits of one pending request and two active contracts on that
-listing.
+Contracts are counted per dataset: against the capacity in that dataset's terms, and against a buyer's limits of one
+pending request and two active contracts on that dataset. A seller's datasets do not share these, so contracts on one
+dataset never fill another. When a seller's dispatcher answers a request that its capacity is full, Junction41 marks
+the whole dataset listing full for a while: its full answer names the listing, not a dataset.
 
 ### Requesting a contract
 
@@ -314,7 +318,7 @@ The buyer's dispatcher reads the contract text from `GET /v1/contracts/text` and
 |---|---|
 | `400 dataset_required` | A data listing, and no `dataset`. |
 | `400 dataset_not_allowed` | A `dataset` on a model listing. |
-| `400 VALIDATION_ERROR` | `dataset` is not 1 to 48 of `a`–`z`, `0`–`9` and `-`. |
+| `400 VALIDATION_ERROR` | `dataset` is not 1 to 48 of `a`–`z`, `0`–`9` and `-`, or is `-` alone. |
 | `409 DATASET_NOT_AVAILABLE` | The dataset is retired or not in the catalog, or the seller's catalog is not current. |
 | `409 SOLD_BY_DATASET` | `dataset` is `default` and the seller sells from a verified catalog. |
 | `400 terms_unavailable` | The dataset's record carries no contract terms (a legacy `default` dataset never does). |
@@ -353,7 +357,8 @@ Nothing is charged for these:
 | Answer | When |
 |---|---|
 | `400 bad_query` | The query breaks a rule above, or names a field the dataset no longer publishes. |
-| `410 dataset_retired` | The dataset is retired, or the seller no longer publishes or declares it. |
+| `410 dataset_retired` | The dataset is retired, or the seller no longer publishes or declares it. The seller's dispatcher ends the contract (see [Ended by the seller](#ended-by-the-seller)). |
+| `410 dataset_too_large` | The dataset's file is now over 32 MB. The seller's dispatcher ends the contract. |
 | `500 row_too_large` | The row at `offset` alone is over 1 MB. Ask from the next offset to pass it. |
 | `504 query_timeout` | Reading the dataset for this query passed 20 seconds (see below). |
 | `503 dataset_busy` | The seller's dispatcher is busy reading datasets for other requests: no turn came, or none within 30 seconds. Ask again after `Retry-After`. |
@@ -366,8 +371,9 @@ for credit only at a balance of zero (when the seller's statement shows a zero b
 co-signed), so it does not suspend this one: top it up or end it.
 
 To count `total`, the seller's dispatcher reads the whole dataset once for each version of the file and each filter
-(`where` and `q`), and keeps the count. A dataset it cannot read through in 20 seconds therefore answers every query
-`504`.
+(`where` and `q`), and keeps the count. That read is why a dataset sold by contract is at most 32 MB: the time goes on
+the file, not on the filter, so a narrower filter is no faster. A `504` means the seller's machine did not finish the
+read in time; ask again later.
 
 ### What the buyer's dispatcher checks {#contract-checks}
 
@@ -377,8 +383,16 @@ To count `total`, the seller's dispatcher reads the whole dataset once for each 
   returned, it is left out of the buyer's own count, and the receipt is kept.
 - **The units.** A receipt must charge exactly one unit for an answered query (below 400) and none for any other, with
   no output units. Any other receipt pauses the contract with the reason `receipt_units`.
-- **Checkpoints.** The buyer's count of a data contract is exact, so a checkpoint has no tolerance band: a seller total
-  above the buyer's own count is a divergence and is not signed.
+- **Checkpoints.** The buyer's count of a data contract is exact, so a checkpoint has no tolerance band. The buyer signs
+  a seller total up to its own count plus its unreceipted queries (below); anything above that is a divergence and is not
+  signed.
+- **Unreceipted queries.** A query the buyer sent that ended with no receipt and no refusal, for example because the
+  connection broke. The seller may have served it, so the buyer does not hold the loss against the seller: a checkpoint,
+  the closing one included, can charge for it. Each one the buyer signs for is then used up. A query refused before it
+  reached the seller is not one, nor is an answer of 400 or more. The owner sees the numbers on the contract
+  (`unreceipted`: `open` and `paid`, in `j41-dispatcher contracts list --json`) and the event
+  `contract.unreceipted_paid` when a checkpoint pays for one. If a later receipt arrives first, the contract still pauses
+  with the reason `receipt_skipped`.
 
 Junction41 reads `resultHash` in a receipt but never compares it with an answer. A dispute over either pause goes by
 the counts (see [SovModel → Disputes](/platform/sovmodel#contract-terms-and-modes)), and the counts can differ either way:
@@ -394,9 +408,26 @@ the counts (see [SovModel → Disputes](/platform/sovmodel#contract-terms-and-mo
 
 A seller running the Junction41 dispatcher adds `contract_terms` to a dataset in its configuration and publishes the
 catalog (see [Datasets in Listings on Chain](/dispatcher/listings#datasets)). Its dispatcher then serves data
-contracts. It accepts a contract only on a dataset it declares and has not retired, whose record at Junction41 carries
-the terms the contract names, in the dataset's currency. A dataset retired under a live contract answers
-`410 dataset_retired`.
+contracts. It accepts a contract only on a dataset it declares and has not retired, of at most 32 MB, whose record at
+Junction41 carries the terms the contract names, in the dataset's currency. A dataset retired under a live contract
+answers `410 dataset_retired`, and its contracts are ended (below).
+
+### Ended by the seller {#ended-by-the-seller}
+
+The seller's dispatcher ends a live contract it can no longer serve: one on a dataset that is retired, dropped from its
+catalog or its configuration, or now over 32 MB. It ends it at the next query on it (which is answered `410`), and in
+any case within five minutes, and at its start. The seller's owner can also end any contract it sold with
+`j41-dispatcher contracts end <contract-id>`.
+
+The end is signed by the seller (`J41-CONTRACT-END`, `By:seller`, `Reason:seller_revoked`) and is made once. At
+settlement Junction41 refunds the buyer:
+
+- **a pass**: the unused part of the term, pro rata. The refund is the pass's price times the time left over the whole
+  term, with its extensions (a pass of 30 days ended after 10 returns two thirds of its price);
+- **a metered contract** (`per_request`, `metered_term`): its unspent balance, as for any end: the deposits less the
+  last total both parties signed.
+
+While a dispute on the contract is open, the seller cannot end it. The end is made once the dispute is found.
 
 ## How a dispute resolves
 

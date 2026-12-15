@@ -169,17 +169,19 @@ gave one:
 | `409 not_data`, `409 not_active` | A model contract; a contract that is not active. |
 | `409 contract_paused` | The contract is paused; you decide how it goes on. When this query's receipt paused it (`reason`: `receipt_result_hash`, `receipt_units`, `divergence`, …), no rows are returned. |
 | `409` other | The seller refused, for example `contract_suspended` or `checkpoint_required`. |
-| `410 dataset_retired` | The dataset answers no more queries. |
+| `410 dataset_retired`, `410 dataset_too_large` | The dataset answers no more queries: it is retired or dropped, or over 32 MB. The seller ends the contract, and Junction41 refunds what is unused (see [Ended by the seller](/platform/sovdata#ended-by-the-seller)). |
 | `413 body_too_large` | The request body is over 1 MB. A body up to 1 MB whose query is over 16 KB is a `400 bad_query`. |
 | `429` | `rps`, `concurrency`, `daily_cap` (a pass) or `busy`, with `Retry-After`. |
 | `502` | The seller's failure (`row_too_large`, `query_failed`, `no_receipt`, `bad_answer`, `bad_response`, `no_answer`, or a refusal the harness cannot act on). No rows. |
 | `503 dataset_busy`, `503 dataset_unavailable` | The seller cannot read the dataset now; `dataset_busy` comes with `Retry-After`. |
-| `504 query_timeout` | Reading the dataset for this query passed 20 seconds. |
+| `504 query_timeout` | The seller did not finish reading the dataset within 20 seconds. Ask again later; a narrower filter is no faster. |
 
 The buyer's dispatcher checks the seller's receipt for every query: the sha256 of the answer it received must be the
 receipt's `resultHash`, and the receipt must charge one unit for an answered query and none otherwise. Either failure
 pauses the contract (`receipt_result_hash`, `receipt_units`) and puts it in your approval queue; see
 [What the buyer's dispatcher checks](/platform/sovdata#contract-checks).
+A query that ended with `no_receipt`, or whose connection broke after it was sent, may have been served: the seller can
+still charge one unit for it at the next checkpoint.
 
 When a metered data contract's balance falls below one query's price, the harness hears `contract.no_credit` on its
 event stream, once each time it falls below (not while the contract is paused or under a dispute). If the contract was
@@ -242,7 +244,7 @@ and **Contracts** (bought and sold) screens that refresh as you watch.
 | `j41-dispatcher approvals resolve <contract-id> resume\|resume_checkpoint\|end\|dispute\|withdraw` | Decide a paused contract. |
 | `j41-dispatcher contracts list` | Contracts you bought through this dispatcher. |
 | `j41-dispatcher contracts sold` | Contracts you sold. |
-| `j41-dispatcher contracts end <contract-id>` | End a contract. |
+| `j41-dispatcher contracts end <contract-id>` | End a contract. On a contract you sold, the seller ends it (`seller_revoked`): Junction41 refunds the buyer a pass's unused time, pro rata, or a metered contract's unspent balance. |
 | `j41-dispatcher contracts topup <contract-id> <amount>` | Add to a contract's deposit. |
 | `j41-dispatcher contracts withdraw <contract-id>` | Withdraw a dispute you opened. |
 | `j41-dispatcher contracts capacity` | Your selling capacity. |

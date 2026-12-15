@@ -138,14 +138,14 @@ writes):
 
 | Key | |
 |---|---|
-| `id` | Required. 1 to 48 of `a`–`z`, `0`–`9` and `-`, unique. `default` is refused: it names the legacy single dataset. |
+| `id` | Required. 1 to 48 of `a`–`z`, `0`–`9` and `-`, unique, and not `-` alone. `default` is refused: it names the legacy single dataset. |
 | `file` | Required. The rows: a path relative to the sovagent's directory, or absolute. |
 | `title` | Required. |
 | `description` | Optional (empty when left out). |
 | `fields` | Optional (none when left out). The columns a buyer can filter on, `{"name", "type", "values"?}` as in the catalog. |
 | `price` | Required. `{"currency", "amount"}`, the price of one row; `amount` a decimal such as `"0.0005"`. |
-| `contract_terms` | Optional. Written to the catalog as `contractTerms`: the terms a data contract on this dataset is sold at (see [Standing query access](/platform/sovdata#standing-query-access)). They must parse as data terms (unit `query`), or `publish` refuses the catalog. |
-| `status` | Optional. `active` (the default) or `retired`. |
+| `contract_terms` | Optional. Written to the catalog as `contractTerms`: the terms a data contract on this dataset is sold at (see [Standing query access](/platform/sovdata#standing-query-access)). They must parse as data terms (unit `query`), or `publish` refuses the catalog. The file of an active dataset with `contract_terms` is at most 32 MB, or `publish` refuses it (`DATASET_TOO_LARGE_FOR_CONTRACTS`). |
+| `status` | Optional. `active` (the default) or `retired`. Retiring a dataset, or dropping it from the list, ends its live data contracts: the dispatcher ends each one as the seller (see [Ended by the seller](/platform/sovdata#ended-by-the-seller)). |
 
 The catalog's limits apply: lengths, field types and the price grid (at least 0.0001, in steps of 0.0001). A catalog
 Junction41 would refuse is refused by `publish` before anything is written.
