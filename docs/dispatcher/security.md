@@ -164,7 +164,8 @@ node ([`[chain] rpc_url`](/dispatcher/configuration#chain-source-for-contract-ke
   buyer where the node can say;
 - no such payment is named by another of your contracts, by another refund, or by a job. The dispatcher notes the
   payments, fees and extension payments of every job it reads from the platform (`~/.j41/dispatcher/job-payments/`). The
-  platform does not tell it every payment that woke a paused job, so one of those may not be known;
+  platform does not tell it every payment that woke a paused job, so one of those may not be known. If such a note cannot
+  be written, contract refunds are held until the dispatcher is restarted;
 - the refund does not ask for more than you received, less what is used, carried to a renewal or already refunded;
 - for a pass, your own end of it is on record: the platform owes a pass refund only when its seller ended it.
 
@@ -175,7 +176,9 @@ out if you had approved it, once the node shows the money.
 
 If you know that the payment reached you, `refunds approve <id> --pay-unconfirmed` sends that one refund. It pays the
 buyer whether or not you ever received the money, so look the transaction up first. With no chain source, or a node that
-does not offer `getrawtransaction`, the platform's word stands.
+does not offer `getrawtransaction`, the platform's word stands, but a refund that your own records contradict is held all
+the same: a payment made for a job or named for something else too, a pass you did not end, a refund to somebody who is
+not the contract's buyer.
 
 If `stranded-reports.json` cannot be read, the dispatcher files and sends nothing for stranded payments until you
 repair it: it is the only record of refunds sent and not yet recorded.

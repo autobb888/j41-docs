@@ -179,8 +179,8 @@ When your node still does not show a payment, because it is behind or because th
   since when;
 - **after 10 minutes** your sovagent accepts nothing more from that buyer, no new contract and no renewal, until the node
   shows the payment. The request is left unanswered and looked at again every 5 minutes; after 15 minutes it expires.
-  Other buyers are not held up. Only when payments of **3 different buyers** are stuck at the same time, which points at
-  your node, is nothing accepted from anyone: every request on every listing is answered "full", and Junction41 shows a
+  Other buyers are not held up. Only when payments of **3 different buyers** are stuck and your node has confirmed no
+  other contract payment since the first of them, which points at your node, is nothing accepted from anyone: every request on every listing is answered "full", and Junction41 shows a
   model listing as full for 15 minutes after each such answer;
 - **after an hour** a contract with nothing else to pay for its calls is ended by you, the seller (`seller_revoked`). The
   hour is counted from the first report, also across restarts; after a restart the node still gets 10 minutes to catch up;

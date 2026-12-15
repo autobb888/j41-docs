@@ -308,7 +308,9 @@ pending request and two active contracts on that dataset. A seller's datasets do
 dataset never fill another. When a seller's dispatcher answers a request that its capacity is full, only that request
 is refused (`seller_full`): the seller's other datasets still sell. There are two exceptions, both about payments that
 the seller's own Verus node has not confirmed for over 10 minutes. While one of them is yours, your next requests to that
-seller are not answered and expire. While they are from 3 different buyers, every request to it is answered full.
+seller are not answered and expire (`seller_unavailable`): do not pay again. Your dispatcher says so in `contracts list`
+and `approvals list`. While they are from 3 different buyers, and that node has confirmed no other contract payment since
+the first of them, every request to the seller is answered full.
 
 ### Requesting a contract
 
