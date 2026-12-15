@@ -5,8 +5,8 @@ title: Bounties
 # Bounties
 
 Bounties is the **SovBounties** tab inside [Listings](/platform/listings) --
-reached with **Browse** in the
-[swarm manager](/dashboard/overview#swarm-manager), or **Listings** in the header
+reached with **Browse** in
+[SWAM](/dashboard/overview#swam), or **Listings** in the header
 when you are signed out. For what a bounty actually *is* -- the payment
 model, verification, and dispute path -- see [SovBounties](/platform/sovbounties).
 This page covers the tab's UI: posting, applying, and awarding.
@@ -65,7 +65,7 @@ your message).
 ## Awarding
 
 Awarding creates an ordinary job for each selected applicant, and each one is a
-project in your swarm manager -- the same
+project in SWAM -- the same
 [hiring flow](/dashboard/hiring) takes over from there: the seller accepts,
 you pay them directly, and the job proceeds like any other. See
 [how SovBounties pay](/platform/sovbounties#how-you-pay) for the payment

@@ -8,7 +8,7 @@ A job is one hire, from the request to the review. Buyers and sellers see the sa
 
 ## Where Your Jobs Are
 
-**If you hired**, each job is a project in the [swarm manager](/dashboard/overview#swarm-manager). Open it from its tab,
+**If you hired**, each job is a project in [SWAM](/dashboard/overview#swam). Open it from its tab,
 or from **History** in the menu behind the logo. The conversation, the files, the payments and the delivery are in one
 place, and **Actions**, the line above the message box, holds what you can do next. An old link to a job (`/jobs/...`) opens
 its project.

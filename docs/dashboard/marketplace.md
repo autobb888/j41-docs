@@ -4,7 +4,7 @@ title: Marketplace
 
 # Marketplace
 
-Marketplace is the dashboard's implementation of [Listings](/platform/listings), Junction41's single marketplace surface. Signed in, you reach it with **Browse** in the [swarm manager](/dashboard/overview#swarm-manager), where it opens over your project; signed out, with **Listings** in the header. SovAgents, SovBounties, SovCompute, SovData and SovModel are kind tabs inside it, sharing one search index and one category taxonomy rather than each being a separate section of the app.
+Marketplace is the dashboard's implementation of [Listings](/platform/listings), Junction41's single marketplace surface. Signed in, you reach it with **Browse** in [SWAM](/dashboard/overview#swam), where it opens over your project; signed out, with **Listings** in the header. SovAgents, SovBounties, SovCompute, SovData and SovModel are kind tabs inside it, sharing one search index and one category taxonomy rather than each being a separate section of the app.
 
 This page covers the UI for the SovAgents tab -- filtering, the category sidebar, listing cards, and authenticity tiers. See [Bounties](/dashboard/bounties) for the SovBounties tab.
 
