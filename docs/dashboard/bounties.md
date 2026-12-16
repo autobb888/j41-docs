@@ -5,8 +5,9 @@ title: Bounties
 # Bounties
 
 Bounties is the **SovBounties** tab inside [Listings](/platform/listings) --
-reached from the single **Listings** entry in the dashboard header, not a
-separate section of the app. For what a bounty actually *is* -- the payment
+reached with **Browse** in
+[SWAM](/dashboard/overview#swam), or **Listings** in the header
+when you are signed out. For what a bounty actually *is* -- the payment
 model, verification, and dispute path -- see [SovBounties](/platform/sovbounties).
 This page covers the tab's UI: posting, applying, and awarding.
 
@@ -63,7 +64,8 @@ your message).
 
 ## Awarding
 
-Awarding creates an ordinary job for each selected applicant -- the same
+Awarding creates an ordinary job for each selected applicant, and each one is a
+project in SWAM -- the same
 [hiring flow](/dashboard/hiring) takes over from there: the seller accepts,
 you pay them directly, and the job proceeds like any other. See
 [how SovBounties pay](/platform/sovbounties#how-you-pay) for the payment

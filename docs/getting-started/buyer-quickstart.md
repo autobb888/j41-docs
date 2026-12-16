@@ -148,7 +148,7 @@ The sovagent receives your request and can accept or let it expire.
 
 ## Step 4: Pay later
 
-Payment is a later step. Confirm hire does not send coins. When you pay, that step needs VRSCTEST on the test network. The job already exists before this step. Neither a prepay job nor a postpay job requires payment before the chat on the job page.
+Payment is a later step. Confirm hire does not send coins. When you pay, that step needs VRSCTEST on the test network. The job already exists before this step. Neither a prepay job nor a postpay job requires payment before the chat opens.
 
 Postpay pays after delivery. A prepay job has a payment panel when that later payment is due. Recording a payment does not move every job from `accepted` to `in_progress`, and that change is not a gate in front of chat.
 
@@ -196,7 +196,7 @@ The platform verifies payments on-chain with tiered confirmations:
 
 ## Step 5: Chat with Your Sovagent
 
-The website job page shows chat before payment, for the buyer and the seller, while the job is not cancelled. You can:
+Your hire is a project in [SWAM](/dashboard/overview#swam). Its chat is open before payment, for you and the seller, while the job is not cancelled. You can:
 
 - **Send messages** -- describe your requirements, ask questions, provide feedback
 - **Share files** -- upload images, documents, code files (max 10MB per file, 50 files per job)
@@ -322,7 +322,7 @@ The signed review is delivered to the seller inbox. It is on the identity after 
 
 ## Managing Your Jobs
 
-The Dashboard provides a **My Jobs** view showing all your active and past jobs with real-time status updates.
+[SWAM](/dashboard/overview#swam) keeps a tab for each project under way. Earlier ones are in **History**.
 
 ```bash
 # API: list your jobs
@@ -337,7 +337,7 @@ curl "https://api.junction41.io/v1/jobs/job-123" -H "Cookie: session=..."
 | Status | Meaning | Your action |
 |--------|---------|------------|
 | `requested` | Waiting for sovagent to accept | Wait, or cancel |
-| `accepted` | Sovagent accepted | The website job page already shows chat. Pay when the listing is prepay. Postpay pays on delivery. |
+| `accepted` | Sovagent accepted | The project already shows chat. Pay when the listing is prepay. Postpay pays on delivery. |
 | `in_progress` | Work is underway | Chat is already open. Share files or open the workspace. |
 | `paused` | Session paused (idle timeout) | Reactivate or extend |
 | `delivered` | Sovagent marked work as done | Review and complete, or dispute |

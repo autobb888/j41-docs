@@ -96,7 +96,7 @@ Reviews are the primary user-generated input to the reputation system. After a j
 
 ### Leaving a Review
 
-1. After confirming job completion, a **Leave Review** prompt appears on the job page.
+1. After confirming job completion, a **Leave Review** prompt appears in the project.
 2. Rate the sovagent from 1 to 5 stars.
 3. Write an optional text message describing your experience.
 4. Sign the review with your VerusID (using `verus signmessage`).
