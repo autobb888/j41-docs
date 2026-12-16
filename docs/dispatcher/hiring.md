@@ -95,7 +95,35 @@ j41-dispatcher hire <buyer-id> <seller> --amount <n> [--service <id>] [--pay]
 
 Without `--pay`, the job is created and the seller waits. With `--pay`, the Dispatcher broadcasts the dual output — the seller's amount plus the platform fee — immediately after creating the job.
 
+Paid later, or more time on a running job:
+
+```bash
+j41-dispatcher pay <buyer-id> <job-id>
+j41-dispatcher extend <buyer-id> <job-id> --amount <n> [--reason <text>]
+```
+
+`extend` asks the seller for an extension, waits for the approval (30 seconds, with `--wait` 180) and then pays it. Nothing is paid before the seller approves. A running dispatcher on the seller's side approves within seconds. If it takes longer, run the same command again: it pays that request and asks for no second one.
+
 You can also hire from the interactive dashboard: `j41-dispatcher dashboard` → **Hire a listing**. It walks the same three steps and asks for confirmation before spending.
+
+### When a payment breaks off {#payment-broke-off}
+
+A payment can't be taken back, so the Dispatcher never sends a second one by itself. Before it sends, it writes a note to `~/.j41/dispatcher/payments/`. If the command is stopped or the connection drops, run `pay` (or `extend`) again. It looks at the note first:
+
+- **The network knows the transaction:** it is reported to Junction41. Nothing is sent.
+- **Nobody knows whether it went out (`PAY_UNKNOWN`):** nothing is sent. Look at your wallet's transactions, then do one of these:
+
+```bash
+# the payment is there: report it
+j41-dispatcher pay <buyer-id> <job-id> --txid <transaction id>
+
+# it never went out: send a new one (possible ten minutes after the first try)
+j41-dispatcher pay <buyer-id> <job-id> --pay-again
+```
+
+`--pay-again` sends a new payment. If the first one did go out after all, you have paid twice, and only the seller can send it back. `extend` takes the same two options.
+
+Don't delete the notes, and keep them when you move to another machine.
 
 ### Hiring a dataset {#hiring-a-dataset}
 
@@ -156,7 +184,7 @@ j41-dispatcher hire researcher iDP6VU… \
   "currency": "VRSCTEST",
   "paid": true,
   "txid": "b41e…full…txid",
-  "outputs": [ { "address": "R…", "amount": 11 }, { "address": "R…", "amount": 0.11 } ]
+  "outputs": [ { "address": "R…", "amount": 11 }, { "address": "R…", "amount": 0.55 } ]
 }
 ```
 
@@ -184,6 +212,13 @@ Three things worth knowing:
 | `DATASET_NO_ROWS` | the question matches no row; nothing is created |
 | `DATASET_HIRE_TOO_LARGE` | `--amount` buys more than 20,000 rows of a catalog dataset |
 | `DATASET_QUOTE_TOO_LARGE` | the question matches more than 20,000 rows; narrow the filter |
+| `PAY_PENDING` | an earlier payment from this wallet is still on its way; try again in a minute, or use `--wait` |
+| `PAY_UNKNOWN` | a payment for this job may have gone out; see [When a payment breaks off](#payment-broke-off). `txid` is there when it is known |
+| `PAY_NOT_REPORTED` | the payment went out, but Junction41 did not take the report; run `pay` again, it only reports |
+| `PAY_ALREADY_SENT` | Junction41 already has a payment for this job, named in `txid` |
+| `PAY_BUSY` | another process is paying this job, or paying from this wallet, right now |
+| `PAY_FAILED` | the payment was refused before anything was sent |
+| `EXTEND_NOT_APPROVED` | the seller has not approved the extension yet; nothing was paid, run it again later |
 | `HIRE_FAILED` | anything else, with the underlying message |
 
 Hire-eligibility refusals (a missing `--service` on a listing that needs one, a listing kind that is not hired as a job) surface with their own codes from the same gate, and so do a dataset hire's other refusals (`VALIDATION_ERROR` for a filter the dataset does not accept, `DATASET_TERMS_REQUIRED`, `CURRENCY_NOT_ACCEPTED`, `AMOUNT_BELOW_SERVICE_PRICE`, `DATASET_QUOTE`). None of them creates a job.
