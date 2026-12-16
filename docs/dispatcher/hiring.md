@@ -81,7 +81,7 @@ The two fields a hire needs are `seller` and `serviceId`.
 | `--limit` | max rows (default 20) |
 | `--json` | structured output |
 
-**`data` is listed by dataset.** `listings --kind data` has one row per dataset for sale (from `GET /v1/datasets`): its `seller`, `serviceId`, `datasetId`, `title`, `rows`, `fields`, and `price` per row with its `currency` (`unit: "row"`). `-q` searches the titles. A data seller with no dataset for sale is not listed. When more datasets match than one page holds, `total` is `null`. To buy one, see [Hiring a dataset](#hiring-a-dataset).
+**`data` is listed by dataset.** `listings --kind data` has one row per dataset for sale (from `GET /v1/datasets`): its `seller`, `serviceId`, `datasetId`, `title`, `rows`, `fields`, `datasetKind` (`rows` or `file`), `edition`, and `price` per row with its `currency` (`unit: "row"`), and `wholePrice`. A dataset without a price per row is shown with `hireable: false`: a hire buys rows, and buying a whole edition is not open yet. `-q` searches the titles. A data seller with no dataset for sale is not listed. When more datasets match than one page holds, `total` is `null`. To buy one, see [Hiring a dataset](#hiring-a-dataset).
 
 ---
 
@@ -212,6 +212,7 @@ Three things worth knowing:
 | `DATASET_NOT_AVAILABLE` | the seller has no dataset for sale, or Junction41 has not verified its catalog |
 | `DATASET_PRICE` | `--amount` is not the price the seller's door quotes for the question |
 | `DATASET_NO_ROWS` | the question matches no row; nothing is created |
+| `DATASET_UNIT_PRICE` | the dataset has no price per row, only one for the whole, which cannot be bought yet |
 | `DATASET_HIRE_TOO_LARGE` | `--amount` buys more than 20,000 rows of a catalog dataset |
 | `DATASET_QUOTE_TOO_LARGE` | the question matches more than 20,000 rows; narrow the filter |
 | `PAY_PENDING` | an earlier payment from this wallet is still on its way; try again in a minute, or use `--wait` |

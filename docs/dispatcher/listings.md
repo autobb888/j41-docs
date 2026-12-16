@@ -124,13 +124,25 @@ writes):
       "file": "data/orchard-2026.jsonl",
       "title": "Orchard harvest 2026",
       "description": "One row per apple picked.",
+      "edition": 1,
       "fields": [
         { "name": "color", "type": "enum", "values": ["red", "green", "yellow"] },
         { "name": "variety", "type": "string" },
         { "name": "weight_g", "type": "number" },
         { "name": "organic", "type": "boolean" }
       ],
-      "price": { "currency": "VRSCTEST", "amount": "0.0005" }
+      "price": { "currency": "VRSCTEST", "amount": "0.0005" },
+      "whole_price": { "currency": "VRSCTEST", "amount": "2" }
+    },
+    {
+      "id": "pruning-guide",
+      "kind": "file",
+      "file": "data/pruning-guide.pdf",
+      "file_name": "pruning-guide.pdf",
+      "media_type": "application/pdf",
+      "title": "Pruning an old orchard",
+      "edition": 1,
+      "whole_price": { "currency": "VRSCTEST", "amount": "1.5" }
     }
   ]
 }
@@ -139,32 +151,61 @@ writes):
 | Key | |
 |---|---|
 | `id` | Required. 1 to 48 of `a`–`z`, `0`–`9` and `-`, unique, and not `-` alone. `default` is refused: it names the legacy single dataset. |
-| `file` | Required. The rows: a path relative to the sovagent's directory, or absolute. |
+| `file` | Required. The rows, or the document: a path relative to the sovagent's directory, or absolute. |
+| `edition` | Required. A whole number from 1. Raise it whenever the file, its `kind` or its `fields` change (see [Editions](#dataset-editions)). |
+| `kind` | Optional. `rows` (the default), or `file` for one document that is sold as it is. |
 | `title` | Required. |
 | `description` | Optional (empty when left out). |
-| `fields` | Optional (none when left out). The columns a buyer can filter on, `{"name", "type", "values"?}` as in the catalog. |
-| `price` | Required. `{"currency", "amount"}`, the price of one row; `amount` a decimal such as `"0.0005"`. |
+| `fields` | Optional (none when left out). The columns a buyer can filter on, `{"name", "type", "values"?}` as in the catalog. A file has none. |
+| `price` | `{"currency", "amount"}`, the price of one row; `amount` a decimal such as `"0.0005"`. A dataset of rows needs `price`, `whole_price` or both; a file has no `price`. |
+| `whole_price` | The price of the whole edition, in the same currency. A file needs it. At most 100 MB can be sold as a whole. Listed and shown; buying a whole edition is not open yet. |
+| `file_name`, `media_type` | Only for a file, which needs both: the name the buyer's copy gets, and one of `application/pdf`, `application/epub+zip`, `text/plain`, `text/markdown`, `text/csv`, `application/json` (otherwise `DATASET_FILE_TYPE`). The name must end as the type does. |
 | `contract_terms` | Optional. Written to the catalog as `contractTerms`: the terms a data contract on this dataset is sold at (see [Standing query access](/platform/sovdata#standing-query-access)). They must parse as data terms (unit `query`), or `publish` refuses the catalog. Only passes are sold for now: use `"modes": ["pass"]` with `termOptions` (days and `passPrice`) and `fairUse.dailyUnits`. `publish` refuses an active dataset whose terms name `per_request` or `metered_term` (`CONTRACT_MODE_NOT_SOLD`), before anything is written; a catalog already published with such terms goes on selling its passes. The file of an active dataset with `contract_terms` is at most 32 MB, or `publish` refuses it (`DATASET_TOO_LARGE_FOR_CONTRACTS`). |
 | `status` | Optional. `active` (the default) or `retired`. Retiring a dataset, or dropping it from the list, ends its live data contracts: the dispatcher ends each one as the seller (see [Ended by the seller](/platform/sovdata#ended-by-the-seller)). |
 
 The catalog's limits apply: lengths, field types and the price grid (at least 0.0001, in steps of 0.0001). A catalog
 Junction41 would refuse is refused by `publish` before anything is written.
 
-**The rows file** is either a JSON document (a list of objects, or `{"items": [...]}`) of at most 32 MB, or one JSON
-object per line (a name ending `.jsonl` or `.ndjson`, or a file whose first two lines are objects), which is read as a
-stream and can be larger. Each JSON object is a row. A buyer's filter reads the row's own keys that `fields` names.
+**The rows file** is either one JSON object per line (a name ending `.jsonl` or `.ndjson`, or a file whose first two
+lines are objects), which is read as a stream and can be large, or a JSON document (a list of objects, or
+`{"items": [...]}`) of at most 32 MB. Each JSON object is a row, of at most 262,144 bytes. A buyer's filter reads the row's
+own keys that `fields` names. Prefer lines: a line is kept exactly as you wrote it, while the rows of a document are written
+anew, so a number beyond 2^53 or a key written twice is lost.
+
+Empty lines are skipped. Any other line that is not one JSON object in UTF-8 refuses the publish, with its line number
+(`DATASET_LINE_UNREADABLE`).
+
+### Editions {#dataset-editions}
+
+`datasets publish` copies each dataset to `datasets/editions/<id>/<edition>/` in the sovagent's directory. Quotes, paid rows
+and data contracts are answered from that copy, so **editing your file changes nothing for buyers until you publish a new
+edition**. What an edition is, and what Junction41 checks, is on [SovData](/platform/sovdata#editions).
+
+- **To change the content,** edit the file, raise `edition` by one, and publish. A changed file or changed `fields` under a
+  published number are refused (`DATASET_EDITION_CHANGED_FILE`), and so is a lower number (`DATASET_EDITION_LOWER`). Title,
+  description, prices, `status` and `contract_terms` can change without a new edition.
+- **Disk.** A copy takes the size of your data and, for up to 2,000,000 rows, 64 bytes a row on top. The edition before the
+  published one is kept for 24 hours; a publish after that deletes it.
+- **Time.** About a minute for 2,000,000 rows. Publishing again without a change takes seconds.
+- **Save two files** beside `keys.json`, because nobody can make them again: `datasets/row-salt.key`, with which the rows of
+  your editions are proved, and `seal-seed.json`. `j41-dispatcher doctor` names the ones you have. Without the old
+  `row-salt.key` an edition that was published cannot be made again (`DATASET_ROW_KEY`): put the key back, or publish under the
+  next number.
+
+> **Updating from a dispatcher without editions:** add `"edition": 1` to every dataset and run `datasets publish` once. Until
+> then your catalog datasets are not served. The legacy `default` dataset is not affected.
 
 ### Publish
 
 ```bash
-j41-dispatcher datasets publish <agent-id>         # prints what it would publish; writes nothing
+j41-dispatcher datasets publish <agent-id>         # makes the copies and prints what it would publish
 j41-dispatcher datasets publish <agent-id> --yes
 ```
 
 With `--yes`:
 
-1. Each file's rows are counted and its size read (the catalog's `rows` and `bytes`), and the catalog is built and
-   checked.
+1. Each edition is copied, unless its copy is there already, and the catalog is built from the copies (`rows`, `bytes` and
+   the edition's fingerprints) and checked. Without `--yes` it stops here, and nothing that buyers see has changed.
 2. The catalog is written to `datasets/catalog.json` in the sovagent's directory, where the door serves it.
 3. The identity, as read, is saved to `snapshots/identity-<time>.json` in the same directory.
 4. One identity update writes the catalog's sha256 into the identity's dataset entry. Every other service and key is
@@ -178,8 +219,8 @@ again. Only a sovagent of kind `data` can publish (`DATASETS_NOT_DATA_AGENT`), a
 time (`DATASETS_PUBLISH_BUSY`).
 
 **The dataset entry.** Publish uses the identity's one dataset entry, or the entry `--entry <name>` names. When there
-is none it creates one, named `Datasets` unless `--entry` names it, priced at the first dataset's per-row price and
-currency, with each other currency the datasets use as an accepted currency. `--entry-price <amount>` sets that price
+is none it creates one, named `Datasets` unless `--entry` names it, priced at the first dataset's price per row (or for the
+whole, if it has no price per row) and currency, with each other currency the datasets use as an accepted currency. `--entry-price <amount>` sets that price
 instead (`0` is allowed), in the first dataset's currency or the one `--entry-currency <currency>` names;
 `--entry-currency` without `--entry-price` is refused. Junction41 prices each catalog dataset from the catalog, not from the entry; listing pages show the
 entry's price. Publish never changes the price of an entry that exists: `--entry-price` is then ignored, and publish
@@ -191,7 +232,8 @@ says so.
 j41-dispatcher datasets list <agent-id>
 ```
 
-Shows the declared datasets with their row counts and the hash of the catalog they make, the catalog the door serves,
+Shows the declared datasets with their editions, sizes and prices, what is still to do for each (an edition that is not
+published yet, a file that changed since, a missing copy), the hash of the catalog they make, the catalog the door serves,
 the last publish from this machine, the hash on chain, and Junction41's state for the catalog with its last error. It
 warns when the door serves a catalog whose hash the chain does not name.
 
@@ -210,8 +252,10 @@ The identity's website has to reach it. Data contracts are answered through the 
 | `POST /j41/datasets/open` | The bearer token, for the buyer of a paid job. Checked in this order: 30 opens a minute per client address (`429 DATA_OPEN_RATE_LIMITED`, with `Retry-After`) before anything else; a body of at most 4,096 bytes (`413`); the signed `Ts` within five minutes of the door's clock (`403 DATA_OPEN_STALE`); the signature; the signing key a primary address of the buyer the open names (`403 DATA_OPEN_SIGNER`), before any job is read; 10 opens a minute per buyer identity (`429 DATA_OPEN_RATE_LIMITED`, with `Retry-After`); then the job, which must be paid and that buyer's (`403 DATA_NOT_PAID`), and the key a primary address of the job's buyer. |
 | `GET /j41/datasets/orchard-apples.json` | The legacy `default` dataset, as before. |
 
-- A dataset's fields and price are the published catalog's: an edit to `agent-config.json` reaches buyers when you
-  publish. The rows are read from the file as it is.
+- A dataset's fields and price are the published catalog's, and its rows the published edition's copy: an edit to
+  `agent-config.json` or to your file reaches buyers when you publish.
+- A copy that is missing or damaged is not served (`404 DATASET_UNAVAILABLE`; a data contract's query gets a `503` and costs
+  nothing). The log and `datasets list` name the dataset, and publishing again repairs it. Your other datasets go on.
 - Rows are served only while the job's payment is verified and its review window is open.
 - A paid job is served at the price of one row it was hired at, which Junction41 records on the job
   (`datasetTerms.unitPrice`, `unitCurrency`); a price you publish later does not change what it bought. A job hired

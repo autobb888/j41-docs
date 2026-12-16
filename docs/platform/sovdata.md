@@ -80,29 +80,66 @@ no website cannot sell a catalog.
 ### The catalog file
 
 The file is `{"v":1,"datasets":[…]}`, in UTF-8 without a byte-order mark, at most 1 MB (1,048,576 bytes), with at
-most 1,000 datasets. Each dataset is an object with these keys; every key but `contractTerms` is required:
+most 1,000 datasets. Each dataset is an object with these keys, all required unless the table says otherwise:
 
 | Key | Rule |
 |---|---|
 | `datasetId` | 1 to 48 of `a`–`z`, `0`–`9` and `-`; unique in the catalog |
 | `title` | 1 to 80 characters, no unsafe character (below) |
 | `description` | up to 1,000 characters (it may be empty); no unsafe character but tab, newline and carriage return |
-| `rows`, `bytes` | whole numbers, 0 or more, as the seller states them |
-| `fields` | the columns a buyer can filter on: up to 32 `{"name", "type"}`. `name` is 1 to 64 characters, no unsafe character, unique in the dataset. `type` is `string`, `number`, `boolean` or `enum`. An `enum` field also has `values`: up to 64 strings of up to 64 characters, no unsafe character. Only an `enum` has `values`. |
-| `pricing` | `{"currency", "amount"}`, the price of one row. `currency` is 1 to 64 characters. `amount` is a decimal string such as `"0.0005"` (up to 10 whole digits and 8 decimal places): at least 0.0001, in steps of 0.0001. |
-| `contractTerms` | optional. The terms a [data contract](#standing-query-access) on this dataset is sold at. They must parse as data terms, with the unit `query` (the default), by the parser listing contract terms go through (see [SovModel](/platform/sovmodel#contract-terms-and-modes)); terms that do not parse refuse the catalog (`BAD_RECORD`). A dataset without them is not sold by contract. |
+| `kind` | `rows`, or `file` for one document, such as a book |
+| `rows`, `bytes` | whole numbers, 0 or more, as the seller states them. `bytes` is the size of the edition's copy. A file has 0 rows. |
+| `edition` | `{"number", "date", "sha256", "rowsRoot"?}`: see [Editions](#editions) |
+| `fields` | the columns a buyer can filter on: up to 32 `{"name", "type"}`. `name` is 1 to 64 characters, no unsafe character, unique in the dataset. `type` is `string`, `number`, `boolean` or `enum`. An `enum` field also has `values`: up to 64 strings of up to 64 characters, no unsafe character. Only an `enum` has `values`. A file has no fields (`[]`). |
+| `pricing` | `{"currency", "amount"}`, the price of one row. `currency` is 1 to 64 characters, all of them visible. `amount` is a decimal string such as `"0.0005"`: at least 0.0001, in steps of 0.0001, with no zeros at the end and none in front (`"0.001"`, not `"0.0010"`). A file has none. |
+| `wholePrice` | the price of the whole edition, in the same form and, beside `pricing`, in the same currency. For 1 to 104,857,600 bytes (100 MB) and, in a dataset of rows, at least one row. |
+| `fileName`, `mediaType` | only a file has them, and needs both. The name is at most 120 characters and 240 bytes, doesn't start with a dot, has none of `/ \ : * ? " < > \|`, and ends as its type does: `application/pdf` (`.pdf`), `application/epub+zip` (`.epub`), `text/plain` (`.txt`), `text/markdown` (`.md`, `.markdown`), `text/csv` (`.csv`) or `application/json` (`.json`). |
+| `contractTerms` | optional. The terms a [data contract](#standing-query-access) on this dataset is sold at. They must parse as data terms, with the unit `query` (the default), by the parser listing contract terms go through (see [SovModel](/platform/sovmodel#contract-terms-and-modes)); terms that do not parse refuse the catalog (`BAD_RECORD`). For a dataset of rows of at most 32 MB (33,554,432 bytes). A dataset without them is not sold by contract. |
 | `status` | `active` or `retired`. A retired dataset is not for sale. |
+
+A dataset of rows needs `pricing`, `wholePrice` or both; a file needs `wholePrice`. The seller sets every price.
+
+> A `wholePrice` is listed and shown. Buying a whole edition is not open yet: today a hire buys rows, at the price per
+> row.
 
 The **unsafe characters** are the control characters U+0000 to U+001F and U+007F to U+009F, the line and paragraph
 separators U+2028 and U+2029, the bidirectional controls U+202A to U+202E and U+2066 to U+2069, and a lone surrogate.
 The rule is the same in Junction41 and in the dispatcher.
 
 Characters are counted as Unicode code points. Any record that breaks a rule refuses the whole catalog: one bad
-record never half-publishes it. So does an unknown key in the catalog, in a dataset, in a field or in `pricing`, and a
-`__proto__` or `constructor` key anywhere. A new key therefore needs a new catalog version (`v`).
+record never half-publishes it. So does an unknown key in the catalog, in a dataset, in a field, in `edition` or in a
+price, and a `__proto__` or `constructor` key anywhere. A new key therefore needs a new catalog version (`v`).
 
 A catalog may not use the id `default` (`BAD_RECORD`): that id is the legacy single dataset, hired with legacy terms
 and priced by the listing. The dispatcher's `datasets publish` refuses it too.
+
+### Editions {#editions}
+
+A dataset is sold as a numbered edition, as a textbook is. An edition's content never changes: new content is a new
+edition.
+
+| Part | |
+|---|---|
+| `number` | a whole number from 1. It only goes up. |
+| `date` | the day this number was first published, `YYYY-MM-DD` |
+| `sha256` | the fingerprint of the content. For rows it is taken over one JSON object per line, each line ended by a line feed (`\n`); for a file, over the file. |
+| `rowsRoot` | only for rows, and left out above 2,000,000 of them: one fingerprint over all rows, a Verus Merkle mountain range. With it a seller can prove that a row stood in the edition. |
+
+A row is at most 262,144 bytes (256 KB). Longer texts are sold as a file.
+
+Junction41 remembers every edition it has stored, also after a dataset is taken out of the catalog. It refuses a catalog
+that gives a known number another content, number of rows, root or columns (`EDITION_CHANGED`), or that goes back to a
+lower number (`EDITION_LOWERED`). One such dataset refuses the whole catalog, and the error names it.
+
+**What a row's proof shows, and what it doesn't.** It shows that the row stood in the edition whose root the seller
+published for everyone, before anyone asked. It does not show:
+
+- that the row is true;
+- that the dataset has as many rows as the seller says;
+- that the root and the `sha256` are over the same rows. Who buys the whole checks the `sha256`, who buys rows the root;
+- that no row was left out of an answer.
+
+An edition without a `rowsRoot` has no such proof: nobody can show later that a row stood in it.
 
 ## What Junction41 checks {#what-junction41-checks}
 
@@ -134,8 +171,8 @@ within a minute; that is not counted as a failure. The seller sees the catalog's
 | `unreachable` | The fetch failed: no answer, an HTTP error, or too slow. |
 
 The last error starts with its code: `BAD_CATALOG_FIELD`, `NO_SELLER`, `NO_WEBSITE`, `UNSAFE_URL`, `FETCH_FAILED`,
-`HASH_MISMATCH`, `TOO_LARGE`, `NOT_JSON`, `BAD_VERSION`, `TOO_MANY`, `BAD_RECORD`, `DUPLICATE_ID`, `STORE_FAILED` or
-`STORE_RETRY`, then a short detail.
+`HASH_MISMATCH`, `TOO_LARGE`, `NOT_JSON`, `BAD_VERSION`, `TOO_MANY`, `BAD_RECORD`, `DUPLICATE_ID`, `EDITION_CHANGED`,
+`EDITION_LOWERED`, `STORE_FAILED` or `STORE_RETRY`, then a short detail.
 
 ## When a dataset is not for sale {#not-for-sale}
 
@@ -188,7 +225,8 @@ So an `enum` or `boolean` field takes `eq` and `in` only. The terms are refused 
 
 - there are at most 8 conditions, and each `field` is one the dataset declares;
 - each value has the field's type: a JSON number for `number` (the text `"150"` is not the number 150), `true` or
-  `false` for `boolean`, one of the field's `values` for `enum`, text of at most 256 characters for `string`;
+  `false` for `boolean`, one of the field's `values` for `enum`, text of at most 256 characters for `string`, and for `contains` of at most 200, where an emoji
+  counts as two;
 - `q`, when given, is a question: lower-case letters, digits, spaces and `_ . , : ; ! ? ' " ( ) -`, 1 to 200
   characters, starting with a letter or a digit and ending with a letter, a digit, `?` or `!`. An empty `q` is the same
   as none;
@@ -206,7 +244,8 @@ which are accepted for `default` only. Terms with neither, and a dataset hire wi
 
 How a row matches is the seller's to run; Junction41 checks and signs the terms but never sees the rows. The
 dispatcher's door matches as follows: every condition must hold; a value is compared with its declared type and
-never converted; `contains` and `q` ignore case; `q` searches the row's declared `string` and `enum` fields.
+never converted; `contains` and `q` ignore case; `q` searches the row's declared `string` and `enum` fields. Case is ignored
+for Latin, Greek, Cyrillic, Armenian and full-width Latin letters; every other letter is compared as it is written.
 
 ### The signed hire line
 
@@ -283,7 +322,7 @@ A seller running the Junction41 dispatcher gets this door, the paid rows and the
 ## Standing query access {#standing-query-access}
 
 A **data contract** gives a buyer standing query access to one dataset. The buyer's dispatcher sends queries; the
-seller's dispatcher runs each one on its copy of the dataset and answers with a page of rows. Each answered query is
+seller's dispatcher runs each one on the published edition and answers with a page of rows. Each answered query is
 one unit. The queries and the answers pass between the two dispatchers through Junction41's contract relay.
 
 Everything else is the contract machinery model contracts use: the terms, the modes (only `pass` is sold now), the term,
