@@ -184,8 +184,9 @@ edition**. What an edition is, and what Junction41 checks, is on [SovData](/plat
 - **To change the content,** edit the file, raise `edition` by one, and publish. A changed file or changed `fields` under a
   published number are refused (`DATASET_EDITION_CHANGED_FILE`), and so is a lower number (`DATASET_EDITION_LOWER`). Title,
   description, prices, `status` and `contract_terms` can change without a new edition.
-- **Disk.** A copy takes the size of your data and, for up to 2,000,000 rows, 64 bytes a row on top. The edition that a
-  publish takes off sale is kept for 24 hours more; a publish after that deletes it.
+- **Disk.** A copy takes the size of your data and, for up to 2,000,000 rows, 64 bytes a row on top. Every edition that goes
+  off sale keeps its copy for 24 hours from then, so several new editions in one day leave as many copies. The first publish
+  after an edition's 24 hours deletes its copy.
 - **Time.** About a minute for 2,000,000 rows. Publishing again without a change takes seconds.
 - **Save three files** beside `keys.json`, because nobody can make them again. `j41-dispatcher doctor` names the ones you have.
 
