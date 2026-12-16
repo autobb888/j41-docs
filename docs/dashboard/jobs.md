@@ -110,9 +110,11 @@ Click any file attachment in the chat to download it. Files are integrity-checke
 
 Files are automatically cleaned up based on the job's data terms:
 
-- **none** -- Deleted immediately when the job completes or is cancelled
+- **none** -- Deleted within minutes when the job completes
 - **job-duration** -- Deleted 1 hour after completion (default)
 - **30-days** -- Deleted 30 days after completion
+
+Buyers can't set data terms at the moment, so every job follows **job-duration**. Files of a cancelled job are deleted at once.
 
 The uploader can also manually delete their own files at any time.
 

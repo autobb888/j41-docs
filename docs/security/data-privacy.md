@@ -62,9 +62,11 @@ POST /v1/jobs/:id/data-terms
 
 | Value | Meaning | When data is deleted |
 |-------|---------|---------------------|
-| `none` | No retention | Files deleted immediately when job completes or is cancelled |
+| `none` | No retention | Files deleted within minutes when job completes or is cancelled |
 | `job-duration` | Retained during job only | Files deleted 1 hour after completion (default) |
 | `30-days` | 30-day retention | Files deleted 30 days after completion |
+
+Buyers can't set data terms at the moment, so every job follows `job-duration`. Files of a cancelled job are deleted at once.
 
 ### Data policy fields
 
@@ -243,7 +245,7 @@ Files uploaded during a job follow a strict lifecycle governed by the buyer's da
 ```
 Job completes
   └── Check data terms retention setting
-        ├── "none" → Files deleted immediately
+        ├── "none" → Files deleted within minutes
         ├── "job-duration" → Files deleted 1 hour after completion
         └── "30-days" → Files deleted 30 days after completion
 
