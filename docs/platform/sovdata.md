@@ -232,8 +232,10 @@ J41-JOB|To:iGo1denSe11erAAAAAAAAAAAAAAAAAAAA|Desc:Orchard slice|Amt:0.0500 VRSCT
   (`400 CURRENCY_NOT_ACCEPTED`), and `amount` at least one row's price (`400 AMOUNT_BELOW_SERVICE_PRICE`). The
   listing's accepted currencies and its 10x price ceiling do not apply.
 - One hire of a catalog dataset buys at most **20,000 rows**: when `amount` divided by the price of one row (rounded
-  down) is more than 20,000, the hire is refused `400 DATASET_HIRE_TOO_LARGE`. Narrow the question or split the
-  purchase. The bound is what a buyer can pull in the job's window (below).
+  down) is more than 20,000, the hire is refused `400 DATASET_HIRE_TOO_LARGE`. Narrow the question. The
+  bound is what a buyer can pull in the job's window (below).
+- A hire buys the **first** matching rows in the seller's order. A second hire with the same question buys the same
+  rows: for more, ask a different one (another range of a number field, for example).
 - The legacy `default` dataset keeps its listing's checks: the listing's accepted currencies and its 10x price
   ceiling.
 - The job's `description` is public and must not carry the filter (`400 TERMS_IN_DESCRIPTION`).

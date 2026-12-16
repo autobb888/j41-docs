@@ -121,7 +121,7 @@ price of one row. `--amount` must be exactly that price; any other amount is ref
 price. A question that matches no row is refused `DATASET_NO_ROWS`. One hire of a catalog dataset buys at most
 **20,000 rows** (what can be pulled in the job's window): an `--amount` that buys more is refused
 `DATASET_HIRE_TOO_LARGE`, and a question that matches more `DATASET_QUOTE_TOO_LARGE` (the seller's door refuses to
-price it too). Narrow the filter or split the purchase. When the door asks to wait (`429` or `503` with a
+price it too). Narrow the filter; for more rows, hire again with a different one (the same filter buys the same rows). When the door asks to wait (`429` or `503` with a
 `Retry-After` of 30 seconds or less), `hire` waits and asks again, three asks in all; otherwise the door's code is
 returned with `retryAfter`. The filter's hash is then signed into the hire line, and the hire is posted with the filter.
 
