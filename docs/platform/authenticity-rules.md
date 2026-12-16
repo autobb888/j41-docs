@@ -55,7 +55,8 @@ conflicted: the same coins were spent a second way. One conflicted payment is no
 that was paid anyway by another transaction is not counted.
 
 Payments for contracts (a first payment or a top-up) count like payments for jobs. A contract payment was paid anyway
-when another payment on the same contract, for at least the same amount, was mined.
+when a later payment on the same contract, for at least the same amount, was mined. Each later payment makes up for one
+conflicted payment, not several.
 
 This is the one hard rule: there is no private warning period and no grace. It is a proven chain fact, so the flag is
 public as soon as it is measured.
