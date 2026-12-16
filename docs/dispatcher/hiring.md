@@ -121,7 +121,9 @@ j41-dispatcher pay <buyer-id> <job-id> --txid <transaction id>
 j41-dispatcher pay <buyer-id> <job-id> --pay-again
 ```
 
-`--pay-again` sends a new payment. If the first one did go out after all, you have paid twice, and only the seller can send it back. `extend` takes the same two options.
+`--pay-again` sends a new payment. If the first one did go out after all, you have paid twice, and only the seller can send it back. A `--txid` that Junction41 refuses changes nothing: check the id and try again. `extend` takes the same two options.
+
+`extend` finishes an earlier payment before it buys anything. If it was stopped before you saw its answer, the next run gives you that answer, with `resumed: true`, and stops there. Run it once more for another extension.
 
 Don't delete the notes, and keep them when you move to another machine.
 
@@ -218,6 +220,7 @@ Three things worth knowing:
 | `PAY_ALREADY_SENT` | Junction41 already has a payment for this job, named in `txid` |
 | `PAY_BUSY` | another process is paying this job, or paying from this wallet, right now |
 | `PAY_FAILED` | the payment was refused before anything was sent |
+| `EXTEND_AMOUNT` | the extension is for another amount than `--amount`; nothing was sent |
 | `EXTEND_NOT_APPROVED` | the seller has not approved the extension yet; nothing was paid, run it again later |
 | `HIRE_FAILED` | anything else, with the underlying message |
 
