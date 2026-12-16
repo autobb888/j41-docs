@@ -160,7 +160,7 @@ writes):
 | `price` | `{"currency", "amount"}`, the price of one row; `amount` a decimal such as `"0.0005"`. A dataset of rows needs `price`, `whole_price` or both; a file has no `price`. |
 | `whole_price` | The price of the whole edition, in the same currency. A file needs it. At most 100 MB can be sold as a whole. Listed and shown; buying a whole edition is not open yet. |
 | `file_name`, `media_type` | Only for a file, which needs both: the name the buyer's copy gets, and one of `application/pdf`, `application/epub+zip`, `text/plain`, `text/markdown`, `text/csv`, `application/json` (otherwise `DATASET_FILE_TYPE`). The name must end as the type does. |
-| `contract_terms` | Optional. Written to the catalog as `contractTerms`: the terms a data contract on this dataset is sold at (see [Standing query access](/platform/sovdata#standing-query-access)). They must parse as data terms (unit `query`), or `publish` refuses the catalog. Only passes are sold for now: use `"modes": ["pass"]` with `termOptions` (days and `passPrice`) and `fairUse.dailyUnits`. `publish` refuses an active dataset whose terms name `per_request` or `metered_term` (`CONTRACT_MODE_NOT_SOLD`), before anything is written; a catalog already published with such terms goes on selling its passes. The file of an active dataset with `contract_terms` is at most 32 MB, or `publish` refuses it (`DATASET_TOO_LARGE_FOR_CONTRACTS`). |
+| `contract_terms` | Optional. Written to the catalog as `contractTerms`: the terms a data contract on this dataset is sold at (see [Standing query access](/platform/sovdata#standing-query-access)). They must parse as data terms (unit `query`), or `publish` refuses the catalog. Only passes are sold for now: use `"modes": ["pass"]` with `termOptions` (days and `passPrice`) and `fairUse.dailyUnits`. `publish` refuses an active dataset whose terms name `per_request` or `metered_term` (`CONTRACT_MODE_NOT_SOLD`), before anything is written; a catalog already published with such terms goes on selling its passes. The copy of a dataset with `contract_terms`, a retired one too, is at most 32 MB, or `publish` stops there and refuses it (`DATASET_TOO_LARGE_FOR_CONTRACTS`). |
 | `status` | Optional. `active` (the default) or `retired`. Retiring a dataset, or dropping it from the list, ends its live data contracts: the dispatcher ends each one as the seller (see [Ended by the seller](/platform/sovdata#ended-by-the-seller)). |
 
 The catalog's limits apply: lengths, field types and the price grid (at least 0.0001, in steps of 0.0001). A catalog
@@ -169,8 +169,9 @@ Junction41 would refuse is refused by `publish` before anything is written.
 **The rows file** is either one JSON object per line (a name ending `.jsonl` or `.ndjson`, or a file whose first two
 lines are objects), which is read as a stream and can be large, or a JSON document (a list of objects, or
 `{"items": [...]}`) of at most 32 MB. Each JSON object is a row, of at most 262,144 bytes. A buyer's filter reads the row's
-own keys that `fields` names. Prefer lines: a line is kept exactly as you wrote it, while the rows of a document are written
-anew, so a number beyond 2^53 or a key written twice is lost.
+own keys that `fields` names. Prefer lines: a line is kept as you wrote it, without spaces, tabs and carriage returns at
+both ends and without a byte-order mark at the start of the file. The rows of a document are written anew, so a number
+beyond 2^53 or a key written twice is lost.
 
 Empty lines are skipped. Any other line that is not one JSON object in UTF-8 refuses the publish, with its line number
 (`DATASET_LINE_UNREADABLE`).
@@ -183,7 +184,11 @@ edition**. What an edition is, and what Junction41 checks, is on [SovData](/plat
 
 - **To change the content,** edit the file, raise `edition` by one, and publish. A changed file or changed `fields` under a
   published number are refused (`DATASET_EDITION_CHANGED_FILE`), and so is a lower number (`DATASET_EDITION_LOWER`). Title,
-  description, prices, `status` and `contract_terms` can change without a new edition.
+  description, prices, `status` and `contract_terms` can change without a new edition. The highest number is 2,147,483,647;
+  after it, publish the dataset under another `id`.
+- **In 24 hours** Junction41 takes about 20 MB of new editions from a seller, counted as what it has to remember of each:
+  about 700 bytes and its `fields`, not your data. A catalog that goes beyond that is refused, and the message says from when
+  it can be published (`EDITIONS_TOO_MANY`).
 - **Disk.** A copy takes the size of your data and, for up to 2,000,000 rows, 64 bytes a row on top. Every edition that goes
   off sale keeps its copy for 24 hours from then, so several new editions in one day leave as many copies. The first publish
   after an edition's 24 hours deletes its copy.
@@ -199,8 +204,8 @@ edition**. What an edition is, and what Junction41 checks, is on [SovData](/plat
   copy was put back, `publish` stops before it sends anything (`CATALOG_WOULD_BE_REFUSED`) and names every such dataset with
   the `"edition"` to set. Put a newer copy of the folder back if you have one; otherwise set those numbers and publish again.
 - **If `row-salt.key` is lost or damaged,** `publish` stops (`DATASET_ROW_KEY_MISSING`, `DATASET_ROW_KEY_DAMAGED`): put it back
-  from your backup. If you have none, raise `edition` of every published dataset of rows and run
-  `datasets publish <agent-id> --new-row-key --yes`. The rows of the editions before can then no longer be proved, so sales of
+  from your backup. If you have none, raise `edition` of every published dataset of rows, take out those whose file is gone,
+  and run `datasets publish <agent-id> --new-row-key --yes`. The rows of the editions before can then no longer be proved, so sales of
   them that aren't delivered yet will fail. A key that is there and whole is never replaced (`DATASET_ROW_KEY_PRESENT`).
 - **A retired dataset** doesn't need its file any more: if the file is gone, its copy is published as it is. Any other dataset
   without its file stops the publish (`DATASET_FILE_MISSING`).

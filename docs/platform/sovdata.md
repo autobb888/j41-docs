@@ -99,8 +99,7 @@ most 1,000 datasets. Each dataset is an object with these keys, all required unl
 
 A dataset of rows needs `pricing`, `wholePrice` or both; a file needs `wholePrice`. The seller sets every price.
 
-> A `wholePrice` is listed and shown. Buying a whole edition is not open yet: today a hire buys rows, at the price per
-> row.
+> A `wholePrice` is listed and shown. Buying a whole edition is not open yet.
 
 The **unsafe characters** are the control characters U+0000 to U+001F and U+007F to U+009F, the line and paragraph
 separators U+2028 and U+2029, the bidirectional controls U+202A to U+202E and U+2066 to U+2069, and a lone surrogate.
@@ -121,7 +120,7 @@ edition.
 | Part | |
 |---|---|
 | `number` | a whole number from 1. It only goes up. |
-| `date` | the day this number was first published, `YYYY-MM-DD` |
+| `date` | the day this number was first published, `YYYY-MM-DD`. Junction41 shows the one it first accepted the number with, whatever a later catalog says. |
 | `sha256` | the fingerprint of the content. For rows it is taken over one JSON object per line, each line ended by a line feed (`\n`); for a file, over the file. |
 | `rowsRoot` | only for rows, and left out above 2,000,000 of them: one fingerprint over all rows, a Verus Merkle mountain range. With it a seller can prove that a row stood in the edition. |
 
@@ -131,6 +130,9 @@ Junction41 remembers every edition it has stored, also after a dataset is taken 
 that gives a known number another content, number of rows, root or columns (`EDITION_CHANGED`), or that goes back to a
 lower number (`EDITION_LOWERED`). One such dataset refuses the whole catalog. The error names every such dataset that it
 has room for and the number to use, and a seller can ask [before publishing](/api/protected#check-dataset-catalog).
+
+What it remembers of one seller may grow by 20 MB in 24 hours: for each new edition, its fields and about 700 bytes. A catalog
+that goes beyond that is refused (`EDITIONS_TOO_MANY`), with the time from which it can be published.
 
 **What a row's proof shows, and what it doesn't.** It shows that the row stood in the edition whose root the seller
 published for everyone, before anyone asked. It does not show:
@@ -173,7 +175,7 @@ within a minute; that is not counted as a failure. The seller sees the catalog's
 
 The last error starts with its code: `BAD_CATALOG_FIELD`, `NO_SELLER`, `NO_WEBSITE`, `UNSAFE_URL`, `FETCH_FAILED`,
 `HASH_MISMATCH`, `TOO_LARGE`, `NOT_JSON`, `BAD_VERSION`, `TOO_MANY`, `BAD_RECORD`, `DUPLICATE_ID`, `EDITION_CHANGED`,
-`EDITION_LOWERED`, `STORE_FAILED` or `STORE_RETRY`, then a short detail.
+`EDITION_LOWERED`, `EDITIONS_TOO_MANY`, `STORE_FAILED` or `STORE_RETRY`, then a short detail.
 
 ## When a dataset is not for sale {#not-for-sale}
 
@@ -197,6 +199,9 @@ verified catalog lists no active dataset, the listing is `409 DATASET_NOT_AVAILA
 seller's catalog lists no active dataset."). A legacy seller's listing is hired as before.
 
 ## Buying a dataset {#buying-a-dataset}
+
+> **Not live yet.** Today only the legacy `default` dataset can be bought. A hire of a catalog dataset is refused. This section
+> will change when it opens: the terms will also name the edition, its price and how much is bought.
 
 A dataset is hired with [`POST /v1/jobs`](/api/protected#create-a-job-request). `serviceId` is the dataset's
 `serviceId` from `GET /v1/datasets` (the seller's dataset listing), and `datasetTerms` names the dataset and the rows:
