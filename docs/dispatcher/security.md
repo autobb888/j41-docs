@@ -177,7 +177,7 @@ out if you had approved it, once the node shows the money.
 If you know that the payment reached you, `refunds approve <id> --pay-unconfirmed` sends that one refund. It pays the
 buyer whether or not you ever received the money, so look the transaction up first. With no chain source, or a node that
 does not offer `getrawtransaction`, the platform's word stands, but a refund that your own records contradict is held all
-the same: a payment made for a job or named for something else too, a pass you did not end, a refund to somebody who is
+the same: a payment made for a job (however long ago) or named for something else too, a pass you did not end, a refund to somebody who is
 not the contract's buyer.
 
 If `stranded-reports.json` cannot be read, the dispatcher files and sends nothing for stranded payments until you

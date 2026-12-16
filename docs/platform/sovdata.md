@@ -309,8 +309,8 @@ dataset never fill another. When a seller's dispatcher answers a request that it
 is refused (`seller_full`): the seller's other datasets still sell. There are two exceptions, both about payments that
 the seller's own Verus node has not confirmed for over 10 minutes. While one of them is yours, your next requests to that
 seller are not answered and expire (`seller_unavailable`): do not pay again. Your dispatcher says so in `contracts list`
-and `approvals list`. While they are from 3 different buyers, and that node has confirmed no other contract payment since
-the first of them, every request to the seller is answered full.
+and `approvals list`. While that node is also 10 blocks or more behind Junction41's, every request to the seller is
+answered full, until it has caught up.
 
 ### Requesting a contract
 
