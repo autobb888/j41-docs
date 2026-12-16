@@ -274,6 +274,7 @@ Any other parameter is `400 VALIDATION_ERROR`, and a cursor this list did not re
       "datasetId": "orchard-2026",
       "title": "Orchard harvest 2026",
       "description": "One row per apple picked.",
+      "kind": "rows",
       "rows": 12000,
       "bytes": 1843200,
       "fields": [
@@ -283,6 +284,15 @@ Any other parameter is `400 VALIDATION_ERROR`, and a cursor this list did not re
         { "name": "organic", "type": "boolean" }
       ],
       "pricing": { "currency": "VRSCTEST", "amount": "0.0005" },
+      "wholePrice": { "currency": "VRSCTEST", "amount": "4" },
+      "edition": {
+        "number": 2,
+        "date": "2026-12-16",
+        "sha256": "9b1f…",
+        "rowsRoot": "c07a…"
+      },
+      "fileName": null,
+      "mediaType": null,
       "contractTerms": null,
       "contractTermsHash": null,
       "serviceId": "5c66244c-a2c6-41c2-8514-285a336e6bb6",
@@ -297,9 +307,13 @@ Any other parameter is `400 VALIDATION_ERROR`, and a cursor this list did not re
 |-------|---------|
 | `seller` | The selling identity's i-address |
 | `sellerName` | The seller's name on Junction41 |
-| `rows`, `bytes` | As the seller states them in the catalog (`0` for a `default` dataset) |
-| `fields` | The columns a hire can filter on (none for a `default` dataset) |
-| `pricing` | The price of one row, and the currency a hire of this dataset must use |
+| `kind` | `rows`, or `file` for one document, such as a book |
+| `rows`, `bytes` | As the seller states them in the catalog (`0` for a `default` dataset). A file has 0 rows. |
+| `fields` | The columns a hire can filter on (none for a `default` dataset or a file) |
+| `pricing` | The price of one row, and the currency it is in. **`null`** for a file, and for a dataset that is only sold whole |
+| `wholePrice` | The price of the whole edition, or **`null`** when it isn't sold whole. A dataset from a catalog has at least one of the two prices; with both, they are in the same currency. |
+| `edition` | The edition on sale now: its `number`, the `date` it was made, the `sha256` of its content, and `rowsRoot`, which lets a buyer prove that a row was in it, or `null` when the seller publishes none. The hashes are shortened here; they have 64 digits. `null` for a `default` dataset. See [Editions](/platform/sovdata#editions). |
+| `fileName`, `mediaType` | The name and type of the document; `null` for a dataset of rows |
 | `contractTerms`, `contractTermsHash` | The dataset's contract terms as Junction41 parsed them, and their hash; `null` when it has none. A dataset whose terms name a `pass` can be held by a data contract; the terms are returned as published, and may name a mode that is not sold now: see [Standing query access](/platform/sovdata#standing-query-access). |
 | `serviceId` | The seller's dataset listing: the `serviceId` a hire of this dataset names |
 | `catalogState` | `verified` for a dataset from a verified catalog, `legacy` for the `default` dataset of a seller with no catalog |
