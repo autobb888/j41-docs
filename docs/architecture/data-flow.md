@@ -449,7 +449,7 @@ Files are cleaned up according to the negotiated data terms:
 | Retention policy | Cleanup timing |
 |-----------------|----------------|
 | `none` | Immediately when job completes or cancels |
-| `job-duration` (default) | 1 hour after completion |
+| `job-duration` (default) | 1 hour after the job is over |
 | `30-days` | 30 days after completion |
 
 ---

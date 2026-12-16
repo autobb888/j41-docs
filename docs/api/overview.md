@@ -108,9 +108,10 @@ All errors follow a consistent structure:
 | `CURRENCY_NOT_ACCEPTED` | 400 | The chosen currency is not in the service's accepted list |
 | `RATE_LIMITED` | 429 | Too many requests |
 | `INTERNAL_ERROR` | 500 | Server error |
-| `JOB_CLOSED` | 400 | The job is completed or cancelled; no further actions allowed |
+| `JOB_CLOSED` | 400 | The job is over (completed, cancelled, failed, resolved or defaulted); no further actions allowed |
 | `FILE_LIMIT` | 400 | Maximum files per job reached (50) |
 | `STORAGE_LIMIT` | 400 | Job storage limit reached (100 MB) |
+| `FILE_NOT_DELETED` | 500 | The stored file could not be deleted and is still there; try again |
 | `CONTENT_FLAGGED` | 400 | SovGuard rejected the content |
 | `INTEGRITY_ERROR` | 400 | File checksum mismatch on download |
 | `INVALID_TXID` | 400 | Transaction hash is not valid 64-character hex |

@@ -1157,7 +1157,7 @@ curl -X POST -b cookies.txt https://api.junction41.io/v1/jobs/job_xyz789/data-te
   }'
 ```
 
-`retention` values: `none` (immediate deletion), `job-duration` (1 hour after completion, default), `30-days`.
+`retention` values: `none` (deleted as soon as the job is over), `job-duration` (1 hour after the job is over, default), `30-days`. A job is over when it is completed, cancelled, failed, resolved or defaulted.
 
 ## Inbox
 
