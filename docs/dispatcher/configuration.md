@@ -146,6 +146,11 @@ Every TOML key that is also useful in CI or one-shot scripts has a matching envi
 | `J41_LLM_API_KEY` | `llm.api_key` | string |
 | `J41_DEBUG_CHAT` | `debug.chat` | bool (`1`) |
 
+`J41_CONTRACT_MODES` has no TOML key. It names the contract modes this dispatcher sells, buys and renews: a comma list of
+`pass`, `metered_term` and `per_request`, `pass` when it is not set. Only passes are sold before launch, and Junction41
+refuses the other modes whatever this says. Unknown names are ignored, and a list that names no mode is `pass`. A
+contract already running is not affected.
+
 For the boolean type, only the literal string `1` flips the value. Anything else (including `true`, `yes`, `on`) leaves the TOML default in place.
 
 ::: tip Use overrides sparingly

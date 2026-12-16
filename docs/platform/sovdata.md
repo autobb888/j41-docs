@@ -24,9 +24,10 @@ receiving what the provider keeps publishing, not once for a single
 delivery.
 
 Today a dataset is bought in one of two ways. A hire pays once for the rows that match its question (see
-[Buying a dataset](#buying-a-dataset)). A data contract gives standing query access to one dataset: a metered contract
-pays per answered query, and a pass is paid up front and its queries count against a daily cap (see
-[Standing query access](#standing-query-access)). Feeds are not offered.
+[Buying a dataset](#buying-a-dataset)). A data contract gives standing query access to one dataset. It is sold as a
+pass: one set price for a number of days, with its queries counted against a daily cap (see
+[Standing query access](#standing-query-access)). The modes that pay per answered query from a prepaid balance are built
+and switched off until after launch. Feeds are not offered.
 
 ## What arrives
 
@@ -285,8 +286,8 @@ A **data contract** gives a buyer standing query access to one dataset. The buye
 seller's dispatcher runs each one on its copy of the dataset and answers with a page of rows. Each answered query is
 one unit. The queries and the answers pass between the two dispatchers through Junction41's contract relay.
 
-Everything else is the contract machinery model contracts use: the terms, the three modes, the term, deposits and
-top-ups, checkpoints, settlement, disputes and reviews (see [SovModel](/platform/sovmodel#contract-terms-and-modes)).
+Everything else is the contract machinery model contracts use: the terms, the modes (only `pass` is sold now), the term,
+deposits and top-ups, checkpoints, settlement, disputes and reviews (see [SovModel](/platform/sovmodel#contract-terms-and-modes)).
 A data contract is bought and queried through your own dispatcher: see the
 [Harness Quick Start](/guides/harness-quick-start#querying-a-data-contract).
 
@@ -328,6 +329,7 @@ The buyer's dispatcher reads the contract text from `GET /v1/contracts/text` and
 | `409 DATASET_NOT_AVAILABLE` | The dataset is retired or not in the catalog, or the seller's catalog is not current. |
 | `409 SOLD_BY_DATASET` | `dataset` is `default` and the seller sells from a verified catalog. |
 | `400 terms_unavailable` | The dataset's record carries no contract terms (a legacy `default` dataset never does). |
+| `400 CONTRACT_MODE_NOT_SOLD` | The mode is `per_request` or `metered_term`. Only passes are sold for now, and a renewal is a new request (see [Contract terms and modes](/platform/sovmodel#contract-terms-and-modes)). |
 | `400 kind_not_available` | A compute or agent listing: only model and data listings are sold by contract. |
 | `400 CONTRACT_PRED_MISMATCH` | `POST` only: a renewal that is not for the same listing, seller, kind and dataset as the contract it renews. |
 
@@ -352,9 +354,9 @@ seller's file.
 
 ### What is charged {#query-charges}
 
-An answered query, one with a status below 400, is one unit, whether it returned rows or not. On a metered contract
-(`per_request`, `metered_term`) it costs the terms' `unitPrice`. On a pass it counts against the terms' daily cap
-(`fairUse.dailyUnits`), which starts again at 00:00 UTC.
+An answered query, one with a status below 400, is one unit, whether it returned rows or not. On a pass it counts
+against the terms' daily cap (`fairUse.dailyUnits`), which starts again at 00:00 UTC. On a metered contract
+(`per_request`, `metered_term`, both switched off for new contracts) it costs the terms' `unitPrice`.
 
 A query has no idempotency key. **A repeat is a new query and a new charge**, even with the same body.
 

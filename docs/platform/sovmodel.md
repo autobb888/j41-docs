@@ -23,7 +23,10 @@ SovCompute (`gpu-rental`).
 ## How you pay
 
 Prepaid credit against the seller's dispatcher, drawn down per call. See
-[SovCompute](/platform/sovcompute) for the Cat-2 metering path.
+[SovCompute](/platform/sovcompute) for the Cat-2 metering path. This access is not a contract.
+
+A listing can also sell a contract. Contracts are sold as **passes** only: one set price for a number of days, paid
+once (see below).
 
 ## Contract terms and modes
 
@@ -39,20 +42,27 @@ deposit and, for a model, the tokenizer both sides count with. Terms that are ma
 listing offers none. The hash of the parsed terms is signed into the contract, so the buyer and the seller
 agree on exactly what was offered. A model listing without a tokenizer both sides can count offers passes only.
 
-**Three modes.**
+**What is sold now: passes.** There are three modes. Only `pass` is sold. The two with a running prepaid balance are
+built and switched off until after launch.
 
-| Mode | What the buyer pays | Term |
-|---|---|---|
-| `per_request` | A deposit, drawn down per call at the unit price. | None. |
-| `metered_term` | A deposit, drawn down per unit over a chosen term. | One of the listing's term options. |
-| `pass` | The listing's pass price for a chosen term, paid once. A pass needs a daily unit cap. | One of the listing's term options. |
+| Mode | Sold now | What the buyer pays | Term |
+|---|---|---|---|
+| `pass` | **Yes** | The listing's pass price for a chosen term, paid once. A pass needs a daily unit cap. | One of the listing's term options. |
+| `metered_term` | Off | A deposit, drawn down per unit over a chosen term. | One of the listing's term options. |
+| `per_request` | Off | A deposit, drawn down per call at the unit price. | None. |
+
+A request or a renewal in a mode that is off is refused, on `GET /v1/contracts/text` and `POST /v1/contracts` alike:
+`400 CONTRACT_MODE_NOT_SOLD`, "Junction41 sells passes only for now: one set price for a number of days." A listing's
+published terms can still name such a mode: Junction41 shows them as the seller published them, because their hash is
+signed, and the listing sells its passes. A contract already running in one goes on until it ends; what this page says
+about metered contracts is for those.
 
 A seller with no ended contract yet can sell passes of at most 5 days.
 
 **Term.** The term starts when the first payment is accepted at its confirmation tier (under 2 VRSC that can be before it is mined). A renewal starts where the contract it follows
 ends, extensions included. A term ends at its end date plus any extension and any dispute time.
 
-**Deposits and top-ups.** The first deposit must be at least the listing's minimum deposit. A buyer adds to a
+**Deposits and top-ups (the modes that are off).** The first deposit must be at least the listing's minimum deposit. A buyer adds to a
 metered contract with a top-up; a top-up that confirms lifts a suspension for credit. A contract that runs out of
 credit is suspended, and ends with the reason `credit_exhausted` if it stays suspended for 7 days. A contract that has
 started also ends with this reason when its first payment is double-spent or never mined.

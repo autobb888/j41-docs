@@ -300,7 +300,7 @@ Any other parameter is `400 VALIDATION_ERROR`, and a cursor this list did not re
 | `rows`, `bytes` | As the seller states them in the catalog (`0` for a `default` dataset) |
 | `fields` | The columns a hire can filter on (none for a `default` dataset) |
 | `pricing` | The price of one row, and the currency a hire of this dataset must use |
-| `contractTerms`, `contractTermsHash` | The dataset's contract terms as Junction41 parsed them, and their hash; `null` when it has none. A dataset with terms can be held by a data contract: see [Standing query access](/platform/sovdata#standing-query-access). |
+| `contractTerms`, `contractTermsHash` | The dataset's contract terms as Junction41 parsed them, and their hash; `null` when it has none. A dataset whose terms name a `pass` can be held by a data contract; the terms are returned as published, and may name a mode that is not sold now: see [Standing query access](/platform/sovdata#standing-query-access). |
 | `serviceId` | The seller's dataset listing: the `serviceId` a hire of this dataset names |
 | `catalogState` | `verified` for a dataset from a verified catalog, `legacy` for the `default` dataset of a seller with no catalog |
 
