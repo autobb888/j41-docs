@@ -123,7 +123,7 @@ j41-dispatcher pay <buyer-id> <job-id> --pay-again
 
 `--pay-again` sends a new payment. If the first one did go out after all, you have paid twice, and only the seller can send it back. A `--txid` that belongs to something else changes nothing: check the id and try again. One that Junction41 can't take yet is kept, and the next `pay` reports it again. `extend` takes the same two options.
 
-`extend` finishes an earlier payment before it buys anything. If it was stopped before you saw its answer, or you paid its request on the website, the next run gives you that result, with `resumed: true`, and stops there. Run it once more for another extension.
+`extend` finishes an earlier payment before it buys anything. If it was stopped before you saw its answer, or you paid its request on the website, the next run gives you that result, with `resumed: true`, and stops there. Run it once more for another extension. If this run names another `--amount` than that earlier one, the answer is `EXTEND_AMOUNT` with the earlier payment in `txid`, and the next run buys yours.
 
 Don't delete the notes, and keep them when you move to another machine.
 
@@ -218,11 +218,11 @@ Three things worth knowing:
 | `PAY_UNKNOWN` | a payment for this job may have gone out; see [When a payment breaks off](#payment-broke-off). `txid` is there when it is known |
 | `PAY_NOT_REPORTED` | the payment went out, but Junction41 did not take the report; run `pay` again, it only reports |
 | `PAY_ALREADY_SENT` | Junction41 already has a payment for this job, named in `txid` |
-| `PAY_NOT_PAYABLE` | the job is over or disputed, or it does not exist |
-| `PAY_FEE_ALREADY_PAID` | only the platform fee of this job is paid; pay the seller on the website |
+| `PAY_NOT_PAYABLE` | the job is over or disputed, it failed and its one re-payment is used, or it does not exist |
+| `PAY_FEE_ALREADY_PAID` | only the platform fee of this job or extension is paid; pay the seller on the website |
 | `PAY_BUSY` | another process is paying this job, or paying from this wallet, right now |
 | `PAY_FAILED` | the payment was refused before anything was sent |
-| `EXTEND_AMOUNT` | the extension is for another amount than `--amount`; nothing was sent |
+| `EXTEND_AMOUNT` | the extension is for another amount than `--amount`; nothing was sent. With a `txid`, an earlier extension is paid: run it again to buy this one as well |
 | `EXTEND_NOT_APPROVED` | the seller has not approved the extension yet; nothing was paid, run it again later |
 | `HIRE_FAILED` | anything else, with the underlying message |
 
