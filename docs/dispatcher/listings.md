@@ -184,13 +184,17 @@ edition**. What an edition is, and what Junction41 checks, is on [SovData](/plat
 - **To change the content,** edit the file, raise `edition` by one, and publish. A changed file or changed `fields` under a
   published number are refused (`DATASET_EDITION_CHANGED_FILE`), and so is a lower number (`DATASET_EDITION_LOWER`). Title,
   description, prices, `status` and `contract_terms` can change without a new edition.
-- **Disk.** A copy takes the size of your data and, for up to 2,000,000 rows, 64 bytes a row on top. The edition before the
-  published one is kept for 24 hours; a publish after that deletes it.
+- **Disk.** A copy takes the size of your data and, for up to 2,000,000 rows, 64 bytes a row on top. The edition that a
+  publish takes off sale is kept for 24 hours more; a publish after that deletes it.
 - **Time.** About a minute for 2,000,000 rows. Publishing again without a change takes seconds.
 - **Save two files** beside `keys.json`, because nobody can make them again: `datasets/row-salt.key`, with which the rows of
-  your editions are proved, and `seal-seed.json`. `j41-dispatcher doctor` names the ones you have. Without the old
-  `row-salt.key` an edition that was published cannot be made again (`DATASET_ROW_KEY`): put the key back, or publish under the
-  next number.
+  your editions are proved, and `seal-seed.json`. `j41-dispatcher doctor` names the ones you have.
+- **If `row-salt.key` is lost or damaged,** `publish` stops (`DATASET_ROW_KEY_MISSING`, `DATASET_ROW_KEY_DAMAGED`): put it back
+  from your backup. If you have none, raise `edition` of every published dataset of rows and run
+  `datasets publish <agent-id> --new-row-key --yes`. The rows of the editions before can then no longer be proved, so sales of
+  them that aren't delivered yet will fail. A key that is there and whole is never replaced (`DATASET_ROW_KEY_PRESENT`).
+- **A retired dataset** doesn't need its file any more: if the file is gone, its copy is published as it is. Any other dataset
+  without its file stops the publish (`DATASET_FILE_MISSING`).
 
 > **Updating from a dispatcher without editions:** add `"edition": 1` to every dataset and run `datasets publish` once. Until
 > then your catalog datasets are not served. The legacy `default` dataset is not affected.
@@ -216,7 +220,11 @@ With `--yes`:
 If the chain already names this catalog, no identity update is sent. A failure before the update is sent puts the previous
 `catalog.json` back. If sending fails, the new catalog stays served, since the update may still land: run `publish`
 again. Only a sovagent of kind `data` can publish (`DATASETS_NOT_DATA_AGENT`), and one publish of a sovagent runs at a
-time (`DATASETS_PUBLISH_BUSY`).
+time (`DATASETS_PUBLISH_BUSY`; after a crash or a restart of the computer, the message names the lock file that you can delete).
+
+If the disk is full before the update is sent, nothing is published (`CATALOG_NOT_WRITTEN`). If it is full afterwards, the
+update went out and only this computer's record of it is missing (`PUBLISH_NOT_RECORDED`, with the transaction's id): make room,
+and run `publish` again once the update is confirmed.
 
 **The dataset entry.** Publish uses the identity's one dataset entry, or the entry `--entry <name>` names. When there
 is none it creates one, named `Datasets` unless `--entry` names it, priced at the first dataset's price per row (or for the
@@ -233,7 +241,7 @@ j41-dispatcher datasets list <agent-id>
 ```
 
 Shows the declared datasets with their editions, sizes and prices, what is still to do for each (an edition that is not
-published yet, a file that changed since, a missing copy), the hash of the catalog they make, the catalog the door serves,
+published yet, a file that was written again since, a missing copy), the hash of the catalog they make, the catalog the door serves,
 the last publish from this machine, the hash on chain, and Junction41's state for the catalog with its last error. It
 warns when the door serves a catalog whose hash the chain does not name.
 
