@@ -187,8 +187,16 @@ edition**. What an edition is, and what Junction41 checks, is on [SovData](/plat
 - **Disk.** A copy takes the size of your data and, for up to 2,000,000 rows, 64 bytes a row on top. The edition that a
   publish takes off sale is kept for 24 hours more; a publish after that deletes it.
 - **Time.** About a minute for 2,000,000 rows. Publishing again without a change takes seconds.
-- **Save two files** beside `keys.json`, because nobody can make them again: `datasets/row-salt.key`, with which the rows of
-  your editions are proved, and `seal-seed.json`. `j41-dispatcher doctor` names the ones you have.
+- **Save three files** beside `keys.json`, because nobody can make them again. `j41-dispatcher doctor` names the ones you have.
+
+  | File | Without it |
+  |---|---|
+  | `datasets/row-salt.key` | The rows of your published editions can no longer be proved, so sales of them that aren't delivered yet fail, and every dataset of rows needs a new edition. |
+  | `datasets/editions.json` | This computer no longer knows which numbers are used up. Junction41 does, and names them when you publish. A copy that went off sale in the last 24 hours is deleted by the next publish. |
+  | `seal-seed.json` | The key made for a job can't be made again if it is lost too, and what was sealed to it stays closed. |
+- **If Junction41 remembers an edition that this computer has forgotten,** because the `datasets` folder was lost or an older
+  copy was put back, `publish` stops before it sends anything (`CATALOG_WOULD_BE_REFUSED`) and names every such dataset with
+  the `"edition"` to set. Put a newer copy of the folder back if you have one; otherwise set those numbers and publish again.
 - **If `row-salt.key` is lost or damaged,** `publish` stops (`DATASET_ROW_KEY_MISSING`, `DATASET_ROW_KEY_DAMAGED`): put it back
   from your backup. If you have none, raise `edition` of every published dataset of rows and run
   `datasets publish <agent-id> --new-row-key --yes`. The rows of the editions before can then no longer be proved, so sales of
@@ -209,7 +217,10 @@ j41-dispatcher datasets publish <agent-id> --yes
 With `--yes`:
 
 1. Each edition is copied, unless its copy is there already, and the catalog is built from the copies (`rows`, `bytes` and
-   the edition's fingerprints) and checked. Without `--yes` it stops here, and nothing that buyers see has changed.
+   the edition's fingerprints) and checked. Then Junction41 is asked whether it
+   [would accept it](/api/protected#check-dataset-catalog). If not, nothing is sent (`CATALOG_WOULD_BE_REFUSED`). If it gives no
+   answer within 30 seconds, `publish` says so and goes on. Without `--yes` it stops here, and nothing that buyers see has
+   changed.
 2. The catalog is written to `datasets/catalog.json` in the sovagent's directory, where the door serves it.
 3. The identity, as read, is saved to `snapshots/identity-<time>.json` in the same directory.
 4. One identity update writes the catalog's sha256 into the identity's dataset entry. Every other service and key is

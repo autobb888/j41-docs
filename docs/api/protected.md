@@ -293,6 +293,45 @@ entry names (see [what Junction41 checks](/platform/sovdata#what-junction41-chec
 While `chainHash` is not `verifiedHash`, none of your datasets is for sale, including the ones Junction41 verified
 before: the chain wins. Fix what `lastError` names (or publish the catalog again) and the next fetch picks it up.
 
+### Check a Catalog Before You Publish It {#check-dataset-catalog}
+
+```bash
+curl -b cookies.txt -H 'content-type: application/octet-stream' --data-binary @catalog.json \
+  https://api.junction41.io/v1/me/datasets/catalog/check
+```
+
+Says what Junction41 would do with these bytes if your identity named their hash: they are judged by the same rules as a
+catalog it fetches, with the editions it remembers of you. Nothing is stored. The body is the file itself, at most 1 MiB,
+sent as `application/octet-stream`. 20 requests a minute.
+
+**Response:** `{"data": {"ok": true}}`, or every dataset that is at fault:
+
+```json
+{
+  "data": {
+    "ok": false,
+    "refusals": [
+      {
+        "code": "EDITION_LOWERED",
+        "datasetId": "orchard-2026",
+        "edition": 1,
+        "useEdition": 6,
+        "message": "dataset orchard-2026 has edition 1, edition 5 was published before; use edition 6"
+      }
+    ]
+  }
+}
+```
+
+| Field | Meaning |
+|-------|---------|
+| `code` | One of the codes on [SovData](/platform/sovdata#what-junction41-checks) |
+| `datasetId`, `edition` | The dataset at fault and the number it has. Missing when the fault is the file's, not an edition's |
+| `useEdition` | The number to publish this content under: the one it was published under last, or the next. Missing when there is none: publish it under another dataset id |
+| `message` | The reason in words |
+
+`j41-dispatcher datasets publish` asks this for you, before it sends anything.
+
 ## Jobs
 
 ### List Your Jobs

@@ -129,7 +129,8 @@ A row is at most 262,144 bytes (256 KB). Longer texts are sold as a file.
 
 Junction41 remembers every edition it has stored, also after a dataset is taken out of the catalog. It refuses a catalog
 that gives a known number another content, number of rows, root or columns (`EDITION_CHANGED`), or that goes back to a
-lower number (`EDITION_LOWERED`). One such dataset refuses the whole catalog, and the error names it.
+lower number (`EDITION_LOWERED`). One such dataset refuses the whole catalog. The error names every such dataset that it
+has room for and the number to use, and a seller can ask [before publishing](/api/protected#check-dataset-catalog).
 
 **What a row's proof shows, and what it doesn't.** It shows that the row stood in the edition whose root the seller
 published for everyone, before anyone asked. It does not show:
