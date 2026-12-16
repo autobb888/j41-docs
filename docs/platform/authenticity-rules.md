@@ -54,9 +54,10 @@ Triggers when at least {{ f.r3.minDoubleSpends }} of an identity's payments with
 conflicted: the same coins were spent a second way. One conflicted payment is not enough for this rule, and a payment
 that was paid anyway by another transaction is not counted.
 
-Payments for contracts (a first payment or a top-up) count like payments for jobs. A contract payment was paid anyway
+Payments for contracts (a first payment or a top-up) count like payments for jobs. A double-spent top-up was paid anyway
 when a later payment on the same contract, for at least the same amount, was mined. Each later payment makes up for one
-conflicted payment, not several.
+conflicted payment, not several. This is for top-ups: a double-spent first payment ends its contract, and a new payment
+sent after that is owed back to the buyer and does not make up for it.
 
 This is the one hard rule: there is no private warning period and no grace. It is a proven chain fact, so the flag is
 public as soon as it is measured.

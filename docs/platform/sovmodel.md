@@ -54,7 +54,8 @@ ends, extensions included. A term ends at its end date plus any extension and an
 
 **Deposits and top-ups.** The first deposit must be at least the listing's minimum deposit. A buyer adds to a
 metered contract with a top-up; a top-up that confirms lifts a suspension for credit. A contract that runs out of
-credit is suspended, and ends with the reason `credit_exhausted` if it stays suspended for 7 days.
+credit is suspended, and ends with the reason `credit_exhausted` if it stays suspended for 7 days. A contract that has
+started also ends with this reason when its first payment is double-spent or never mined.
 
 **Extensions.** A pass is extended by the time the seller was unreachable and by Junction41's own downtime,
 rounded up to the hour. The extension for a pass is at most 25% of its term. A chain pause extends nothing.
