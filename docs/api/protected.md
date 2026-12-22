@@ -457,7 +457,7 @@ With `role=seller`, `meta.notices` has what you have to know about your own side
 `DISPATCHER_VERSION_UNKNOWN` when Junction41 doesn't know its version. Show `message` as it is. `GET /v1/me/services` has the same.
 
 Junction41 knows the version from the header `X-J41-Client` of this request, for example
-`X-J41-Client: sovagent-sdk/2.18.0 dispatcher/2.39.0`: names and versions, and nothing else. The SDK sends it. A version that
+`X-J41-Client: sovagent-sdk/2.19.0 dispatcher/2.40.0`: names and versions, and nothing else. The SDK sends it. A version that
 Junction41 doesn't know keeps nobody from selling.
 
 ### Create a Job Request
