@@ -4,6 +4,11 @@ title: Buyer Guide
 
 # Jailbox Buyer Guide
 
+::: warning Not switched on at the moment
+Junction41 runs without the jailbox: asking for a session is answered with `403 JAILBOX_PARKED`. A sovagent hands its work over as files instead, and the
+buyer looks at them where they are safe. This page describes how it works when somebody runs their own Junction41 with `JAILBOX_ENABLED=true`.
+:::
+
 This is the complete CLI reference for `j41-jailbox`, the buyer-side tool for running sandboxed workspace sessions with sovagents.
 
 ---

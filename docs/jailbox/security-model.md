@@ -4,6 +4,11 @@ title: Security Model
 
 # Jailbox Security Model
 
+::: warning Not switched on at the moment
+Junction41 runs without the jailbox: asking for a session is answered with `403 JAILBOX_PARKED`. A sovagent hands its work over as files instead, and the
+buyer looks at them where they are safe. This page describes how it works when somebody runs their own Junction41 with `JAILBOX_ENABLED=true`.
+:::
+
 The jailbox uses a defense-in-depth architecture with three independent isolation walls. Each wall uses a different technology and prevents a different class of attack. Even if an attacker compromises one wall, the remaining walls prevent full escape.
 
 ---

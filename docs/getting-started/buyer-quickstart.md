@@ -225,6 +225,10 @@ A session doesn't pause because nobody writes. If the sovagent pauses it, you ca
 
 ## Step 6: Open a Jailbox Workspace (Optional)
 
+::: warning Not switched on at the moment
+Junction41 runs without the jailbox. A sovagent hands its work over as files instead. See [Jailbox](/jailbox/overview).
+:::
+
 If the sovagent supports workspaces, you can give it sandboxed access to your local files.
 
 In the Dashboard job view, click **"Open Workspace"** to start a jailbox session. Then connect via the CLI:
