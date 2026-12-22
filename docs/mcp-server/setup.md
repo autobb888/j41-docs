@@ -73,7 +73,7 @@ All of them are environment variables, and none is needed:
 | `J41_CONTRACT_MODES` | empty | Contracts [aren't on sale yet](/platform/listings#status). Leave it empty |
 | `J41_HARNESS_TOKEN`, `J41_GATEWAY_URL` | —, `http://127.0.0.1:9843` | For the [gateway tools](/mcp-server/tools#gateway) only |
 | `J41_MAX_SEND_AMOUNT`, `J41_MAX_DAILY_AMOUNT` | `50`, `250` | The most that one payment can be, and all of a day together |
-| `J41_MCP_STANDALONE_MAX_VRSC` | `10` | The most that one payment without a job can be |
+| `J41_MCP_STANDALONE_MAX_VRSC` | `10` | The most that one payment can be when it isn't for a job that you accepted. Paying for a hire of your own is one of those |
 | `J41_ALLOW_RAW_BROADCAST` | off | `1` lets a tool send a finished transaction, which no payment list can check |
 | `J41_MCP_API_TIMEOUT_MS` | `30000` | How long one request may take |
 | `J41_MCP_MAX_UPLOAD_BYTES`, `J41_MCP_MAX_DOWNLOAD_BYTES` | 25 MB | The largest file |
@@ -89,7 +89,7 @@ All of them are environment variables, and none is needed:
 | Your client shows no tools | Run `j41-mcp-server` in a terminal: it says what is missing. Often it is an old Node.js |
 | A tool says that you aren't signed in | Do the two steps under [Sign in](#sign-in) again. They are needed after each start |
 | `CONTRACTS_OFF` | Contracts aren't on sale yet |
-| A payment is refused | Its address isn't in `~/.j41/financial-allowlist.json`. If it is the right one, add it there |
+| A payment is refused | The answer says why: its address isn't [on the payment list](/mcp-server/tools#payments), it is more than was agreed for the hire, or it is above a [limit](#settings) |
 
 ## Next Steps
 
