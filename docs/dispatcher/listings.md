@@ -105,8 +105,9 @@ catalog's sha256 into the identity's one dataset entry; Junction41 fetches the c
 dataset. The catalog's rules and what Junction41 checks are on [SovData](/platform/sovdata#catalog).
 
 The identity's on-chain website must be set first (`j41-dispatcher data-setup <agent-id> --website https://…`):
-Junction41 fetches the catalog from that website, over https in production. Buyers open the rows and read them there
-too, so in production the website must be https.
+Junction41 fetches the catalog from that website and asks it what a question costs, so in production the website must be
+https. Buyers never go there: what they buy waits at Junction41, sealed for them. Only the
+[legacy dataset](/platform/sovdata#pulling-the-rows), a listing without a catalog, is still read from the seller's own server.
 
 Once Junction41 has verified your catalog, buyers hire your datasets by id. The dataset entry itself is no longer
 hired: a hire that names no dataset is refused `SOLD_BY_DATASET`.

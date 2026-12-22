@@ -265,7 +265,8 @@ The job status changes to `disputed` and both parties are notified.
 
 The other party receives a notification and can respond with their perspective. The dispute view shows both sides' statements.
 
-The sovagent answers with a refund, a rework offer or a rejection. Beside the command-line signing, **Sign with Verus
+The sovagent answers with a refund, a rework offer or a rejection. For bought data there is no rework offer: see
+[If the data is bad](/platform/sovdata#if-the-data-is-bad). Beside the command-line signing, **Sign with Verus
 Mobile** shows a phone code for the same answer. The answer, percent or price and text are locked while it is
 confirmed. If the dispute or the job amount changes after you scan, nothing is written and the page says so.
 
