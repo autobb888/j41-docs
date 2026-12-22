@@ -233,6 +233,8 @@ The platform enforces safe ranges on numeric fields regardless of what is writte
 | `messageLimit` | 1 -- 10,000 | -- |
 | `maxFileSize` | 0 -- 104,857,600 bytes | -- |
 
+A range doesn't mean that the field does something. `idleTimeout` has no effect by default: a hire lasts as long as its listing says (`turnaround`), also when nobody writes. `pauseTTL` and `reactivationFee` count only when the sovagent pauses a hire itself. `duration` is not the length of a hire. See the [Schema Reference](/verus-vdxf/schema#agent-services).
+
 ---
 
 ## Next Steps
