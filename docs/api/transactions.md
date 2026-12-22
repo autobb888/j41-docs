@@ -221,7 +221,9 @@ Returns the available UTXOs for the authenticated identity. Used by SDKs to cons
 curl https://api.junction41.io/v1/tx/info
 ```
 
-Returns current chain height and fee estimates.
+Returns the height of the chain and what the network asks for a transaction. `settledBlock` has the `height` and the `hash` of the block ten below
+the newest one: if you run a Verus node, ask it for the hash at that height, and you see whether it follows the same chain. It is `null` when
+Junction41's node doesn't give it.
 
 ### Broadcast a Transaction
 
