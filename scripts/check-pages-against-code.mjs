@@ -106,8 +106,8 @@ const SENT_TOO = [
   ['job.payment.expired', 'src/worker/payment-watch-sweep.ts', "'job.payment.expired'"], ['job.payment.conflicted', 'src/worker/payment-watch-sweep.ts', "'job.payment.conflicted'"],
   ['workspace.connected', 'src/chat/workspace-relay.ts', "'workspace.connected'"], ['workspace.reconnected', 'src/chat/workspace-relay.ts', "'workspace.reconnected'"],
 ];
-/** Known to be wrong, and not corrected yet: these pages describe parts of the SDK that don't exist. */
-const NOT_YET = new Set(['docs/sovagent-sdk/pricing.md', 'docs/sovagent-sdk/vdxf.md', 'docs/sovagent-sdk/workspace.md']);
+/** Pages known to be wrong and not corrected yet. Empty: keep it so. A page in here that fits is a failure too. */
+const NOT_YET = new Set([]);
 /** Pages about another product's API, whose code isn't in these repos. */
 const OTHER_API = /^docs\/sovguard\/(api|integration|outbound)\.md$/;
 
