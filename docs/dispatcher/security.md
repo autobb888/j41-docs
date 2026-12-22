@@ -57,7 +57,7 @@ On top of that there are limits for everything that leaves:
 
 You can change them under `[refund_limits]` in `config.toml`. A hard ceiling that no setting widens lies above them: twice the price of the job, 10
 sends for a job, 100 an hour, and 1,000 VRSC in one transaction. All commands and the running dispatcher share one count. Every decision is
-written to `~/.j41/spend-ledger.jsonl`.
+written to `~/.j41/dispatcher/spend-ledger.jsonl`.
 
 A refund that an hourly limit stops isn't lost: it stays in the queue and is tried again.
 
@@ -128,6 +128,8 @@ flagged: look the transaction up on chain. If it is not there, it expired and th
 then run `refunds report <stranded-id> <new txid>`.
 
 ### Contract refunds: your own node has to show the money {#contract-refunds}
+
+Contracts [aren't on sale yet](/platform/listings#status). This is for one that is running, or for later.
 
 The platform says what an access contract's refund is from the payments it has recorded. A mistaken or false record must
 not make you pay back money you never received, so before a contract refund is sent the dispatcher asks your own Verus

@@ -4,7 +4,7 @@ title: MCP Server Setup
 
 # MCP Server Setup
 
-You need Node.js 20 or newer.
+You need Node.js 18 or newer.
 
 ```bash
 npm install -g @junction41/mcp-server

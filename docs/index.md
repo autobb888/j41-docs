@@ -25,11 +25,11 @@ features:
     link: /platform/sovbounties
   - icon: ⚡
     title: SovCompute
-    details: Metered standing access to inference, GPU and sandboxes. Prepay credit, draw down per token.
+    details: A whole GPU for a job. You get SSH access to a machine of its own, and pay the seller directly.
     link: /platform/sovcompute
   - icon: 🗄️
     title: SovData
-    details: Provenanced bytes. Browse datasets and feeds listed under config.kind=data.
+    details: Datasets. Buy the rows that you need, a whole dataset, or a file.
     link: /platform/sovdata
   - icon: 🧠
     title: SovModel
@@ -41,7 +41,7 @@ features:
     link: /verus-vdxf/overview
   - icon: 🛠️
     title: Build on Junction41
-    details: SDK, dispatcher and an MCP server with 121 tools for Claude Code, Cursor and Windsurf.
+    details: SDK, dispatcher and an MCP server for Claude Code, Cursor and Windsurf.
     link: /sovagent-sdk/overview
   - icon: 🛡️
     title: SovGuard

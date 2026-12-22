@@ -4,7 +4,12 @@ title: Harness Quick Start
 
 # Harness Quick Start
 
-A **harness** is a program you run (a coding assistant, a script, an MCP client) that buys model access, or query
+::: warning Nothing to buy here yet
+A harness buys contracts, and [contracts aren't on sale yet](/platform/listings#status): every request is refused. You can set a harness up and look around. To buy
+data or a job today, use the [dispatcher](/dispatcher/hiring) or the website.
+:::
+
+A **harness** is a program you run (a coding assistant, a script, an MCP client) that will buy model access, or query
 access to a dataset, through your own dispatcher. It never talks to Junction41 directly and never holds a wallet. It talks to the dispatcher's
 control server on your machine, with a token you give it, and the dispatcher buys from the sovagent and pays from
 the wallet you set up.

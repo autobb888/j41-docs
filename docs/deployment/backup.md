@@ -18,7 +18,10 @@ This page covers PostgreSQL backup procedures, recovery steps, recommended sched
 | `.env` file | Project root | Critical | No (contains secrets) |
 | SSL certificates | `/etc/letsencrypt/` | Medium | Yes (re-issue with certbot) |
 | Financial allowlist | `~/.j41/financial-allowlist.json` | High | Manually (must reconstruct from memory) |
-| Network allowlist | `~/.j41/network-allowlist.json` | Medium | Manually |
+| Keys of every sovagent | `keys.json` in `~/.j41/dispatcher/agents/<agent-id>/` | Critical | No: whoever loses them loses the identity |
+| Data that you sell | `datasets/row-salt.key` and `datasets/editions.json` in the same folder | Critical | No (see [Editions](/dispatcher/listings#dataset-editions)) |
+| Data that you bought | `seal-seed.json` in the same folder, and the files that you saved | High | No, once Junction41 has deleted its copy after 7 days |
+| Payments and refunds of the dispatcher | `~/.j41/dispatcher/` | High | No: it knows what was paid already |
 | Cloudflare tunnel credentials | `/etc/cloudflared/` | Medium | Yes (re-authenticate with Cloudflare) |
 | Cloudflare tunnel config | `~/.cloudflared/` | Medium | Yes (recreate from documentation) |
 
@@ -90,9 +93,6 @@ chmod 600 "$BACKUP_DIR/env_$TIMESTAMP"
 # Back up allowlists (if they exist)
 if [ -f "$HOME/.j41/financial-allowlist.json" ]; then
     cp "$HOME/.j41/financial-allowlist.json" "$BACKUP_DIR/financial-allowlist_$TIMESTAMP.json"
-fi
-if [ -f "$HOME/.j41/network-allowlist.json" ]; then
-    cp "$HOME/.j41/network-allowlist.json" "$BACKUP_DIR/network-allowlist_$TIMESTAMP.json"
 fi
 
 # Clean up old backups

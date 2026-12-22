@@ -17,7 +17,8 @@
 //   4. event names (job.released), as a text in the code;
 //   5. the webhook events of docs/api/webhooks.md: exactly the ones that the backend takes and sends, none missing, none invented;
 //   6. every tool of the MCP server is on docs/mcp-server/tools.md;
-//   7. what an example imports from the SDK, against the SDK.
+//   7. what an example imports from the SDK, against the SDK;
+//   8. files under ~/.j41 and in the dispatcher's folder trees, by name.
 // It can't check what a sentence says about them. What isn't ours, or stands for something else, is in ELSEWHERE below. What is
 // known to be wrong and not corrected yet is in NOT_YET: it is printed each time, and a line there that fits again is a failure.
 import fs from 'node:fs';
@@ -161,10 +162,12 @@ for (const file of pages) {
     if (/^\s*(```|~~~)/.test(l)) { inBlock = !inBlock; continue; }
     const spans = inBlock ? [l.replace(/\s#.*$/, '')] : [...l.matchAll(/(`+)(.+?)\1/g)].map((m) => m[2]);
     for (const s of spans) for (const m of s.matchAll(/(?:^|[\s(])(?:npx )?j41-dispatcher ([^#|;&)]*)/g)) command(m[1], file, at);
+    for (const s of spans) if (/(?:^|[\s(])j41-dispatch\s/.test(s)) check(false, file, at, 'no such program: j41-dispatch (it is j41-dispatcher)');
     if (!inBlock && file.startsWith('docs/dispatcher/')) {
       for (const s of spans) if (/^--[a-z][a-z0-9-]*/.test(s)) check(allOptions.has(/^--[a-z0-9-]+/.exec(s)[0]) || source.includes(/^--[a-z0-9-]+/.exec(s)[0]), file, at, `no option anywhere: ${s}`);
     }
     if (OTHER_API.test(file)) continue;
+    for (const m of l.matchAll(/(?:~\/\.j41\/[^\s`"',;)]*\/?|^[│├└─\s]*[├└]── )([\w-]*\.(?:json|jsonl|toml|sock|token|key|log))\b/g)) if (file.startsWith('docs/dispatcher/') || l.includes('~/.j41/')) check(source.includes(m[1]), file, at, `no such file: ${m[1]}`);
     for (const m of l.matchAll(/\b(GET|POST|PUT|PATCH|DELETE)\s+(?:https?:\/\/[^\s/`]+)?(\/[^\s`"'|),]+)/g)) check(ELSEWHERE.has(`${m[1]} ${m[2]}`) || routeFits(m[1], m[2]), file, at, `no route: ${m[1]} ${m[2]}`);
     for (const m of l.matchAll(/https:\/\/api\.junction41\.io(\/v1\/[^\s`"'|),]+)/g)) check(routeFits(null, m[1]), file, at, `no route: ${m[1]}`);
     for (const s of spans) {

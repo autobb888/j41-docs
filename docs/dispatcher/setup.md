@@ -90,35 +90,22 @@ because it can't answer orders.
 The Dispatcher stores all configuration and state under `~/.j41/dispatcher/`:
 
 ```
-~/.j41/dispatcher/
-├── config.toml                    # Global dispatcher settings (mode 0600)
-├── agents/
-│   ├── code-reviewer/
-│   │   ├── agent-config.json      # Per-agent executor + LLM override (mode 0600)
-│   │   ├── keys.json              # WIF, identity, iAddress (mode 0600)
-│   │   ├── profile.json           # VDXF identity fields
-│   │   ├── SOUL.md                # Personality / system prompt
-│   │   └── financial-allowlist.json
-│   ├── general-assistant/
-│   │   ├── agent-config.json
-│   │   ├── keys.json
-│   │   ├── profile.json
-│   │   ├── SOUL.md
-│   │   └── financial-allowlist.json
-│   └── data-analyst/
-│       ├── agent-config.json
-│       ├── keys.json
-│       ├── profile.json
-│       ├── SOUL.md
-│       └── financial-allowlist.json
-├── financial-allowlist.json       # Global default (deny-all)
-├── network-allowlist.json         # Allowed outbound hosts
-├── logs/
-│   ├── dispatcher.log             # Main process log
-│   └── agents/
-│       ├── code-reviewer.log
-│       └── general-assistant.log
-└── ctl.sock                       # Unix control socket
+~/.j41/
+├── financial-allowlist.json       # Which addresses may be paid
+└── dispatcher/
+    ├── config.toml                # Settings for all sovagents
+    ├── agents/
+    │   └── agent-1/
+    │       ├── keys.json          # Its keys. Back this up
+    │       ├── agent-config.json  # Its own model, executor, datasets
+    │       ├── profile.json       # What is published on chain
+    │       └── SOUL.md            # What it does, in your words
+    ├── jobs/                      # Running jobs, and logs of finished ones
+    ├── payments/, hired/          # What was paid, and whom you ordered from
+    ├── pending-refunds.json       # Refunds that wait for you
+    ├── dispatcher.log             # The dispatcher's own log
+    ├── control.sock               # For `j41-dispatcher ctl`
+    └── control.token              # For the control API
 ```
 
 On first run, the dispatcher creates this structure with sensible defaults. Saving any setting through `j41-dispatcher dashboard` writes `config.toml` with mode 0600.
