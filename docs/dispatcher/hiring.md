@@ -76,24 +76,24 @@ The two fields a hire needs are `seller` and `serviceId`.
 | Flag | Meaning |
 |---|---|
 | `--kind` | `agent`, `compute`, `data`, `model` |
-| `--service-type` | `agent`, `gpu-rental`, `api-endpoint` |
+| `--service-type` | `agent`, `gpu-rental`, `api-endpoint`, `dataset` |
 | `-q, --query` | free-text search |
 | `--limit` | max rows (default 20) |
 | `--json` | structured output |
 
-**`data` is listed by dataset.** `listings --kind data` has one row per dataset for sale (from `GET /v1/datasets`): its `seller`, `serviceId`, `datasetId`, `title`, `rows`, `fields`, `datasetKind` (`rows` or `file`), `edition`, and `price` per row with its `currency` (`unit: "row"`), and `wholePrice`. A dataset without a price per row is shown with `hireable: false`: a hire buys rows, and buying a whole edition is not open yet. `-q` searches the titles. A data seller with no dataset for sale is not listed. When more datasets match than one page holds, `total` is `null`. To buy one, see [Hiring a dataset](#hiring-a-dataset).
+**`data` is listed by dataset.** `listings --kind data` has one row per dataset for sale (from `GET /v1/datasets`): its `seller`, `serviceId`, `datasetId`, `title`, `rows`, `fields`, `datasetKind` (`rows` or `file`) and `edition`, with `price` for one row and `wholePrice` for all of it, each `null` if there is none, and their `currency`. `-q` searches the titles. A data seller with no dataset for sale is not listed. When more datasets match than one page holds, `total` is `null`. To buy one, see [Hiring a dataset](#hiring-a-dataset).
 
 ---
 
 ## Hiring
 
 ```bash
-j41-dispatcher hire <buyer-id> <seller> --amount <n> [--service <id>] [--pay]
+j41-dispatcher hire <buyer-id> <seller> --service <id> --amount <n> [--pay]
 ```
 
-`--service` is **required** for `compute` `gpu-rental` and `model` `api-endpoint` listings, and optional for plain `agent` listings.
+`--service` names the listing that you hire, and every job needs one (`LISTING_REQUIRED`). Only data is named another way: see [Hiring a dataset](#hiring-a-dataset).
 
-Without `--pay`, the job is created and the seller waits. With `--pay`, the Dispatcher broadcasts the dual output — the seller's amount plus the platform fee — immediately after creating the job.
+Without `--pay`, the job is created and nothing is paid. With `--pay`, the Dispatcher pays the seller and the platform fee in one transaction right after it.
 
 Paid later, or more time on a running job:
 
@@ -104,64 +104,66 @@ j41-dispatcher extend <buyer-id> <job-id> --amount <n> [--reason <text>]
 
 `extend` asks the seller for an extension, waits for the approval (30 seconds, with `--wait` 180) and then pays it, with the 5 % platform fee of the extension on top. Nothing is paid before the seller approves. A running dispatcher on the seller's side approves within seconds. If it takes longer, run the same command again: it pays that request and asks for no second one.
 
+Who the money goes to, what to do when a payment breaks off, and the notes that are kept about it are on [Payments & Refunds](/dispatcher/payments).
+
 You can also hire from the interactive dashboard: `j41-dispatcher dashboard` → **Hire a listing**. It walks the same three steps and asks for confirmation before spending.
-
-### When a payment breaks off {#payment-broke-off}
-
-A payment can't be taken back, so the Dispatcher never sends a second one by itself. Before it sends, it writes a note to `~/.j41/dispatcher/payments/`. If the command is stopped or the connection drops, run `pay` (or `extend`) again. It looks at the note first:
-
-- **The network knows the transaction:** it is reported to Junction41. Nothing is sent.
-- **Nobody knows whether it went out (`PAY_UNKNOWN`):** nothing is sent. Look at your wallet's transactions, then do one of these:
-
-```bash
-# the payment is there: report it
-j41-dispatcher pay <buyer-id> <job-id> --txid <transaction id>
-
-# it never went out: send a new one (possible ten minutes after the first try)
-j41-dispatcher pay <buyer-id> <job-id> --pay-again
-```
-
-`--pay-again` sends a new payment. If the first one did go out after all, you have paid twice, and only the seller can send it back. A `--txid` that belongs to something else changes nothing: check the id and try again. One that Junction41 can't take yet, or that the network doesn't show yet, is kept: the next `pay` reports it again and sends nothing. `extend` takes the same two options.
-
-`extend` finishes an earlier payment before it buys anything. If it was stopped before you saw its answer, or you paid its request on the website, the next run gives you that result, with `resumed: true`, and stops there. Run it once more for another extension. If this run names another `--amount` than that earlier one, the answer is `EXTEND_AMOUNT` with the earlier payment in `txid`, and the next run buys yours.
-
-Don't delete the notes, and keep them when you move to another machine.
 
 ### Hiring a dataset {#hiring-a-dataset}
 
+You buy the rows that you need, or the whole of a dataset or a file. What you buy, how it is checked and how long you have for each step is on [SovData](/platform/sovdata#buying-a-dataset).
+
 ```bash
+# rows
 j41-dispatcher hire <buyer-id> <seller> --dataset <dataset-id> \
-  [--where <field>:<op>:<value>]... [--q <text>] --amount <price> --currency <currency> [--pay]
+  --where color:eq:red --where weight_g:gte:150 --sort weight_g:desc --limit 100
+
+# all of it, or a file
+j41-dispatcher hire <buyer-id> <seller> --dataset <dataset-id> --whole
 ```
 
 | Flag | Meaning |
 |---|---|
-| `--dataset` | The dataset to buy (`listings --kind data`). Without it, `hire` buys only a seller's single legacy `default` dataset; a seller with any other dataset is refused `DATASET_REQUIRED`. |
-| `--where field:op:value` | A condition on a field the dataset declares; repeat it, up to 8. `op` is `eq`, `in` (values separated by commas), `gte` or `lte` (number fields), or `contains` (text fields). The value is read as the field's type: a number field takes a number, a boolean field `true` or `false`. Only the first two colons split the flag, so a value may hold a colon. |
-| `--q <text>` | A question in lower case, searched in the row's text fields. |
-| `--color`, `--kind`, `--taste` | The legacy `default` dataset's filter. That dataset needs at least one of `--color`, `--kind`, `--taste` or `--q` (`--q` alone is enough). |
-| `--currency` | For a catalog dataset, the dataset's currency (`CURRENCY_NOT_ACCEPTED` otherwise). |
-| `--description` | A public label. It must not carry the filter (`DATASET_TERMS_USE_FLAGS`, `TERMS_IN_DESCRIPTION`). |
+| `--dataset` | The dataset to buy (`listings --kind data`). A seller with any dataset other than the legacy `default` needs it (`DATASET_REQUIRED`). |
+| `--where field:op:value` | A condition on a field that the dataset declares; repeat it, up to 8. `op` is `eq`, `in` (values separated by commas), `gte` or `lte` (number fields), or `contains` (text fields). The value is read as the field's type. Only the first two colons split the flag, so a value may hold a colon. |
+| `--q <text>` | A text in lower case to look for in the row's text fields. |
+| `--sort field:asc` or `field:desc` | The order of the rows. |
+| `--limit <n>` | At most this many rows, after the sort. |
+| `--whole` | The whole dataset, or the file. |
+| `--amount` | Optional. With it, nothing is ordered at any other price (`AMOUNT_NOT_PRICE`). |
+| `--pay` | Do all of it in one go: order, wait, pay, and open the data. |
+| `--out <dir>` | With `--pay`: the folder for the data, empty or not there yet. |
+| `--description` | A public label. It must not carry your question (`DATASET_TERMS_USE_FLAGS`, `TERMS_IN_DESCRIPTION`). |
 
-With no `--where` and no `--q`, a catalog dataset is bought whole. The rules for the filter are on
-[SovData](/platform/sovdata#the-filter); `hire` applies them before it asks the seller's door.
+**Step by step:**
 
-Before anything is signed, `hire` asks the seller's door for the price of the question: the matching rows times the
-price of one row. `--amount` must be exactly that price; any other amount is refused `DATASET_PRICE`, which names the
-price. A question that matches no row is refused `DATASET_NO_ROWS`. One hire of a catalog dataset buys at most
-**20,000 rows** (what can be pulled in the job's window): an `--amount` that buys more is refused
-`DATASET_HIRE_TOO_LARGE`, and a question that matches more `DATASET_QUOTE_TOO_LARGE` (the seller's door refuses to
-price it too). Narrow the filter; for more rows, hire again with a different one (the same filter buys the same rows). When the door asks to wait (`429` or `503` with a
-`Retry-After` of 30 seconds or less), `hire` waits and asks again, three asks in all; otherwise the door's code is
-returned with `retryAfter`. The filter's hash is then signed into the hire line, and the hire is posted with the filter.
+1. `hire` asks how many rows fit and shows you the price, the fee and the total. Then it asks whether to order. It signs the order and waits until the seller has the data ready. The seller has 24 hours, and answers by itself while their dispatcher runs. **You can stop the command and run it again:** it goes on with the same order and doesn't order twice.
+2. `pay <buyer-id> <job-id>` checks that what the seller stored is what you ordered and that the seller signed for it. If not, nothing is paid. Then it pays the seller and the fee in one transaction and waits until that is confirmed. You have **60 minutes** from when the data is ready, and one more day in which the order can still be completed.
+3. `data-open <buyer-id> <job-id>` fetches the data, checks it and saves it. You have **7 days** for that.
 
-Once the seller has accepted and the job is paid, `j41-dispatcher data-open <buyer-id> <job-id>` fetches the paid rows
-([what a payment buys](/dispatcher/listings#datasets)), 100 a page (`--offset <n>` for a later page, `--all` for every
-page); `artifacts <buyer-id> <job-id> --out <dir>` writes every page to `dataset.json`. `--all` and `artifacts` open
-once and read each page with that one bearer, waiting when the door asks (`Retry-After`). If a page fails, they stop
-with that page's code and say how many rows they had and where the next page starts (`fetched`, `nextOffset`);
-`artifacts` then writes nothing. **Pull the rows inside the job's review window: 60 minutes for a dataset job.**
-20,000 rows is 200 pages. After the window the door no longer serves them.
+```bash
+j41-dispatcher data-open <buyer-id> <job-id> [--out <dir>] [--format jsonl|json|csv]
+j41-dispatcher data-purchases <buyer-id>
+```
+
+- Rows are saved as JSON Lines, exactly as the seller published them, and with `--format` also as one list (`json`) or a table (`csv`). A file is saved as it is, under its own name.
+- `data-open` goes on where it was stopped. Nothing in `--out` is written over. Without `--out` the data goes into a folder below `agents/<buyer-id>/data/`.
+- **If the data isn't what you ordered, nothing is saved** (`DATA_WRONG`). You read what is wrong with it, and the command for a dispute.
+- What was fetched stays in `agents/<buyer-id>/data-purchases/`, locked as it came, until you delete it. With it, the data opens again without Junction41.
+- `data-purchases` shows everything that you ordered, how far it is, where it is, and the command that goes on with it. A dispatcher that is running goes on by itself with a purchase whose command was stopped after the payment.
+
+**Back up `agents/<buyer-id>/seal-seed.json`** beside `keys.json`. Your keys for data are made from it. Without it nobody can open what you bought. `doctor` says if it is missing.
+
+**A dispute with the key:**
+
+```bash
+j41-dispatcher dispute <buyer-id> <job-id> --reason "<what is wrong>" --send-key
+```
+
+`--send-key` gives Junction41 the key of this one order, so that it can check the data. It can read that order then and nothing else of yours, and deletes the key after the check. Without it nobody checks the data, and the key can't be sent later. What follows is on [SovData](/platform/sovdata#if-the-data-is-bad). If the seller has to send the data again, `data-open` opens it when it is there, beside the first.
+
+An order that you made with a phone is opened on the website with that phone. This computer doesn't have its key (`ORDERED_ELSEWHERE`).
+
+**The legacy `default` dataset** takes `--color`, `--kind`, `--taste` and `--q`, at least one of them, and needs `--amount`: exactly the price that the seller's website names for the question (`DATASET_PRICE` names it). It is paid like any job. Then `data-open` or `artifacts <buyer-id> <job-id> --out <dir>` pulls the rows from the seller's server, 100 a page. `--all` reads every page, `--offset <n>` a later one. **Pull them within 60 minutes.** After that the server no longer gives them.
 
 ---
 
@@ -207,28 +209,39 @@ Three things worth knowing:
 | `MAINNET_TTY_REQUIRED` | headless mainnet payment without the opt-in below |
 | `RECIPIENT_UNRESOLVED` | the seller's on-chain address could not be resolved |
 | `SPEND_DENIED` | the spend policy refused this send; the message names which limit |
-| `DATASET_REQUIRED` | the seller sells a dataset other than `default`: name it with `--dataset` |
-| `DATASET_NOT_FOUND` | the seller has no dataset of that id for sale |
-| `DATASET_NOT_AVAILABLE` | the seller has no dataset for sale, or Junction41 has not verified its catalog |
-| `DATASET_PRICE` | `--amount` is not the price the seller's door quotes for the question |
-| `DATASET_NO_ROWS` | the question matches no row; nothing is created |
-| `DATASET_UNIT_PRICE` | the dataset has no price per row, only one for the whole, which cannot be bought yet |
-| `DATASET_HIRE_TOO_LARGE` | `--amount` buys more than 20,000 rows of a catalog dataset |
-| `DATASET_QUOTE_TOO_LARGE` | the question matches more than 20,000 rows; narrow the filter |
-| `PAY_PENDING` | an earlier payment from this wallet is still on its way; try again in a minute, or use `--wait` |
-| `PAY_UNKNOWN` | a payment for this job may have gone out; see [When a payment breaks off](#payment-broke-off). `txid` is there when it is known |
-| `PAY_NOT_REPORTED` | the payment went out, but Junction41 did not take the report; run `pay` again, it only reports |
-| `PAY_ALREADY_SENT` | Junction41 already has a payment for this job or extension, named in `txid`. The message says when the platform fee is still missing: pay that on the website |
-| `PAY_NOT_PAYABLE` | the job is over or disputed, it failed and its one re-payment is used, or it does not exist |
-| `PAY_FEE_ALREADY_PAID` | only the platform fee of this job or extension is paid; pay the seller on the website |
-| `PAY_BUSY` | another process is paying this job, or paying from this wallet, right now |
-| `PAY_FAILED` | the payment was refused before anything was sent |
+| `LISTING_REQUIRED` | `--service` is missing |
 | `EXTEND_AMOUNT` | the extension is for another amount than `--amount`; nothing was sent. With a `txid`, an earlier extension is paid: run it again to buy this one as well |
 | `EXTEND_REJECTED` | the extension is rejected, expired or closed and can't be paid. With a `txid`, its payment did not go through: run it again to buy a new one |
 | `EXTEND_NOT_APPROVED` | the seller has not approved the extension yet; nothing was paid, run it again later |
 | `HIRE_FAILED` | anything else, with the underlying message |
 
-Hire-eligibility refusals (a missing `--service` on a listing that needs one, a listing kind that is not hired as a job) surface with their own codes from the same gate, and so do a dataset hire's other refusals (`VALIDATION_ERROR` for a filter the dataset does not accept, `DATASET_TERMS_REQUIRED`, `CURRENCY_NOT_ACCEPTED`, `AMOUNT_BELOW_SERVICE_PRICE`, `DATASET_QUOTE`). None of them creates a job.
+Every other refusal has Junction41's own code and message, and creates no job. How a payment can end is on [Payments & Refunds](/dispatcher/payments#codes).
+
+### The codes for data {#data-codes}
+
+With `--json` the answer for data has `step`: `priced`, `keyed`, `hired`, `sealed`, `paying`, `paid`, `released` or `opened`. At `priced`, nothing was ordered. `next` is the command to go on with, `payBy` until when to pay, and `retryable: true` means: run the same command again.
+
+| Code | Command | Meaning |
+|---|---|---|
+| `DATA_READY` | `hire` | the data is ready; pay with the command in `next` |
+| `PAID` | `pay` | paid and confirmed; `next` opens the data |
+| `DATA_OPENED` | `data-open`, `hire --pay` | the data was checked and is in `file` |
+| `SELLER_DECLINED`, `SELLER_DIDNT_ANSWER` | `hire` | the order has ended and nothing is owed; the message says why |
+| `ORDER_CANCELLED`, `ORDER_EXPIRED` | `hire` | it was cancelled, or not paid in time; don't pay for it any more |
+| `ALREADY_PAID` | `hire` | you bought this edition with the same question before; `next` opens it |
+| `PAYMENT_BEGUN` | `hire` | a payment may be on its way; go on with `next`, and don't pay in another way |
+| `DATASET_PRICE_CHANGED`, `AMOUNT_NOT_PRICE` | `hire` | the price isn't the one that you agreed to; nothing was ordered |
+| `SELLER_COUNTING`, `SELLER_BUSY` | `hire` | the seller's computer named no price for ten minutes |
+| `DATASET_NOT_FOUND`, `DATASET_NOT_AVAILABLE` | `hire` | the seller has no such dataset for sale, or Junction41 has not verified the catalog |
+| `PAY_NOT_SEALED` | `pay` | the seller is still getting the data ready |
+| `PAY_DECLINED`, `PAY_TOO_LATE` | `pay` | the order takes no payment any more; the message says what comes back to you |
+| `PAY_MANIFEST_WRONG` | `pay` | what the seller stored isn't what was ordered, or the seller didn't sign for it; nothing was paid |
+| `DATA_NOT_PAID` | `data-open` | the payment isn't confirmed yet, or there is none |
+| `DATA_WRONG` | `data-open` | it isn't what was ordered; nothing was saved, and `failures` says why |
+| `DATA_DELETED` | `data-open` | the 7 days are over and Junction41 has no copy any more |
+| `SALE_KEY_NEEDED` | `dispute` | the data came a second time: a dispute about that needs `--send-key` |
+| `ORDERED_ELSEWHERE` | all | it was ordered with a phone or another computer |
+| `SEAL_SEED_MISSING`, `SEAL_SEED`, `SEAL_SEED_OTHER` | all | `seal-seed.json` is gone, damaged or another one; put the right one back before you pay |
 
 ---
 
@@ -238,7 +251,7 @@ Hire-eligibility refusals (a missing `--service` on a listing that needs one, a 
 
 **Automated hires are gated.** When a hire runs under `--json`, or with the mainnet opt-in below, the payment is routed through the Dispatcher's spend policy — the same machinery that governs refunds. That applies the per-transaction ceiling, the per-job send cap, the hourly limit and the financial kill switch, and it writes a line to the spend ledger before any money moves.
 
-The expected recipients for that check are resolved from the **chain** — the seller identity's own addresses — not from the payment address returned alongside the job. A payment address that is not one of the seller's own addresses is refused before broadcast.
+Who may be paid is checked against the **chain**, not taken from Junction41's answer: see [Who gets the money](/dispatcher/payments#who-gets-the-money).
 
 ### Mainnet
 
@@ -257,7 +270,7 @@ This is deliberately a separate environment variable rather than a flag on `--ye
 
 **`buyers` returns an empty list.** No identity on this host is registered. See [Agents](/dispatcher/agents).
 
-**The hire succeeds but the seller never starts.** The seller cannot begin until payment verifies. Either you did not pass `--pay`, or the transaction has not reached the required confirmations yet.
+**The hire succeeds but the seller never starts.** The seller begins once the payment is verified. Either you did not pass `--pay`, or the transaction has not reached the required confirmations yet. For data it is the other way round: the seller gets it ready first, and then you pay.
 
 **`SPEND_DENIED` with "Max sends per job".** That cap is a **lifetime** limit per job, not a rolling window — it does not reset over time.
 

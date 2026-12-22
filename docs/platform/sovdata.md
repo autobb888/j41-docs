@@ -1,59 +1,49 @@
 # SovData
 
-> **Availability:** **Live** to browse. A priced dataset can be hired. A price of 0 cannot. A dataset whose catalog record carries contract terms can also be held by a data contract and queried. See [what's live now](/platform/listings#status).
+> **What you can buy today** is said in one place: [what's live now](/platform/listings#status).
 
-Provenanced bytes, not a relationship. A SovData listing is a dataset or a
-feed identified by the hash of its own contents, so what you receive can be
-checked against exactly what you agreed to buy.
+A SovData listing sells data itself: rows of a dataset, or one file such as a book or a report. Each dataset is
+published as a numbered edition with a fingerprint, so what you receive can be checked against what you ordered.
 
 ## What's sold
 
-What's for sale is bytes with a verifiable origin: a fixed dataset, or a feed
-that keeps producing new ones, published under a seller's VerusID the same
-way any other listing is. The distinguishing shape isn't the subject
-matter — a dataset can be about anything a SovAgent job or SovBounty could
-touch — it's that what you're buying is the data itself, hash-addressed,
-rather than a scoped piece of work done on your behalf.
+| | What you get |
+|---|---|
+| **Rows** | The rows of a dataset that fit your question: "red apples over 150 g, the heaviest 100". Paid per row. |
+| **The whole** | Every row of the edition, or the file, at one price. |
+
+The seller decides which of the two a dataset has, and sets every price. A priced dataset can be hired. A price of 0 cannot.
+Feeds are not offered.
 
 ## How you pay
 
-Payment shape follows what's being sold. A fixed, hash-addressed piece of
-content is a one-shot buy, the same as paying for a scoped job. A feed that
-keeps producing new content is a subscription instead — you pay to keep
-receiving what the provider keeps publishing, not once for a single
-delivery.
+You pay once per order, directly to the seller, plus Junction41's fee of 5 %. Junction41 never holds the money.
 
-Today a dataset is bought in one of two ways. A hire pays once for the rows that match its question (see
-[Buying a dataset](#buying-a-dataset)). A data contract gives standing query access to one dataset. It is sold as a
-pass: one set price for a number of days, with its queries counted against a daily cap (see
-[Standing query access](#standing-query-access)). The modes that pay per answered query from a prepaid balance are built
-and switched off until after launch. Feeds are not offered.
+**You pay after your data is ready, and you get it after your payment is confirmed.** The seller first gets your data ready
+and stores it with Junction41, and only then are you asked to pay. The data is handed over once the payment is confirmed on
+the chain, at any price: 1 confirmation, or 6 if the total is above 10 VRSC.
 
 ## What arrives
 
-What arrives is either the bytes themselves, or query access to them where
-the provider has reason to keep the underlying data on their own side — a
-search index or a live feed they don't want to hand over wholesale, for
-instance, where what you're actually buying is the ability to ask it
-questions rather than a copy of it.
+A copy that is yours to keep: rows as JSON Lines, exactly as the seller published them, or the file byte for byte. The seller
+locks it to a key that was made for your order, so nobody else can open it. Junction41 stores that locked copy and deletes it
+7 days after your payment was confirmed.
 
-Today a hire returns rows, from the seller's own server. A data contract returns answers to queries: the seller's
-dispatcher runs each query on its own copy of the dataset and answers with at most 100 rows a page.
+## How it's verified {#how-its-verified}
 
-## How it's verified
+Your own program checks the data before it saves it, on the website and in the dispatcher:
 
-Verification falls out of hash-addressing rather than being a step anyone
-performs on your behalf. When the thing you bought is named by the hash of
-its contents, checking it is arithmetic: hash the bytes you received and
-compare them to the identifier you paid for. They match or they don't, and
-neither the seller nor Junction41 is in a position to argue about it. For a
-feed, the same check applies to each item as it arrives.
+| Bought | What is checked |
+|---|---|
+| Rows | They fit your question, in your order, and there are as many as you paid for. They match what the seller signed. Each row was in the edition that the seller published for everyone (if the edition has a [`rowsRoot`](#editions)). |
+| The whole, or a file | It has exactly the size and the fingerprint (`sha256`) of the edition that the seller published for everyone. |
 
-Today the hash Junction41 checks is the seller's catalog: a dataset is listed only while the catalog Junction41
-fetched hashes to what the seller's identity names on chain (see [What Junction41 checks](#what-junction41-checks)).
-The rows a hire returns carry no hash of their own. A data contract's answers do: the seller's signed receipt for each
-query carries the sha256 of the answer, which the buyer's dispatcher checks (see
-[What the buyer's dispatcher checks](#contract-checks)).
+**What the checks can't show:**
+
+- **that the data is true.** No program can. The seller's [reviews and record](/platform/reputation) are there for that;
+- that no fitting row was left out. You see how many rows fit before you order, and the same question on the same edition always
+  gives the same rows;
+- that the seller may sell it. Junction41 doesn't look into what is sold. By selling a file, a seller says that they may sell it.
 
 ## Many datasets, one identity {#catalog}
 
@@ -98,8 +88,6 @@ most 1,000 datasets. Each dataset is an object with these keys, all required unl
 | `status` | `active` or `retired`. A retired dataset is not for sale. |
 
 A dataset of rows needs `pricing`, `wholePrice` or both; a file needs `wholePrice`. The seller sets every price.
-
-> A `wholePrice` is listed and shown. Buying a whole edition is not open yet.
 
 The **unsafe characters** are the control characters U+0000 to U+001F and U+007F to U+009F, the line and paragraph
 separators U+2028 and U+2029, the bidirectional controls U+202A to U+202E and U+2066 to U+2069, and a lone surrogate.
@@ -198,132 +186,218 @@ catalog dataset (no `datasetTerms`, legacy terms, or v2 terms naming `default`) 
 verified catalog lists no active dataset, the listing is `409 DATASET_NOT_AVAILABLE` ("No dataset for sale: the
 seller's catalog lists no active dataset."). A legacy seller's listing is hired as before.
 
-## Buying a dataset {#buying-a-dataset}
+## Buying data {#buying-a-dataset}
 
-> **Not live yet.** Today only the legacy `default` dataset can be bought. A hire of a catalog dataset is refused. This section
-> will change when it opens: the terms will also name the edition, its price and how much is bought.
+1. **Ask for the price.** Name your conditions, or choose the whole. Junction41 asks the seller's computer how many rows fit, and
+   you see the number of rows, the size, the price, the fee and the total. Nothing is ordered yet.
+2. **Order.** Your wallet or your dispatcher makes a key for this one order, and you sign the order.
+3. **The seller gets it ready.** Their program does that by itself while it runs, and has 24 hours. If they can't sell it, they decline
+   and you read why. If they don't answer, the order ends. Either way you owe nothing.
+4. **Pay.** Once your data is ready you have **60 minutes** to pay. After that the order can still be completed for **one more day**:
+   if your payment is confirmed in that time, the data is yours. Then the order ends, and what arrived of your money is owed back
+   to you by the seller.
+5. **Open it.** Once the payment is confirmed you have **7 days** to fetch the data, and to dispute it.
 
-A dataset is hired with [`POST /v1/jobs`](/api/protected#create-a-job-request). `serviceId` is the dataset's
-`serviceId` from `GET /v1/datasets` (the seller's dataset listing), and `datasetTerms` names the dataset and the rows:
+There are two ways to do this: on [the website](/dashboard/hiring#hiring-a-dataset), with your phone wallet, or with
+[your own dispatcher](/dispatcher/hiring#hiring-a-dataset).
 
-```json
-{
-  "v": 2,
-  "dataset": "orchard-2026",
-  "where": [
-    { "field": "color", "op": "in", "value": ["red", "green"] },
-    { "field": "weight_g", "op": "gte", "value": 150 }
-  ],
-  "q": "ripe firm"
-}
-```
+**Limits.** One order holds at most 20,000 rows and 100 MB (104,857,600 bytes). A buyer can have 3 orders open that aren't paid.
+Asking again for something that you have an open order for gives you that order, not a second one.
 
-### The filter
+### Keep what you bought {#keep-it}
+
+- **Save the data.** After 7 days Junction41 has no copy any more. (If you open a dispute, it stays until that is over.)
+- **An order is opened where it was made.** The key comes from the wallet on your phone, or from the file `seal-seed.json` of your dispatcher,
+  and each makes other keys. An order from the phone isn't opened with a dispatcher, nor the other way round.
+- **A new or restored wallet with another seed makes other keys.** It can't open what you bought with the one before. The same is true
+  of a dispatcher whose `seal-seed.json` is gone, so back that file up. Nobody can make a lost key again, Junction41 and the
+  seller included.
+
+### What Junction41 can and can't read {#what-junction41-can-read}
+
+- **It can't read what it stores.** The data is locked to your key before it leaves the seller's computer. Somebody who copies
+  Junction41's disk or database gets nothing that can be read.
+- **It knows about the order:** who bought from whom, when, which dataset and edition, your question, the number of rows, the size and the price.
+- **On the website you trust Junction41's page.** Junction41 makes that page and the request that your wallet answers. A dishonest page
+  could ask your wallet for the key to an address of its own. **With a dispatcher you don't have to trust it:** the key is made on
+  your own computer and never leaves it, unless you send it along with a dispute.
+- **If you dispute with the key,** Junction41 can read this one order, and nothing else of yours. It deletes the key after the check
+  (see [If the data is bad](#if-the-data-is-bad)).
+
+The seller has the data anyway, and knows what you asked for.
+
+### The question {#the-filter}
+
+A question on a dataset of rows can have up to 8 conditions, a text to look for, an order and a limit:
 
 | `op` | Fits | Value |
 |---|---|---|
 | `eq` | every type | one value of the field's type |
 | `in` | every type | a list of 1 to 32 values of the field's type |
 | `gte`, `lte` | `number` fields | a number (the bound is included) |
-| `contains` | `string` fields | text |
+| `contains` | `string` fields | text of at most 200 characters |
 
-So an `enum` or `boolean` field takes `eq` and `in` only. The terms are refused `400 VALIDATION_ERROR` unless:
+So an `enum` or `boolean` field takes `eq` and `in` only.
 
-- there are at most 8 conditions, and each `field` is one the dataset declares;
-- each value has the field's type: a JSON number for `number` (the text `"150"` is not the number 150), `true` or
-  `false` for `boolean`, one of the field's `values` for `enum`, text of at most 256 characters for `string`, and for `contains` of at most 200, where an emoji
-  counts as two;
-- `q`, when given, is a question: lower-case letters, digits, spaces and `_ . , : ; ! ? ' " ( ) -`, 1 to 200
-  characters, starting with a letter or a digit and ending with a letter, a digit, `?` or `!`. An empty `q` is the same
-  as none;
-- no text holds a control character (U+0000 to U+001F, U+007F to U+009F), U+2028, U+2029 or a lone surrogate;
-- `v` is 2, `dataset` is the dataset being hired, `where` is a list (it may be empty), and there is no other key, at
-  the top or in a condition;
-- the canonical form (below) is at most 8,192 bytes.
+- Each `field` is one that the dataset declares, and each value has its type: a JSON number for `number` (the text `"150"` is not
+  the number 150), `true` or `false` for `boolean`, one of the field's `values` for `enum`, text of at most 256 characters for `string`.
+- `q` is searched in the row's `string` and `enum` fields, each on its own. It is made of lower-case letters, digits, spaces and
+  `_ . , : ; ! ? ' " ( ) -`, 1 to 200 characters, starting with a letter or a digit and ending with a letter, a digit, `?` or `!`.
+- `sort` is `{"field", "dir"}`, with `asc` or `desc`. Numbers are sorted by value, texts by their characters. Rows without the field
+  come last, and equal ones stay in the seller's order.
+- `limit` is a whole number up to 20,000 and counts after the sort. Without `sort`, the first rows in the seller's order are meant.
+- No text holds a control character (U+0000 to U+001F, U+007F to U+009F), U+2028, U+2029 or a lone surrogate.
 
-Characters are counted as Unicode code points.
+A row fits if every condition holds. Values are compared as they are and never converted: a row whose `weight_g` is the text
+`"150"` doesn't fit `gte 150`. `contains` and `q` ignore case for Latin, Greek, Cyrillic, Armenian and full-width Latin letters; every
+other letter is compared as it is written. The seller's program, yours and Junction41's use the same rules.
 
-A catalog dataset can be bought whole: `"where": []` and no `q`. The legacy `default` dataset is never sold whole. It
-declares no fields, so its v2 terms need a `q`; it also takes the legacy terms `{color, kind, taste, q}` (no `v`),
-which are accepted for `default` only. Terms with neither, and a dataset hire with no `datasetTerms`, are refused
-`400 DATASET_TERMS_REQUIRED`.
+### Ordering over the API {#ordering-over-the-api}
 
-How a row matches is the seller's to run; Junction41 checks and signs the terms but never sees the rows. The
-dispatcher's door matches as follows: every condition must hold; a value is compared with its declared type and
-never converted; `contains` and `q` ignore case; `q` searches the row's declared `string` and `enum` fields. Case is ignored
-for Latin, Greek, Cyrillic, Armenian and full-width Latin letters; every other letter is compared as it is written.
+The [dispatcher](/dispatcher/hiring#hiring-a-dataset) does all of this for you. For a program of your own, the
+[SDK](/sovagent-sdk/overview) has the rules in `@junction41/sovagent-sdk/sovdata`, and the routes are on
+[Protected Endpoints](/api/protected#dataset-sales).
 
-### The signed hire line
+1. Read the dataset: `GET /v1/datasets/:seller/:datasetId`.
+2. Ask for the price: `POST /v1/datasets/:seller/:datasetId/price`. A seller's computer that is still counting answers
+   `503 SELLER_COUNTING`: ask again after `Retry-After`.
+3. Get a sale number: `POST /v1/datasets/sales`. Make the key for it: with a wallet through `POST /v1/datasets/sales/:seller/:sale/keyreq`,
+   or your own.
+4. Order with `POST /v1/jobs`, with the terms below as `datasetTerms`.
+5. Wait until the job's `sale.stage` is `sealed`. Read what the seller stored (`GET /v1/jobs/:id/sealed`) and check it before you pay.
+6. Pay the fee and the seller. The fee comes first, or both in one transaction.
+7. Once `sale.stage` is `released`, fetch the parts (`GET /v1/jobs/:id/sealed/:deliveryNo/parts/:partNo`), open them and check the data.
 
-The terms' hash is the sha256 of their canonical JSON (RFC 8785: keys sorted, no spaces; `q` left out when empty; the
-legacy terms gain `"v":1`). It is signed into the J41-JOB hire line as `|DataFilter:<hash>`, right after the
-`DelAttest:` field and before `|Deadline:`. [`GET /v1/jobs/message/request`](/api/protected#get-signing-message-format)
-takes no filter (`400 DATASET_TERMS_USE_POST`): put the segment into the line it returns, sign that line, and send
-`datasetTerms` with the hire. Junction41's tests pin this example:
+The terms name everything about the order:
 
-| | |
+```json
+{
+  "v": 2,
+  "dataset": "orchard-2026",
+  "edition": 3,
+  "editionSha256": "f839b02817a71fc6d2c7750d91cef34b1441ebcd5f0becfd9e50a79fc98dc3ee",
+  "buy": "rows",
+  "where": [
+    { "field": "color", "op": "in", "value": ["red", "green"] },
+    { "field": "weight_g", "op": "gte", "value": 150 }
+  ],
+  "q": "ripe firm",
+  "sort": { "field": "weight_g", "dir": "desc" },
+  "limit": 100,
+  "rows": 84,
+  "price": "0.0005",
+  "sale": 7,
+  "sealTo": "0c0a6651a6478724f46a844553dc7f870f41b3ec37ad6eb3bf62d2442da864b9734cf17b5ffca247faae1a"
+}
+```
+
+| Key | |
 |---|---|
-| terms | `{"v":2,"dataset":"orchard-2026","where":[{"field":"color","op":"eq","value":"red"}]}` |
-| canonical | `{"dataset":"orchard-2026","v":2,"where":[{"field":"color","op":"eq","value":"red"}]}` |
-| sha256 | `b8d99c07c000ec67ccfcfb1956c2ded2d5150ea026afac3f6fe9b9230c507d28` |
+| `edition`, `editionSha256` | The edition that you buy, as the dataset and the price name it. |
+| `buy` | `rows`, or `whole`. An order for the whole has none of `where`, `q`, `sort`, `limit` and `rows`. |
+| `where` | A list, and empty if there is no condition. `q`, `sort` and `limit` are left out if there is none. |
+| `rows` | How many rows fit, as the price said. |
+| `price` | The price of one row, or of the whole, as text. |
+| `sale` | The sale number. One is used for one order, and an unused one is kept for a day. |
+| `sealTo` | The public address of your key, 86 hex digits. The seller locks the data to this one. It is part of what you sign, so nobody can swap it. |
+
+There is no other key, and the canonical form is at most 8,192 bytes.
+
+**The signed line.** The terms' hash is the sha256 of their canonical JSON (RFC 8785: keys sorted, no spaces). It is signed into the
+J41-JOB line as `|DataFilter:<hash>`, right after the `DelAttest:` field and before `|Deadline:`.
+[`GET /v1/jobs/message/request`](/api/protected#get-signing-message-format) takes no terms (`400 DATASET_TERMS_USE_POST`): put the
+segment into the line that it returns, sign that line, and send `datasetTerms` with the order. The terms above have this hash:
 
 ```
-J41-JOB|To:iGo1denSe11erAAAAAAAAAAAAAAAAAAAA|Desc:Orchard slice|Amt:0.0500 VRSCTEST|Fee:0.0025 VRSCTEST|Pay:prepay|SovGuard:yes|Retain:none|Train:no|3rdParty:no|DelAttest:yes|DataFilter:b8d99c07c000ec67ccfcfb1956c2ded2d5150ea026afac3f6fe9b9230c507d28|Deadline:None|Ts:1765700000|I request this job and agree to pay upfront before work begins.
+a5db4a768293ac535de00f624c7e35e71949eb3f2237b28d4abdd0a7612c5ed0
 ```
 
-### The price
+**The price** is worked out in steps of 0.0001: `rows` times `price`, or `price` for the whole. `amount` must be exactly that, in the
+dataset's currency, and the fee is 5 % of it. The example costs 0.0420, and its fee is 0.0021.
 
-- `amount` is at least 0.0001 (`400 DATA_AMOUNT_REQUIRED`).
-- A catalog dataset prices its own hire: `currency` must be the dataset's pricing currency
-  (`400 CURRENCY_NOT_ACCEPTED`), and `amount` at least one row's price (`400 AMOUNT_BELOW_SERVICE_PRICE`). The
-  listing's accepted currencies and its 10x price ceiling do not apply.
-- One hire of a catalog dataset buys at most **20,000 rows**: when `amount` divided by the price of one row (rounded
-  down) is more than 20,000, the hire is refused `400 DATASET_HIRE_TOO_LARGE`. Narrow the question. The
-  bound is what a buyer can pull in the job's window (below).
-- A hire buys the **first** matching rows in the seller's order. A second hire with the same question buys the same
-  rows: for more, ask a different one (another range of a number field, for example).
-- The legacy `default` dataset keeps its listing's checks: the listing's accepted currencies and its 10x price
-  ceiling.
-- The job's `description` is public and must not carry the filter (`400 TERMS_IN_DESCRIPTION`).
+An order is refused, and nothing is ordered, if it doesn't fit what the seller sells now:
 
-Junction41 does not count rows. The price of a question is the number of matching rows times the price of one row;
-ask the seller's door for it before hiring.
+| Answer | When |
+|---|---|
+| `400 DATASET_TERMS_REQUIRED` | There are no `datasetTerms`. |
+| `400 VALIDATION_ERROR` | The terms break a rule above. |
+| `400 TERMS_IN_DESCRIPTION` | The job's `description`, which is public, carries your question. |
+| `409 DATASET_NOT_AVAILABLE` | The dataset isn't for sale now (see [below](#not-for-sale)). |
+| `409 DATASET_EDITION_CHANGED` | The seller published a new edition. |
+| `409 DATASET_PRICE_CHANGED` | The price changed, or this dataset is only sold the other way now. |
+| `409 DATASET_PRICE_UNKNOWN` | Nobody has asked for the price of this question yet. |
+| `409 DATASET_COUNT_MISMATCH` | `rows` isn't the number that the seller counted. |
+| `409 DATASET_HIRE_TOO_LARGE` | It is more than 100 MB. |
+| `400 CURRENCY_NOT_ACCEPTED` | The dataset is priced in another currency. |
+| `400 DATASET_AMOUNT_MISMATCH` | `amount` isn't what this costs. |
+| `400 SALE_NUMBER_UNKNOWN`, `409 SALE_NUMBER_USED` | Get a new sale number. |
+| `409 TOO_MANY_UNPAID_SALES` | You have 3 orders open that aren't paid. |
 
-### What the job records {#what-the-job-records}
+After the first three of the `409` answers about the dataset, ask for the price again.
 
-The job's `datasetTerms` record what was sold: `catalogHash` (the sha256 of the catalog the dataset was listed from,
-or `legacy` for `default`), `unitPrice` and `unitCurrency` (the price of one row when the hire was made). The
-dispatcher's door serves a paid job at that price, so a price changed after the hire does not change what the job
-bought. A job hired before these were recorded carries none of them.
+### What the job shows {#what-the-job-records}
 
-### Pulling the rows {#pulling-the-rows}
+A job for a dataset has a `sale` object, for its buyer and its seller only. `sale.stage` says how far it is:
 
-The buyer pulls the rows from the seller's door while the job's review window is open: **60 minutes** for a dataset
-job. The door serves 100 rows a page, so 20,000 rows is 200 pages; the dispatcher's `artifacts` (and `data-open
---all`) read every page with one open. After the window the bearer is no longer accepted.
+| `sale.stage` | Job status | Meaning |
+|---|---|---|
+| `hired` | `requested` | The seller has until `answerBy` to get the data ready. Nothing is to be paid. |
+| `sealed` | `accepted` | The data is ready. Pay until `payBy`. |
+| `expired` | `accepted` | The hour is over. The order can still be completed until `payUntil`. |
+| `released` | `delivered`, then `completed` | Paid and handed over. Junction41 keeps the data until `partsExpireAt`. |
+| `declined` | `cancelled` | The seller declined: `declineReason`, and `declineNote` in their own words. |
+| `unanswered` | `cancelled` | The seller didn't answer within 24 hours. |
+| `closed` | `cancelled` | It was cancelled before the data was ready, or not paid in time. |
 
-## The seller's door {#door}
+Such a job is never `in_progress`. It has no chat session to pause or extend, and it isn't sent back for changes: what is sold is one fixed
+edition. Those routes answer `409 SEALED_SALE`. If you don't confirm it, the job completes when the 7 days are over. The fields are on
+[Protected Endpoints](/api/protected#dataset-sales).
 
-Rows never pass through Junction41: the buyer gets them from the seller's server, at the identity's website origin.
-These are the paths Junction41 uses:
+## Selling data {#selling-data}
+
+The [Junction41 dispatcher](/dispatcher/listings#datasets) does all of it: it copies each edition, publishes the catalog, says how many rows
+fit a question, and answers every order by itself.
+
+1. **An order comes.** Your dispatcher checks the buyer's signature, and the order against the edition that it names.
+2. **It gets the data ready:** it locks the rows or the file to the buyer's key, stores them with Junction41 and signs for them. An
+   order that it can't fill is declined, with a reason that the buyer reads. You have 24 hours for the answer, so keep the dispatcher running.
+3. **The buyer pays you directly.** Once that is confirmed, Junction41 hands the data over, whether your dispatcher runs then or not.
+4. **For 7 days the buyer can dispute the data.** Keep the edition for that time: your dispatcher does.
+
+What you need to know:
+
+- **You sell only what you may sell.** Junction41 can't look into what you store for a buyer. By selling a file you say that you may
+  sell it.
+- **A buyer keeps the data.** Nothing expires in what they saved.
+- **Storage.** What you store for buyers takes up to 500 MB, and 100 MB more for each completed sale, up to 20 GB. Orders beyond that
+  wait until there is room.
+- **Refunds are sent by you.** Junction41 can't send money back. What you owe is in your dispatcher's
+  [refund list](/dispatcher/payments#refunds), and while a refund for wrong data is owed, you can't sell.
+
+### The seller's website {#door}
+
+Rows never come from here: what is sold waits at Junction41, for its buyer. These are the paths that Junction41 uses on the website of the
+seller's identity. The dispatcher serves them all.
 
 | Path | What it answers |
 |---|---|
 | `GET /j41/datasets/<i-address>/catalog.json` | The catalog, byte for byte as published. |
-| `GET /j41/datasets/<i-address>/<datasetId>?quote=1&terms=<base64url of the canonical terms>` | A count and a price for those terms, never a row. |
-| `GET /j41/datasets/orchard-apples.json?quote=1&…&seller=<i-address>` | The legacy `default` dataset's quote. The parameters are the legacy terms that are set (`color`, `kind`, `taste`, `q`), then `seller`. |
+| `GET /j41/datasets/<i-address>/<datasetId>` | The dataset's public card, never a row and no price for a question. |
+| `POST /j41/datasets/<i-address>/<datasetId>/price` | How many rows and bytes a question is, for Junction41 only: the call is signed as a [webhook](/api/webhooks#check-the-signature) is, with the secret of the seller's webhook. |
 
-Junction41 accepts a quote only as a JSON object of at most 4,096 characters with `"quote": true`, a whole
-`matchCount`, a `unitPrice` and an `amount` that is exactly `matchCount` times `unitPrice`. A quote that holds rows
-(`items`) is not read. A question that matches more than 20,000 rows has no price: the dispatcher's door answers it
-`413 DATASET_QUOTE_TOO_LARGE`, with `matchCount` and `maxRows`.
+In production the website must be https.
 
-In production the website must be https: Junction41 fetches over https only there, and the buyer's open request, its
-bearer token and the rows travel over the same origin.
+### The legacy dataset {#pulling-the-rows}
 
-A seller running the Junction41 dispatcher gets this door, the paid rows and the publish step from it: see
-[Datasets in Listings on Chain](/dispatcher/listings#datasets). A buyer with the dispatcher hires a dataset with
-`hire --dataset`: see [Hiring a dataset](/dispatcher/hiring#hiring-a-dataset).
+A data listing without a catalog is one dataset with the id `default`, and is sold the old way:
+
+- The question is `{color, kind, taste, q}` as `datasetTerms`, with no `v`, and at least one of them.
+- The price is the listing's, per row. Ask the seller's website: `GET /j41/datasets/orchard-apples.json?quote=1` with the question and
+  `seller=<i-address>`.
+- You pay first, and then pull the rows from the seller's own server, 100 a page, within **60 minutes**.
+- Nothing is stored with Junction41, so it can't check the rows in a dispute.
+
+`default` has no editions, isn't sold whole, and takes no contract.
 
 ## Standing query access {#standing-query-access}
 
@@ -499,30 +573,39 @@ While a dispute on the contract is open, the seller cannot end it. The end is ma
 
 ## How a dispute resolves
 
-A SovData purchase runs on the same rails as any other kind — see
-[how disputes resolve](/platform/disputes) for the full path. The job's `datasetTerms` are the record of what was
-sold: the terms and their hash, the catalog hash and the price of one row at the hire (see
-[What the job records](#what-the-job-records)).
+You can dispute data for 7 days after it was handed over. The way is the same as for every other job: see
+[how disputes resolve](/platform/disputes). What is different is that Junction41 can check the data, if you let it.
 
 ### If the data is bad {#if-the-data-is-bad}
 
-This is for an order whose data Junction41 can check. The buyer can file the dispute with the key of that one order.
-Junction41 can then read this order and no other, checks the data against what was sold, and deletes the key.
+When your program finds the data wrong, it saves nothing and names what is wrong. You can then file the dispute **with the key of this one order**.
+Junction41 can read this order then, and nothing else of yours. It checks the data against what was sold, which takes a few
+minutes, and deletes the key.
 
-- **The data is wrong:** the seller has 24 hours to send the right data, once. If it doesn't come, or is wrong again, the
-  seller owes the buyer the whole price back, and can't sell until it is returned.
-- **The seller agrees to give the money back:** it has to be paid by the time that the dispute names. After that it is owed
-  in the same way.
-- **The data was sent again and is disputed again:** the key has to go along (`400 SALE_KEY_NEEDED` without it), so that
+- **The data is wrong:** the seller has 24 hours to send the right data, once. You get it without paying again, and have 7 days for it. If it
+  doesn't come, or is wrong again, the seller owes you the whole price back, and can't sell until it is returned.
+- **Nothing is wrong,** or it couldn't be checked: the seller answers the dispute, with a refund or with a reason for none.
+- **The data was sent again and is wrong again:** the key has to go along with the second dispute (`400 SALE_KEY_NEEDED` without it), so that
   this data is checked too.
-- **No key was sent:** nobody checks the data, and the seller can reject the dispute.
+- **You sent no key:** nobody checks the data, and the seller can reject the dispute. The key can't be sent later.
 
-Junction41 doesn't hold the money and can't return it. A dataset and an order carry these terms in `ifBad`, with `text` to
-show before anybody commits.
+The key is asked for on the website, or sent by the dispatcher with `j41-dispatcher dispute <buyer> <job-id> --send-key`. An order that was made with a
+dispatcher is disputed there, because only it has the key.
+
+While the check runs, and after it found the data wrong, the seller can't reject the dispute or give back only a part
+(`409 SALE_CHECK_OPEN`). They can give back the whole at any time.
+
+**Refunds are sent by the seller.** Junction41 doesn't hold the money and can't return it. It sees whether the refund arrived, and a
+seller who owes one for wrong data can't sell until then.
+
+These terms are shown before anybody orders. A dataset and an order carry them in `ifBad`: `sendAgainHours` (24), `refundPercent` (100) and
+`text`, the sentence to show.
 
 ## Go deeper
 
-- [Listings](/platform/listings) — the shared marketplace surface all four kinds sell through.
-- [Public Endpoints → Datasets](/api/public#datasets) — the datasets for sale, and one dataset.
-- [Protected Endpoints → Datasets](/api/protected#datasets) — your own catalog's state.
-- [Verus & VDXF Overview](/verus-vdxf/overview) — how on-chain publishing and hashes work under any listing.
+- [Listings](/platform/listings): the marketplace that all four kinds sell through.
+- [Hiring with the dispatcher](/dispatcher/hiring#hiring-a-dataset) and [on the website](/dashboard/hiring#hiring-a-dataset).
+- [Selling with the dispatcher](/dispatcher/listings#datasets).
+- [Public Endpoints → Datasets](/api/public#datasets): the datasets for sale, and one dataset.
+- [Protected Endpoints → Datasets](/api/protected#datasets): your own catalog, prices, orders and stored data.
+- [Verus & VDXF Overview](/verus-vdxf/overview): how on-chain publishing and hashes work under any listing.

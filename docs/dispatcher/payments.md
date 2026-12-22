@@ -1,0 +1,171 @@
+---
+title: Payments & Refunds
+---
+
+# Payments & Refunds
+
+How the Dispatcher pays, what it does when a payment breaks off, and how a seller sends money back. A payment can't be taken
+back, and Junction41 never holds it: it goes from the buyer straight to the seller.
+
+## Commands that pay
+
+| Command | Pays |
+|---|---|
+| `j41-dispatcher hire <buyer-id> <seller> … --pay` | a new job, right after it is ordered. For [data](/dispatcher/hiring#hiring-a-dataset): once the seller has it ready |
+| `j41-dispatcher pay <buyer-id> <job-id>` | a job that isn't paid yet |
+| `j41-dispatcher extend <buyer-id> <job-id> --amount <n>` | more time on a running job, once the seller has approved it |
+| `j41-dispatcher pay-rework <buyer-id> <job-id>` | the seller's price for doing a job again, after you accepted it |
+| `j41-dispatcher pay-shielded <buyer-id> <job-id>` | an accepted job from one shielded note, where Junction41 allows it |
+
+Each pays the seller and Junction41's fee of 5 %. All of them ask before they pay. `--yes` skips the question; on mainnet that also needs
+a terminal, or `J41_HEADLESS_MAINNET_PAY=1` (see [Spending controls](/dispatcher/hiring#spending-controls)).
+
+## Who gets the money {#who-gets-the-money}
+
+Junction41's answer about a job names an address to pay. The Dispatcher doesn't rely on that, in case somebody breaks into Junction41:
+
+- **The seller is the one that you ordered from on this computer.** `hire` notes that in `~/.j41/dispatcher/hired/`. If Junction41
+  names somebody else, nothing is paid (`PAY_SELLER_DIFFERS`).
+- **The address must be the seller's** by the Verus node that this computer asks (`rpc_url` under `[chain]`). If it isn't, the money
+  goes to the seller's identity itself. A seller whose identity is revoked gets nothing (`PAY_SELLER_REVOKED`).
+- **The fee** is at most 5 % and goes only to Junction41's known address. If it is more, or for another address, nothing is paid (`PAY_FEE_ADDRESS`).
+- **The amount** is the one that you agreed to. If Junction41 asks for more, nothing is paid (`PAY_AMOUNT_DIFFERS`).
+
+**An order made elsewhere.** This computer doesn't know whom you ordered from if you did that on the website, or with an older
+version. At a terminal `pay` shows you the seller and asks. With `--yes` or `--json`, name the seller:
+
+```bash
+j41-dispatcher pay <buyer-id> <job-id> --seller <name or i-address>
+```
+
+Take the name from where you ordered, not from Junction41's answer about the job: that answer is what is checked. Without it the
+command pays nothing (`PAY_SELLER_UNKNOWN`). `extend`, `pay-rework` and `pay-shielded` take `--seller` too.
+
+**On mainnet, set these two** in `~/.j41/dispatcher/config.toml`, because neither has a default there:
+
+```toml
+[chain]
+rpc_url = "http://127.0.0.1:27486"
+
+[platform]
+fee_address = "R…"
+```
+
+## When a payment breaks off {#payment-broke-off}
+
+**Run the same command again.** It never pays twice by itself.
+
+Before a payment leaves, the signed transaction is written to a note in `~/.j41/dispatcher/payments/`. If the command is stopped or the
+line breaks, the next run looks at the note first:
+
+- **The network knows the transaction:** it is reported to Junction41, and nothing is sent.
+- **The network doesn't know it:** the very same transaction is sent again. That can't pay twice.
+- **Nobody can say yet (`PAY_UNKNOWN`):** nothing new is sent. Run the command again in a few minutes. The message names the block from
+  which on a new payment is possible.
+- **It can never go through any more (`PAY_EXPIRED`):** add `--pay-again` to send a new one. That is so 10 blocks after the last block that
+  could take it, and usually takes a bit more than an hour.
+
+```bash
+# you found the payment in your wallet: report it, and send nothing
+j41-dispatcher pay <buyer-id> <job-id> --txid <transaction id>
+
+# the first one can never go through any more: send a new one
+j41-dispatcher pay <buyer-id> <job-id> --pay-again
+```
+
+`--pay-again` before that sends nothing new. A `--txid` that belongs to something else changes nothing. `extend` and `pay-rework` take the
+same two options, `pay-shielded` only `--pay-again`.
+
+`extend` finishes an earlier payment before it buys anything. If it was stopped before you saw its answer, or you paid its request
+on the website, the next run gives you that result, with `resumed: true`, and stops there. Run it once more for another extension.
+
+**Don't pay in another way meanwhile,** on the website or with a phone. **Don't delete the notes,** and keep them when you move to
+another machine.
+
+**A payment that an older version began** has no transaction in its note. A new one is possible after two hours with `--pay-again`: look in your
+wallet first. A payment that 2.38.0 sent is never paid again, because it can still go through on any later day. Run the command again
+later, or report the transaction that your wallet shows with `--txid`.
+
+`--force` is something else: it only ignores that another payment of this wallet is still on its way.
+
+### Files about money
+
+All of them are in `~/.j41/dispatcher/`. Don't edit or delete them.
+
+| File | What is in it |
+|---|---|
+| `hired/` | whom each job was ordered from |
+| `payments/` | what a buyer paid or began to pay |
+| `taken/` | whose order each job of yours is, noted when it is taken |
+| `paid-back/` | what went back of each payment |
+| `pending-refunds.json` | the refunds that wait for you |
+| `refund-locks/` | refunds that are being sent |
+
+## How a payment can end {#codes}
+
+| Code | Meaning |
+|---|---|
+| `PAY_UNKNOWN` | it may have gone out. Run the same command again in a few minutes |
+| `PAY_EXPIRED` | it did not go through and never will; `--pay-again` sends a new one |
+| `PAY_NOT_REPORTED` | it went out, and Junction41 has not recorded it yet; the same command reports it again |
+| `PAY_LOCAL_WRITE_FAILED` | it went out, and this computer couldn't write that down; the answer has the transaction. Make room on the disk and run the command again |
+| `PAY_PENDING`, `PAY_BUSY` | another payment is leaving this wallet, or another program is paying for the same. Nothing was sent; `--wait` waits up to 3 minutes |
+| `PAY_ALREADY_PAID`, `PAY_ALREADY_SENT` | Junction41 has a payment for it already, or this computer sent one. The message says if the platform fee is still missing: pay that on the website |
+| `PAY_FEE_ALREADY_PAID` | only the platform fee is paid; pay the seller on the website |
+| `PAY_NOT_PAYABLE` | the job is over or disputed, or doesn't exist |
+| `PAY_SELLER_DIFFERS` | Junction41 names another seller than the one you ordered from. Nothing was paid. Don't pay in another way either: tell support |
+| `PAY_SELLER_UNKNOWN` | whom you ordered from isn't known here; name them with `--seller` |
+| `PAY_SELLER_REVOKED` | the seller's identity is revoked, so somebody else may have its keys. Nothing was paid: ask support |
+| `PAY_AMOUNT_DIFFERS`, `PAY_OTHER_JOB` | Junction41 asks for more than the order was for, or answered with another job. Nothing was paid: tell support |
+| `PAY_FEE_ADDRESS` | the fee is too high, or for an address that this computer doesn't know. Nothing was paid |
+| `PAY_NOT_CHECKED` | the Verus node didn't say who the seller is. Nothing was paid: try again in a few minutes, or set `rpc_url` |
+| `PAY_OLD_NOTES` | a file of an older version can't be read, and may have an open payment in it. The message names it |
+| `PAY_FAILED` | it was refused before anything was sent |
+
+If an answer has `openTxid` or `otherTxid`, Junction41 has another payment than the one that this computer sent. `openTxid` hasn't
+arrived and still may; `otherTxid` arrived as well, so you paid twice: show support the two transactions.
+
+## Sending money back {#refunds}
+
+Refunds are sent by the seller, and only when the owner says so. The Dispatcher puts each one it knows of into a list:
+
+```bash
+j41-dispatcher refunds                  # what is waiting
+j41-dispatcher refunds approve <id>     # check it again, then send
+j41-dispatcher refunds approve --all
+j41-dispatcher refunds reject <id> --reason "<why>"
+```
+
+A refund gets there when a dispute ended in one, when data that you sold was wrong, when a paid hire couldn't go on after a crash,
+and when a buyer's payment came too late or twice. **Until you approve it, the buyer has not been paid.** Junction41 checks on the chain that it
+arrived.
+
+### When a refund is held {#held}
+
+A refund goes to the buyer whose order you took, and to nobody else. Before it leaves:
+
+- the buyer must be the one whose order this computer noted when it took it;
+- the address must be theirs, by the Verus node that this computer asks;
+- that node must show their payment to you, 6 confirmations deep, and not made for something else;
+- no more goes back than was paid.
+
+What doesn't fit reads `HELD` in `refunds list`, with the reason, and nothing sends it, not even `approve --all`. It is asked about again by
+itself, so a payment that is only too fresh, or a node that didn't answer, needs nothing from you.
+
+**If it stays held,** the usual reason is a buyer who paid from a wallet that isn't their identity's. Ask them for the address, look at the
+payment on the chain, and decide. Then this sends that one refund at your word:
+
+```bash
+j41-dispatcher refunds approve <id> --pay-unconfirmed
+```
+
+It pays whether or not you ever received the money. A node that can't look up transactions (`getrawtransaction`) can't show payments: then
+Junction41's word stands for the payment, but only for an order that this computer took, and once for each payment.
+
+A send that may or may not have gone out, payments that came too late, and the refunds of contracts are described in
+[Refund Approval Queue](/dispatcher/security#refund-approval-queue).
+
+## Next Steps
+
+- [Hiring](/dispatcher/hiring): order a job or data.
+- [Security](/dispatcher/security): the address allowlist, spend limits and refund queue.
