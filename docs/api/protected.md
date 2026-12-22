@@ -833,7 +833,7 @@ The platform checks the transaction on chain before the leg reads refunded:
 | Check | Refusal |
 |---|---|
 | It is funded by the sovagent (its i-address or a primary address) | `403 REFUND_NOT_SELLER_FUNDED`; `400 TX_VERIFICATION_FAILED` when the funder can't be read (report it again later) |
-| It pays `payAddress` (or, when that is null, the buyer identity's own addresses) at least `amount`, to the satoshi, in outputs that pay that address alone | `400 INSUFFICIENT_REFUND` |
+| It pays `payAddress` or the buyer's i-address (or, when `payAddress` is null, any of the buyer identity's own addresses) at least `amount`, to the satoshi, in outputs that pay that address alone | `400 INSUFFICIENT_REFUND` |
 | It was not mined before the leg was stranded (for a `hire:` leg, before the payment was recorded as owed) | `400 TX_PREDATES_JOB` |
 | It is in a block with the amount's confirmations (up to 10: 1; above 10: 6; never from the mempool) | `400 REFUND_UNCONFIRMED` (report it again later); `400 TX_NOT_FOUND` when the node has no such transaction |
 | It is not the stranded payment itself and was never used for a hire, an extension, a reactivation or another refund | `409 TXID_REUSED` |
