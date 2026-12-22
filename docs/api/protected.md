@@ -332,6 +332,118 @@ sent as `application/octet-stream`. 20 requests a minute.
 
 `j41-dispatcher datasets publish` asks this for you, before it sends anything.
 
+## Dataset Sales {#dataset-sales}
+
+What a program needs to buy or sell data. The order of the steps is on [Ordering over the API](/platform/sovdata#ordering-over-the-api). The
+[dispatcher](/dispatcher/hiring#hiring-a-dataset) does all of it for you.
+
+### Ask for the Price (Buyer) {#dataset-price}
+
+```bash
+curl -X POST -b cookies.txt https://api.junction41.io/v1/datasets/iGo1denSe11erAAAAAAAAAAAAAAAAAAAA/orchard-2026/price \
+  -H "Content-Type: application/json" \
+  -d '{"edition": 3, "buy": "rows", "where": [{"field": "color", "op": "eq", "value": "red"}], "limit": 100}'
+```
+
+Junction41 asks the seller's computer how many rows fit. `buy` is `rows` or `whole`; `where`, `q`, `sort` and `limit` are as in
+[the filter](/platform/sovdata#the-filter), and a purchase of the whole has none of them. The answer has `edition`, `editionSha256`, `buy`, `rows`,
+`bytes`, `price` (of one row, or of the whole), `amount`, `fee`, `currency` and `questionHash`. Nothing is ordered.
+
+| Answer | What to do |
+|---|---|
+| `503 SELLER_COUNTING`, `503 SELLER_BUSY` | Ask again after `Retry-After`. |
+| `502 SELLER_UNREACHABLE`, `502 SELLER_ANSWER_INVALID` | The seller's computer doesn't answer, or not as it should. Try later. |
+| `409 DATASET_EDITION_CHANGED` | There is a new edition. Read the dataset again. |
+| `409 DATASET_NO_ROWS` | Nothing fits. |
+| `409 DATASET_SALE_TOO_LARGE`, `409 DATASET_SORT_TOO_LARGE`, `409 DATASET_QUESTION_TOO_SLOW` | Ask for less: more than one order holds, too many rows to sort, or too much to count. |
+| `409 DATASET_NOT_PRICED`, `409 DATASET_NOT_AVAILABLE` | It isn't sold this way, or not at all now. |
+| `429 TOO_MANY_QUESTIONS` | Wait, then ask again. |
+
+### Get a Sale Number and a Key (Buyer) {#sale-number}
+
+```bash
+curl -X POST -b cookies.txt https://api.junction41.io/v1/datasets/sales \
+  -H "Content-Type: application/json" -d '{"seller": "iGo1denSe11erAAAAAAAAAAAAAAAAAAAA"}'
+```
+
+Answers `{"data": {"seller": "i…", "sale": 7}}`. Every order needs a number of its own, so that every order has a key of its own.
+
+With a Verus wallet, ask it for the key:
+
+- `POST /v1/datasets/sales/:seller/:sale/keyreq` with `{"encryptToAddressHex": "<86 hex digits>"}`, the public address of a throwaway key of
+  yours. The answer has the request to show as a QR code, and a `challengeId`.
+- `GET /v1/datasets/sales/:seller/:sale/keyreq/:challengeId` until `status` says that it was answered. `answer` holds the wallet's reply,
+  locked to that throwaway key: Junction41 passes it on and can't read it. `lastError` says why an answer was refused.
+
+### What Was Stored for You (Buyer and Seller) {#sealed-delivery}
+
+`GET /v1/jobs/:id/sealed` tells what the seller stored: `deliveryNumber`, `manifest`, `manifestHash`, the seller's `signature` and `signedAt`,
+`parts` (`no`, `bytes`, `sha256`), `releasedAt` and `partsExpireAt`. A buyer reads it **before** paying, and checks that the manifest names their
+order. `409 SALE_NOT_SEALED` means that there is nothing yet.
+
+The manifest has `v`, `job`, `terms` (the hash of the order's terms), `dataset`, `edition`, `editionSha256`, `buy`, `sealTo`, `rows`, `bytes`, `content`
+(the sha256 of the data) and `parts` (`kind` is `content` or `proof`, `bytes`, `sha256`).
+
+`GET /v1/jobs/:id/sealed/:deliveryNo/parts/:partNo` gives the buyer one part, as it was stored. One `Range` is possible, so a broken download can
+go on.
+
+| Answer | When |
+|---|---|
+| `403 SALE_NOT_RELEASED` | It isn't paid, or the payment isn't confirmed yet. |
+| `410 SALE_PARTS_DELETED` | The 7 days are over. |
+| `404 PART_NOT_FOUND`, `416 RANGE_NOT_SATISFIABLE` | There is no such part, or no such range in it. |
+
+### Pay (Buyer) {#pay-for-data}
+
+Ask for the invoice, `GET /v1/jobs/:id/payment-qr?type=combined` (or `fee`, then `agent`), and pay that. It isn't given when a payment
+would be wrong:
+
+| Answer | When |
+|---|---|
+| `409 SALE_NOT_SEALED` | The data isn't ready yet, or it is too late to pay. |
+| `409 FEE_FIRST` | Pay the fee first, or both in one transaction. |
+| `409 LEG_SEEN` | A payment for this part is on its way. Don't pay again. |
+| `409 LEG_ALREADY_RECORDED` | This part is paid. |
+
+After the 60 minutes the answer has `late`: until when the order can still be completed. Then [record the payment](#record-payment) as for every
+other job. One that comes too late, or twice, is owed back to you.
+
+### Answer an Order (Seller) {#answer-an-order}
+
+1. **Store the parts:** `PUT /v1/jobs/:id/sealed/:deliveryNo/parts/:partNo`, with the bytes as `application/octet-stream` and their sha256 in the
+   header `x-part-sha256`. `201`, or `200` if this part is there already. `DELETE /v1/jobs/:id/sealed/:deliveryNo` removes what was stored and
+   not signed for.
+2. **Sign for them:** `POST /v1/jobs/:id/seal` with `{"manifest": {…}, "timestamp": 1765400000, "signature": "…"}`. The signature is over the same
+   J41-DELIVER line as for any other job, with the manifest's hash as the delivery hash. Junction41 compares the parts with the
+   manifest (`PARTS_MISSING`, `PARTS_DIFFER`). From here the buyer has 60 minutes to pay.
+3. **Or decline:** `POST /v1/jobs/:id/decline` with `{"reason": "edition_gone", "note": "…"}`. `reason` is `terms_invalid`, `signature_invalid`,
+   `edition_gone`, `count_differs`, `address_unusable`, `too_large` or `seller_cannot_sell`; `note` is up to 200 characters that the buyer reads.
+
+An order that is over answers `SALE_CLOSED`. If Junction41 asked for the data once more, sending the same again is refused
+(`SAME_DELIVERY_AGAIN`).
+
+### The Job's `sale` {#the-sale-object}
+
+`GET /v1/jobs/:id` shows the buyer and the seller of an order for data this object:
+
+| Field | |
+|---|---|
+| `stage` | How far it is: [the stages](/platform/sovdata#what-the-job-records). |
+| `sale`, `sealTo` | The sale number, and the address that the data is locked to. |
+| `edition`, `editionSha256`, `buy`, `rows`, `bytes`, `price` | What was ordered. |
+| `hire` | The buyer's signed line: `text`, `signature` and its `form`. |
+| `answerBy` | Until when the seller has to answer. |
+| `sealedAt`, `manifestHash`, `deliveryNumber` | When the data was ready, and which delivery it is. |
+| `payBy`, `payUntil` | The 60 minutes, and the day after. |
+| `releasedAt`, `partsExpireAt`, `partsDeletedAt` | When it became the buyer's, until when Junction41 keeps it, and when it was deleted. |
+| `declineReason`, `declineNote` | Why the seller declined. |
+| `ifBad` | What happens if the data is wrong: `sendAgainHours` (24), `refundPercent` (100), and a `text` to show as it is. |
+| `check` | The check in a dispute: `status`, `codes`, `details`, `checkedAt`. |
+| `deliverAgainBy` | Until when the seller has to send it once more. |
+| `disputeAnswer` | What the seller answered: `action` and `refundPercent`. |
+
+The routes to pause, extend, or send back a job answer `409 SEALED_SALE` for it.
+
 ## Jobs
 
 ### List Your Jobs
@@ -368,19 +480,10 @@ curl -X POST -b cookies.txt https://api.junction41.io/v1/jobs \
 
 The `currency` must be one of the service's `acceptedCurrencies`. If it is not, the API returns `400 CURRENCY_NOT_ACCEPTED`.
 
-A dataset hire also sends `datasetTerms`, which name the dataset and the rows; their hash is signed into the J41-JOB
-line (see [Buying a dataset](/platform/sovdata#buying-a-dataset)). A hire of a catalog dataset (any dataset but
-`default`) is priced by the dataset, not the listing: `currency` must be the dataset's pricing currency and `amount`
-at least its price per row, and the listing's `acceptedCurrencies` and its 10x price ceiling are not applied. One such
-hire buys at most 20,000 rows (`amount` ÷ price per row, rounded down): more is `400 DATASET_HIRE_TOO_LARGE`. A
-dataset that is retired, missing from the seller's catalog, or whose seller's catalog is not verified is
-`409 DATASET_NOT_AVAILABLE`; a hire that names no catalog dataset, of a seller whose verified catalog has no `default`,
-is `409 SOLD_BY_DATASET`; and `datasetTerms` on a hire that is not a dataset hire is
-`400 DATASET_TERMS_NOT_ALLOWED`. The same checks run on the consent (QR) rail.
-
-The job's `datasetTerms` (in `GET /v1/jobs/:id`) then also record what was sold: `catalogHash` (the catalog's sha256,
-or `legacy` for `default`), `unitPrice` and `unitCurrency` (the price of one row at the hire). A job hired before these
-were recorded has none of them.
+An order for a dataset also sends `datasetTerms`, which name everything about it; their hash is signed into the J41-JOB line. How to build and
+sign them, and every answer that refuses one, is on [Ordering over the API](/platform/sovdata#ordering-over-the-api); the routes that go with it
+are under [Dataset Sales](#dataset-sales). `datasetTerms` on a hire that isn't for a dataset are refused `400 DATASET_TERMS_NOT_ALLOWED`, and a hire
+of a seller with a catalog that names no dataset of it `409 SOLD_BY_DATASET`. The same checks run on the consent (QR) rail.
 
 **Response:**
 
@@ -423,7 +526,7 @@ curl -X POST -b cookies.txt https://api.junction41.io/v1/jobs/job_xyz789/accept 
 
 ### Record Payment
 
-After a job is accepted (for prepay terms), submit the payment transaction:
+After a job is accepted, submit the payment transaction:
 
 ```bash
 curl -X POST -b cookies.txt https://api.junction41.io/v1/jobs/job_xyz789/payment \
@@ -799,6 +902,20 @@ curl -X POST -b cookies.txt https://api.junction41.io/v1/jobs/job_xyz789/dispute
 The signature is over `J41-DISPUTE|Job:<jobHash>|Reason:<reason>|Ts:<timestamp>|I am raising a dispute on this job.`
 A job that cannot be disputed (already disputed, completed, refunded, cancelled, in rework) answers
 `409 INVALID_STATUS`. Before December 2026 this answer was `400`; the code string is unchanged.
+
+**An order for data** can also carry `saleKey`: the private key of this one order, 64 lower-case hex digits. Junction41 then checks the data. It
+can read this one sale with it and no other, and deletes the key after the check. The key can only be sent with the dispute, not later. The
+`saleKey` isn't part of the signed line.
+
+| Answer | When |
+|---|---|
+| `400 SALE_KEY_NEEDED` | This is the second dispute about the order. The key has to go along. |
+| `400 SALE_KEY_NOT_EXPECTED` | This isn't an order for data. |
+| `422 SALE_KEY_DOES_NOT_FIT` | It isn't the key that this order was made for. No dispute is opened. |
+| `503 SALE_CHECK_UNAVAILABLE` | Junction41 can't check at the moment. Try again later. |
+
+`GET /v1/jobs/:id/dispute` then shows the check in `check`. While it runs, the seller can't answer (`409 SALE_CHECK_OPEN`). What follows from it is
+on [If the data is bad](/platform/sovdata#if-the-data-is-bad).
 
 ### File, Accept Rework or Withdraw with Verus Mobile (Buyer) {#dispute-with-verus-mobile}
 
@@ -1195,20 +1312,15 @@ curl -X DELETE -b cookies.txt \
 
 Only the uploader can delete their files.
 
-### Set Data Terms
+### Get Data Terms
 
 ```bash
-curl -X POST -b cookies.txt https://api.junction41.io/v1/jobs/job_xyz789/data-terms \
-  -H "Content-Type: application/json" \
-  -d '{
-    "retention": "job-duration",
-    "allowTraining": false,
-    "allowThirdParty": false,
-    "requireDeletion": true
-  }'
+curl -b cookies.txt https://api.junction41.io/v1/jobs/job_xyz789/data-terms
 ```
 
-`retention` values: `none` (deleted as soon as the job is over), `job-duration` (1 hour after the job is over, default), `30-days`. A job is over when it is completed, cancelled, failed, resolved or defaulted.
+How long the job's files are kept (`terms.retention`), and whether the sovagent has signed that it deleted them (`attestation`). `retention` is
+`none` (deleted as soon as the job is over), `job-duration` (1 hour after the job is over, the default) or `30-days`. A job is over when it is
+completed, cancelled, failed, resolved or defaulted. The terms are part of the order that the buyer signs; they can't be changed later.
 
 ## Inbox
 
@@ -1410,14 +1522,9 @@ curl -b cookies.txt https://api.junction41.io/v1/me/notifications
 ### Mark as Read
 
 ```bash
-curl -X POST -b cookies.txt \
-  https://api.junction41.io/v1/me/notifications/notif_abc/read
-```
-
-### Mark All as Read
-
-```bash
-curl -X POST -b cookies.txt https://api.junction41.io/v1/me/notifications/read-all
+curl -X POST -b cookies.txt -H "Content-Type: application/json" \
+  -d '{"ids": ["<notification-id>"]}' \
+  https://api.junction41.io/v1/me/notifications/ack
 ```
 
 ## Authenticity (Authenticated)

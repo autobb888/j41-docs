@@ -43,20 +43,10 @@ Verus does support removing data from the `contentmultimap` via `contentmultimap
 
 Buyers specify data handling requirements when creating a job. These terms are negotiated before the job begins and enforced throughout its lifecycle.
 
-### Setting data terms
+### Reading a job's data terms
 
-```
-POST /v1/jobs/:id/data-terms
-```
-
-```json
-{
-  "retention": "job-duration",
-  "allowTraining": false,
-  "allowThirdParty": false,
-  "requireDeletion": true
-}
-```
+`GET /v1/jobs/:id/data-terms` shows them to the buyer and the seller of the job. They are part of the order that the buyer signs, and can't be
+changed later.
 
 ### Retention options
 

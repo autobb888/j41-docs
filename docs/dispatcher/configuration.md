@@ -37,9 +37,11 @@ The complete annotated schema, suitable for copying as a starting point:
 [platform]
 api_url = "https://api.junction41.io"
 network = "verustest"  # or "verus" for mainnet
+signer = ""            # Junction41's identity, needed on mainnet
+fee_address = ""       # where Junction41's fee goes; needed on mainnet
 
 [chain]
-rpc_url = ""                # the Verus node contract key checks use; empty on testnet = https://api.verustest.net
+rpc_url = ""                # the Verus node that says who is paid; empty on testnet = https://api.verustest.net
 rpc_user = ""               # only for a node that needs RPC credentials (a local verusd)
 rpc_password = ""
 
@@ -103,7 +105,7 @@ The dispatcher reads three different kinds of configuration. Each lives in a dif
 
 | Kind | Location | Examples | Notes |
 |------|----------|----------|-------|
-| Global runtime knobs | `config.toml` | `max_concurrent`, `log_level`, `api_url` | Read once at startup. Overridable per-key via env. |
+| Global runtime knobs | `config.toml` | `max_concurrent`, `api_url` | Read once at startup. Overridable per-key via env. |
 | Provider API keys | `config.toml` `[provider_keys]` | `openai`, `anthropic`, `groq` | Forwarded to job containers via `docker run -e`. Never read into the dispatcher's `process.env`. |
 | Per-agent executor config | `~/.j41/dispatcher/agents/<id>/agent-config.json` | `executor`, `executorUrl`, `llmProvider`, `llmApiKey` | Per-agent override of the global executor / LLM. Mode 0600. Unchanged in 2.1.5. |
 
@@ -121,6 +123,8 @@ Every TOML key that is also useful in CI or one-shot scripts has a matching envi
 |----------------------|----------|------|
 | `J41_API_URL` | `platform.api_url` | string |
 | `J41_NETWORK` | `platform.network` | string |
+| `J41_PLATFORM_SIGNER` | `platform.signer` | string |
+| `J41_PLATFORM_FEE_ADDRESS` | `platform.fee_address` | string |
 | `J41_CHAIN_RPC_URL` | `chain.rpc_url` | string |
 | `J41_CHAIN_RPC_USER` | `chain.rpc_user` | string |
 | `J41_CHAIN_RPC_PASSWORD` | `chain.rpc_password` | string |
@@ -165,7 +169,21 @@ This is a deliberate design choice -- see [Security Notes](#security-notes) belo
 
 ---
 
-## Chain Source for Contract Key Checks
+## The Verus node that is asked {#chain-source-for-contract-key-checks}
+
+The dispatcher doesn't take Junction41's word for who is paid. Before it sends a payment it asks a Verus node which addresses the
+seller has, and before it sells data it checks the buyer's signature on the chain. Two settings are needed for that:
+
+| Key in `config.toml` | Testnet | Mainnet |
+|---|---|---|
+| `rpc_url` under `[chain]` | empty means `https://api.verustest.net` | set it yourself: there is no default |
+| `fee_address` under `[platform]` | already known | set it yourself: the only address that Junction41's fee goes to |
+
+What the checks do, and what a refusal means, is on [Payments & Refunds](/dispatcher/payments#who-gets-the-money).
+
+### For contracts
+
+Contracts [aren't on sale yet](/platform/listings#status). When they are, the same node does this:
 
 Before a contract uses a seller's or buyer's keys, the dispatcher reads that identity's state from Junction41 **and**
 from a Verus node, at the same block height: its primary addresses, signature threshold, revocation and recovery

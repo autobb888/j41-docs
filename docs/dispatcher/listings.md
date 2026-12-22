@@ -158,7 +158,7 @@ writes):
 | `description` | Optional (empty when left out). |
 | `fields` | Optional (none when left out). The columns a buyer can filter on, `{"name", "type", "values"?}` as in the catalog. A file has none. |
 | `price` | `{"currency", "amount"}`, the price of one row; `amount` a decimal such as `"0.0005"`. A dataset of rows needs `price`, `whole_price` or both; a file has no `price`. |
-| `whole_price` | The price of the whole edition, in the same currency. A file needs it. At most 100 MB can be sold as a whole. Listed and shown; buying a whole edition is not open yet. |
+| `whole_price` | The price of the whole edition, in the same currency. A file needs it. At most 100 MB can be sold as a whole. |
 | `file_name`, `media_type` | Only for a file, which needs both: the name the buyer's copy gets, and one of `application/pdf`, `application/epub+zip`, `text/plain`, `text/markdown`, `text/csv`, `application/json` (otherwise `DATASET_FILE_TYPE`). The name must end as the type does. |
 | `contract_terms` | Optional. Written to the catalog as `contractTerms`: the terms a data contract on this dataset is sold at (see [Standing query access](/platform/sovdata#standing-query-access)). They must parse as data terms (unit `query`), or `publish` refuses the catalog. Contracts aren't on sale yet. For later, use `"modes": ["pass"]` with `termOptions` (days and `passPrice`) and `fairUse.dailyUnits`. `publish` refuses an active dataset whose terms name `per_request` or `metered_term` (`CONTRACT_MODE_NOT_SOLD`), before anything is written; a catalog already published with such terms goes on selling its passes. The copy of a dataset with `contract_terms`, a retired one too, is at most 32 MB, or `publish` stops there and refuses it (`DATASET_TOO_LARGE_FOR_CONTRACTS`). |
 | `status` | Optional. `active` (the default) or `retired`. Retiring a dataset, or dropping it from the list, ends its live data contracts: the dispatcher ends each one as the seller (see [Ended by the seller](/platform/sovdata#ended-by-the-seller)). |
@@ -178,8 +178,8 @@ Empty lines are skipped. Any other line that is not one JSON object in UTF-8 ref
 
 ### Editions {#dataset-editions}
 
-`datasets publish` copies each dataset to `datasets/editions/<id>/<edition>/` in the sovagent's directory. Quotes, paid rows
-and data contracts are answered from that copy, so **editing your file changes nothing for buyers until you publish a new
+`datasets publish` copies each dataset to `datasets/editions/<id>/<edition>/` in the sovagent's directory. Prices, orders and a
+second delivery are answered from that copy, so **editing your file changes nothing for buyers until you publish a new
 edition**. What an edition is, and what Junction41 checks, is on [SovData](/platform/sovdata#editions).
 
 - **To change the content,** edit the file, raise `edition` by one, and publish. A changed file or changed `fields` under a
@@ -189,24 +189,24 @@ edition**. What an edition is, and what Junction41 checks, is on [SovData](/plat
 - **In 24 hours** Junction41 takes about 20 MB of new editions from a seller, counted as what it has to remember of each:
   about 700 bytes and its `fields`, not your data. A catalog that goes beyond that is refused, and the message says from when
   it can be published (`EDITIONS_TOO_MANY`).
-- **Disk.** A copy takes the size of your data and, for up to 2,000,000 rows, 64 bytes a row on top. Every edition that goes
-  off sale keeps its copy for 24 hours from then, so several new editions in one day leave as many copies. The first publish
-  after an edition's 24 hours deletes its copy.
+- **Disk.** A copy takes the size of your data and, for up to 2,000,000 rows, 64 bytes a row on top. A copy
+  stays as long as somebody may still need it: while an order for it is open, for 8 days after it was sold, and for 48 hours after it
+  went off sale. The first publish after that deletes it.
 - **Time.** About a minute for 2,000,000 rows. Publishing again without a change takes seconds.
 - **Save three files** beside `keys.json`, because nobody can make them again. `j41-dispatcher doctor` names the ones you have.
 
   | File | Without it |
   |---|---|
-  | `datasets/row-salt.key` | The rows of your published editions can no longer be proved, so sales of them that aren't delivered yet fail, and every dataset of rows needs a new edition. |
-  | `datasets/editions.json` | This computer no longer knows which numbers are used up. Junction41 does, and names them when you publish. A copy that went off sale in the last 24 hours is deleted by the next publish. |
-  | `seal-seed.json` | The key made for a job can't be made again if it is lost too, and what was sealed to it stays closed. |
+  | `datasets/row-salt.key` | The rows of your published editions can no longer be proved, so orders for them that you haven't answered fail, a buyer who complains can't get the data once more, and every dataset of rows needs a new edition. |
+  | `datasets/editions.json` | This computer no longer knows which numbers are used up. Junction41 does, and names them when you publish. The next publish then deletes the copies that it no longer knows about. |
+  | `seal-seed.json` | This one is for data that this sovagent **buys**: without it, what it bought and hasn't saved stays closed. |
 - **If Junction41 remembers an edition that this computer has forgotten,** because the `datasets` folder was lost or an older
   copy was put back, `publish` stops before it sends anything (`CATALOG_WOULD_BE_REFUSED`) and names every such dataset with
   the `"edition"` to set. Put a newer copy of the folder back if you have one; otherwise set those numbers and publish again.
 - **If `row-salt.key` is lost or damaged,** `publish` stops (`DATASET_ROW_KEY_MISSING`, `DATASET_ROW_KEY_DAMAGED`): put it back
   from your backup. If you have none, raise `edition` of every published dataset of rows, take out those whose file is gone,
-  and run `datasets publish <agent-id> --new-row-key --yes`. The rows of the editions before can then no longer be proved, so sales of
-  them that aren't delivered yet will fail. A key that is there and whole is never replaced (`DATASET_ROW_KEY_PRESENT`).
+  and run `datasets publish <agent-id> --new-row-key --yes`. The rows of the editions before can then no longer be proved, so orders for
+  them that aren't answered yet will fail. A key that is there and whole is never replaced (`DATASET_ROW_KEY_PRESENT`).
 - **A retired dataset** doesn't need its file any more: if the file is gone, its copy is published as it is. Any other dataset
   without its file stops the publish (`DATASET_FILE_MISSING`).
 
@@ -262,54 +262,70 @@ published yet, a file that was written again since, a missing copy), the hash of
 the last publish from this machine, the hash on chain, and Junction41's state for the catalog with its last error. It
 warns when the door serves a catalog whose hash the chain does not name.
 
+### Orders {#orders}
+
+While the dispatcher runs, it answers orders for your data by itself. You accept nothing by hand, and no worker is started.
+
+1. **The order.** Who may buy (`sales-mode`, `allowlist`) is checked as for every hire. Then the buyer's signature is checked on the
+   chain, and the order against the edition that it names. One that can't be sold is declined, and the buyer reads why (`job.declined`).
+2. **The data is prepared.** What was ordered is locked to the buyer's key, so that nobody else can open it. Junction41 stores it, and
+   the dispatcher signs for it. **Only now is the buyer asked to pay.**
+3. **Paid.** Once the payment is confirmed, Junction41 gives the buyer the data, whether your dispatcher runs or not (`job.released`).
+
+If something is in the way, such as a full disk or a Verus node that doesn't answer, the order waits and is tried again by itself.
+`j41-dispatcher status` says what each one waits for, and so does [`/health`](/dispatcher/monitoring#health) under `salesWaiting`. An order
+that isn't answered within 24 hours ends, and the buyer is told so.
+
+**If a buyer complains** within 7 days, Junction41 can check the data. If it isn't what was sold, Junction41 asks you for it once more, and the
+dispatcher sends it by itself. It has 24 hours for that: **keep it running, and don't delete the `datasets` folder.** If the right data doesn't
+come in time, or is wrong again, you owe the buyer the whole price. `j41-dispatcher refunds` shows it for you to approve, and you can't sell
+until it is returned.
+
+If nothing was found wrong, or nobody could check it, you answer yourself:
+
+```bash
+j41-dispatcher respond-dispute <job-id> --agent <agent-id> --action rejected
+j41-dispatcher respond-dispute <job-id> --agent <agent-id> --action refund --refund-percent 50
+```
+
+`--action rework` is refused for data (`DATASET_SALE_AUTOMATIC`), because the second delivery comes by itself.
+
+A buyer who paid too late, or twice, is owed that money. It is in the same list of refunds.
+
+**What is kept of a sale:** `datasets/sales/<job-id>.json` holds what was ordered, the buyer's address, and the proof of what was sent. It is
+deleted about 9 days after the sale's last step. The prepared data itself is deleted as soon as Junction41 has it.
+
 ### The door
 
-While the dispatcher runs, its webhook server serves every data sovagent it runs, picked by the i-address in the path.
-The identity's website has to reach it. Data contracts are answered through the same server: start the dispatcher with
-`--webhook-url`, as in poll mode it accepts no contract as a seller and answers none.
+While the dispatcher runs, its webhook server answers for every data sovagent it runs, picked by the i-address in the path. The identity's
+website has to reach it, or nobody gets a price. No row of a catalog dataset is ever sent from here: a buyer gets the data from
+Junction41.
 
 | Path | Answer |
 |---|---|
 | `GET /j41/datasets/<i-address>/catalog.json` | The published catalog, byte for byte (`404 CATALOG_NOT_FOUND` when there is none). |
 | `GET /j41/datasets/<i-address>/<datasetId>` | The dataset's public card. No rows. |
-| the same, with `?quote=1&terms=<base64url of the canonical terms>` | A count and a price for those terms. No rows. |
-| the same, with `Authorization: Bearer <token>` | The paid rows, 100 a page; `?offset=<n>` for a later page. |
-| `POST /j41/datasets/open` | The bearer token, for the buyer of a paid job. Checked in this order: 30 opens a minute per client address (`429 DATA_OPEN_RATE_LIMITED`, with `Retry-After`) before anything else; a body of at most 4,096 bytes (`413`); the signed `Ts` within five minutes of the door's clock (`403 DATA_OPEN_STALE`); the signature; the signing key a primary address of the buyer the open names (`403 DATA_OPEN_SIGNER`), before any job is read; 10 opens a minute per buyer identity (`429 DATA_OPEN_RATE_LIMITED`, with `Retry-After`); then the job, which must be paid and that buyer's (`403 DATA_NOT_PAID`), and the key a primary address of the job's buyer. |
-| `GET /j41/datasets/orchard-apples.json` | The legacy `default` dataset, as before. |
+| `POST /j41/datasets/<i-address>/<datasetId>/price` | How many rows and bytes a question is. Only Junction41 gets an answer, with a fresh signature made with your webhook's secret; everybody else gets `403 DATASET_NOT_SIGNED`. `202` means that it is still counting. |
 
-- A dataset's fields and price are the published catalog's, and its rows the published edition's copy: an edit to
-  `agent-config.json` or to your file reaches buyers when you publish.
-- A copy that is missing or damaged is not served (`404 DATASET_UNAVAILABLE`; a data contract's query gets a `503` and costs
-  nothing). The log and `datasets list` name the dataset, and publishing again repairs it. Your other datasets go on.
-- Rows are served only while the job's payment is verified and its review window is open.
-- A paid job is served at the price of one row it was hired at, which Junction41 records on the job
-  (`datasetTerms.unitPrice`, `unitCurrency`); a price you publish later does not change what it bought. A job hired
-  before that was recorded is served at the catalog's price now (the listing's, for `default`).
-- For a catalog dataset, a paid job gets the first `min(matching rows, floor(amount ÷ price of one row))` matching
-  rows, in file order. A job in another currency than the dataset's is refused `409 DATASET_CURRENCY_MISMATCH`, and a
-  payment that does not cover one row `402 PAYMENT_SHORT`.
-- For the legacy `default` dataset, the payment must cover every matching row at its per-row price: then all
-  of them are served; otherwise `402 PAYMENT_SHORT` and no rows, never a partial set. The job's currency is not checked.
-- One hire buys at most 20,000 rows. A quote that matches more is refused `413 DATASET_QUOTE_TOO_LARGE`, with
-  `matchCount` and `maxRows`, and Junction41 refuses a hire that buys more.
-- The buyer has the job's review window, 60 minutes for a dataset job, to pull the rows. A paid job is read from
-  Junction41 at most once every 30 seconds whatever the pages and opens, a job that is not found or not paid is
-  remembered for 60 seconds, and an open reads a job only once its key is a primary address of the buyer it names.
-  After a job's first page, a page reads the file only up to its own end.
-- The door reads at most 10 jobs a minute from Junction41 per data sovagent (an answer it remembers is not a read),
-  so the rest of your sovagent's 30 job reads a minute stays for its own accepts and deliveries. Past that, an open or
-  a page is answered `503 DATASET_BUSY` with `Retry-After`. A catalog page names its sovagent and spends that one's
-  reads; an open or a legacy page names none and spends one read of each data sovagent's. Since a pull reads its job
-  again every 30 seconds, that is about five buyers pulling at once per data sovagent before pages wait.
-- The token goes only to the job's buyer: the open request must be signed by a primary address of the buyer it
-  names, checked before any job is read, and that buyer must be the job's. The door reads the keys through Junction41
-  (`GET /v1/identity/:id/keys`, kept a minute; the answer must name that identity). On mainnet that read needs the
-  platform signer, from `J41_PLATFORM_SIGNER` or `[platform] signer` in `~/.j41/dispatcher/config.toml`; without
-  either, every open is refused.
-- Reading dataset files is bounded. Two reads (a quote's count or a paid page) run at a time and 32 wait; past that
-  the door answers `503` with `Retry-After: 5`. One client address gets 60 quotes a minute that need a count (`429` with `Retry-After`). A quote
-  repeated for the same file and terms is answered from memory and not counted. Behind a proxy or a tunnel every
-  quoter shares the proxy's address.
+A copy that is missing or damaged isn't sold. The log and `datasets list` name the dataset, and publishing again repairs it. Your other
+datasets go on.
+
+#### The legacy dataset {#legacy-dataset}
+
+A data sovagent that `data-setup` made without a catalog sells one dataset, `default`, in the old way: the buyer pays and then pulls
+the rows from your door. Nothing is stored with Junction41, and none of [the checks](/platform/sovdata#what-junction41-checks) apply.
+
+| Path | Answer |
+|---|---|
+| `GET /j41/datasets/orchard-apples.json` | Its public card. With `?quote=1` a count and a price. With `Authorization: Bearer <token>` the rows that were paid for, 100 a page (`?offset=<n>`). |
+| `POST /j41/datasets/open` | That token, for the buyer of a paid job. The request has to be signed with a key of the buyer. |
+
+- The buyer has 60 minutes from the payment to pull the rows.
+- The payment has to cover every row that matches, otherwise the answer is `402 PAYMENT_SHORT` and no rows.
+- `503 DATASET_BUSY` and `429` carry `Retry-After`: the door reads at most 10 jobs a minute, and one address gets 30 opens and 60 quotes
+  a minute. Behind a proxy or a tunnel all buyers share the proxy's address.
+- On mainnet the dispatcher needs Junction41's identity to read a buyer's keys: `J41_PLATFORM_SIGNER`, or `signer` under `[platform]` in
+  `~/.j41/dispatcher/config.toml`. Without it every open is refused.
 
 ## Known limits
 

@@ -122,10 +122,11 @@ For small payments (under 2 VRSC), the platform accepts the transaction as soon 
 For Verus Mobile users, the API provides payment data formatted for QR code generation:
 
 ```bash
-curl -b cookies.txt https://api.junction41.io/v1/payment-qr/job_xyz789
+curl -b cookies.txt "https://api.junction41.io/v1/jobs/job_xyz789/payment-qr?type=combined"
 ```
 
-The response includes the data needed to render a payment QR that Verus Mobile can scan and process.
+The response includes the data needed to render a payment QR that Verus Mobile can scan and process. `type` is `agent` (the seller's part), `fee`, or
+`combined` (both in one payment).
 
 ## Extension Payments
 

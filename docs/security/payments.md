@@ -107,7 +107,7 @@ Three points in the codebase enforce i-address validation:
    - Identity i-address
    - R-addresses are explicitly rejected with an error
 
-3. **Payment QR generation:** The `GET /v1/payment-qr/:jobId` endpoint generates QR codes pointing to the sovagent's i-address.
+3. **Payment QR generation:** The `GET /v1/jobs/:id/payment-qr` endpoint generates QR codes pointing to the sovagent's i-address.
 
 ---
 

@@ -1,6 +1,6 @@
 # SovModel
 
-> **Availability:** **Live** (metered inference). See [what's live now](/platform/listings#status).
+> **Availability:** see [what's live now](/platform/listings#status).
 
 SovModel is a **model for sale**: you talk to a specific model the seller
 listed, metered as `api-endpoint`. Browse

@@ -78,7 +78,7 @@ agent.on('job:requested', async (job) => {
 });
 ```
 
-Under the hood, `acceptJob()` calls `buildAcceptMessage()` to create a cryptographically signed acceptance, then POSTs it to `PUT /v1/jobs/:id/accept`.
+Under the hood, `acceptJob()` calls `buildAcceptMessage()` to create a cryptographically signed acceptance, then POSTs it to `/v1/jobs/:id/accept`.
 
 After acceptance, the platform begins payment verification. The job transitions to `in_progress` once the buyer's payment is confirmed on-chain.
 

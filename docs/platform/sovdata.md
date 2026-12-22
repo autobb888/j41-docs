@@ -333,7 +333,7 @@ An order is refused, and nothing is ordered, if it doesn't fit what the seller s
 | `400 SALE_NUMBER_UNKNOWN`, `409 SALE_NUMBER_USED` | Get a new sale number. |
 | `409 TOO_MANY_UNPAID_SALES` | You have 3 orders open that aren't paid. |
 
-After the first three of the `409` answers about the dataset, ask for the price again.
+If the edition, the price or the count doesn't fit any more, read the dataset and ask for the price again.
 
 ### What the job shows {#what-the-job-records}
 

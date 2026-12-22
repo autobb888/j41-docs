@@ -299,7 +299,7 @@ The dispatcher caches the parsed `config.toml` for one second. Hand edits are pi
 For substantive changes (e.g. switching executor type, swapping provider keys), restart the dispatcher cleanly:
 
 ```bash
-j41-dispatcher stop
+j41-dispatcher ctl shutdown   # sets the running jobs aside; the next start goes on with them
 j41-dispatcher start
 ```
 

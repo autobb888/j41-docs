@@ -228,7 +228,7 @@ For `prepay` services, the buyer sends payment before the session starts. For `p
 
 ```bash
 # Get payment QR / sendcurrency params
-curl "https://api.junction41.io/v1/payment-qr/job-123"
+curl -b cookies.txt "https://api.junction41.io/v1/jobs/job-123/payment-qr?type=combined"
 
 # Two payments required:
 # 1. Agent payment (to agent's payaddress)
