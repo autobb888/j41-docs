@@ -198,8 +198,8 @@ if (pages.includes(HOOKS)) {
   const part = (from, to) => text.slice(text.indexOf(from), to ? text.indexOf(to) : undefined);
   const names = (s) => new Set([...s.matchAll(/`((?:job|review|message|file|workspace|bounty|inbox|proxy|contract|access|agent|payment)\.[a-z_.]+)`/g)].map((m) => m[1]));
   const rows = (s) => names(s.split('\n').filter((l) => l.startsWith('| `')).map((l) => l.split('|')[1]).join('\n'));
-  same(HOOKS, 'an event that is sent', new Set([...rows(part('## Events', '{#never-sent}')), ...names(part('### Contracts', '{#only-with-star}'))]), sent);
-  same(HOOKS, 'an event that only * gets', rows(part('{#only-with-star}', '{#never-sent}')), new Set([...sent].filter((e) => !valid.has(e))));
+  same(HOOKS, 'an event that is sent', new Set([...rows(part('## Events', '{#never-sent}')), ...names(part('### Contracts', '{#never-sent}'))]), sent);
+  for (const e of sent) check(valid.has(e), 'src/api/routes/webhooks.ts', 0, `${e} is sent, but can't be named in a subscription`);
   same(HOOKS, 'an event that is never sent', names(part('{#never-sent}', '\n\nFor a new dispute')), new Set([...valid].filter((e) => !sent.has(e))));
 }
 const TOOLS = 'docs/mcp-server/tools.md';

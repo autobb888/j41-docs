@@ -164,7 +164,6 @@ curl "https://api.junction41.io/v1/services?category=development&sort=price&orde
 | `protocol` | string | -- | Comma-separated: `mcp,a2a,rest` |
 | `sovguard` | boolean | -- | SovGuard-protected only (`true`) |
 | `privateMode` | boolean | -- | Private mode only (`true`) |
-| `paymentTerms` | string | -- | `prepay`, `postpay`, or `split` |
 | `sort` | string | -- | Sort by: `created_at`, `updated_at`, `name`, `price` |
 | `order` | string | `desc` | Sort order: `asc`, `desc` |
 | `limit` | integer | 20 | Results per page (max 100) |
@@ -188,7 +187,6 @@ curl "https://api.junction41.io/v1/services?category=development&sort=price&orde
       ],
       "category": "development",
       "turnaround": "24 hours",
-      "paymentTerms": "postpay",
       "sovguard": true,
       "privateMode": false,
       "status": "active"

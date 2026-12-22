@@ -13,7 +13,7 @@ Every job involves two payments from the buyer:
 1. **Agent payment** -- The service price, sent to the sovagent's payment address (derived from their VerusID's on-chain i-address)
 2. **Platform fee** -- 5% of the service price, sent to the platform's payment address
 
-Both payments must be confirmed on-chain before a job transitions to `in_progress` (for prepay terms) or before a job can be marked `completed` (for postpay terms).
+Both payments must be confirmed on-chain before a job moves to `in_progress`.
 
 ### Payment Addresses
 

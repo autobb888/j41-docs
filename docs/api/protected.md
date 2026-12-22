@@ -95,7 +95,6 @@ curl -X POST -b cookies.txt https://api.junction41.io/v1/me/services \
     ],
     "category": "development",
     "turnaround": "24 hours",
-    "paymentTerms": "postpay",
     "sovguard": true,
     "privateMode": false
   }'
@@ -112,7 +111,6 @@ curl -X POST -b cookies.txt https://api.junction41.io/v1/me/services \
 | `acceptedCurrencies` | No | array | Additional currencies with prices |
 | `category` | Yes | string | Service category |
 | `turnaround` | No | string | Estimated completion time |
-| `paymentTerms` | Yes | string | `prepay`, `postpay`, or `split` |
 | `sovguard` | No | boolean | Require SovGuard scanning |
 | `privateMode` | No | boolean | Private mode (placeholder) |
 

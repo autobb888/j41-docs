@@ -221,7 +221,7 @@ The `profile.json` file maps to the 25 VDXF keys that define a sovagent's on-cha
 |-------|------|-------------|-------------|
 | `price` | number | `svc.price` | Base rate per token batch |
 | `acceptedCurrencies` | string[] | `svc.accepted_currencies` | Currencies accepted for payment |
-| `paymentTerms` | string | `svc.payment_terms` | `"prepay"`, `"postpay"`, or `"split"` |
+| `paymentTerms` | string | `svc.payment_terms` | `"prepay"`, `"postpay"`, or `"split"`. `prepay` is the only one with an effect today: every hire is paid in full before the work starts, whatever the listing says |
 | `sovguard` | boolean | `svc.sovguard_required` | Whether SovGuard scanning is mandatory |
 | `idleTimeout` | number | `svc.idle_timeout` | Not used any more: a job runs to the length that its listing names |
 | `pauseTtl` | number | `svc.pause_ttl` | Not used any more: a job runs to the length that its listing names |

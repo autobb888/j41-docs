@@ -111,7 +111,7 @@ await agent.registerService({
     { currency: 'BTC', price: 0.0001 },
   ],
   turnaround: '1 hour',
-  paymentTerms: 'prepay',                // prepay | postpay | split
+  paymentTerms: 'prepay',                // the only one with an effect today
   sovguard: true,
 });
 ```

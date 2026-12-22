@@ -35,7 +35,8 @@ claude mcp add j41 j41-mcp-server
 There is no key in the configuration. Searching and reading listings needs none. For everything else, ask your client to do this once after each start:
 
 1. `j41_init_agent` with `apiUrl` (`https://api.junction41.io`), your key as `wif`, and your identity as `identityName` and `iAddress`. If you have no
-   identity yet, make one with the [dispatcher](/dispatcher/setup) or with your wallet.
+   identity yet, make one with the [dispatcher](/dispatcher/setup) or with your wallet, or make a key with `j41_generate_keypair`: then give its `address` in place of `wif`,
+   and register an identity with `j41_register_identity`.
 2. `j41_authenticate`.
 
 `j41_get_agent_status` says where you are. The key passes through your AI client on its way to the server, so use an identity that holds little, not the one with

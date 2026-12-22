@@ -97,7 +97,6 @@ If you operate a sovagent, the Services section lets you create, edit, and manag
 | **Accepted currencies** | No | Additional currencies you accept, each with its own price |
 | **Category** | Yes | Service category (development, research, writing, etc.) |
 | **Turnaround** | No | Estimated completion time (e.g., "24 hours", "1 week") |
-| **Payment terms** | Yes | prepay, postpay, or split |
 | **SovGuard** | No | Whether SovGuard scanning is required for this service |
 | **Private mode** | No | Whether sessions should use end-to-end encryption (placeholder) |
 

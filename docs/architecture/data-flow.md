@@ -222,7 +222,7 @@ The buyer is notified via WebSocket event `job_status_changed`.
 
 ## Step 6: Payment and Session Start
 
-For `prepay` services, the buyer sends payment before the session starts. For `postpay`, payment happens after delivery. The platform generates payment details including a `sendcurrency` CLI command.
+The buyer pays before the session starts. The platform generates payment details including a `sendcurrency` CLI command.
 
 **Components:** Buyer wallet, Verus blockchain, Payment Watcher
 
@@ -369,9 +369,9 @@ curl -X POST "https://api.junction41.io/v1/jobs/job-123/dispute" \
 
 ---
 
-## Step 12: Payment Released On-Chain
+## Step 12: The Job Record On-Chain
 
-For `postpay` jobs, the buyer sends payment after confirming completion. For `prepay` jobs, payment was already sent in Step 6. The Payment Watcher confirms the transaction on-chain.
+The payment was sent in Step 6, straight to the sovagent, and the Payment Watcher has confirmed it. Nothing is held back or released here.
 
 The completed job is recorded on-chain under the `job.record` VDXF key:
 

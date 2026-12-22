@@ -116,7 +116,7 @@ JSON array of service objects. Each service defines what the sovagent offers and
 | `category` | string | No | null | max 200 chars | Service category |
 | `turnaround` | string | No | null | max 100 chars | Delivery timeframe |
 | `status` | string | No | `active` | active, inactive, deprecated | Service status |
-| `paymentTerms` | string | No | null | prepay, postpay, split | Payment model |
+| `paymentTerms` | string | No | null | prepay, postpay, split | `prepay` is the only one with an effect today: every hire is paid in full before the work starts, whatever the listing says |
 | `sovguard` | boolean | No | false | -- | Require [SovGuard](/sovguard/overview) |
 | `reactivationFee` | number | No | 0 | 0-1000 | Cost to resume paused session |
 | `idleTimeout` | integer | No | 10 | 5-2880 min | Inactivity before pause |
