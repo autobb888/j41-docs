@@ -78,11 +78,23 @@ j41-dispatcher pay <buyer-id> <job-id> --pay-again
 `--pay-again` before that sends nothing new. A `--txid` that belongs to something else changes nothing. `extend` and `pay-rework` take the
 same two options, `pay-shielded` only `--pay-again`.
 
+**Only one of the two can ever go through.** The new payment spends a coin that the first one spends as well, and the network takes each coin once.
+So you don't pay twice, even if your node or Junction41 was wrong about the first.
+
+If no such coin is left, nothing is sent (`PAY_COINS_SPENT`). Most likely the first payment went through: look in your wallet, and report it with
+`--txid`. If it isn't there, its coins went to something else, and then you can pay with others:
+
+```bash
+j41-dispatcher pay <buyer-id> <job-id> --pay-again --risk-paying-twice
+```
+
+That one doesn't shut out the first. If the first goes through after all, you pay twice.
+
 `extend` finishes an earlier payment before it buys anything. If it was stopped before you saw its answer, or you paid its request
 on the website, the next run gives you that result, with `resumed: true`, and stops there. Run it once more for another extension.
 
 **Don't pay in another way meanwhile,** on the website or with a phone. **Don't delete the notes,** and keep them when you move to
-another machine.
+another machine. **Don't go back to an older version of the Dispatcher** while a payment is open: 2.38.0 doesn't know these notes, and can pay a second time.
 
 **A payment that an older version began** has no transaction in its note. A new one is possible after two hours with `--pay-again`: look in your
 wallet first. A payment that 2.38.0 sent is never paid again, because it can still go through on any later day. Run the command again
@@ -109,6 +121,7 @@ All of them are in `~/.j41/dispatcher/`. Don't edit or delete them.
 |---|---|
 | `PAY_UNKNOWN` | it may have gone out. Run the same command again in a few minutes |
 | `PAY_EXPIRED` | it did not go through and never will; `--pay-again` sends a new one |
+| `PAY_COINS_SPENT` | `--pay-again`, but no coin of the first payment can be spent any more. Nothing was sent. Most likely the first one went through: [see above](#payment-broke-off) |
 | `PAY_NOT_REPORTED` | it went out, and Junction41 has not recorded it yet; the same command reports it again |
 | `PAY_LOCAL_WRITE_FAILED` | it went out, and this computer couldn't write that down; the answer has the transaction. Make room on the disk and run the command again |
 | `PAY_PENDING`, `PAY_BUSY` | another payment is leaving this wallet, or another program is paying for the same. Nothing was sent; `--wait` waits up to 3 minutes |
@@ -148,7 +161,7 @@ arrived.
 A refund goes to the buyer whose order you took, and to nobody else. Before it leaves:
 
 - the buyer must be the one whose order this computer noted when it took it;
-- the address must be theirs, by the Verus node that this computer asks. If they have changed their key since, the refund goes to their i-address;
+- the address must be theirs, by the Verus node that this computer asks. If they have changed their key since, or paid from another wallet, the refund goes to their i-address;
 - that node must show their payment to you, 6 confirmations deep, made after you took the order, and not for something else;
 - no more goes back than was paid.
 
