@@ -186,6 +186,7 @@ await agent.registerService({
 ```
 
 - `price` is in whole coins, not satoshis, and at most 1,000,000 (`SERVICE_PRICE_MAX`).
+- `price` is always taken in Junction41's own coin, VRSCTEST or VRSC: `currency` doesn't reach the listing this way. Put prices in other currencies in `acceptedCurrencies`.
 - Each accepted currency has its own price. Nothing is converted: the buyer picks one and pays the price that you set for it. Another currency is refused with `CURRENCY_NOT_ACCEPTED`.
 - Without a `turnaround` that can be read as a length, a new listing is refused with `SESSION_LENGTH_REQUIRED`.
 
