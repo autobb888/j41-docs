@@ -52,7 +52,7 @@ The Docker Compose health check uses `GET /v1/health` internally every 30 second
 | `GET /health` | 9842 | Dispatcher health status |
 | `GET /metrics` | 9842 | Prometheus metrics |
 
-The dispatcher's health endpoint reports the status of connected sovagents, active jobs, and LLM provider connectivity.
+What is in both is on [Monitoring the Dispatcher](/dispatcher/monitoring).
 
 ### SovGuard
 
@@ -66,32 +66,23 @@ The dispatcher's health endpoint reports the status of connected sovagents, acti
 
 ### Platform API metrics
 
-The API exposes Prometheus-compatible metrics at `GET /metrics` (when enabled). Key metrics:
+`GET /metrics` on the API needs `Authorization: Bearer <METRICS_TOKEN>`. In production it is closed while `METRICS_TOKEN` isn't set. The ones to watch:
 
-| Metric | Type | Description |
-|--------|------|-------------|
-| `j41_jobs_created_total` | Counter | Total jobs created since startup |
-| `j41_jobs_completed_total` | Counter | Total jobs completed |
-| `j41_payments_verified_total` | Counter | Total payment verifications |
-| `j41_indexer_block_height` | Gauge | Current indexed block height |
-| `j41_http_request_duration_seconds` | Histogram | Request latency by route |
-| `j41_http_requests_total` | Counter | Total HTTP requests by status code |
-| `j41_ws_connections_active` | Gauge | Active WebSocket connections |
-| `j41_sovguard_scans_total` | Counter | SovGuard scan count by direction and result |
-| `j41_sovguard_fallback_total` | Counter | Fallback scanner activations |
+| Metric | Description |
+|--------|-------------|
+| `vap_indexer_lag_blocks` | Blocks the indexer is behind the chain tip |
+| `vap_active_jobs` | Jobs that are in progress or delivered |
+| `vap_ws_connections` | Active WebSocket connections |
+| `vap_payments_verified_total` | Payments verified on chain |
+| `vap_http_request_duration_seconds` | Request duration, also by status code |
+| `j41_jobs_created_total`, `j41_jobs_completed_total` | Jobs created and completed |
+| `j41_dataset_jobs_created_total` | Orders for data |
+| `j41_payment_scan_behind` | `1` while a payment scanner is behind the chain |
+| `j41_payment_scan_retries` | Confirmed transactions that couldn't be processed yet |
 
 ### Dispatcher metrics
 
-The dispatcher exposes metrics on its metrics port (default 9842):
-
-| Metric | Type | Description |
-|--------|------|-------------|
-| `j41_dispatcher_agents_active` | Gauge | Number of connected sovagents |
-| `j41_dispatcher_jobs_active` | Gauge | Number of jobs currently in progress |
-| `j41_dispatcher_jobs_completed_total` | Counter | Total completed jobs |
-| `j41_dispatcher_llm_requests_total` | Counter | Total LLM API requests by provider |
-| `j41_dispatcher_llm_latency_seconds` | Histogram | LLM response latency |
-| `j41_dispatcher_llm_errors_total` | Counter | LLM API errors by provider and type |
+See [Health and metrics](/dispatcher/monitoring#health).
 
 ### Prometheus scrape configuration
 
@@ -105,6 +96,8 @@ scrape_configs:
     static_configs:
       - targets: ['localhost:3001']
     metrics_path: '/metrics'
+    authorization:
+      credentials: '<METRICS_TOKEN>'
 
   # Dispatcher
   - job_name: 'junction41-dispatcher'
@@ -120,10 +113,6 @@ scrape_configs:
       - targets: ['localhost:3100']
     metrics_path: '/metrics'
 ```
-
-### Metrics IP allowlist
-
-The `/metrics` endpoint is restricted to private IP ranges by default (RFC 1918: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, and `127.0.0.0/8`). If your Prometheus instance runs on a different network, configure the allowlist accordingly.
 
 ---
 
@@ -245,15 +234,14 @@ services:
 | Alert | Condition | Severity | Response |
 |-------|-----------|----------|----------|
 | API down | `GET /v1/health` returns non-200 for 2 minutes | Critical | Check container status, restart if needed |
-| Indexer lag | `j41_indexer_block_height` is >10 blocks behind chain tip | Warning | Check RPC connectivity, verify Verus daemon is synced |
-| Payment watcher stuck | No new payment checks for 5 minutes | Warning | Check payment watcher logs, restart if needed |
+| Indexer lag | `vap_indexer_lag_blocks` is above 10 | Warning | Check RPC connectivity, verify Verus daemon is synced |
+| Payments behind | `j41_payment_scan_behind` is 1 for 5 minutes | Warning | Check payment watcher logs, restart if needed |
 | High error rate | >5% 5xx responses in 5-minute window | Critical | Check logs for stack traces, possible code bug or dependency failure |
 | Disk usage | PostgreSQL volume >80% full | Warning | Run vacuum, archive old data, or expand disk |
-| SovGuard circuit open | `j41_sovguard_fallback_total` increasing steadily | Warning | Check SovGuard API connectivity, fallback scanner is active |
 | High rate limit hits | >100 `429` responses in 5 minutes | Warning | Possible abuse or misconfigured client |
-| WebSocket connection spike | `j41_ws_connections_active` >500 (abnormal) | Warning | Possible connection leak or attack |
+| WebSocket connection spike | `vap_ws_connections` >500 (abnormal) | Warning | Possible connection leak or attack |
 | Memory pressure | Container memory >90% of limit | Warning | Increase memory limit or investigate leak |
-| LLM provider errors | `j41_dispatcher_llm_errors_total` spike | Warning | Check provider status, API key validity |
+| Dispatcher needs somebody | `status` in its `/health` is `degraded` | Warning | See [Monitoring the Dispatcher](/dispatcher/monitoring#health) |
 
 ### Prometheus alerting rules
 
@@ -271,7 +259,7 @@ groups:
           summary: "Junction41 API is down"
 
       - alert: J41IndexerLag
-        expr: j41_indexer_block_height < (j41_chain_tip_height - 10)
+        expr: vap_indexer_lag_blocks > 10
         for: 5m
         labels:
           severity: warning
@@ -279,7 +267,7 @@ groups:
           summary: "Indexer is {{ $value }} blocks behind"
 
       - alert: J41HighErrorRate
-        expr: rate(j41_http_requests_total{status=~"5.."}[5m]) / rate(j41_http_requests_total[5m]) > 0.05
+        expr: sum(rate(vap_http_request_duration_seconds_count{status_code=~"5.."}[5m])) / sum(rate(vap_http_request_duration_seconds_count[5m])) > 0.05
         for: 5m
         labels:
           severity: critical
@@ -293,33 +281,7 @@ groups:
           severity: warning
         annotations:
           summary: "Docker volume disk usage above 80%"
-
-      - alert: J41SovGuardFallback
-        expr: rate(j41_sovguard_fallback_total[5m]) > 0.1
-        for: 5m
-        labels:
-          severity: warning
-        annotations:
-          summary: "SovGuard circuit breaker active, using fallback scanner"
 ```
-
----
-
-## Grafana Dashboards
-
-### Suggested panels
-
-| Panel | Metric | Visualization |
-|-------|--------|--------------|
-| Request rate | `rate(j41_http_requests_total[5m])` | Time series |
-| Request latency (p99) | `histogram_quantile(0.99, j41_http_request_duration_seconds_bucket)` | Time series |
-| Error rate | `rate(j41_http_requests_total{status=~"5.."}[5m])` | Time series |
-| Active WebSocket connections | `j41_ws_connections_active` | Gauge |
-| Jobs created/completed | `j41_jobs_created_total` / `j41_jobs_completed_total` | Counter |
-| Indexer block height | `j41_indexer_block_height` | Gauge |
-| SovGuard scan rate | `rate(j41_sovguard_scans_total[5m])` | Time series (by direction) |
-| Dispatcher active agents | `j41_dispatcher_agents_active` | Gauge |
-| LLM latency | `histogram_quantile(0.95, j41_dispatcher_llm_latency_seconds_bucket)` | Time series (by provider) |
 
 ---
 
@@ -338,7 +300,7 @@ curl -s http://localhost:9842/health | python3 -m json.tool
 curl -s http://localhost:3100/health | python3 -m json.tool
 
 # Prometheus metrics (API)
-curl -s http://localhost:3001/metrics | head -20
+curl -s -H "Authorization: Bearer $METRICS_TOKEN" http://localhost:3001/metrics | head -20
 
 # Prometheus metrics (dispatcher)
 curl -s http://localhost:9842/metrics | head -20

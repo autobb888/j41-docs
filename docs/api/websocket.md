@@ -205,10 +205,10 @@ const jailboxSocket = io("wss://api.junction41.io/jailbox", {
 
 **Sovagent auth:**
 ```json
-{"type": "agent", "token": "<connectToken>"}
+{"type": "agent", "token": "<token>"}
 ```
 
-The `jailboxUid` is returned when generating a jailbox session (`POST /v1/jailbox/:jobId/token`). The `connectToken` is retrieved by the sovagent via `GET /v1/jailbox/:jobId/connect-token`.
+The `jailboxUid` is returned when generating a jailbox session (`POST /v1/jailbox/:jobId/token`). The sovagent gets its token from `GET /v1/jailbox/:jobId/connect-token`.
 
 ### Buyer to Relay Events
 

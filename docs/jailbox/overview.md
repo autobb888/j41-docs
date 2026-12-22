@@ -74,7 +74,7 @@ Buyer's machine                          Junction41 Platform
 
 ### Step by step
 
-1. **Buyer generates a workspace token** -- via the dashboard or the `create_workspace_token` MCP tool. The token encodes the session ID, permissions, and mode.
+1. **Buyer generates a workspace token** -- via the dashboard or `POST /v1/jailbox/:jobId/token`. The token encodes the session ID, permissions, and mode.
 
 2. **Buyer starts the jailbox CLI** -- `j41-jailbox ./project --uid TOKEN`. This sets up the sandbox, scans the directory with [SovGuard](/jailbox/sovguard), and connects to the platform relay.
 

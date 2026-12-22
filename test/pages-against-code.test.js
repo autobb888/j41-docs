@@ -1,0 +1,52 @@
+// The pages against the code of the other repos, and the check itself against mistakes that it has to find.
+// Without the other repos beside this one there is nothing to compare with: then this is skipped, and says so.
+const { test } = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+
+const HOME = path.join(__dirname, '..');
+const SCRIPT = path.join(HOME, 'scripts/check-pages-against-code.mjs');
+const run = (pages = [], docs = HOME) => {
+  const r = spawnSync(process.execPath, [SCRIPT, ...pages], { cwd: HOME, encoding: 'utf8', env: { ...process.env, J41_DOCS: docs } });
+  return { status: r.status, out: r.stdout + r.stderr };
+};
+/** The check on one page of its own, so that no page of this repo is ever changed for a test. */
+const runOn = (page, text) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'j41-docs-test-'));
+  try {
+    fs.mkdirSync(path.dirname(path.join(dir, page)), { recursive: true });
+    fs.writeFileSync(path.join(dir, page), text);
+    return run([page], dir);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+};
+const first = run(['docs/index.md']);
+const skip = /check-pages-against-code: no \w+ at/.test(first.out) ? first.out.trim() : false;
+
+test('every command, option, route, code, name and event on the pages is in the code', { skip }, () => {
+  const { status, out } = run();
+  assert.strictEqual(status, 0, out);
+});
+
+test('the check finds what is invented', { skip }, () => {
+  const { status, out } = runOn('docs/invented.md', [
+    '`j41-dispatcher teleport agent-1`', '`j41-dispatcher pay agent-1 job-1 --for-free`', '`POST /v1/jobs/:id/steal`', '`NO_SUCH_CODE_AT_ALL`', '`noSuchFieldAtAll`',
+    '`job.never_heard_of`', '```js', "import { noSuchExport } from '@junction41/sovagent-sdk';", '```',
+  ].join('\n\n'));
+  assert.strictEqual(status, 1, out);
+  for (const said of ['no command: j41-dispatcher teleport', 'no option: pay --for-free', 'no route: POST /v1/jobs/:id/steal', 'no code or setting: NO_SUCH_CODE_AT_ALL', 'no such name: noSuchFieldAtAll', 'no such event: job.never_heard_of', 'not in the SDK: noSuchExport']) {
+    assert.ok(out.includes(said), `${said}\nin:\n${out}`);
+  }
+});
+
+test('the check finds an event that is missing on the webhook page, and one too many', { skip }, () => {
+  const page = 'docs/api/webhooks.md';
+  const { status, out } = runOn(page, fs.readFileSync(path.join(HOME, page), 'utf8').replaceAll('`job.data_expiring`', '`job.data_vanishing`'));
+  assert.strictEqual(status, 1, out);
+  assert.match(out, /an event that is sent missing: job\.data_expiring/);
+  assert.match(out, /an event that is sent that isn't: job\.data_vanishing/);
+});

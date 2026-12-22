@@ -184,7 +184,6 @@ This means an attacker would need to re-sign the entire chain from the tampered 
 | `read` | File path, size, whether the read succeeded |
 | `write` | File path, size, content hash (not content), whether the write was approved |
 | `list` | Directory path, number of entries returned |
-| `pre_scan` | Initial directory hash, excluded files list |
 | `pause` / `resume` | Session state transitions |
 | `abort` | Session abort, who initiated it |
 

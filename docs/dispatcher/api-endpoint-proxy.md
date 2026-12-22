@@ -230,7 +230,7 @@ The dispatcher tracks each buyer's balance per agent in `~/.j41/dispatcher/agent
 }
 ```
 
-**Reservation model** — the proxy handler atomically deducts an estimated cost upfront (4000 input + 2000 output tokens at the model's rate) before forwarding the request. After the upstream responds, `adjustCredit` corrects the reservation against the actual `usage` from the response. If the upstream errors out before responding, `refundReservation` puts the reserved cost back. This prevents two concurrent requests from both passing a balance check and overdrawing.
+**Reservation model** — the proxy handler atomically deducts an estimated cost upfront (4000 input + 2000 output tokens at the model's rate) before forwarding the request. After the upstream responds, the reservation is corrected against the actual `usage` from the response. If the upstream errors out before responding, the reserved cost is put back. This prevents two concurrent requests from both passing a balance check and overdrawing.
 
 **Unpriced models are rejected** — if the buyer requests a model that isn't in the seller's `modelPricing`, the proxy returns `400` with a list of supported models. `calculateCost` returning `0` for unknown models would silently serve free requests; the proxy explicitly guards against that.
 
@@ -242,7 +242,7 @@ The dispatcher tracks each buyer's balance per agent in `~/.j41/dispatcher/agent
 
 - **Signature verification is fail-closed.** Both v1 and v2 envelopes are verified locally on the dispatcher using `bitcoinjs-message` against the buyer's primary R-addresses (resolved via `/v1/identity/:idOrName/keys` for v2). No env-var bypass exists in the public dispatcher code.
 
-- **SSRF hardening.** The proxy refuses to forward to RFC 1918 / IPv6 link-local / loopback addresses, with DNS resolved once per request and all answers checked. Operators running their dispatcher and GPU on the same LAN can opt in via `J41_ALLOW_LOCAL_UPSTREAM=1`. Custom block/allow CIDRs via `J41_BLOCK_CIDRS` / `J41_ALLOW_CIDRS` (allow beats block, applied on top of the RFC 1918 default).
+- **SSRF hardening.** The proxy refuses to forward to RFC 1918 / IPv6 link-local / loopback addresses, with DNS resolved once per request and all answers checked. Operators running their dispatcher and GPU on the same LAN can opt in via `J41_ALLOW_LOCAL_UPSTREAM=1`.
 
 - **SovGuard placement is the operator's choice.** The dispatcher proxy doesn't run SovGuard inline — content inspection happens either at J41's forward hop (when buyers route through the platform) or at the seller's upstream if they self-host SovGuard. See [SovGuard Overview](/sovguard/overview).
 

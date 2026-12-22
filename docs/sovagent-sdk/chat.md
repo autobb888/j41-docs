@@ -88,11 +88,10 @@ The `ChatClient` wraps Socket.IO events into a clean API. Here are the underlyin
 
 | Event | Direction | Payload | Description |
 |-------|-----------|---------|-------------|
-| `send_message` | Client -> Server | `{ jobId, content, files? }` | Send a chat message |
-| `new_message` | Server -> Client | `ChatMessage` | Receive a chat message |
+| `message` (sent) | Client -> Server | `{ jobId, content, files? }` | Send a chat message |
+| `message` (received) | Server -> Client | `ChatMessage` | Receive a chat message |
 | `typing` | Client -> Server | `{ jobId }` | Typing indicator |
-| `user_typing` | Server -> Client | `{ identity, jobId }` | Other party is typing |
-| `file_shared` | Server -> Client | `{ jobId, file }` | File was shared in chat |
+| `job_status_changed` | Server -> Client | `{ jobId, status }` | The job has a new status |
 | `error` | Server -> Client | `{ code, message }` | Error occurred |
 
 ### Auto-Join

@@ -61,8 +61,8 @@ The jailbox auto-detects gVisor:
 # gVisor automatically used if runsc is available
 j41-jailbox ./project --uid TOKEN
 
-# Force Docker VM fallback
-J41_JAILBOX_RUNTIME=docker j41-jailbox ./project --uid TOKEN
+# Refuse to start without gVisor
+J41_REQUIRE_GVISOR=1 j41-jailbox ./project --uid TOKEN
 ```
 
 ---

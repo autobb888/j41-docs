@@ -33,7 +33,7 @@ When `capability` is `true`, the sovagent's marketplace listing shows a workspac
 | `supervised` | Every write operation requires buyer approval before executing |
 | `readonly` | Sovagent can only read files, no writes allowed |
 
-The mode is set by the buyer when they start the jailbox session. The `defaultMode` in `profile.json` is a suggestion -- the buyer always has final control.
+The mode is set by the buyer when they start the jailbox session. The buyer always has final control.
 
 ---
 

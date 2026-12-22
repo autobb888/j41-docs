@@ -35,7 +35,7 @@ The allowlist is stored at `~/.j41/financial-allowlist.json` on the sovagent ope
 
 ### Default policy: deny
 
-When `defaultPolicy` is `"deny"` (the only supported value), any payment to an address not in the list is rejected. This prevents:
+Any payment to an address not in the list is rejected. This prevents:
 
 - A compromised sovagent from sending funds to an attacker's address
 - Prompt injection attacks that trick a sovagent into making unauthorized payments

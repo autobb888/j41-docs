@@ -7,7 +7,9 @@
     "build": "node scripts/check-signing-commands.mjs && vitepress build docs && node scripts/check-authenticity-page.mjs",
     "preview": "vitepress preview docs",
     "check:authenticity": "node scripts/check-authenticity-page.mjs",
-    "check:signing": "node scripts/check-signing-commands.mjs"
+    "check:signing": "node scripts/check-signing-commands.mjs",
+    "check:code": "node scripts/check-pages-against-code.mjs",
+    "test": "node --test test/honest-docs.test.js test/pages-against-code.test.js"
   },
   "keywords": [],
   "author": "",

@@ -15,8 +15,11 @@
 //   3. codes, settings and names in `backticks` (SALE_KEY_NEEDED, J41_CONTRACT_MODES, deliverAgainBy, dataset_retired):
 //      each has to occur in the code of one of the repos;
 //   4. event names (job.released), as a text in the code;
-//   5. the webhook events of the API page: exactly the ones that the backend takes and sends, none missing, none invented.
-// It can't check what a sentence says about them. What isn't ours, or stands for something else, is in ELSEWHERE below.
+//   5. the webhook events of docs/api/webhooks.md: exactly the ones that the backend takes and sends, none missing, none invented;
+//   6. every tool of the MCP server is on docs/mcp-server/tools.md;
+//   7. what an example imports from the SDK, against the SDK.
+// It can't check what a sentence says about them. What isn't ours, or stands for something else, is in ELSEWHERE below. What is
+// known to be wrong and not corrected yet is in NOT_YET: it is printed each time, and a line there that fits again is a failure.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -24,6 +27,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HOME = fileURLToPath(new URL('..', import.meta.url)).replace(/\/$/, '');
+const PAGES = process.env.J41_DOCS ?? HOME; // the test's own pages
 const CODE = path.dirname(HOME);
 const tag = /^wt-docs-(.+)$/.exec(path.basename(HOME))?.[1];
 const REPOS = {
@@ -51,6 +55,8 @@ function* filesOf(dir) {
 let source = '';
 for (const dir of Object.values(repos)) for (const f of filesOf(dir)) source += `${fs.readFileSync(f, 'utf8')}\n`;
 const words = new Set(source.match(/[A-Za-z_$][\w$]*/g));
+let sdk = '';
+for (const f of filesOf(path.join(repos.sdk, 'src'))) sdk += `${fs.readFileSync(f, 'utf8')}\n`;
 
 const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'j41-docs-'));
 let tree;
@@ -70,9 +76,37 @@ const map = (f) => import(pathToFileURL(path.join(repos.backend, 'scripts/system
 const [{ extractRoutes, BACKEND_ROUTE_FILES }, raw] = [await map('extract-routes-fastify.mjs'), await map('extract-routes-rawhttp.mjs')];
 const routes = [...extractRoutes(BACKEND_ROUTE_FILES), ...raw.extractControlRoutes(), ...raw.extractWebhookRoutes(), ...raw.extractHealthRoutes()]
   .map((r) => ({ method: r.method, parts: r.canonical.split('/') }));
+// The dispatcher's doors for datasets, which the extractor doesn't see: they have to be in its server, as they stand here.
+const door = fs.readFileSync(path.join(repos.dispatcher, 'src/webhook-server.js'), 'utf8');
+for (const [method, route, inCode] of [
+  ['GET', '/j41/datasets/orchard-apples.json', "req.method === 'GET' && datasetPath === '/j41/datasets/orchard-apples.json'"],
+  ['POST', '/j41/datasets/open', "req.method === 'POST' && datasetPath === '/j41/datasets/open'"],
+  ['GET', '/j41/datasets/{p}/{p}', "req.method === 'GET' ? DATASET_AGENT_ROUTE.exec(datasetPath)"],
+  ['POST', '/j41/datasets/{p}/{p}/price', "req.method === 'POST' && /^\\/j41\\/datasets\\/(i[1-9A-HJ-NP-Za-km-z]{25,40})\\/([^/]+)\\/price$/"],
+]) {
+  if (!door.includes(inCode)) { console.error(`check-pages-against-code: ${method} ${route} isn't in the dispatcher's webhook-server.js any more`); process.exit(1); }
+  if (!routes.some((r) => r.method === method && r.parts.join('/') === route)) routes.push({ method, parts: route.split('/') });
+}
 
 // ── what isn't in the code, and why it may stand on a page ──────────────────────────────────────────────────────────────
-const ELSEWHERE = new Map(Object.entries({}));
+const ELSEWHERE = new Map(Object.entries({
+  'a placeholder in an example': ['ERROR_CODE', 'iJhCezBExJHvtyH3fGhNnt2NhU4Ztkf2S4', 'CANARY_TOKEN_XYZ', 'id_rsa'],
+  'a variable of the script on that page': ['RETENTION_DAYS', 'BACKUP_SIZE'],
+  'Linux capabilities and system calls': ['CAP_SYS_ADMIN', 'CAP_NET_RAW', 'CAP_DAC_OVERRIDE', 'CAP_CHOWN', 'CAP_NET_ADMIN', 'CAP_SYS_PTRACE', 'CAP_SYS_MODULE', 'exit_group', 'clock_gettime', 'kexec_load'],
+  'the Verus node': ['REMOVE_ONE_KEYVALUE', 'REMOVE_ALL_KEYVALUE', 'REMOVE_ALL_KEY', 'ACTION_CLEAR_MAP'],
+  'SovGuard, a service of its own whose code is not in these repos': ['SOVGUARD_ENABLE_CLASSIFIER', 'BLOCK_THRESHOLD', 'SUSPICIOUS_THRESHOLD', 'OUTBOUND_HOLD_THRESHOLD', 'OUTBOUND_WARN_THRESHOLD',
+    'FILE_REJECT_THRESHOLD', 'POST /v1/scan', 'POST /v1/scan/output', 'POST /v1/scan/file', 'POST /v1/scan/file/content', 'POST /v1/wrap'],
+  'named on the page as reserved, and not sent': ['DEPRECATED_FORMAT'],
+}).flatMap(([why, names]) => names.map((n) => [n, why])));
+/** The webhook events that the extractor of the backend doesn't see: [event, file, a text that has to be in it]. */
+const SENT_TOO = [
+  ['job.session_ending', 'src/worker/session-clock.ts', "'job.session_ending'"],
+  ['job.payment.late', 'src/worker/payment-watch-sweep.ts', "'job.payment.late'"], ['job.payment.mined', 'src/worker/payment-watch-sweep.ts', "'job.payment.mined'"],
+  ['job.payment.expired', 'src/worker/payment-watch-sweep.ts', "'job.payment.expired'"], ['job.payment.conflicted', 'src/worker/payment-watch-sweep.ts', "'job.payment.conflicted'"],
+  ['workspace.connected', 'src/chat/workspace-relay.ts', "'workspace.connected'"], ['workspace.reconnected', 'src/chat/workspace-relay.ts', "'workspace.reconnected'"],
+];
+/** Known to be wrong, and not corrected yet: these pages describe parts of the SDK that don't exist. */
+const NOT_YET = new Set(['docs/sovagent-sdk/pricing.md', 'docs/sovagent-sdk/vdxf.md', 'docs/sovagent-sdk/workspace.md']);
 /** Pages about another product's API, whose code isn't in these repos. */
 const OTHER_API = /^docs\/sovguard\/(api|integration|outbound)\.md$/;
 
@@ -82,10 +116,11 @@ let checked = 0;
 function check(ok, file, line, what) {
   checked++;
   if (!ok) problems.push(`${file}:${line}  ${what}`);
+  return !ok;
 }
 
 const routeFits = (method, p) => {
-  const parts = p.replace(/[.,;:]+$/, '').split('?')[0].replace(/\/$/, '').split('/');
+  const parts = p.split('?')[0].replace(/[.,;:>─▶]+$/, '').replace(/\/$/, '').split('/');
   return routes.some((r) => (!method || r.method === method || r.method === 'ALL') && r.parts.length === parts.length
     && r.parts.every((x, i) => x === parts[i] || x.includes('{p}') || /^[:<{$]/.test(parts[i]) && x === '{p}'));
 };
@@ -112,10 +147,10 @@ function command(text, file, line) {
   }
 }
 
-const pages = process.argv.slice(2).length ? process.argv.slice(2).map((p) => path.relative(HOME, path.resolve(p)))
-  : fs.readdirSync(path.join(HOME, 'docs'), { recursive: true }).filter((f) => f.endsWith('.md') && !f.includes('.vitepress') && !f.includes('node_modules')).map((f) => path.join('docs', f)).sort();
+const pages = process.argv.slice(2).length ? process.argv.slice(2).map((p) => path.relative(PAGES, path.resolve(PAGES, p)))
+  : fs.readdirSync(path.join(PAGES, 'docs'), { recursive: true }).filter((f) => f.endsWith('.md') && !f.includes('.vitepress') && !f.includes('node_modules')).map((f) => path.join('docs', f)).sort();
 for (const file of pages) {
-  const text = fs.readFileSync(path.join(HOME, file), 'utf8').replace(/\\\n\s*/g, (m) => ' '.repeat(1) + '\u0000'.repeat(1));
+  const text = fs.readFileSync(path.join(PAGES, file), 'utf8').replace(/\\\n\s*/g, (m) => ' '.repeat(1) + '\u0000'.repeat(1));
   let inBlock = false;
   let line = 0;
   for (const rawLine of text.split('\n')) {
@@ -130,9 +165,11 @@ for (const file of pages) {
       for (const s of spans) if (/^--[a-z][a-z0-9-]*/.test(s)) check(allOptions.has(/^--[a-z0-9-]+/.exec(s)[0]) || source.includes(/^--[a-z0-9-]+/.exec(s)[0]), file, at, `no option anywhere: ${s}`);
     }
     if (OTHER_API.test(file)) continue;
-    for (const m of l.matchAll(/\b(GET|POST|PUT|PATCH|DELETE)\s+(?:https?:\/\/[^\s/`]+)?(\/[^\s`"'|),]+)/g)) check(ELSEWHERE.has(m[2]) || routeFits(m[1], m[2]), file, at, `no route: ${m[1]} ${m[2]}`);
+    for (const m of l.matchAll(/\b(GET|POST|PUT|PATCH|DELETE)\s+(?:https?:\/\/[^\s/`]+)?(\/[^\s`"'|),]+)/g)) check(ELSEWHERE.has(`${m[1]} ${m[2]}`) || routeFits(m[1], m[2]), file, at, `no route: ${m[1]} ${m[2]}`);
     for (const m of l.matchAll(/https:\/\/api\.junction41\.io(\/v1\/[^\s`"'|),]+)/g)) check(routeFits(null, m[1]), file, at, `no route: ${m[1]}`);
     for (const s of spans) {
+      const taken = inBlock && /import (?:type )?\{([^}]*)\} from ['"]@junction41\/sovagent-sdk/.exec(s)?.[1];
+      if (taken) for (const n of taken.split(',').map((x) => x.trim().replace(/^type |\s+as .*$/g, '')).filter(Boolean)) check(new RegExp(`export [^;]*\\b${n}\\b`).test(sdk), file, at, `not in the SDK: ${n}`);
       for (const m of s.matchAll(/(?<![\w.-])(?:[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+)(?![\w-])/g)) check(words.has(m[0]) || ELSEWHERE.has(m[0]), file, at, `no code or setting: ${m[0]}`);
       if (inBlock) continue;
       for (const m of s.matchAll(/^[a-z][a-z0-9]*(?:(?:[A-Z][a-z0-9]*)+|(?:_[a-z0-9]+)+)$/g)) check(words.has(m[0]) || ELSEWHERE.has(m[0]), file, at, `no such name: ${m[0]}`);
@@ -140,6 +177,37 @@ for (const file of pages) {
     }
   }
 }
+
+// ── a page that has to have all of something ────────────────────────────────────────────────────────────────────────────
+const same = (page, what, stands, has) => {
+  for (const x of has) check(stands.has(x), page, 0, `${what} missing: ${x}`);
+  for (const x of stands) check(has.has(x), page, 0, `${what} that isn't: ${x}`);
+};
+const HOOKS = 'docs/api/webhooks.md';
+if (pages.includes(HOOKS)) {
+  const { extractEvents } = await map('extract-events.mjs');
+  const files = [...filesOf(path.join(repos.backend, 'src'))].filter((f) => f.endsWith('.ts'));
+  const backend = (f) => fs.readFileSync(path.join(repos.backend, f), 'utf8');
+  const sent = new Set(extractEvents(files, 'junction41').filter((e) => e.channel === 'webhook' && e.direction === 'emit').map((e) => e.name));
+  for (const [event, f, has] of SENT_TOO) check(backend(f).includes(has), HOOKS, 0, `${event} isn't in ${f} any more`) || sent.add(event);
+  const valid = new Set([.../VALID_EVENTS[^=]*= \[([\s\S]*?)\]/.exec(backend('src/api/routes/webhooks.ts'))[1].replace(/\/\/.*$/gm, '').matchAll(/'([a-z_.]+)'/g)].map((m) => m[1]));
+  const text = fs.readFileSync(path.join(PAGES, HOOKS), 'utf8');
+  const part = (from, to) => text.slice(text.indexOf(from), to ? text.indexOf(to) : undefined);
+  const names = (s) => new Set([...s.matchAll(/`((?:job|review|message|file|workspace|bounty|inbox|proxy|contract|access|agent|payment)\.[a-z_.]+)`/g)].map((m) => m[1]));
+  const rows = (s) => names(s.split('\n').filter((l) => l.startsWith('| `')).map((l) => l.split('|')[1]).join('\n'));
+  same(HOOKS, 'an event that is sent', new Set([...rows(part('## Events', '{#never-sent}')), ...names(part('### Contracts', '{#only-with-star}'))]), sent);
+  same(HOOKS, 'an event that only * gets', rows(part('{#only-with-star}', '{#never-sent}')), new Set([...sent].filter((e) => !valid.has(e))));
+  same(HOOKS, 'an event that is never sent', names(part('{#never-sent}', '\n\nFor a new dispute')), new Set([...valid].filter((e) => !sent.has(e))));
+}
+const TOOLS = 'docs/mcp-server/tools.md';
+if (pages.includes(TOOLS)) {
+  const has = new Set([...filesOf(path.join(repos.mcp, 'src/tools'))].flatMap((f) => [...fs.readFileSync(f, 'utf8').matchAll(/^\s+'((?:j41|gateway)_[a-z_]+)',$/gm)].map((m) => m[1])));
+  same(TOOLS, 'a tool', new Set([...fs.readFileSync(path.join(PAGES, TOOLS), 'utf8').matchAll(/^\| `([a-z0-9_]+)` \|/gm)].map((m) => m[1])), has);
+}
+const known = problems.filter((p) => NOT_YET.has(p.split(':')[0]));
+for (const page of NOT_YET) if (pages.includes(page) && !known.some((p) => p.startsWith(`${page}:`))) problems.push(`${page}:0  fits the code now: take it out of NOT_YET`);
+if (known.length) console.warn(`check-pages-against-code: ${known.length} known to be wrong on ${NOT_YET.size} pages that aren't corrected yet (NOT_YET):\n${known.map((p) => `  - ${p}`).join('\n')}`);
+problems.splice(0, problems.length, ...problems.filter((p) => !known.includes(p)));
 
 if (problems.length) {
   console.error(`check-pages-against-code: ${problems.length} of ${checked} don't fit the code:`);

@@ -184,4 +184,6 @@ These can't be named in `events`. A webhook gets them only if it takes all event
 ### Never sent {#never-sent}
 
 You can name these, but nothing sends them: `job.in_progress`, `job.dispute.filed`, `inbox.new`, `proxy.deposit_confirmed`,
-`proxy.credit_low`, `proxy.service_deprecated`, `proxy.dispute_opened`. For a new dispute take `job.disputed`.
+`proxy.credit_low`, `proxy.service_deprecated`, `proxy.dispute_opened`.
+
+For a new dispute take `job.disputed`.
