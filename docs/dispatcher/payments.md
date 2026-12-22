@@ -31,15 +31,16 @@ Junction41's answer about a job names an address to pay. The Dispatcher doesn't 
 - **The fee** is at most 5 % and goes only to Junction41's known address. If it is more, or for another address, nothing is paid (`PAY_FEE_ADDRESS`).
 - **The amount** is the one that you agreed to. If Junction41 asks for more, nothing is paid (`PAY_AMOUNT_DIFFERS`).
 
-**An order made elsewhere.** This computer doesn't know whom you ordered from if you did that on the website, or with an older
-version. At a terminal `pay` shows you the seller and asks. With `--yes` or `--json`, name the seller:
+**An order made elsewhere.** This computer doesn't know whom you ordered from, or for how much, if you did that on the website, or with an
+older version. At a terminal `pay` shows you both and asks. With `--yes` or `--json`, name them yourself:
 
 ```bash
-j41-dispatcher pay <buyer-id> <job-id> --seller <name or i-address>
+j41-dispatcher pay <buyer-id> <job-id> --seller <name or i-address> --amount <coins>
 ```
 
-Take the name from where you ordered, not from Junction41's answer about the job: that answer is what is checked. Without it the
-command pays nothing (`PAY_SELLER_UNKNOWN`). `extend`, `pay-rework` and `pay-shielded` take `--seller` too.
+`--amount` is the price of the job, without the fee. Take both from where you ordered, not from Junction41's answer about the job: that
+answer is what is checked. Without them the command pays nothing (`PAY_SELLER_UNKNOWN`, `PAY_AMOUNT_UNKNOWN`). `pay-shielded` takes both,
+`extend` and `pay-rework` take `--seller`.
 
 **On mainnet, set these two** in `~/.j41/dispatcher/config.toml`, because neither has a default there:
 
@@ -116,6 +117,7 @@ All of them are in `~/.j41/dispatcher/`. Don't edit or delete them.
 | `PAY_NOT_PAYABLE` | the job is over or disputed, or doesn't exist |
 | `PAY_SELLER_DIFFERS` | Junction41 names another seller than the one you ordered from. Nothing was paid. Don't pay in another way either: tell support |
 | `PAY_SELLER_UNKNOWN` | whom you ordered from isn't known here; name them with `--seller` |
+| `PAY_AMOUNT_UNKNOWN` | what you agreed to pay isn't known here; say it with `--amount` |
 | `PAY_SELLER_REVOKED` | the seller's identity is revoked, so somebody else may have its keys. Nothing was paid: ask support |
 | `PAY_AMOUNT_DIFFERS`, `PAY_OTHER_JOB` | Junction41 asks for more than the order was for, or answered with another job. Nothing was paid: tell support |
 | `PAY_FEE_ADDRESS` | the fee is too high, or for an address that this computer doesn't know. Nothing was paid |
