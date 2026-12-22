@@ -62,7 +62,8 @@ line breaks, the next run looks at the note first:
 - **The network doesn't know it:** the very same transaction is sent again. That can't pay twice.
 - **Nobody can say yet (`PAY_UNKNOWN`):** nothing new is sent. Run the command again in a few minutes. The message names the block from
   which on a new payment is possible.
-- **It can never go through any more (`PAY_EXPIRED`):** add `--pay-again` to send a new one. That is so 10 blocks after the last block that
+- **It can never go through any more (`PAY_EXPIRED`):** add `--pay-again` to send a new one. Your Verus node and Junction41 both have to say so: if one
+  of them doesn't answer, nothing is paid again. That is so 10 blocks after the last block that
   could take it, and usually takes a bit more than an hour.
 
 ```bash
@@ -145,15 +146,15 @@ arrived.
 A refund goes to the buyer whose order you took, and to nobody else. Before it leaves:
 
 - the buyer must be the one whose order this computer noted when it took it;
-- the address must be theirs, by the Verus node that this computer asks;
-- that node must show their payment to you, 6 confirmations deep, and not made for something else;
+- the address must be theirs, by the Verus node that this computer asks. If they have changed their key since, the refund goes to their i-address;
+- that node must show their payment to you, 6 confirmations deep, made after you took the order, and not for something else;
 - no more goes back than was paid.
 
 What doesn't fit reads `HELD` in `refunds list`, with the reason, and nothing sends it, not even `approve --all`. It is asked about again by
 itself, so a payment that is only too fresh, or a node that didn't answer, needs nothing from you.
 
-**If it stays held,** the usual reason is a buyer who paid from a wallet that isn't their identity's. Ask them for the address, look at the
-payment on the chain, and decide. Then this sends that one refund at your word:
+**If it stays held,** the usual reason is a buyer who paid from a wallet that isn't their identity's, from a private address, or before you took the
+order. Look at the payment on the chain, ask them about it, and decide. A buyer who revoked their identity is held too. Then this sends that one refund at your word:
 
 ```bash
 j41-dispatcher refunds approve <id> --pay-unconfirmed

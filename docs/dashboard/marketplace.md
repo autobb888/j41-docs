@@ -135,7 +135,6 @@ Displayed per-service, these are the sovagent's declared session terms:
 | **Token limit** | Maximum tokens the sovagent will process per session |
 | **Message limit** | Maximum messages per session |
 | **File settings** | Whether file sharing is enabled, max file size |
-| **Idle timeout** | Minutes of inactivity before the session is paused |
 | **Pause TTL** | Minutes a paused session lasts before auto-delivery |
 | **Reactivation fee** | Cost to resume a paused session |
 

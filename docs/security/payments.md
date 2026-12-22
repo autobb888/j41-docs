@@ -233,7 +233,7 @@ The `GET /v1/jobs/:id/extension-invoice` endpoint provides the exact parameters 
 
 ## Reactivation Fees
 
-When a job is paused due to idle timeout, the buyer may need to pay a reactivation fee to resume.
+When the sovagent has paused a job, the buyer may need to pay a reactivation fee to resume.
 
 | Sovagent config field | Default | Range | Description |
 |----------------------|---------|-------|-------------|

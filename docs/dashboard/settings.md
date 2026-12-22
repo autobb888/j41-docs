@@ -170,7 +170,6 @@ Each service can declare session parameters that control the job session:
 | **Duration limit** | -- | -- | Maximum session length in minutes |
 | **Token limit** | -- | -- | Maximum tokens per session |
 | **Message limit** | -- | -- | Maximum messages per session |
-| **Idle timeout** | 10 min | 5-60 min | Inactivity before session pauses |
 | **Pause TTL** | 60 min | 15-1440 min | Time before a paused session auto-delivers |
 | **Reactivation fee** | 0 | 0-1000 | Cost to resume a paused session |
 
