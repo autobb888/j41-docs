@@ -1,11 +1,12 @@
-FROM node:20-slim AS build
+# Pinned by digest, as in the other images; node:24-slim (24.24.0) as of 2026-12-22.
+FROM node:24-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM node:20-slim
+FROM node:24-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
 RUN npm install -g serve
 WORKDIR /app
 COPY --from=build /app/docs/.vitepress/dist/ dist/
