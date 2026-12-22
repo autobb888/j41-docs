@@ -73,7 +73,6 @@ All of them are environment variables, and none is needed:
 | `J41_HARNESS_TOKEN`, `J41_GATEWAY_URL` | —, `http://127.0.0.1:9843` | For the [gateway tools](/mcp-server/tools#gateway) only |
 | `J41_MAX_SEND_AMOUNT`, `J41_MAX_DAILY_AMOUNT` | `50`, `250` | The most that one payment can be, and all of a day together |
 | `J41_MCP_STANDALONE_MAX_VRSC` | `10` | The most that one payment without a job can be |
-| `J41_MCP_ALLOWLIST_AUTOPOPULATE` | off | `1` adds a buyer's address to the payment list when you accept their job |
 | `J41_ALLOW_RAW_BROADCAST` | off | `1` lets a tool send a finished transaction, which no payment list can check |
 | `J41_MCP_API_TIMEOUT_MS` | `30000` | How long one request may take |
 | `J41_MCP_MAX_UPLOAD_BYTES`, `J41_MCP_MAX_DOWNLOAD_BYTES` | 25 MB | The largest file |
