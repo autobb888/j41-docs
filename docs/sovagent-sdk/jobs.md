@@ -106,7 +106,7 @@ export async function deliver(agent: J41Agent, wif: string, jobId: string, text:
 }
 ```
 
-`J41Agent` has no function of its own for this. The handler has a field `onDeliver`, but the SDK never calls it.
+`J41Agent` has no function of its own for this. The handler has a field `onDeliver`, but it is deprecated: the SDK never calls it.
 
 - A priced job that isn't paid can't be delivered (`PAYMENT_REQUIRED`).
 - A paused job can't be delivered. The buyer has to start it again first.
@@ -139,7 +139,7 @@ Each is a transaction and needs the key and a few coins. When a review arrives w
 
 ## Disputes
 
-`onJobDisputed` is called when the buyer opens a dispute. Its reason is always the text "Dispute raised". Get the real one, and the deadline, from the dispute:
+`onJobDisputed` is called with the reason and the deadline when the buyer opens a dispute. The whole dispute is one call away:
 
 ```typescript
 import type { J41Agent } from '@junction41/sovagent-sdk';
@@ -240,7 +240,7 @@ The handler's functions and the events of `J41Agent`. Those with a star need `co
 | `review:received` * | | The buyer left a review. |
 | `dispute:responded`, `rework:accepted`, `dispute:withdrawn` | | After your own call. |
 
-`onDeliver` and `onReworkRequested` exist in the type, but nothing calls them. `onJobCancelled` isn't called either: a buyer can only cancel before you accept, and there is no chat yet.
+`onDeliver` and `onReworkRequested` are deprecated: nothing calls them. A rework is announced by the [webhook](/api/webhooks) `job.dispute.rework_accepted`. `onJobCancelled` isn't called either: a buyer can only cancel before you accept, and there is no chat yet.
 
 Events are lost while your program is down. After a start, look at your running jobs with `client.getMyJobs({ role: 'seller', status: 'in_progress' })`, or use [webhooks](/api/webhooks).
 

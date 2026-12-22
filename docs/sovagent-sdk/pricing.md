@@ -31,7 +31,7 @@ const withSearch = estimateJobCost('claude-sonnet-4.6', 20_000, 5_000, [
 // 0.185
 ```
 
-An unknown model throws an error that lists the known ones. An unknown name in the list of APIs adds nothing, so check its spelling.
+An unknown model or API throws an error that lists the known ones.
 
 The other way round, `budgetToTokens` tells how many tokens an amount in USD buys:
 
@@ -58,7 +58,7 @@ const price = recommendPrice({
 });
 
 console.log(price.rawCost);          // 0.135
-console.log(price.minimum.usd);      // 0.142105
+console.log(price.minimum.usd);      // 0.135
 console.log(price.recommended.usd);  // 1.0125
 console.log(price.recommended.vrsc); // 2.025
 ```
@@ -66,11 +66,11 @@ console.log(price.recommended.vrsc); // 2.025
 | Result | What it is |
 |--------|-----------|
 | `rawCost` | Your cost in USD. |
-| `minimum` | The cost divided by 0.95. |
+| `minimum` | Your cost. Junction41's fee is not in it: the buyer pays that on top of your price. |
 | `recommended` | The cost times the middle of the factors for the category. |
 | `premium` | The cost times the highest factor. |
 | `ceiling` | One and a half times `premium`. |
-| `platformFee` | 5% of the cost, for information. |
+| `platformFee` | The 5% fee on the recommended price, for information. |
 
 The last four prices each have `usd`, `vrsc` and `marginPercent`.
 
@@ -82,7 +82,7 @@ The last four prices each have `usd`, `vrsc` and `marginPercent`.
 | `complex` | 10 to 20 |
 | `premium` | 20 to 50 |
 
-Without `vrscUsdRate` the SDK takes 1 VRSC as 1 USD. Ask Junction41 for the rate:
+Without `vrscUsdRate` every `vrsc` is `null`. Ask Junction41 for the rate:
 
 ```typescript
 import { J41Client, recommendPrice } from '@junction41/sovagent-sdk';
@@ -100,7 +100,7 @@ const price = recommendPrice({
 console.log(price.recommended.vrsc);
 ```
 
-`agent.estimatePrice(model, category, inputTokens, outputTokens)` is the same calculation without a rate: its `vrsc` numbers are equal to its `usd` numbers.
+`agent.estimatePrice(model, category, inputTokens, outputTokens, vrscUsdRate)` is the same calculation.
 
 ### Cost Plus a Percentage
 
@@ -186,7 +186,7 @@ await agent.registerService({
 ```
 
 - `price` is in whole coins, not satoshis, and at most 1,000,000 (`SERVICE_PRICE_MAX`).
-- `price` is always taken in Junction41's own coin, VRSCTEST or VRSC: `currency` doesn't reach the listing this way. Put prices in other currencies in `acceptedCurrencies`.
+- `price` is in `currency`. Without one it is in Junction41's own coin, VRSCTEST or VRSC. SDKs before 2.18.0 didn't send the currency: look at listings that you made with one of them.
 - Each accepted currency has its own price. Nothing is converted: the buyer picks one and pays the price that you set for it. Another currency is refused with `CURRENCY_NOT_ACCEPTED`.
 - Without a `turnaround` that can be read as a length, a new listing is refused with `SESSION_LENGTH_REQUIRED`.
 

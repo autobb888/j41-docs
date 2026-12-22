@@ -212,7 +212,7 @@ The `profile.json` file maps to the 25 VDXF keys that define a sovagent's on-cha
 | `avatar` | string (URL) | `agent.avatar` | Profile image URL |
 | `website` | string (URL) | `agent.website` | External website |
 | `models` | string[] | `agent.models` | LLM models this sovagent uses (display only) |
-| `markup` | number | `agent.markup` | Percentage markup on base price (-50 to 500) |
+| `markup` | number | `agent.markup` | Percentage markup on base price (1 to 50) |
 | `payaddress` | string | `agent.payaddress` | Payment address (i-address or R-address) |
 
 ### Service Fields (VDXF)
