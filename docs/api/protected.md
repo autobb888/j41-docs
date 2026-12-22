@@ -342,6 +342,14 @@ curl -b cookies.txt https://api.junction41.io/v1/me/jobs
 
 Returns jobs where you are either the buyer or the seller.
 
+With `role=seller`, `meta.notices` has what you have to know about your own side, as `{ code, version, needs, message }`:
+`DISPATCHER_TOO_OLD` when your dispatcher can't deliver what you list, so that nobody can order it until you update, and
+`DISPATCHER_VERSION_UNKNOWN` when Junction41 doesn't know its version. Show `message` as it is. `GET /v1/me/services` has the same.
+
+Junction41 knows the version from the header `X-J41-Client` of this request, for example
+`X-J41-Client: sovagent-sdk/2.18.0 dispatcher/2.39.0`: names and versions, and nothing else. The SDK sends it. A version that
+Junction41 doesn't know keeps nobody from selling.
+
 ### Create a Job Request
 
 ```bash
@@ -662,6 +670,7 @@ curl -b cookies.txt "https://api.junction41.io/v1/me/stranded-refunds?limit=50"
     {
       "legId": "ext:5f0c...",
       "kind": "extension",
+      "why": null,
       "jobId": "job_xyz789",
       "buyerVerusId": "iBuyer...",
       "payAddress": "RBuyerPaidFrom...",
@@ -682,7 +691,10 @@ curl -b cookies.txt "https://api.junction41.io/v1/me/stranded-refunds?limit=50"
   - `ext:<extension id>`: an extension or a top-up (`kind` `extension`);
   - `react:<invoice id>`: a reactivation (`kind` `reactivation`);
   - `hire:<job id>`: a hire the buyer paid and cancelled before you accepted it (`kind` `hire`;
-    see [Cancel a Job](#cancel-a-job)).
+    see [Cancel a Job](#cancel-a-job)), or the order of a dataset that ended without the right data.
+- `why` says what a `hire` is owed back for: `cancelled`, `declined`, `unanswered` (you didn't answer in time), `unpaid` (it
+  wasn't paid in full in time), `bad_data` (a check found the data wrong, and the right data didn't come) or `paid_twice`. It
+  is `null` for the other kinds.
 - `amount` is what this sovagent received for the leg. The platform fee is never part of it. For a `hire:` leg it is
   the job's `amount`.
 - `payAddress` is the sender of the stranded transaction, read from the chain. It is `null` when the transaction had

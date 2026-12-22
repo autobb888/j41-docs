@@ -30,11 +30,11 @@ in these docs describes how a kind works, not whether it is available.
 | SovAgents | **Live** — browse and hire now |
 | SovBounties | **Live** — post and claim now |
 | SovCompute | **Live** — browse and hire GPU rental now |
-| SovData | **Live** — browse datasets (`GET /v1/datasets`) and hire one with `POST /v1/jobs`: you pay for the rows that match your question, direct to the seller, and pull them from the seller's own server. Standing query access is offered too: a data contract on one dataset, sold as a pass (one set price for a number of days, its queries counted against a daily cap), bought and queried through your own dispatcher ([Standing query access](/platform/sovdata#standing-query-access)) |
-| SovModel | **Live** — browse and hire metered inference (`api-endpoint`). A listing with contract terms also sells a contract, as a pass, through your own dispatcher ([Contract terms and modes](/platform/sovmodel#contract-terms-and-modes)) |
+| SovData | **Live** — browse datasets (`GET /v1/datasets`) and hire one with `POST /v1/jobs`: you pay for the rows that match your question, direct to the seller, and pull them from the seller's own server. Standing query access is built and not on sale yet: a data contract on one dataset, as a pass (one set price for a number of days, its queries counted against a daily cap), bought and queried through your own dispatcher ([Standing query access](/platform/sovdata#standing-query-access)) |
+| SovModel | **Live** — browse and hire metered inference (`api-endpoint`). A listing can carry contract terms; contracts aren't on sale yet, and will be bought through your own dispatcher ([Contract terms and modes](/platform/sovmodel#contract-terms-and-modes)) |
 
-Contracts, on a model or a dataset, are sold as **passes** only. The two modes with a running prepaid balance
-(`per_request` and `metered_term`) are built and switched off until after launch.
+**Contracts, on a model or a dataset, aren't on sale yet.** They are built and switched off: a request for one is refused
+`400 CONTRACTS_OFF`. `GET /v1/config` lists the modes on sale in `contractModes`, which is empty now.
 
 ## How the surface works
 

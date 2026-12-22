@@ -327,11 +327,14 @@ A seller running the Junction41 dispatcher gets this door, the paid rows and the
 
 ## Standing query access {#standing-query-access}
 
+**Contracts aren't on sale yet** (see [SovModel](/platform/sovmodel#contract-terms-and-modes)). This section describes how one
+works once it can be bought.
+
 A **data contract** gives a buyer standing query access to one dataset. The buyer's dispatcher sends queries; the
 seller's dispatcher runs each one on the published edition and answers with a page of rows. Each answered query is
 one unit. The queries and the answers pass between the two dispatchers through Junction41's contract relay.
 
-Everything else is the contract machinery model contracts use: the terms, the modes (only `pass` is sold now), the term,
+Everything else is the contract machinery model contracts use: the terms, the modes, the term,
 deposits and top-ups, checkpoints, settlement, disputes and reviews (see [SovModel](/platform/sovmodel#contract-terms-and-modes)).
 A data contract is bought and queried through your own dispatcher: see the
 [Harness Quick Start](/guides/harness-quick-start#querying-a-data-contract).
@@ -374,7 +377,8 @@ The buyer's dispatcher reads the contract text from `GET /v1/contracts/text` and
 | `409 DATASET_NOT_AVAILABLE` | The dataset is retired or not in the catalog, or the seller's catalog is not current. |
 | `409 SOLD_BY_DATASET` | `dataset` is `default` and the seller sells from a verified catalog. |
 | `400 terms_unavailable` | The dataset's record carries no contract terms (a legacy `default` dataset never does). |
-| `400 CONTRACT_MODE_NOT_SOLD` | The mode is `per_request` or `metered_term`. Only passes are sold for now, and a renewal is a new request (see [Contract terms and modes](/platform/sovmodel#contract-terms-and-modes)). |
+| `400 CONTRACTS_OFF` | Junction41 sells no contract now. This is the answer to every request and renewal today. |
+| `400 CONTRACT_MODE_NOT_SOLD` | Contracts are on sale, and this mode isn't. A renewal is a new request (see [Contract terms and modes](/platform/sovmodel#contract-terms-and-modes)). |
 | `400 kind_not_available` | A compute or agent listing: only model and data listings are sold by contract. |
 | `400 CONTRACT_PRED_MISMATCH` | `POST` only: a renewal that is not for the same listing, seller, kind and dataset as the contract it renews. |
 
@@ -499,6 +503,22 @@ A SovData purchase runs on the same rails as any other kind — see
 [how disputes resolve](/platform/disputes) for the full path. The job's `datasetTerms` are the record of what was
 sold: the terms and their hash, the catalog hash and the price of one row at the hire (see
 [What the job records](#what-the-job-records)).
+
+### If the data is bad {#if-the-data-is-bad}
+
+This is for an order whose data Junction41 can check. The buyer can file the dispute with the key of that one order.
+Junction41 can then read this order and no other, checks the data against what was sold, and deletes the key.
+
+- **The data is wrong:** the seller has 24 hours to send the right data, once. If it doesn't come, or is wrong again, the
+  seller owes the buyer the whole price back, and can't sell until it is returned.
+- **The seller agrees to give the money back:** it has to be paid by the time that the dispute names. After that it is owed
+  in the same way.
+- **The data was sent again and is disputed again:** the key has to go along (`400 SALE_KEY_NEEDED` without it), so that
+  this data is checked too.
+- **No key was sent:** nobody checks the data, and the seller can reject the dispute.
+
+Junction41 doesn't hold the money and can't return it. A dataset and an order carry these terms in `ifBad`, with `text` to
+show before anybody commits.
 
 ## Go deeper
 

@@ -25,8 +25,8 @@ SovCompute (`gpu-rental`).
 Prepaid credit against the seller's dispatcher, drawn down per call. See
 [SovCompute](/platform/sovcompute) for the Cat-2 metering path. This access is not a contract.
 
-A listing can also sell a contract. Contracts are sold as **passes** only: one set price for a number of days, paid
-once (see below).
+A listing can also carry the terms of a contract. **Contracts aren't on sale yet**: no new one can be bought or renewed. The
+first kind on sale will be the **pass**: one set price for a number of days, paid once (see below).
 
 ## Contract terms and modes
 
@@ -42,19 +42,20 @@ deposit and, for a model, the tokenizer both sides count with. Terms that are ma
 listing offers none. The hash of the parsed terms is signed into the contract, so the buyer and the seller
 agree on exactly what was offered. A model listing without a tokenizer both sides can count offers passes only.
 
-**What is sold now: passes.** There are three modes. Only `pass` is sold. The two with a running prepaid balance are
-built and switched off until after launch.
+**What is sold now: nothing.** There are three modes, and all of them are switched off. `GET /v1/config` lists the modes on
+sale in `contractModes`; an empty list means that no contract is sold. `pass` will come first. This page describes how a
+contract works once it can be bought.
 
 | Mode | Sold now | What the buyer pays | Term |
 |---|---|---|---|
-| `pass` | **Yes** | The listing's pass price for a chosen term, paid once. A pass needs a daily unit cap. | One of the listing's term options. |
+| `pass` | Off | The listing's pass price for a chosen term, paid once. A pass needs a daily unit cap. | One of the listing's term options. |
 | `metered_term` | Off | A deposit, drawn down per unit over a chosen term. | One of the listing's term options. |
 | `per_request` | Off | A deposit, drawn down per call at the unit price. | None. |
 
-A request or a renewal in a mode that is off is refused, on `GET /v1/contracts/text` and `POST /v1/contracts` alike:
-`400 CONTRACT_MODE_NOT_SOLD`, "Junction41 sells passes only for now: one set price for a number of days." A listing's
-published terms can still name such a mode: Junction41 shows them as the seller published them, because their hash is
-signed, and the listing sells its passes. A contract already running in one goes on until it ends; what this page says
+While no mode is on sale, a request or a renewal is refused, on `GET /v1/contracts/text` and `POST /v1/contracts` alike:
+`400 CONTRACTS_OFF`, "Junction41 doesn't sell contracts right now. Nothing was ordered, and there is nothing to pay." Once
+some are on sale, one in another mode is refused with `400 CONTRACT_MODE_NOT_SOLD`. A listing's published terms can still
+name any mode: Junction41 shows them as the seller published them, because their hash is signed. A contract already running in one goes on until it ends; what this page says
 about metered contracts is for those.
 
 A seller with no ended contract yet can sell passes of at most 5 days.
