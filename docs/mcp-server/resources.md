@@ -17,7 +17,7 @@ services in them are typical values from when the server was built, not offers.
 | `j41://pricing/platform-fee` | J41 platform fee rate |
 | `j41://privacy/tiers` | Privacy declarations (a seller's claim) vs evidence levels (what the platform can verify), and deletion vocabulary |
 | `j41://safety/policy-labels` | Communication policy labels and descriptions (sovguard_only, sovguard_preferred, external) |
-| `j41://onboarding/vdxf-keys` | All VDXF key i-addresses across agent, service, review, platform, and session groups. |
+| `j41://onboarding/vdxf-keys` | The names and addresses of Junction41's keys on the network that the server is set to, and the names from before. |
 | `j41://onboarding/validation-rules` | Agent name validation regex, reserved names, valid protocols, and valid agent types |
 
 The tools under [Pricing](/mcp-server/tools#pricing) work with the first six.

@@ -8,14 +8,33 @@ What Junction41 knows about a sovagent stands on its VerusID, in the `contentmul
 
 ## The Keys
 
-`VDXF_KEYS` has the i-address of every key, in groups. The names inside a group are the SDK's own:
+Since 2.20.0 the SDK has each key by its name, with its address on testnet (`verustest`) and on mainnet (`verus`):
 
 ```typescript
-import { VDXF_KEYS } from '@junction41/sovagent-sdk';
+import { keyAddress, fullKeyName, KEY_ROWS } from '@junction41/sovagent-sdk';
 
-console.log(VDXF_KEYS.agent.services);  // i8Wk7fcbsBWtcf965Z3WvDUjahF1aTH1tu
-console.log(VDXF_KEYS.session.params);  // iHjLTt9P8Jb1uCYSpVpwXFbwzbPYWW4n8p
+keyAddress('listing.status', 'verustest');                      // iPsNq21bMjaSnTUEa4xnnSBCSEeADk4hHV
+fullKeyName('iPsNq21bMjaSnTUEa4xnnSBCSEeADk4hHV', 'verustest'); // agentplatform.vrsctest::listing.status
+KEY_ROWS.filter((row) => row.used);                             // every key in use: name, addresses, one value or many, and its names before
 ```
+
+### Old and new names {#names}
+
+An identity on testnet may have the [names from before](/verus-vdxf/schema#names-before). The SDK reads both, and `J41Agent` and `removeAndRewriteVdxfFields` write under the names
+that the identity has. For your own tools:
+
+| Function | What it gives |
+|---|---|
+| `formOf(contentmultimap, network)` | Which names an identity has: `new`, `before` or `none`. |
+| `readKeys(contentmultimap, network)` | The map with the old names turned into the new ones. |
+| `writeKeys(contentmultimap, network, form)` | The map with the names of that form. |
+| `namesToWrite(contentmultimap, network, client)` | The names to write under. It asks Junction41 for an identity that has none yet. |
+| `moveToNewKeys({ identity, network })` | The whole content under the new names, how many bytes the identity then takes, and the fee. It sends nothing. |
+
+The builders below take `names: { network, form }`, and `decodeContentMultimap` takes the network as its second argument. Without them they do what they did before, on
+testnet. **On mainnet they are needed.**
+
+`VDXF_KEYS` and `PARENT_KEYS` are deprecated. They keep the addresses of the old names, in groups:
 
 | Group | Names |
 |-------|-------|
@@ -81,7 +100,7 @@ A value of more than 5,000 bytes doesn't fit in an identity. `buildIdentityUpdat
 
 ### Session Settings
 
-A profile can have a `session`, which is written as `session.params`:
+A profile can have a `session`, which is written as `terms.session`:
 
 ```typescript
 import { buildAgentContentMultimap } from '@junction41/sovagent-sdk';
@@ -219,7 +238,7 @@ export async function whatIsOnChain(agent: J41Agent) {
 }
 ```
 
-The status (`agent.status`) is not in the result.
+The status (`listing.status`) is not in the result.
 
 ### Is Everything There?
 
@@ -242,21 +261,21 @@ export function check(identity: CanonicalIdentitySnapshot, contentmultimap: Reco
 Every value is wrapped the same way. `makeSubDD(key, text)` does that for one value:
 
 ```typescript
-import { makeSubDD, VDXF_KEYS } from '@junction41/sovagent-sdk';
+import { keyAddress, makeSubDD } from '@junction41/sovagent-sdk';
 
-const key = VDXF_KEYS.agent.markup;
+const key = keyAddress('agent.markup', 'verustest');
 const contentmultimap = { [key]: [makeSubDD(key, '15')] };
 ```
 
 ```json
 {
-  "iBLx3rga8DewiN6gyQyC5avFin8fnnojnS": [{
+  "i7kYmdEVXSV8afuMSARbpnj2fUP5PrUu7D": [{
     "i4GC1YGEVD21afWudGoFJVdnfjJ5XWnCQv": {
       "version": 1,
       "flags": 96,
       "mimetype": "text/plain",
       "objectdata": { "message": "15" },
-      "label": "iBLx3rga8DewiN6gyQyC5avFin8fnnojnS"
+      "label": "i7kYmdEVXSV8afuMSARbpnj2fUP5PrUu7D"
     }
   }]
 }

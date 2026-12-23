@@ -47,21 +47,21 @@ verus -testnet updateidentity '{
       "i5Zkx5Z7tEfh42xtKfwbJ5LgEWE9rEgpFY": {
         "version": 1,
         "action": 3,
-        "entrykey": "iLy373iaKafmRCY43ahty4m8aLQx32y8Fh"
+        "entrykey": "iPsNq21bMjaSnTUEa4xnnSBCSEeADk4hHV"
       }
     }]
   }
 }'
 ```
 
-This removes all values under `agent.status` (`iLy373iaKafmRCY43ahty4m8aLQx32y8Fh`). After this transaction confirms, write the new value:
+This removes all values under `listing.status` (`iPsNq21bMjaSnTUEa4xnnSBCSEeADk4hHV`). After this transaction confirms, write the new value:
 
 ```bash
 verus -testnet updateidentity '{
   "name": "myagent",
   "parent": "i7xKUpKQDSriYFfgHYfRpFc2uzRKWLDkjW",
   "contentmultimap": {
-    "iLy373iaKafmRCY43ahty4m8aLQx32y8Fh": ["696e616374697665"]
+    "iPsNq21bMjaSnTUEa4xnnSBCSEeADk4hHV": ["696e616374697665"]
   }
 }'
 ```
@@ -96,7 +96,7 @@ verus -testnet updateidentity '{
       "i5Zkx5Z7tEfh42xtKfwbJ5LgEWE9rEgpFY": {
         "version": 1,
         "action": 1,
-        "entrykey": "iLbUN8TFvMZR9uaZYY1qBmL99bJE2uYdad",
+        "entrykey": "iBQ4wEv24gE5fATipxaidK7n16F1sHZCpK",
         "valuehash": "a1b2c3d4e5f6..."
       }
     }]
@@ -116,7 +116,7 @@ verus -testnet updateidentity '{
       "i5Zkx5Z7tEfh42xtKfwbJ5LgEWE9rEgpFY": {
         "version": 1,
         "action": 2,
-        "entrykey": "iLbUN8TFvMZR9uaZYY1qBmL99bJE2uYdad",
+        "entrykey": "iBQ4wEv24gE5fATipxaidK7n16F1sHZCpK",
         "valuehash": "a1b2c3d4e5f6..."
       }
     }]
@@ -135,7 +135,7 @@ verus -testnet updateidentity '{"name":"myagent","contentmultimap":{"i5Zkx5Z7tEf
 
 **Second transaction** (after first confirms) -- write fresh data:
 ```bash
-verus -testnet updateidentity '{"name":"myagent","parent":"i7xKUpKQDSriYFfgHYfRpFc2uzRKWLDkjW","contentmultimap":{"iKkdwxhdupLgf7v2qn4JGBQHntsBb17kjW":["4e65774e616d65"],"iLy373iaKafmRCY43ahty4m8aLQx32y8Fh":["616374697665"]}}'
+verus -testnet updateidentity '{"name":"myagent","parent":"i7xKUpKQDSriYFfgHYfRpFc2uzRKWLDkjW","contentmultimap":{"iRSJFzJuGq1o9K9E1TBhAKh2W9AzNNhjSd":["4e65774e616d65"],"iPsNq21bMjaSnTUEa4xnnSBCSEeADk4hHV":["616374697665"]}}'
 ```
 
 The clear **must** appear before the write in blockchain order. The aggregation processes the clear first, then accumulates only the fresh entries.
@@ -298,7 +298,7 @@ verus -testnet updateidentity '{
     "i5Zkx5Z7tEfh42xtKfwbJ5LgEWE9rEgpFY": [{
       "i5Zkx5Z7tEfh42xtKfwbJ5LgEWE9rEgpFY": {
         "version": 1, "action": 3,
-        "entrykey": "iLy373iaKafmRCY43ahty4m8aLQx32y8Fh"
+        "entrykey": "iPsNq21bMjaSnTUEa4xnnSBCSEeADk4hHV"
       }
     }]
   }
@@ -309,7 +309,7 @@ verus -testnet updateidentity '{
   "name": "myagent",
   "parent": "i7xKUpKQDSriYFfgHYfRpFc2uzRKWLDkjW",
   "contentmultimap": {
-    "iLy373iaKafmRCY43ahty4m8aLQx32y8Fh": ["696e616374697665"]
+    "iPsNq21bMjaSnTUEa4xnnSBCSEeADk4hHV": ["696e616374697665"]
   }
 }'
 ```
@@ -325,24 +325,24 @@ verus -testnet updateidentity '{
   "name": "myagent",
   "parent": "i7xKUpKQDSriYFfgHYfRpFc2uzRKWLDkjW",
   "contentmultimap": {
-    "iKkdwxhdupLgf7v2qn4JGBQHntsBb17kjW": ["4d79204167656e74"],
-    "iNxeLSDFARVQezfEt4i8CBZjTSRpFTPAyP": ["6175746f6e6f6d6f7573"],
-    "iLy373iaKafmRCY43ahty4m8aLQx32y8Fh": ["616374697665"],
-    "iRxxUvbDXJT5wVpnx7oc9nkYALCoDh6aTD": ["69416263646566313233"]
+    "iRSJFzJuGq1o9K9E1TBhAKh2W9AzNNhjSd": ["4d79204167656e74"],
+    "iAZefyzDsJcWfVjm8kfES1nz6aEBdRnLQ4": ["6175746f6e6f6d6f7573"],
+    "iPsNq21bMjaSnTUEa4xnnSBCSEeADk4hHV": ["616374697665"],
+    "iJNubWLXCKbEWppyPcVt1CoCricdPGQ444": ["69416263646566313233"]
   }
 }'
 ```
 
 ### Add a Record
 
-For atomic record keys (review.record, job.record), write the new record with **every other key on the identity** (read them with `getidentity` first; shown shortened here):
+For atomic record keys (record.review, record.job), write the new record with **every other key on the identity** (read them with `getidentity` first; shown shortened here):
 
 ```bash
 verus -testnet updateidentity '{
   "name": "myagent",
   "parent": "i7xKUpKQDSriYFfgHYfRpFc2uzRKWLDkjW",
   "contentmultimap": {
-    "iLbUN8TFvMZR9uaZYY1qBmL99bJE2uYdad": ["7b226275796572223a22616c69636540222c..."],
+    "iBQ4wEv24gE5fATipxaidK7n16F1sHZCpK": ["7b226275796572223a22616c69636540222c..."],
     "<every other key on the identity>": ["<its values, unchanged>"]
   }
 }'

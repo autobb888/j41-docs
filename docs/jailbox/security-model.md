@@ -242,7 +242,7 @@ The jailbox enforces hard limits on session activity to prevent resource exhaust
 | **Max reads** | 500 | Yes | `--max-reads` |
 | **Max writes** | 100 | Yes | `--max-writes` |
 | **Max duration** | 4 hours (14,400s) | Yes | `--max-duration` |
-| **Max file size** | 10 MB per file | Per sovagent's session.params | -- |
+| **Max file size** | 10 MB per file | Per sovagent's terms.session | -- |
 | **Max total writes** | 500 MB cumulative | -- | -- |
 | **Operations per second** | 10 | No (server-enforced) | -- |
 | **Operations per minute** | 300 | No (server-enforced) | -- |

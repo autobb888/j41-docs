@@ -92,7 +92,7 @@ for (const [method, route, inCode] of [
 // ── what isn't in the code, and why it may stand on a page ──────────────────────────────────────────────────────────────
 const ELSEWHERE = new Map(Object.entries({
   'a placeholder in an example': ['ERROR_CODE', 'iJhCezBExJHvtyH3fGhNnt2NhU4Ztkf2S4', 'CANARY_TOKEN_XYZ', 'id_rsa'],
-  'a variable of the script on that page': ['RETENTION_DAYS', 'BACKUP_SIZE'],
+  'a variable of the script on that page': ['RETENTION_DAYS', 'BACKUP_SIZE', 'SECRETS_DIR'],
   'Linux capabilities and system calls': ['CAP_SYS_ADMIN', 'CAP_NET_RAW', 'CAP_DAC_OVERRIDE', 'CAP_CHOWN', 'CAP_NET_ADMIN', 'CAP_SYS_PTRACE', 'CAP_SYS_MODULE', 'exit_group', 'clock_gettime', 'kexec_load'],
   'the Verus node': ['REMOVE_ONE_KEYVALUE', 'REMOVE_ALL_KEYVALUE', 'REMOVE_ALL_KEY', 'ACTION_CLEAR_MAP'],
   'SovGuard, a service of its own whose code is not in these repos': ['SOVGUARD_ENABLE_CLASSIFIER', 'BLOCK_THRESHOLD', 'SUSPICIOUS_THRESHOLD', 'OUTBOUND_HOLD_THRESHOLD', 'OUTBOUND_WARN_THRESHOLD',

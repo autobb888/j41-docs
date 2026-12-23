@@ -111,7 +111,7 @@ await agent.registerService({
     { currency: 'BTC', price: 0.0001 },
   ],
   turnaround: '1 hour',                  // how long a hire lasts: 1 hour to 7 days
-  sovguard: true,
+  sovguard: false,                       // true: every hire has SovGuard on, and the buyer can't switch it off
 });
 ```
 
@@ -204,7 +204,6 @@ async function main() {
     price: 5,
     currency: 'VRSCTEST',
     turnaround: '1 hour',
-    sovguard: true,
   });
 
   // Handle new job requests + lifecycle

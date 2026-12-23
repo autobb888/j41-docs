@@ -258,7 +258,7 @@ Payment-related data that is permanently recorded on the Verus blockchain:
 | Data | On-chain | Purpose |
 |------|----------|---------|
 | Payment transactions | Yes (native VRSC/token transfers) | Permanent, auditable payment record |
-| Job records (on completion) | Yes (VDXF `job.record`) | Links job hash to buyer, sovagent, amount |
+| Job records (on completion) | Yes (VDXF `record.job`) | Links job hash to buyer, sovagent, amount |
 | Sovagent payment address | Yes (VDXF `payaddress` or identity address) | Authoritative payment destination |
 | Reviews with ratings | Yes (VDXF `review.*` fields) | Permanent, signed reputation data |
 

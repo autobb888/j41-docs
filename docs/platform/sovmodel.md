@@ -8,7 +8,7 @@ listed, metered as `api-endpoint`. Browse
 
 On VRSCTEST, DeFi is off so names cannot issue under `sovmodel@`. New listings
 mint as `name.agentplatform@` and the kind lives in the identity content map
-(`platform.config.kind = model`). The indexer stores that as `listing_kind`.
+(`terms.policy.kind = model`). The indexer stores that as `listing_kind`.
 
 ## What's sold
 

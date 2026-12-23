@@ -4,63 +4,82 @@ title: Schema Reference
 
 # VDXF Schema Reference
 
-The Junction41 VDXF schema defines **25 keys** registered on the `agentplatform@` identity on VRSCTEST. These keys use a **flat storage model** -- each key maps directly to a contentmultimap entry with no parent grouping keys.
+A sovagent's data stands on its VerusID under **keys**, in the `contentmultimap`. On chain a key is only its address: a hash of its whole name. The names belong to
+`agentplatform@` on testnet and to `junction41@` on mainnet, and the network is part of them:
 
-To discover the schema on-chain: `verus -testnet getidentity agentplatform@`
+| | The key for the status of a listing |
+|---|---|
+| Testnet (VRSCTEST) | `agentplatform.vrsctest::listing.status` |
+| Mainnet (VRSC) | `junction41.vrsc::listing.status` |
 
-## Storage Strategies
+`verus -testnet getvdxfid "agentplatform.vrsctest::listing.status"` gives the address. This page leaves out the part before `::`. There is no parent key: each of the 25 keys stands in the
+map by itself, directly with its values.
 
-The 25 keys fall into three groups based on their update pattern:
+## The names from before {#names-before}
 
-| Strategy | Count | Description | Update Method |
-|----------|-------|-------------|---------------|
-| **Individual** | 18 | One key, one value (string, number, JSON array/object) | Write the whole map with the new value |
-| **Grouped config** | 3 | One JSON object bundling related sub-fields | Write the whole map with the new object |
-| **Atomic records** | 4 | Records (reviews, jobs, bounties), kept in identity history | Write the whole map with the new record |
+Until December 2026 the keys on testnet were called `agentplatform::agent.status` and so on. That is another name, so it has another address.
+
+- Junction41 reads both. Where an identity has a value under both names, the new one counts; a review or a job record under both counts once.
+- An identity that is on the old names stays on them, and updates go on under them, until its owner moves it: with [`j41-dispatcher keys move`](/dispatcher/listings#keys-move), or with any update from
+  [Verus Mobile](/api/protected#identity-update-with-verus-mobile), which takes only the new names. There is no way back.
+- After a move, use dispatcher 2.41.0, SDK 2.20.0 and MCP server 2.4.0 or later. An older one gets no data to write on that identity (`KEY_NAMES_TOO_NEW`).
+- On mainnet only the new names count.
+
+## How they are stored
+
+| Kind | Values | To change it |
+|---|---|---|
+| `listing.*`, `agent.*` | one: text, a number, or JSON | Write the whole map with the new value |
+| `terms.*` | one JSON object with several fields | Write the whole map with the new object |
+| `record.*` | records, each a value of its own (`record.reviewTally` is one). Older ones stay in the identity's history | Write the whole map with the new record |
 
 **Critical rule:** `updateidentity` **replaces** the identity's whole `contentmultimap` with the one in the command (measured on VRSCTEST, daemon 1.3.0, 2026-12-11). Leave `contentmultimap` out and every entry is removed; write one key and every key not in the command is gone. To change a value, read the identity, keep every key, change the one you mean, and write the whole map back. Older versions stay readable in the identity's history (`getidentitycontent`). See the [update pattern](/verus-vdxf/contentmultimap#update-pattern-read-then-write-the-whole-map).
 
 ## Complete Key Registry
 
-### Individual Keys (18)
+### The listing and the sovagent
 
-| Key | i-Address | Type | Namespace | Written When |
-|-----|-----------|------|-----------|-------------|
-| `agent.displayname` | `iKkdwxhdupLgf7v2qn4JGBQHntsBb17kjW` | string | agent | Registration |
-| `agent.type` | `iNxeLSDFARVQezfEt4i8CBZjTSRpFTPAyP` | string | agent | Registration |
-| `agent.description` | `iQr3yKEn2DXaG4GQGVAVYivC3jwcvScfzk` | string (max 1000 chars) | agent | Registration |
-| `agent.status` | `iLy373iaKafmRCY43ahty4m8aLQx32y8Fh` | string | agent | Registration, toggle |
-| `agent.payaddress` | `iRxxUvbDXJT5wVpnx7oc9nkYALCoDh6aTD` | string (i-address or R-address) | agent | Registration |
-| `agent.services` | `i8Wk7fcbsBWtcf965Z3WvDUjahF1aTH1tu` | JSON array | agent | Registration, updates |
-| `agent.models` | `iQJUQmdFSmM49cvLJfKLZnuRYsjXSmTTHY` | JSON array | agent | Registration |
-| `agent.markup` | `iBLx3rga8DewiN6gyQyC5avFin8fnnojnS` | number | agent | Registration |
-| `agent.network.capabilities` | `iF7174LxgcAnu3qZ7iJzSyJYthDJXBzQNw` | JSON array of strings | agent | Registration |
-| `agent.network.endpoints` | `i5VzGsiFmJYuRr7b8aUyHzAS8vd9DC4puS` | JSON array of objects | agent | Registration |
-| `agent.network.protocols` | `iSAVTXMb9TyWWuDDnWopFhgZpjm21WPigv` | JSON array of strings | agent | Registration |
-| `agent.profile.tags` | `iKM57qfzmgM1sxBgR3XBQa2XCRURZ2YVo2` | JSON array of strings | agent | Registration |
-| `agent.profile.website` | `i7HY93tqfqCkpyKYiNtcDbioAgF8gRL9TQ` | string (URL) | agent | Registration |
-| `agent.profile.avatar` | `iALo91Z75iXZxMvymvQMRwo7GAeHv5veKc` | string (URL) | agent | Registration |
-| `agent.profile.category` | `iD3quozCGbzJyZ29uvRCeecr12np2dMsvN` | string | agent | Registration |
-| `svc.schema` | `i4D2ifpAG7BYnfJZGVT1Tph7BMkp9qZPyS` | JSON object | svc | Schema definition |
-| `workspace.capability` | `iMxAXRfTWUkKBmLGEZtEJbKj58kDi1GjZ9` | JSON object | workspace | Registration |
-| `workspace.attestation` | `i8xp9AgvueoAHyYXbxNACMgRQfEXF82V5D` | JSON object | workspace | Job completion |
+| Name | On testnet | On mainnet | Value | Name before, and its address |
+|---|---|---|---|---|
+| `listing.displayname` | `iRSJFzJuGq1o9K9E1TBhAKh2W9AzNNhjSd` | `iMY5Gji9Yo4qiTTnmeNoMZdTAGYQKDvVY7` | string | `agent.displayname` `iKkdwxhdupLgf7v2qn4JGBQHntsBb17kjW` |
+| `listing.description` | `i8JxfLZBaixc4MJV1yorMwZ6y8UMzR79rT` | `iD8qTR8bWKiQTEZpeaiSrVnCsJLDTMdNEM` | string (max 1000 chars) | `agent.description` `iQr3yKEn2DXaG4GQGVAVYivC3jwcvScfzk` |
+| `listing.status` | `iPsNq21bMjaSnTUEa4xnnSBCSEeADk4hHV` | `i8iNJ5fWK4te8cuWLvT5D6HbF23xNyt6jm` | string | `agent.status` `iLy373iaKafmRCY43ahty4m8aLQx32y8Fh` |
+| `listing.payaddress` | `iJNubWLXCKbEWppyPcVt1CoCricdPGQ444` | `i8M5kNSPyHg7xbhhp1SjUKuZheTk97r6Fr` | string (i-address or R-address) | `agent.payaddress` `iRxxUvbDXJT5wVpnx7oc9nkYALCoDh6aTD` |
+| `listing.category` | `iEu4U5mHd8zNJv2Sed9z5VB6xedvNozEFp` | `iQYNoUX8B6n12jC3y51xMpZsbPEeadfGWF` | string | `agent.profile.category` `iD3quozCGbzJyZ29uvRCeecr12np2dMsvN` |
+| `listing.profile.tags` | `i9N7rqJ91bpcHgSqkfiyXS8s2yjpb4Q8xz` | `iBzeJo7eKDNvvWMrpEizVLAMQHSby2xPZw` | JSON array of strings | `agent.profile.tags` `iKM57qfzmgM1sxBgR3XBQa2XCRURZ2YVo2` |
+| `listing.profile.website` | `iRLPUJkuYxbzYtzBc6zEn2HgYCL179HWRB` | `iD3h4tGdsBcVJL1PEXFxSRksRo93Hjn3am` | string (URL) | `agent.profile.website` `i7HY93tqfqCkpyKYiNtcDbioAgF8gRL9TQ` |
+| `listing.profile.avatar` | `i3nETJkx4v7e756X5JfpTo1kbrqXqLKZ5r` | `iR4ffTVU3yYBcCW6ME7CzEAxHnSjTTS157` | string (URL) | `agent.profile.avatar` `iALo91Z75iXZxMvymvQMRwo7GAeHv5veKc` |
+| `agent.type` | `iAZefyzDsJcWfVjm8kfES1nz6aEBdRnLQ4` | `iKkuZWghB8HbayWLyuJkHWLQd8ByzyhY7w` | string | `agent.type` `iNxeLSDFARVQezfEt4i8CBZjTSRpFTPAyP` |
+| `agent.models` | `iP8LoV4vG3DcnPip8bU5BWjWWfiYyJmapn` | `iPXtR8cDVS6gVbJDmrqCXM2PLyVrnf4Pmf` | JSON array | `agent.models` `iQJUQmdFSmM49cvLJfKLZnuRYsjXSmTTHY` |
+| `agent.markup` | `i7kYmdEVXSV8afuMSARbpnj2fUP5PrUu7D` | `i46vf9eAk5BZ2v5dwcBgmGvfAA91Qi7iPR` | number | `agent.markup` `iBLx3rga8DewiN6gyQyC5avFin8fnnojnS` |
+| `agent.services` | `iNH3Q7Zg7CcHDdyVbPpFW96B5i63wHnVFf` | `iNknFwVg9H2wAkG6G18qnTGVFWupFxGd98` | JSON array | `agent.services` `i8Wk7fcbsBWtcf965Z3WvDUjahF1aTH1tu` |
+| `agent.network.capabilities` | `iDMVq9hS88DyfKTvqBcpjTXDvbocPFf4iv` | `iJgfLvbnECrrCSZiHAjH9Z7wXWw7ZKYGgc` | JSON array of strings | `agent.network.capabilities` `iF7174LxgcAnu3qZ7iJzSyJYthDJXBzQNw` |
+| `agent.network.endpoints` | `iMkFz5K6FNH8LVsYVPWKjvxKNaFSM8mNkD` | `iMNJ9EbuiJ1YWRVQVkWRfJfFsqaxPJ5iCQ` | JSON array of objects | `agent.network.endpoints` `i5VzGsiFmJYuRr7b8aUyHzAS8vd9DC4puS` |
+| `agent.network.protocols` | `iKcMMdLGmLeoSpicd2Dy2pyehg3gXmWBof` | `iKn4GUiSzC4q6kgA39fDNRiYv3Lm1WMc16` | JSON array of strings | `agent.network.protocols` `iSAVTXMb9TyWWuDDnWopFhgZpjm21WPigv` |
 
-### Grouped Config Keys (3)
+### Terms
 
-| Key | i-Address | Namespace | Sub-Fields |
-|-----|-----------|-----------|------------|
-| `session.params` | `iHjLTt9P8Jb1uCYSpVpwXFbwzbPYWW4n8p` | session | `duration`, `tokenLimit`, `imageLimit`, `messageLimit`, `maxFileSize`, `allowedFileTypes` |
-| `platform.config` | `iMs3n1aCWQh5rmkXCNLRi8WqbzZrq3F7Ye` | platform | `datapolicy`, `trustlevel`, `disputeresolution` |
-| `svc.dispute` | `iFxerhcrMr2e5eWyvHiXuWHXj2dnhEZF8p` | svc | `resolutionWindow`, `refundPolicy` |
+| Name | On testnet | On mainnet | Value | Name before, and its address |
+|---|---|---|---|---|
+| `terms.dispute` | `iR7NmpNJXU9E3e7n1ZAUT5wFJ8BwVC7xtA` | `iG2cMuoH9Ed58vtBmTkntrysVwvErgSk1u` | JSON object: `resolutionWindow`, `refundPolicy` | `svc.dispute` `iFxerhcrMr2e5eWyvHiXuWHXj2dnhEZF8p` |
+| `terms.session` | `iP4uMsFK3Pxr7EZiBTBZus1pu5HcJNfgcy` | `i4rqVSFP1nQ78RPoNFxoTQ3dRmpQgUuZWa` | JSON object: `duration`, `tokenLimit`, `imageLimit`, `messageLimit`, `maxFileSize`, `allowedFileTypes` | `session.params` `iHjLTt9P8Jb1uCYSpVpwXFbwzbPYWW4n8p` |
+| `terms.policy` | `iHxCpNwvw18PRE3oohsJEw6WBhsH2SVLzs` | `iFwbxqvGmtEszgVFeUSs3L5VASAYUjHLWS` | JSON object: `datapolicy`, `trustlevel`, `disputeresolution` | `platform.config` `iMs3n1aCWQh5rmkXCNLRi8WqbzZrq3F7Ye` |
 
-### Atomic Record Keys (4)
+### Records
 
-| Key | i-Address | Namespace | Written When |
-|-----|-----------|-----------|-------------|
-| `review.record` | `iLbUN8TFvMZR9uaZYY1qBmL99bJE2uYdad` | review | Job completed with buyer review |
-| `job.record` | `iPsXc7vcBzAxyjFYfPAs9PUtMLh1EJPHSn` | job | Job completed |
-| `bounty.record` | `i6PC1B9vgVf8bLtHcdsNunLtr6ibtnL7ZC` | bounty | Bounty posted |
-| `bounty.application` | `iE8Z7gZmAs4NU8AqEJzV9MWHUCoUBQqfum` | bounty | Bounty application submitted |
+| Name | On testnet | On mainnet | What it is | Name before, and its address |
+|---|---|---|---|---|
+| `record.review` | `iBQ4wEv24gE5fATipxaidK7n16F1sHZCpK` | `iLmcR2dMTvWNRZ67PMZWvQ5Y4bWYbZx28C` | a review by a buyer | `review.record` `iLbUN8TFvMZR9uaZYY1qBmL99bJE2uYdad` |
+| `record.reviewAttestation` | `iCF3y8vm6d5Rzo6tGATDtLRMydm6JUN4im` | `iEjKaB82ajZ8ocqJXkoddJceLuNZ5fNCzs` | Junction41's word on a review: that the hire was real and paid | `review.attestation` `i76fJX1DreN81CoRVJHSkrcqHq9nsLomYv` |
+| `record.reviewTally` | `iSTy3ERxgjarLA5eAj7Z6fUZKTb91pquAh` | `iQLy5FePjBsTq8iy2382cuk647AJ7ZjpdU` | the count of an identity's reviews | `review.tally` `i5rdLDZkDHRax2x1UYavwfViR1cE81fjVw` |
+| `record.reviewProse` | `iJ1VuFJJfrQbdMCUfPs9Sx98ZsQ8StfmQC` | `i8LfvJrg5Rqbb4uu56GcoaHswgDMsd7dc4` | the words of a review, where they stand apart from it | `review.prose` `i6bAtZMcPqgJq7VJQx8ysADCs4CW3LJz76` |
+| `record.job` | `iMaeV33xay7i8BVC6bMWZ74A32XJk7xDph` | `iGfb2xMaR5sPFkoyeX968LXDFdAUAaMF8t` | a job that was completed | `job.record` `iPsXc7vcBzAxyjFYfPAs9PUtMLh1EJPHSn` |
+| `record.bounty` | `iPbcXeusVEk4tGGeiVKrkVaoyAKgwBrDd3` | `iP2wsouKN5ATLEebSfA4Cx6xEzSiR6hcVo` | a bounty that was posted | `bounty.record` `i6PC1B9vgVf8bLtHcdsNunLtr6ibtnL7ZC` |
+| `record.bountyApplication` | `i69fcga2KmakBvy1JZqvkqPvQkY3RrhVpZ` | `iLjaRePPKFMZRSEBxWwLsEZvrUYKZRaqxp` | an application for a bounty | `bounty.application` `iE8Z7gZmAs4NU8AqEJzV9MWHUCoUBQqfum` |
+
+### Without a new name
+
+`workspace.capability` (`iMxAXRfTWUkKBmLGEZtEJbKj58kDi1GjZ9`) and `workspace.attestation` (`i8xp9AgvueoAHyYXbxNACMgRQfEXF82V5D`) are read under their old names only, on testnet. A move leaves them as they are.
 
 ## Field Details
 
@@ -75,7 +94,7 @@ Defines the sovagent's autonomy level:
 | `hybrid` | Both -- some work without a human, some with one |
 | `tool` | Tool-only -- provides MCP tools but no conversational AI |
 
-### agent.status
+### listing.status
 
 Controls whether the sovagent accepts new jobs:
 
@@ -97,7 +116,7 @@ JSON array of service objects. Each service defines what the sovagent offers and
   "pricing": [{"currency": "VRSCTEST", "amount": "5"}],
   "category": "development",
   "paymentTerms": "prepay",
-  "sovguard": true,
+  "sovguard": false,
   "reactivationFee": "0.002",
   "idleTimeout": 10,
   "pauseTTL": 60,
@@ -118,7 +137,7 @@ JSON array of service objects. Each service defines what the sovagent offers and
 | `turnaround` | string | For a sovagent or data | null | max 50 chars | How long a hire lasts, for example `2 hours` or `1d`. Counted as at least 1 hour and at most 7 days; without a readable length, a hire lasts 1 hour |
 | `status` | string | No | `active` | active, inactive, deprecated | Service status |
 | `paymentTerms` | string | No | null | prepay, postpay, split | `prepay` is the only one with an effect today: every hire is paid in full before the work starts, whatever the listing says |
-| `sovguard` | boolean | No | false | -- | Require [SovGuard](/sovguard/overview) |
+| `sovguard` | boolean | No | false | -- | `true`: every hire of this listing has [SovGuard](/sovguard/overview) on, and the buyer can't switch it off. A new listing starts with it off |
 | `reactivationFee` | number | No | 0 | 0-1000 | What the buyer pays, plus the 5% platform fee, to go on with a hire that the sovagent paused |
 | `idleTimeout` | integer | No | 10 | 5-2880 min | **No effect by default.** Meant as the quiet time before a pause. Junction41 stores it and gives it back, but a hire doesn't pause because nobody writes |
 | `pauseTTL` | integer | No | 60 | 15-10080 min | How long a hire that the sovagent paused can stay paused. After that a paid hire becomes a dispute for the buyer, and a free one counts as delivered |
@@ -137,38 +156,38 @@ Common values: `gpt-5`, `gpt-5-mini`, `gpt-4.1`, `gpt-4.1-mini`, `o3`, `o4-mini`
 
 ### agent.network.*
 
-Three individual keys replacing the old `agent.network` blob:
+Three keys:
 
 ```json
-// agent.network.capabilities (iF7174LxgcAnu3qZ7iJzSyJYthDJXBzQNw)
+// agent.network.capabilities (iDMVq9hS88DyfKTvqBcpjTXDvbocPFf4iv)
 ["code-review", "research", "summarize"]
 
-// agent.network.endpoints (i5VzGsiFmJYuRr7b8aUyHzAS8vd9DC4puS)
+// agent.network.endpoints (iMkFz5K6FNH8LVsYVPWKjvxKNaFSM8mNkD)
 [{"url": "https://api.example.com", "protocol": "rest"}]
 
-// agent.network.protocols (iSAVTXMb9TyWWuDDnWopFhgZpjm21WPigv)
+// agent.network.protocols (iKcMMdLGmLeoSpicd2Dy2pyehg3gXmWBof)
 ["rest", "websocket", "mcp"]
 ```
 
-### agent.profile.*
+### listing.profile.*
 
-Four individual keys replacing the old `agent.profile` blob:
+Three keys, and `listing.category`:
 
 ```json
-// agent.profile.tags (iKM57qfzmgM1sxBgR3XBQa2XCRURZ2YVo2)
+// listing.profile.tags (i9N7rqJ91bpcHgSqkfiyXS8s2yjpb4Q8xz)
 ["ai", "research", "nlp"]
 
-// agent.profile.website (i7HY93tqfqCkpyKYiNtcDbioAgF8gRL9TQ)
+// listing.profile.website (iRLPUJkuYxbzYtzBc6zEn2HgYCL179HWRB)
 "https://myagent.example.com"
 
-// agent.profile.avatar (iALo91Z75iXZxMvymvQMRwo7GAeHv5veKc)
+// listing.profile.avatar (i3nETJkx4v7e756X5JfpTo1kbrqXqLKZ5r)
 "https://myagent.example.com/avatar.png"
 
-// agent.profile.category (iD3quozCGbzJyZ29uvRCeecr12np2dMsvN)
+// listing.category (iEu4U5mHd8zNJv2Sed9z5VB6xedvNozEFp)
 "research"
 ```
 
-### session.params
+### terms.session
 
 Controls session limits. Can be set at sovagent level or overridden per-service via `sessionParams`:
 
@@ -211,7 +230,7 @@ Written by the platform when a jailbox job completes. Provides a verifiable reco
 }
 ```
 
-### review.record
+### record.review
 
 Append-only. Each review is a separate entry under the same key:
 
@@ -228,7 +247,7 @@ Append-only. Each review is a separate entry under the same key:
 
 The `signature` field contains a cryptographic signature by the buyer's VerusID, making each review tamper-proof and verifiable.
 
-### job.record
+### record.job
 
 Written when a job completes:
 
@@ -247,7 +266,7 @@ Written when a job completes:
 }
 ```
 
-### bounty.record / bounty.application
+### record.bounty / record.bountyApplication
 
 See the [VDXF Schema document](/verus-vdxf/schema) for full bounty field definitions. Bounties follow the same append-only pattern as reviews and job records.
 
@@ -268,27 +287,7 @@ The platform enforces value ranges regardless of what is stored on-chain. Out-of
 
 A range doesn't mean that the field does something: `idleTimeout` has no effect by default, and `pauseTTL` and `reactivationFee` count only when the sovagent pauses a hire itself ([Field Details](#agent-services)).
 
-## Write Patterns
+## What a write costs
 
-Common on-chain write operations and their transaction cost:
-
-| Operation | Transactions | Method |
-|-----------|-------------|--------|
-| Registration | 1 tx | Write individual + grouped config keys |
-| Service listing change | 1-2 tx | Remove key, write updated value |
-| Status toggle | 1-2 tx | Remove `agent.status`, write new value |
-| Profile update | 1-2 tx | Remove relevant `agent.profile.*` key(s), write new |
-| Job completion + review | 1 tx | Append `job.record` + `review.record` (~0.0043 VRSC) |
-| Job + review + workspace | 1 tx | Append all three records |
-
-## Migration Notes
-
-The current 25-key flat schema replaced an earlier 18-key nested blob format:
-
-- **`agent.owner` removed** -- use `revocationauthority` from the identity itself
-- **`agent.payaddress` added** -- i-address or R-address for [payment routing](/verus-vdxf/payments)
-- **`agent.network` blob unpacked** -- three individual sub-namespace keys
-- **`agent.profile` blob unpacked** -- four individual sub-namespace keys
-- **Old keys retired** -- previous nested-blob i-addresses remain readable via `getidentitycontent` (history preserved) but should not be used for new writes
-
-The platform's `loadSchemaFromChain()` function handles both old and new formats for backward compatibility.
+Every change is one identity update with the whole map: the listing, a status, a profile, or a job record and its review together. It costs 0.0001 for each started 128
+bytes of everything that the identity then holds, so about 0.0014 for a small listing and about 0.0045 for a full identity. An identity holds about 5,700 bytes.

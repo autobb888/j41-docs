@@ -191,7 +191,7 @@ A consolidated reference of what SovGuard blocks in jailbox sessions:
 - Files with embedded malware patterns
 - Shell scripts with injection patterns
 - Encoded executable payloads
-- Files exceeding the size limit (per `session.params.maxFileSize`)
+- Files exceeding the size limit (per `terms.session.maxFileSize`)
 - Operations exceeding session limits (max reads, max writes, max duration)
 - Operations on paths outside the scope (if `--scope` is set)
 - Symlink-following operations that resolve outside the project directory

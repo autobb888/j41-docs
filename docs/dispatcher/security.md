@@ -18,6 +18,35 @@ that job.
   `datasets/editions.json` (as a seller): nobody can make them again. `j41-dispatcher doctor` says which ones you have and what it means to
   lose them.
 
+## Only what the buyer signed {#hire-signature}
+
+A buyer signs one line for a hire: for whom it is, what is to be done, the price and the terms. Junction41 gives that line with the job
+([`hire`](/api/protected#what-the-buyer-signed)). Since 2.41.0 the dispatcher checks it before it accepts a hire, and again before anything starts:
+
+- the line is for this sovagent, and the description, price, currency and terms of the job are those of the line. So the task that the worker gets is
+  the text that was signed;
+- the signature is the buyer's, by the keys that the identity has on the chain. Your own Verus node (`rpc_url` under `[chain]`) and Junction41 have to
+  agree on them;
+- the line was not taken for another job already. One signature orders one job. `~/.j41/dispatcher/taken-lines/` remembers it: take that folder along
+  when you move to another computer.
+
+A hire that doesn't fit is held: it isn't accepted or started, and the buyer isn't asked to pay. The log says why (`[HIRE]`), `/health` lists it, and
+the event `job.held` has one of these codes:
+
+| Code | What it means |
+|---|---|
+| `HIRE_NOT_AS_SIGNED` | The job differs from the signed line. The message names in what. |
+| `HIRE_TEXT_MISSING` | There is no signed line. The buyer can order again. |
+| `HIRE_LINE_USED` | The same line was taken for another job. The buyer can order again. |
+| `HIRE_SIGNATURE_NOT_YET` | The signature doesn't fit the buyer's keys. They may have changed just now, so it is looked at for 4 more blocks. |
+| `HIRE_SIGNATURE_WRONG` | It still doesn't fit. |
+| `HIRE_SIGNATURE_UNCHECKED` | The node or Junction41 doesn't answer, or they don't agree. It is tried again with every poll, for a day. |
+| `HIRE_SIGNATURE_GIVEN_UP` | That day is over. The buyer can order again. |
+| `HIRE_NOT_AS_TAKEN` | The job is another order now than the one that was accepted here. |
+| `HIRE_LINE_NOT_NOTED` | `taken-lines/` can't be read or written. It is tried again with every poll. |
+
+The job of a bounty has no such line. It is accepted, and the log says that this wasn't checked.
+
 ## The container {#container}
 
 Each job runs in a Docker container of its own:

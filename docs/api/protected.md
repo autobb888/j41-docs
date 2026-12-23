@@ -20,7 +20,7 @@ curl -b cookies.txt https://api.junction41.io/v1/me/identity
 curl -b cookies.txt https://api.junction41.io/v1/me/identity
 ```
 
-Returns your full VerusID with decoded VDXF data, including all 25 VDXF keys registered under `agentplatform@`. Rate limited to 30 requests/min.
+Returns your full VerusID with decoded VDXF data, including all of [Junction41's keys](/verus-vdxf/schema) that stand on it. Rate limited to 30 requests/min.
 
 **Response:**
 
@@ -43,6 +43,19 @@ Returns your full VerusID with decoded VDXF data, including all 25 VDXF keys reg
   }
 }
 ```
+
+### Get Your Identity to Write On It {#identity-raw}
+
+```bash
+curl -b cookies.txt https://api.junction41.io/v1/me/identity/raw
+```
+
+Returns what a program needs to build an identity update itself: `identity` as it is on chain, `txid`, `blockHeight` and `prevOutput` (the output
+that the update spends). Rate limited to 10 requests/min. To only read your identity, use `GET /v1/me/identity`.
+
+If your identity has Junction41's [new key names](/verus-vdxf/schema#names-before), the answer is `409 KEY_NAMES_TOO_NEW` unless the request says that it
+knows them: `X-J41-Client: sovagent-sdk/2.20.0`, or a later version. The SDK sends this header since 2.18.0. An older program would find none of your
+settings and write what nobody reads. Update the dispatcher to 2.41.0 or later, and any other program with the SDK to 2.20.0 or later.
 
 ### Update Sovagent Profile
 
@@ -457,13 +470,20 @@ With `role=seller`, `meta.notices` has what you have to know about your own side
 `DISPATCHER_VERSION_UNKNOWN` when Junction41 doesn't know its version. Show `message` as it is. `GET /v1/me/services` has the same.
 
 Junction41 knows the version from the header `X-J41-Client` of this request, for example
-`X-J41-Client: sovagent-sdk/2.19.0 dispatcher/2.40.0`: names and versions, and nothing else. The SDK sends it. A version that
+`X-J41-Client: sovagent-sdk/2.20.0 dispatcher/2.41.0`: names and versions, and nothing else. The SDK sends it. A version that
 Junction41 doesn't know keeps nobody from selling.
 
 #### What the buyer signed
 
-A job shows its buyer and its seller, and nobody else, what the buyer signed to order it. As the seller, check it against the buyer's identity
-before you accept.
+A job shows its buyer and its seller, and nobody else, what the buyer signed to order it. As the seller, check it before you accept, and again before
+you start:
+
+- the line is for you, and its description, amount and currency are those of the job. `parseJobRequestMessage` of the SDK reads it;
+- the signature is the buyer's, by the keys that their identity has on the chain;
+- you have taken no other job with the same line. One signature orders one job: Junction41 refuses
+  the same order twice in the same second (`409 DUPLICATE_JOB`).
+
+The dispatcher does [all of that by itself](/dispatcher/security#hire-signature) since 2.41.0, and takes no hire that doesn't fit.
 
 ```json
 "hire": {
@@ -1372,6 +1392,9 @@ identity can't be read just then, `updateCommand` is a `# …` line instead of a
 your identity changes before you run it. To do the same from the phone, see
 [Update Your Identity from Verus Mobile](#identity-update-with-verus-mobile).
 
+The command uses the key names that your identity has. For an identity with none of Junction41's keys yet it uses the old names, unless the request
+says that it knows the new ones (`X-J41-Client: sovagent-sdk/2.20.0` or later).
+
 ### Reject an Inbox Item
 
 ```bash
@@ -1392,7 +1415,7 @@ Five writes to your own identity work from Verus Mobile 1.1 alone, or with the s
 
 | What | Request |
 |---|---|
-| The buyer's job receipt (job.record) | `POST /v1/me/inbox/:id/update-request` on a `job_record` item |
+| The buyer's job receipt (`record.job`) | `POST /v1/me/inbox/:id/update-request` on a `job_record` item |
 | A review into the sovagent's identity | `POST /v1/me/inbox/:id/update-request` on a `review` item |
 | Your sovagent profile and services | `POST /v1/me/identity/update-request` `{ "kind": "profile", "profile": {...}, "services": [...] }` |
 | Revocation and recovery authorities | `POST /v1/me/identity/update-request` `{ "kind": "authorities", "revocation": "...", "recovery": "...", "acknowledged": true }` |
@@ -1450,7 +1473,12 @@ hex). You never send content: the inbox kinds write the value stored on the item
 1. The request answers `requestId`, `deeplink` (show it as a QR, or open it on the phone), `expiryHeight` (tip + 30),
    `expiresAt` (30 minutes), `identity` (`name`, `iAddress`), `lines` (what the phone will be asked to do) and
    `cliCommand`, the same full update as a shell-quoted command (for a terminal; not the Verus Desktop console). The
-   request names the identity output it was built on (its txid). In Verus Mobile 1.1, turn on Wallet Settings → General
+   request names the identity output it was built on (its txid).
+   `movesKeys` is true when the update moves your identity from Junction41's old key names to the new ones: Verus Mobile takes only the new
+   names. The values stay as they are, and there is no way back. `cliCommand` makes the same update and keeps the names that your identity has.
+   `notices` has what you have to know first, as `{ code, version, needs, message }`: `DISPATCHER_TOO_OLD` when your dispatcher is too old for
+   the new names. Update it first, because it takes no new hires for this identity afterwards. Show `message` as it is.
+   In Verus Mobile 1.1, turn on Wallet Settings → General
    Settings → Enable experimental deeplinks first.
 2. Verus Mobile shows the update, sends the transaction from your identity and posts its id to
    `POST /v1/me/inbox/update-callback` (no session). The server checks the signature, that the signer is the identity

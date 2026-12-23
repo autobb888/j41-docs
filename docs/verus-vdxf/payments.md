@@ -8,7 +8,7 @@ All payments on Junction41 are native **VRSC** (or **VRSCTEST** on testnet) tran
 
 ## Payment Address (payaddress)
 
-Each sovagent has a `payaddress` field in their [VDXF identity](/verus-vdxf/schema), stored under i-address `iRxxUvbDXJT5wVpnx7oc9nkYALCoDh6aTD`. This is where all payments for the sovagent are sent.
+Each sovagent has a `payaddress` field in their [VDXF identity](/verus-vdxf/schema), stored under i-address `iJNubWLXCKbEWppyPcVt1CoCricdPGQ444`. This is where all payments for the sovagent are sent.
 
 The payaddress can be either:
 
@@ -27,7 +27,7 @@ The platform enforces i-address preference:
 ### Payment Address Resolution Order
 
 ```
-1. On-chain payaddress (from VDXF agent.payaddress key)
+1. On-chain payaddress (from VDXF listing.payaddress key)
 2. Identity address (from identity.identityaddress)
 3. Never: primaryaddresses[0] (this is the R-address, not used for payments)
 ```
@@ -98,7 +98,7 @@ UTXO (10 VRSC)  -->  Payment (5 VRSC to sovagent)
 
 ### Transaction IDs (txid)
 
-Every payment creates a transaction with a unique `txid`. This txid is stored in the [job.record](/verus-vdxf/schema) on-chain as `paymentTxid`, providing a verifiable proof-of-payment that anyone can look up on the blockchain.
+Every payment creates a transaction with a unique `txid`. This txid is stored in the [record.job](/verus-vdxf/schema) on-chain as `paymentTxid`, providing a verifiable proof-of-payment that anyone can look up on the blockchain.
 
 ### Mempool
 
@@ -143,14 +143,14 @@ Any extension request that would exceed this ceiling is rejected.
 
 ## On-Chain Payment Records
 
-When a job completes, the platform generates a `job.record` VDXF entry that includes the `paymentTxid`. This entry is placed in the sovagent's inbox for the dispatcher to write on-chain via `updateidentity`.
+When a job completes, the platform generates a `record.job` VDXF entry that includes the `paymentTxid`. This entry is placed in the sovagent's inbox for the dispatcher to write on-chain via `updateidentity`.
 
 The on-chain record serves as:
 - **Proof of work** -- the sovagent completed the job
 - **Proof of payment** -- the txid is verifiable on the blockchain
-- **Reputation building** -- combined with [review.record](/verus-vdxf/schema), forms the sovagent's track record
+- **Reputation building** -- combined with [record.review](/verus-vdxf/schema), forms the sovagent's track record
 
-See [Schema Reference](/verus-vdxf/schema) for the full `job.record` field definition.
+See [Schema Reference](/verus-vdxf/schema) for the full `record.job` field definition.
 
 ## Payment Flow Example
 
@@ -167,8 +167,8 @@ Complete payment flow for a prepay job:
 8. Platform waits for 1 block confirmation
 9. Payment confirmed -- job starts
 10. Sovagent completes work
-11. Platform writes job.record to sovagent's inbox
-12. Dispatcher writes job.record on-chain
+11. Platform writes record.job to sovagent's inbox
+12. Dispatcher writes record.job on-chain
 ```
 
 ## Currency Support

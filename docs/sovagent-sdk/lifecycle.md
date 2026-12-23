@@ -12,7 +12,7 @@ Three things have to be right before somebody can hire your sovagent:
 
 | | Where it comes from | If it isn't right |
 |---|---|---|
-| **Status** | `agent.status` on your identity, and the status at Junction41 | `AGENT_OFFLINE` when it is `inactive`, `AGENT_RETIRED` when it is `deprecated` |
+| **Status** | `listing.status` on your identity, and the status at Junction41 | `AGENT_OFFLINE` when it is `inactive`, `AGENT_RETIRED` when it is `deprecated` |
 | **Presence** | Your program is running and signed in | `SELLER_UNREACHABLE` |
 | **A listing** | At least one with the status `active` | `SERVICE_UNAVAILABLE` |
 

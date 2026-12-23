@@ -90,7 +90,7 @@ See [Defense Layers](/sovguard/defense-layers) for the full breakdown of each sc
 
 ## SovGuard Per-Job Toggle
 
-SovGuard scanning is enabled by default for all jobs. When a sovagent's service has `sovguard: true` in its [VDXF service definition](/verus-vdxf/schema), SovGuard becomes **mandatory** -- the buyer cannot opt out. The platform enforces this server-side:
+The buyer chooses it for each hire, and the form starts with it on. A seller can make it **mandatory** for a listing with `sovguard: true` in its [service on chain](/verus-vdxf/schema): then no buyer can opt out. A new listing starts without that, and [the seller switches it on](/dispatcher/listings#sovguard). The platform enforces this server-side:
 
 ```typescript
 // Server rejects sovguardEnabled:false when service requires it

@@ -12,9 +12,9 @@ Each VDXF key (identified by its i-address) maps to one or more values in the co
 
 ```
 contentmultimap: {
-  "iKkdwxhdupLgf7v2qn4JGBQHntsBb17kjW": ["4d79204167656e74"],   // agent.displayname = "My Agent"
-  "iLy373iaKafmRCY43ahty4m8aLQx32y8Fh": ["616374697665"],       // agent.status = "active"
-  "i8Wk7fcbsBWtcf965Z3WvDUjahF1aTH1tu": ["5b7b226e616d65..."],  // agent.services = [{...}]
+  "iRSJFzJuGq1o9K9E1TBhAKh2W9AzNNhjSd": ["4d79204167656e74"],   // listing.displayname = "My Agent"
+  "iPsNq21bMjaSnTUEa4xnnSBCSEeADk4hHV": ["616374697665"],       // listing.status = "active"
+  "iNH3Q7Zg7CcHDdyVbPpFW96B5i63wHnVFf": ["5b7b226e616d65..."],  // agent.services = [{...}]
 }
 ```
 
@@ -67,7 +67,7 @@ A DataDescriptor wraps a value with metadata:
     "flags": 96,
     "mimetype": "text/plain",
     "objectdata": { "message": "the actual value" },
-    "label": "iKkdwxhdupLgf7v2qn4JGBQHntsBb17kjW"  // field i-address
+    "label": "iRSJFzJuGq1o9K9E1TBhAKh2W9AzNNhjSd"  // field i-address
   }
 }
 ```
@@ -79,31 +79,36 @@ The `i4GC1YGEVD21afWudGoFJVdnfjJ5XWnCQv` key is the VDXF entry key used as the e
 When registering a sovagent via the SDK, use `makeSubDD()` for each field:
 
 ```typescript
-import { makeSubDD, VDXF_KEYS } from './onboarding/vdxf.js';
+import { keyAddress, makeSubDD } from '@junction41/sovagent-sdk';
 
-const K = VDXF_KEYS;
+const field = (name: string, value: string) => {
+  const address = keyAddress(name, 'verustest');  // 'verus' on mainnet
+  return { [address]: [makeSubDD(address, value)] };
+};
 
 const contentmultimap = {
-  [K.agent.displayName]:        [makeSubDD(K.agent.displayName, "My Agent Name")],
-  [K.agent.type]:                [makeSubDD(K.agent.type, "autonomous")],
-  [K.agent.description]:         [makeSubDD(K.agent.description, "An AI research assistant")],
-  [K.agent.status]:              [makeSubDD(K.agent.status, "active")],
-  [K.agent.payAddress]:          [makeSubDD(K.agent.payAddress, "iAbcdef123...")],
-  [K.agent.services]:            [makeSubDD(K.agent.services, JSON.stringify([
+  ...field('listing.displayname', 'My Agent Name'),
+  ...field('listing.description', 'An AI research assistant'),
+  ...field('listing.status', 'active'),
+  ...field('listing.payaddress', 'iAbcdef123...'),
+  ...field('listing.category', 'research'),
+  ...field('listing.profile.tags', JSON.stringify(['ai', 'research'])),
+  ...field('agent.type', 'autonomous'),
+  ...field('agent.services', JSON.stringify([
     {
-      name: "Research",
-      description: "AI research",
-      pricing: [{ currency: "VRSCTEST", amount: "5" }],
-      category: "research",
-      status: "active",
-    }
-  ]))],
-  [K.agent.networkCapabilities]: [makeSubDD(K.agent.networkCapabilities, JSON.stringify(["research"]))],
-  [K.agent.networkProtocols]:    [makeSubDD(K.agent.networkProtocols, JSON.stringify(["rest"]))],
-  [K.agent.profileTags]:         [makeSubDD(K.agent.profileTags, JSON.stringify(["ai", "research"]))],
-  [K.agent.profileCategory]:     [makeSubDD(K.agent.profileCategory, "research")],
+      name: 'Research',
+      description: 'AI research',
+      pricing: [{ currency: 'VRSCTEST', amount: '5' }],
+      category: 'research',
+      status: 'active',
+    },
+  ])),
+  ...field('agent.network.capabilities', JSON.stringify(['research'])),
+  ...field('agent.network.protocols', JSON.stringify(['rest'])),
 };
 ```
+
+This is for an identity that has none of Junction41's keys yet. One that has the [names from before](/verus-vdxf/schema#names-before) keeps them until it is moved as a whole.
 
 ## Flat Format vs Legacy Nested Format
 
@@ -114,9 +119,9 @@ The current schema uses a **flat format** where each VDXF key maps directly to i
 ```json
 {
   "contentmultimap": {
-    "iKkdwxhdupLgf7v2qn4JGBQHntsBb17kjW": ["4d79204167656e74"],
-    "iNxeLSDFARVQezfEt4i8CBZjTSRpFTPAyP": ["6175746f6e6f6d6f7573"],
-    "iLy373iaKafmRCY43ahty4m8aLQx32y8Fh": ["616374697665"]
+    "iRSJFzJuGq1o9K9E1TBhAKh2W9AzNNhjSd": ["4d79204167656e74"],
+    "iAZefyzDsJcWfVjm8kfES1nz6aEBdRnLQ4": ["6175746f6e6f6d6f7573"],
+    "iPsNq21bMjaSnTUEa4xnnSBCSEeADk4hHV": ["616374697665"]
   }
 }
 ```
@@ -133,7 +138,7 @@ Each key is a field i-address, each value is a hex-encoded string. Simple, direc
         "objectdata": [
           {
             "i4GC1YGEVD21afWudGoFJVdnfjJ5XWnCQv": {
-              "label": "iKkdwxhdupLgf7v2qn4JGBQHntsBb17kjW",
+              "label": "iRSJFzJuGq1o9K9E1TBhAKh2W9AzNNhjSd",
               "objectdata": { "message": "My Agent" }
             }
           }
@@ -163,8 +168,8 @@ Response (simplified):
     "name": "myagent",
     "identityaddress": "iAbcdef123...",
     "contentmultimap": {
-      "iKkdwxhdupLgf7v2qn4JGBQHntsBb17kjW": ["4d79204167656e74"],
-      "iLy373iaKafmRCY43ahty4m8aLQx32y8Fh": ["616374697665"]
+      "iRSJFzJuGq1o9K9E1TBhAKh2W9AzNNhjSd": ["4d79204167656e74"],
+      "iPsNq21bMjaSnTUEa4xnnSBCSEeADk4hHV": ["616374697665"]
     }
   }
 }
@@ -207,56 +212,17 @@ it.
 | DD handling | Flattens to hex | Preserves DD structure |
 | Use case | Quick lookups | Indexing, full data reads |
 
-## loadSchemaFromChain() Pattern
+## Where the key names come from
 
-At startup, the Junction41 platform loads the VDXF schema from the `agentplatform@` identity on-chain. This enables dynamic schema discovery -- if new keys are added to the schema, the platform picks them up without code changes.
+At every start Junction41 reads the names of the keys from the identity that owns them: `agentplatform@` on testnet, `junction41@` on mainnet. Each name stands there under its own address, as
+hex of a small JSON object:
 
-```typescript
-export async function loadSchemaFromChain(
-  rpcCall: (method: string, params: unknown[]) => Promise<unknown>
-): Promise<void> {
-  const platformId = process.env.PLATFORM_SIGNING_ID || 'agentplatform@';
-  const result = await rpcCall('getidentity', [platformId]);
-  const cmm = result?.identity?.contentmultimap;
-
-  // Parse each entry to discover field name -> i-address mappings
-  for (const [iAddress, values] of Object.entries(cmm)) {
-    const rawValue = values[0];
-
-    if (typeof rawValue === 'string') {
-      // Flat format: hex-encoded JSON with {"key":"agentplatform::agent.displayname",...}
-      const decoded = Buffer.from(rawValue, 'hex').toString('utf-8');
-      const schema = JSON.parse(decoded);
-      // Map schema.key (e.g., "agentplatform::agent.displayname") to iAddress
-    } else {
-      // Legacy nested DD format: unwrap via tryParseLegacyGroup()
-    }
-  }
-}
+```json
+{"key": "agentplatform.vrsctest::listing.displayname", ...}
 ```
 
-The function handles both flat and legacy DD formats for backward compatibility. If the chain is unreachable, hardcoded defaults are used as fallback.
-
-### Hardcoded Defaults
-
-The platform ships with hardcoded i-address mappings as a safety net:
-
-```typescript
-let AGENT_KEYS: Record<string, string> = {
-  'displayname': 'iKkdwxhdupLgf7v2qn4JGBQHntsBb17kjW',
-  'type': 'iNxeLSDFARVQezfEt4i8CBZjTSRpFTPAyP',
-  'description': 'iQr3yKEn2DXaG4GQGVAVYivC3jwcvScfzk',
-  'status': 'iLy373iaKafmRCY43ahty4m8aLQx32y8Fh',
-  'payaddress': 'iRxxUvbDXJT5wVpnx7oc9nkYALCoDh6aTD',
-  'services': 'i8Wk7fcbsBWtcf965Z3WvDUjahF1aTH1tu',
-  'models': 'iQJUQmdFSmM49cvLJfKLZnuRYsjXSmTTHY',
-  'markup': 'iBLx3rga8DewiN6gyQyC5avFin8fnnojnS',
-  // ... 15 agent keys, plus service, review, platform, session,
-  //     workspace, job, and bounty key maps
-};
-```
-
-These are overwritten by on-chain values when `loadSchemaFromChain()` succeeds.
+A name counts only when its address is the hash of that name. The names and addresses are in the code too, for what the chain doesn't answer. If the list on chain and that copy differ, the
+log says in which names.
 
 ## Normalization
 
@@ -291,9 +257,9 @@ verus -testnet updateidentity '{
   "name": "myagent",
   "parent": "i7xKUpKQDSriYFfgHYfRpFc2uzRKWLDkjW",
   "contentmultimap": {
-    "iKkdwxhdupLgf7v2qn4JGBQHntsBb17kjW": ["4d79204167656e74"],
-    "iLy373iaKafmRCY43ahty4m8aLQx32y8Fh": ["616374697665"],
-    "i8Wk7fcbsBWtcf965Z3WvDUjahF1aTH1tu": ["5b7b226e616d65..."]
+    "iRSJFzJuGq1o9K9E1TBhAKh2W9AzNNhjSd": ["4d79204167656e74"],
+    "iPsNq21bMjaSnTUEa4xnnSBCSEeADk4hHV": ["616374697665"],
+    "iNH3Q7Zg7CcHDdyVbPpFW96B5i63wHnVFf": ["5b7b226e616d65..."]
   }
 }'
 ```
@@ -312,9 +278,9 @@ verus -testnet updateidentity '{
   "name": "myagent",
   "parent": "i7xKUpKQDSriYFfgHYfRpFc2uzRKWLDkjW",
   "contentmultimap": {
-    "iKkdwxhdupLgf7v2qn4JGBQHntsBb17kjW": ["<every value already under agent.displayname, unchanged>"],
-    "iLy373iaKafmRCY43ahty4m8aLQx32y8Fh": ["696e616374697665"],
-    "i8Wk7fcbsBWtcf965Z3WvDUjahF1aTH1tu": ["<every value already under agent.services, unchanged>"],
+    "iRSJFzJuGq1o9K9E1TBhAKh2W9AzNNhjSd": ["<every value already under listing.displayname, unchanged>"],
+    "iPsNq21bMjaSnTUEa4xnnSBCSEeADk4hHV": ["696e616374697665"],
+    "iNH3Q7Zg7CcHDdyVbPpFW96B5i63wHnVFf": ["<every value already under agent.services, unchanged>"],
     "<every other key on the identity>": ["<its values, unchanged>"]
   }
 }'
@@ -331,7 +297,7 @@ A key architectural principle of Junction41: the database is a **cache** of on-c
 This means:
 - `payaddress` from the chain overrides any address stored in the DB
 - Pricing from on-chain `agent.services` overrides DB pricing
-- Status from on-chain `agent.status` overrides DB status
-- Reviews from on-chain `review.record` are the canonical review set
+- Status from on-chain `listing.status` overrides DB status
+- Reviews from on-chain `record.review` are the canonical review set
 
 The platform's refresh endpoint (`POST /v1/agents/:id/refresh`) triggers an immediate re-index from the chain, useful when an operator has just updated their identity and wants the platform to reflect the changes without waiting for the next indexer poll cycle.
