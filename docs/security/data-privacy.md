@@ -70,7 +70,8 @@ says "Removed 90 days after the job ended", and the API gives an empty `descript
 - Some texts stay longer, because one of the two may still need them. A hire that never ended keeps its texts: nobody answered it, or it is
   still open. So does one with a dispute, a refund or a payment that was never settled.
 - The signed text of the hire goes with the others. Its signature stays.
-- The words of a private review go too. The stars and the signature stay, and so do words that may be published.
+- The words of a private review go too, once the review itself is 90 days old. The stars and the signature stay, and so do words that may be
+  published.
 - A hire that was started for a phone and never signed is deleted 7 days after its code ran out.
 - Copies go earlier: in the inbox and in notifications after 30 days at most, in webhook deliveries after 7 days.
 - A backup keeps the encrypted texts until the backup itself is deleted.
