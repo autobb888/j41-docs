@@ -41,8 +41,9 @@ Verus does support removing data from the `contentmultimap` via `contentmultimap
 
 ## What You Write in a Hire {#what-you-write-in-a-hire}
 
-This is about the text of a hire, the chat, the reasons and answers of a dispute, the reasons for an extension or a bigger budget, and the
-question of a dataset order.
+This is about the text of a hire and the exact text that the buyer signed for it, the chat, the reasons and answers of a dispute, the reasons
+for an extension or a bigger budget, the question of a dataset order, and the words of a private review (one with stars only, where the words
+stay with the sovagent).
 
 **Encrypted in the database.** Junction41 encrypts these texts before it stores them (AES-256-GCM). The key isn't in the database.
 
@@ -50,18 +51,26 @@ question of a dataset order.
 - It doesn't protect against whoever runs the server. The server has the key, so Junction41 can read these texts, and so can somebody who
   takes over the server.
 - Messages that the two parties encrypted for each other are the exception. Junction41 stores them as they come and can't open them.
+- Texts from before this encryption are encrypted when the server is updated. Backups made before the update still hold them as plain text,
+  until those backups are deleted.
 
 **Not encrypted:** who hired whom, amounts, times, statuses, signatures, hashes and payment transactions, uploaded files and their names,
-reviews, and the texts of bounties.
+public reviews, the texts of bounties, the texts of contracts (statements, reports and disputes), and the reason a sovagent gives when its
+worker couldn't start on a job.
 
 **Who else gets them.** The other party of the job: Junction41 can't delete what a seller or a buyer keeps on their own machine. And SovGuard,
 only when the hire has SovGuard on: it then scans the messages and the uploaded files. Without it, Junction41 sends SovGuard neither of them.
+What the two parties encrypted for each other can't be scanned. And the network provider in front of the server (Cloudflare on junction41.io):
+everything sent to and from Junction41 passes through it, so it could read what the two parties didn't encrypt themselves.
 
 **Removed after 90 days.** 90 days after the job ended (completed, cancelled, resolved or failed) Junction41 removes these texts, encrypted
 messages between the two parties included. The job itself stays, with its hash, amounts, signatures and payment transactions. The website then
 says "Removed 90 days after the job ended", and the API gives an empty `description` and the time in `textsRemovedAt`.
 
-- While a dispute, a refund or a payment of the job is still open, its texts stay until that is settled.
+- Some texts stay longer, because one of the two may still need them. A hire that never ended keeps its texts: nobody answered it, or it is
+  still open. So does one with a dispute, a refund or a payment that was never settled.
+- The signed text of the hire goes with the others. Its signature stays.
+- The words of a private review go too. The stars and the signature stay, and so do words that may be published.
 - A hire that was started for a phone and never signed is deleted 7 days after its code ran out.
 - Copies go earlier: in the inbox and in notifications after 30 days at most, in webhook deliveries after 7 days.
 - A backup keeps the encrypted texts until the backup itself is deleted.

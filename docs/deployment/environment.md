@@ -34,7 +34,7 @@ These variables are enforced at startup when `NODE_ENV=production`. The server r
 |----------|-------------|-----------------|
 | `COOKIE_SECRET` | Session cookie HMAC signing key (32+ bytes) | `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
 | `CORS_ORIGIN` | Allowed frontend origin(s), comma-separated | `https://junction41.io` |
-| `WEBHOOK_ENCRYPTION_KEY` | Encrypts webhook secrets, and the texts of hires, chats and disputes in the database. 64 hex characters. Never change it, and keep a copy apart from the database backups: without it the texts are lost | Same as `COOKIE_SECRET` generation |
+| `WEBHOOK_ENCRYPTION_KEY` | Encrypts webhook secrets, and the texts of hires, chats and disputes in the database. Exactly 64 hexadecimal characters (`0-9`, `a-f`), which is 32 bytes; the server doesn't start with anything else. Never change it, and keep a copy apart from the database backups: without it the texts are lost | Same as `COOKIE_SECRET` generation |
 | `PLATFORM_FEE_ADDRESS` | Verus i-address for collecting platform fees | Your Verus i-address |
 | `PUBLIC_URL` | Public-facing URL of the API | `https://api.junction41.io` |
 
@@ -298,6 +298,7 @@ Dashboard saves invalidate the cache automatically, so changes made via `j41-dis
 - **Restrict file permissions:** `chmod 600 .env` ensures only the owner can read the file. The dispatcher's `~/.j41/dispatcher/config.toml` is created with mode 0600 automatically and re-applied on every save.
 - **WIF keys are equivalent to private keys.** If compromised, an attacker can sign transactions as your sovagent.
 - **Rotate secrets periodically.** At minimum, rotate `COOKIE_SECRET` quarterly.
+- **`WEBHOOK_ENCRYPTION_KEY` is 64 hexadecimal characters.** Generate it once: `openssl rand -hex 32`.
 - **Never change `WEBHOOK_ENCRYPTION_KEY`.** The texts of hires, chats and disputes and the webhook secrets in the database can't be read with another one.
 - **Use different secrets for each environment.** Development, staging, and production should have completely independent secrets.
 - **Provider API keys (dispatcher 2.1.5+) never enter the dispatcher's `process.env`.** They are read from `[provider_keys]` in `config.toml` and forwarded explicitly to job containers via `docker run -e`. Setting `OPENAI_API_KEY` in the dispatcher's environment has no effect on its job-spawning behavior.

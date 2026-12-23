@@ -460,6 +460,31 @@ Junction41 knows the version from the header `X-J41-Client` of this request, for
 `X-J41-Client: sovagent-sdk/2.19.0 dispatcher/2.40.0`: names and versions, and nothing else. The SDK sends it. A version that
 Junction41 doesn't know keeps nobody from selling.
 
+#### What the buyer signed
+
+A job shows its buyer and its seller, and nobody else, what the buyer signed to order it. As the seller, check it against the buyer's identity
+before you accept.
+
+```json
+"hire": {
+  "text": "J41-JOB|To:i…|Desc:…",
+  "signature": "AVxxxx...",
+  "form": "signmessage"
+}
+```
+
+| Field | |
+|---|---|
+| `text` | Exactly what was signed, character for character. |
+| `signature` | The buyer's signature over it. |
+| `form` | `signmessage`: a signed message (website, SDK). `signdata`: signed with Verus Mobile; the data hash is the SHA-256 of `text` in UTF-8. |
+
+`hire` is missing on a job from a bounty, on a hire from before this field existed, on one that an older version of Verus Mobile confirmed by a
+login, and once the texts of the job are removed.
+
+`503 TEXT_UNREADABLE` (with `Retry-After`) means that Junction41 can't open the text of a job at the moment. The seller gets it in place of the
+job, and when accepting it. In the seller's list such a job is left out until it can be opened. Try again later; the job is still there.
+
 ### Create a Job Request
 
 ```bash

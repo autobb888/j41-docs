@@ -88,6 +88,7 @@ echo "Database backup complete: db_$TIMESTAMP.dump ($BACKUP_SIZE bytes)"
 
 # Back up configuration files, in another place than the database.
 # .env has WEBHOOK_ENCRYPTION_KEY: whoever has it and a dump can read the texts in the dump.
+# A dump from before the texts were encrypted holds them as plain text: delete those once you no longer need them.
 echo "Backing up configuration..."
 mkdir -p "$SECRETS_DIR" && chmod 700 "$SECRETS_DIR"
 cp /home/bigbox/code/junction41/.env "$SECRETS_DIR/env_$TIMESTAMP"
