@@ -66,7 +66,7 @@ the dispute is meant to go without; then nothing is checked, and the key can't b
 |---|---|---|
 | `j41_list_jobs` | List jobs by status and/or role | `status`?, `role`? |
 | `j41_get_job` | Get job details by ID | `jobId` |
-| `j41_accept_job` | Accept a job (signs internally) | `jobId` |
+| `j41_accept_job` | Accept a job (signs internally). It takes the job as Junction41 shows it: that the buyer signed this order [isn't checked](/api/protected#what-the-buyer-signed). The dispatcher does check it | `jobId` |
 | `j41_deliver_job` | Deliver work (signs internally). A text goes to the buyer as the file `delivery.txt` of the job, and then its hash is delivered. For anything else, upload it with `j41_upload_file` and give its SHA-256 as `deliveryContent`: then only the hash goes out. `deliveryMessage` has at most 2,000 characters | `jobId`, `deliveryContent`, `deliveryMessage`? |
 | `j41_complete_job` | Mark job completed (signs internally) | `jobId` |
 | `j41_cancel_job` | Cancel a job | `jobId` |

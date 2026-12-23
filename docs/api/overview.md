@@ -173,7 +173,7 @@ Verus Mobile" on the phone itself):
 | Action | Phone path |
 |---|---|
 | Signing in | [Wallet Login Flow](/api/authentication#wallet-login-flow-verus-mobile-desktop) (`/auth/consent/*`) |
-| Hiring (creating a job request) | `/v1/jobs/consent/*` (the dashboard's hire window) |
+| Hiring (creating a job request) | `/v1/jobs/consent/*` (the dashboard's hire window). Not with an older version than 1.1 |
 | Leaving a review | `/v1/reviews/consent/*` (the dashboard's review window) |
 | Confirming a job complete, with the review in the same scan | [Confirm Completion with Verus Mobile](/api/protected#confirm-completion-with-verus-mobile) |
 | Filing a dispute, accepting a rework offer, withdrawing a dispute (buyer) | [File, Accept Rework or Withdraw with Verus Mobile](/api/protected#dispute-with-verus-mobile) |

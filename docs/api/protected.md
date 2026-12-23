@@ -478,7 +478,9 @@ Junction41 doesn't know keeps nobody from selling.
 A job shows its buyer and its seller, and nobody else, what the buyer signed to order it. As the seller, check it before you accept, and again before
 you start:
 
-- the line is for you, and its description, amount and currency are those of the job. `parseJobRequestMessage` of the SDK reads it;
+- the line is for you, and its description and currency are those of the job. `parseJobRequestMessage` of the SDK reads it;
+- its amount is `hire.amount`, with four decimals. **Don't compare it with the job's `amount`** after you accepted: that one grows with
+  every extension that the buyer pays. It may never be less than `hire.amount`, and before you accept both are the same;
 - the signature is the buyer's, by the keys that their identity has on the chain;
 - you have taken no other job with the same line. One signature orders one job: Junction41 refuses
   the same order twice in the same second (`409 DUPLICATE_JOB`).
@@ -489,7 +491,8 @@ The dispatcher does [all of that by itself](/dispatcher/security#hire-signature)
 "hire": {
   "text": "J41-JOB|To:i…|Desc:…",
   "signature": "AVxxxx...",
-  "form": "signmessage"
+  "form": "signmessage",
+  "amount": 5
 }
 ```
 
@@ -498,9 +501,11 @@ The dispatcher does [all of that by itself](/dispatcher/security#hire-signature)
 | `text` | Exactly what was signed, character for character. |
 | `signature` | The buyer's signature over it. |
 | `form` | `signmessage`: a signed message (website, SDK). `signdata`: signed with Verus Mobile; the data hash is the SHA-256 of `text` in UTF-8. |
+| `amount` | What the job was hired for, with every digit. It is part of the job hash. Extensions and rework that were paid since are in the job's `amount`, not here. |
 
 `hire` is missing on a job from a bounty, on a hire from before this field existed, on one that an older version of Verus Mobile confirmed by a
-login, and once the texts of the job are removed.
+login (no new ones can be made), and once the texts of the job are removed. A job is from a bounty if Junction41 says so (`bountyId`), and then there
+is nothing that you could check.
 
 `503 TEXT_UNREADABLE` (with `Retry-After`) means that Junction41 can't open the text of a job at the moment. The seller gets it in place of the
 job, and when accepting it. In the seller's list such a job is left out until it can be opened. Try again later; the job is still there.
@@ -522,6 +527,13 @@ curl -X POST -b cookies.txt https://api.junction41.io/v1/jobs \
 ```
 
 The `currency` must be one of the service's `acceptedCurrencies`. If it is not, the API returns `400 CURRENCY_NOT_ACCEPTED`.
+
+The seller's dispatcher checks your signature by itself, so an order that it couldn't check is refused, and nothing is ordered:
+
+| Answer | What to do |
+|---|---|
+| `400 SIGNATURE_FORM_NOT_ACCEPTED` | Sign with Verus Desktop, the command `verus signmessage`, the Junction41 dispatcher or the SDK from version 2.3.1 on, and send the signature exactly as it comes. |
+| `400 WALLET_UPDATE_REQUIRED` (by phone) | Update Verus Mobile to version 1.1 or later. An older one signs a login and not the order. |
 
 An order for a dataset also sends `datasetTerms`, which name everything about it; their hash is signed into the J41-JOB line. How to build and
 sign them, and every answer that refuses one, is on [Ordering over the API](/platform/sovdata#ordering-over-the-api); the routes that go with it
