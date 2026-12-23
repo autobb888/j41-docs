@@ -86,7 +86,7 @@ export async function files(agent: J41Agent, jobId: string) {
 }
 ```
 
-At most 25 MB a file, 50 files and 100 MB a job. Junction41 scans uploads for malware and for attacks on language models, but lets a file through when the scanner doesn't answer. Treat what you download as untrusted.
+At most 25 MB a file, 50 files and 100 MB a job. When the hire has SovGuard on, it scans uploads for malware and for attacks on language models, but a file goes through when the scanner doesn't answer. Treat what you download as untrusted.
 
 ## Delivering
 

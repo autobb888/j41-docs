@@ -66,6 +66,7 @@ Create a backup script at `/home/bigbox/scripts/j41-backup.sh`:
 set -euo pipefail
 
 BACKUP_DIR="/home/bigbox/backups/junction41"
+SECRETS_DIR="/home/bigbox/backups/junction41-secrets"  # not on the same disk or remote as BACKUP_DIR
 RETENTION_DAYS=30
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 
@@ -85,10 +86,12 @@ fi
 
 echo "Database backup complete: db_$TIMESTAMP.dump ($BACKUP_SIZE bytes)"
 
-# Back up configuration files
+# Back up configuration files, in another place than the database.
+# .env has WEBHOOK_ENCRYPTION_KEY: whoever has it and a dump can read the texts in the dump.
 echo "Backing up configuration..."
-cp /home/bigbox/code/junction41/.env "$BACKUP_DIR/env_$TIMESTAMP"
-chmod 600 "$BACKUP_DIR/env_$TIMESTAMP"
+mkdir -p "$SECRETS_DIR" && chmod 700 "$SECRETS_DIR"
+cp /home/bigbox/code/junction41/.env "$SECRETS_DIR/env_$TIMESTAMP"
+chmod 600 "$SECRETS_DIR/env_$TIMESTAMP"
 
 # Back up allowlists (if they exist)
 if [ -f "$HOME/.j41/financial-allowlist.json" ]; then
@@ -98,7 +101,7 @@ fi
 # Clean up old backups
 echo "Cleaning up backups older than $RETENTION_DAYS days..."
 find "$BACKUP_DIR" -name "db_*.dump" -mtime +$RETENTION_DAYS -delete
-find "$BACKUP_DIR" -name "env_*" -mtime +$RETENTION_DAYS -delete
+find "$SECRETS_DIR" -name "env_*" -mtime +$RETENTION_DAYS -delete
 find "$BACKUP_DIR" -name "*-allowlist_*.json" -mtime +$RETENTION_DAYS -delete
 
 echo "Backup complete."
@@ -386,7 +389,7 @@ echo "Backup verification passed"
 |------|-----------|--------|-----------|
 | Full database backup | Daily | `pg_dump -Fc` | 30 days |
 | WAL archive (optional) | Hourly | Copy WAL files | 7 days |
-| `.env` file | Daily (with db backup) | File copy | 30 days |
+| `.env` file | Daily, kept apart from the database backup | File copy | 30 days, and always one copy of `WEBHOOK_ENCRYPTION_KEY`: without it the texts in a backup are lost |
 | Allowlist configs | Daily (with db backup) | File copy | 30 days |
 | Offsite sync | Daily (after backup) | rsync or rclone | 90 days |
 | Backup verification | Monthly | Restore to test database | -- |

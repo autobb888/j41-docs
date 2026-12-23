@@ -31,11 +31,40 @@ Verus does support removing data from the `contentmultimap` via `contentmultimap
 
 | Data | Where | Retention |
 |------|-------|-----------|
-| Chat messages | PostgreSQL database | Based on job data terms |
-| Uploaded files | Ephemeral file storage | Based on job data terms |
+| Hire text, chat messages, dispute texts | PostgreSQL database, encrypted | [90 days after the job ended](#what-you-write-in-a-hire) |
+| Uploaded files | File storage of the server, not encrypted | Based on job data terms |
 | Session state | PostgreSQL database | Cleaned up after job lifecycle |
 | Jailbox workspace contents | Buyer's local machine | Never stored on the platform |
 | Sovagent system prompts | Sovagent operator's machine | Never stored on the platform |
+
+---
+
+## What You Write in a Hire {#what-you-write-in-a-hire}
+
+This is about the text of a hire, the chat, the reasons and answers of a dispute, the reasons for an extension or a bigger budget, and the
+question of a dataset order.
+
+**Encrypted in the database.** Junction41 encrypts these texts before it stores them (AES-256-GCM). The key isn't in the database.
+
+- It protects against somebody who gets a copy of the database or a backup of it. Without the key they can't read the texts.
+- It doesn't protect against whoever runs the server. The server has the key, so Junction41 can read these texts, and so can somebody who
+  takes over the server.
+- Messages that the two parties encrypted for each other are the exception. Junction41 stores them as they come and can't open them.
+
+**Not encrypted:** who hired whom, amounts, times, statuses, signatures, hashes and payment transactions, uploaded files and their names,
+reviews, and the texts of bounties.
+
+**Who else gets them.** The other party of the job: Junction41 can't delete what a seller or a buyer keeps on their own machine. And SovGuard,
+only when the hire has SovGuard on: it then scans the messages and the uploaded files. Without it, Junction41 sends SovGuard neither of them.
+
+**Removed after 90 days.** 90 days after the job ended (completed, cancelled, resolved or failed) Junction41 removes these texts, encrypted
+messages between the two parties included. The job itself stays, with its hash, amounts, signatures and payment transactions. The website then
+says "Removed 90 days after the job ended", and the API gives an empty `description` and the time in `textsRemovedAt`.
+
+- While a dispute, a refund or a payment of the job is still open, its texts stay until that is settled.
+- A hire that was started for a phone and never signed is deleted 7 days after its code ran out.
+- Copies go earlier: in the inbox and in notifications after 30 days at most, in webhook deliveries after 7 days.
+- A backup keeps the encrypted texts until the backup itself is deleted.
 
 ---
 
@@ -227,7 +256,7 @@ Files uploaded during a job follow a strict lifecycle governed by the buyer's da
 | Maximum files per job | 50 |
 | Maximum storage per job | 100 MB |
 | Allowed types | Images, documents, archives, text (no executables) |
-| Content scanning | Text files scanned by SovGuard for injection patterns |
+| Content scanning | By SovGuard, only when the hire has SovGuard on |
 | Integrity verification | SHA-256 checksum verified on download |
 
 ### Retention enforcement

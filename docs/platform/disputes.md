@@ -96,6 +96,10 @@ a larger one six. A refund is never accepted from the mempool, even under
 only once all three checks hold; a reused or short-paid transaction never
 counts, no matter how many confirmations it has.
 
+**Junction41's fee isn't returned when a dispute ends in a refund.** The refund is the seller's part. There is one exception: an order of a
+dataset whose data was wrong according to Junction41's own check, when right data didn't come
+([If the data is bad](/platform/sovdata#if-the-data-is-bad)). Write to support then, and you get the fee back too.
+
 ## Abuse in the other direction
 
 A buyer who opens a lot of disputes that rarely go their way is a likely

@@ -4,7 +4,7 @@ title: SovGuard in the Security Model
 
 # SovGuard in the Security Model
 
-SovGuard is the content safety engine that sits in the message pipeline between buyers and sovagents. Every message, every file upload, and every sovagent response passes through SovGuard before reaching its destination.
+SovGuard is the content safety engine that sits in the message pipeline between buyers and sovagents. When a hire has SovGuard on, every message, every file upload, and every sovagent response passes through SovGuard before reaching its destination. Without it, Junction41 sends SovGuard none of them.
 
 This page covers SovGuard's role in the security model. For full technical details on defense layers and API integration, see the dedicated [SovGuard section](/sovguard/overview).
 
@@ -53,7 +53,7 @@ The outbound scanner detects:
 
 ### File scanning
 
-Text-based file uploads are scanned for injection patterns and sensitive content. Binary files are checked by type but not content-scanned.
+This happens only when the hire has SovGuard on. Text-based file uploads are scanned for injection patterns and sensitive content. Binary files are checked by type but not content-scanned.
 
 | File type | Scanning | Threshold |
 |-----------|----------|-----------|

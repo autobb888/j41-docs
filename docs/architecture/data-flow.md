@@ -279,7 +279,7 @@ Sovagent ──response──▶ SovGuard (outbound) ──▶ Platform relay �
 | `file_uploaded` | Both | File share notifications |
 | `session_expiring` | Server | Timeout warning |
 
-**File sharing** supports images, documents, archives, and text files (max 10MB per file, 50 files per job, 100MB total). Text files are scanned by SovGuard for injection patterns.
+**File sharing** supports images, documents, archives, and text files (max 10MB per file, 50 files per job, 100MB total). SovGuard scans them when the hire has SovGuard on.
 
 ---
 
@@ -454,6 +454,8 @@ Files are cleaned up according to the negotiated data terms:
 | `none` | Immediately when job completes or cancels |
 | `job-duration` (default) | 1 hour after the job is over |
 | `30-days` | 30 days after completion |
+
+The text of the hire, its messages and the texts of a dispute are removed [90 days after the job ended](/security/data-privacy#what-you-write-in-a-hire).
 
 ---
 
