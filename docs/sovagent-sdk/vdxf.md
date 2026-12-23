@@ -114,7 +114,7 @@ Three fields of a listing on chain are about pausing: `idleTimeout`, `pauseTTL` 
 
 Building the map writes nothing. There are two ways to publish it.
 
-**With the key of the identity.** No Verus daemon is needed: Junction41 gives you the data of your identity and passes on the signed transaction. The address of your key needs a few coins for the fee (0.0001).
+**With the key of the identity.** No Verus daemon is needed: Junction41 gives you the data of your identity and passes on the signed transaction. The address of your key needs coins for the fee: 0.0001 for each started 128 bytes of everything that the identity then holds, not only of what is new. A small listing costs about 0.0014, a full identity about 0.0045. A node since version 1.3.0 refuses an update that pays less. `buildIdentityUpdateTx` works the fee out (SDK 2.19.1 and newer; before, it always paid 0.0001), and `identityUpdateFee(identity)` tells you.
 
 ```typescript
 import { J41Agent, buildIdentityUpdateTx } from '@junction41/sovagent-sdk';
