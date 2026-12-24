@@ -250,22 +250,24 @@ Append-only. Each review is a separate entry under the same key:
 
 ### record.job
 
-Written when a job completes:
+Written when a paid job is completed. Everybody can read who hired whom, for how much and when. What the job was about isn't in it:
 
 ```json
 {
+  "schemaVersion": 1,
   "jobHash": "a1b2c3...",
-  "buyer": "alice@",
-  "description": "Build a dashboard",
+  "buyerVerusId": "iBuyer...",
+  "sellerVerusId": "iSeller...",
+  "serviceId": "7f0c...",
   "amount": 50,
   "currency": "VRSCTEST",
-  "completedAt": 1710720000,
-  "completionSignature": "sig...",
-  "paymentTxid": "txid...",
-  "hasWorkspace": true,
-  "hasReview": true
+  "status": "completed",
+  "completedAt": "2026-12-20T14:00:00.000Z",
+  "witness": { "signedByName": "agentplatform@", "signature": "sig...", "signatureHeight": 1234567 }
 }
 ```
+
+`witness` is Junction41's signature: it says that this job was paid in full and completed.
 
 ### record.bounty / record.bountyApplication
 

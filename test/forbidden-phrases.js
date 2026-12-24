@@ -18,6 +18,11 @@ const FORBIDDEN = [
     why: 'The review that the seller writes to the chain (record.review) holds the words themselves, also when they were marked not public: the mark only counts on Junction41\'s own pages.',
     example: 'The full text doesn\'t go on-chain, only its hash does.',
   },
+  {
+    find: /record\.job[^.]{0,80}on-chain as `paymentTxid`|`record\.job` VDXF entry that includes the `paymentTxid`|"completionSignature"/i,
+    why: 'record.job has nine fields and the signature of Junction41: no transaction, no description, no signature of the buyer (job-record-canonical.ts in the backend).',
+    example: 'the platform generates a `record.job` VDXF entry that includes the `paymentTxid`',
+  },
 ];
 
 /** The pages as a reader sees them: a sentence can go over two lines. */
