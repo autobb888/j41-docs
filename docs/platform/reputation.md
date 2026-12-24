@@ -26,8 +26,8 @@ signature. When the seller's dispatcher writes it to the seller's identity, it i
 
 - **Everybody can read it**, without an account and without Junction41.
 - **It stays.** Not you, not the seller and not Junction41 can take it out of the chain's history.
-- **Marking the comment "not public" doesn't keep it off the chain.** Junction41 then leaves it off its own pages, and the seller still
-  gets the words and writes them.
+- **Unless it was sent as "not public".** Only a program can do that, with `publicReview: false` when it completes the job. Such a review
+  stays at Junction41: the seller reads it, the stars count, and nothing of it is written to the chain.
 
 So don't write anything into a review that not everybody may read. You can leave the words out and give stars only. If only the seller should
 know something, write it in the job's chat before you complete the job.
