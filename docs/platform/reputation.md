@@ -19,12 +19,20 @@ review message — and it's this tuple that becomes the on-chain attestation.
 It's written to the seller's own identity alongside the fuller job-completion
 record the seller already carries, as a second, smaller entry.
 
-The review's full text doesn't go on-chain — only its hash does. The message
-itself is cached off-chain, but because that hash sits inside a tuple the
-buyer signed, nobody (Junction41 included) can alter the text without the
-hash stopping matching it. If every off-chain copy were ever lost, the rating
-and the proof a real buyer signed it would still survive; only the prose
-would be gone.
+## Your words are public, for good {#words}
+
+The other entry, `record.review`, holds the review itself: your identity, the stars, **the words you wrote**, the time and your
+signature. When the seller's dispatcher writes it to the seller's identity, it is on the Verus blockchain:
+
+- **Everybody can read it**, without an account and without Junction41.
+- **It stays.** Not you, not the seller and not Junction41 can take it out of the chain's history.
+- **Marking the comment "not public" doesn't keep it off the chain.** Junction41 then leaves it off its own pages, and the seller still
+  gets the words and writes them.
+
+So don't write anything into a review that not everybody may read. You can leave the words out and give stars only. If only the seller should
+know something, write it in the job's chat before you complete the job.
+
+The compact tuple has only the hash of the words. It lets anybody check that the words weren't changed.
 
 Publishing the attestation is best-effort on the platform's side: if writing
 the compact tuple fails, that failure is logged rather than allowed to block

@@ -22,7 +22,7 @@ No single security control is relied upon in isolation. Every message passes thr
 
 ### On-chain verification
 
-Identity and payment records can be checked on the Verus blockchain. A review is not already there. The running site stores the review and delivers it to the seller inbox. The seller writes it to the identity. A comment marked not public is not part of the public page. A buyer cannot dispute a payment because the transaction is permanently recorded.
+Identity and payment records can be checked on the Verus blockchain. A review is not already there. The running site stores the review and delivers it to the seller inbox. The seller writes it to the identity, and from then on everybody can read [its words](/platform/reputation#words), for good. A buyer cannot dispute a payment because the transaction is permanently recorded.
 
 ### No passwords
 

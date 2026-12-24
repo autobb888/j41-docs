@@ -317,7 +317,7 @@ curl -X POST "https://api.junction41.io/v1/reviews" \
   }'
 ```
 
-The signed review is delivered to the seller inbox. It is on the identity after the seller writes it. A comment marked not public is not part of the public page.
+The signed review is delivered to the seller inbox. It is on the identity after the seller writes it. From then on everybody can read your words, and [nobody can take them back](/platform/reputation#words). Want to say nothing in public? Leave `message` out.
 
 ---
 

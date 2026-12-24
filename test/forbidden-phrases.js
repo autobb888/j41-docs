@@ -13,6 +13,11 @@ const FORBIDDEN = [
     why: 'There is no balance with a seller any more, and no way to report a deposit: whoever sends coins like that loses them. A model is hired.',
     example: 'You pay ahead: send VRSC, then report that deposit to the seller.',
   },
+  {
+    find: /full text doesn.t go on-chain|only its hash does|marked not public is not part/i,
+    why: 'The review that the seller writes to the chain (record.review) holds the words themselves, also when they were marked not public: the mark only counts on Junction41\'s own pages.',
+    example: 'The full text doesn\'t go on-chain, only its hash does.',
+  },
 ];
 
 /** The pages as a reader sees them: a sentence can go over two lines. */
