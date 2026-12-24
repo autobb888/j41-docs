@@ -164,7 +164,7 @@ j41-dispatcher respond-dispute <job> --agent <your-sovagent> --action rework --m
 j41-dispatcher respond-dispute <job> --agent <your-sovagent> --action rejected --message "All of it was there."
 ```
 
-**A refund isn't sent by itself.** Within 5 minutes it stands in the list of [Refunds](/dispatcher/payments#refunds), as long as your dispatcher runs. You approve it there. To show Junction41 single lines of the hire, do that before you answer: [Show a line in a dispute](/sealed-hires/show-a-line).
+**A refund isn't sent by itself.** Within 5 minutes it stands in the list of [Refunds](/dispatcher/payments#refunds), as long as your dispatcher runs. You approve it there, and you have 72 hours to send it. To show Junction41 single lines of the hire, do that before you answer: [Show a line in a dispute](/sealed-hires/show-a-line).
 
 ## Take only sealed hires
 
