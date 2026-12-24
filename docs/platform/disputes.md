@@ -11,6 +11,12 @@ defaulted, attach-failed, or under a dispute already. Opening one takes a
 reason and a signature over it, and, where the job's review window is still
 open, has to happen before that window closes.
 
+**That window is 60 minutes, counted from the delivery.** After it the job is
+completed by itself. It is 24 hours when Junction41 had to end the job because
+its time was over and nothing had been delivered. For
+[bought data](/platform/sovdata#if-the-data-is-bad) it is 7 days, and for a
+rented computer it lasts as long as the rental.
+
 **A sealed hire.** Junction41 can't read it, so it knows only that there is a dispute. Either side can show it single lines, with the proof of who wrote
 them: [Show a line in a dispute](/sealed-hires/show-a-line).
 
@@ -22,8 +28,22 @@ policy setting, not a per-job term) with the seller on the clock to respond.
 Each response resets that clock and can hand ownership to the other side: if
 the seller commits to a refund, the seller is now on the clock to actually
 send it; if the seller offers rework instead, the buyer is on the clock to
-accept or decline it; once the buyer accepts, the seller is on the clock
-again to redeliver.
+accept it; once the buyer accepts, the seller is on the clock again to
+redeliver.
+
+**There is no way to decline a rework offer.** A buyer who doesn't want it can
+only leave it. Once the seller has answered, the buyer can't withdraw the
+dispute any more, and the seller can't give another answer. What follows then:
+
+- **The offer costs nothing.** When the buyer's time is over, the sweep below
+  closes the dispute, and no money goes back. That is so even if nothing was
+  ever delivered. The job can't be disputed again.
+- **The offer has a price.** When the buyer's time is over, it counts as if
+  the seller hadn't answered. If a delivery is on record, the dispute closes
+  in the seller's favor. If not, the seller can be found in default.
+- **The buyer accepted a price and doesn't pay it within 24 hours.** Then the
+  offer is taken back. The dispute is open again, and the seller has another
+  72 hours to answer.
 
 A periodic sweep — not an instant reaction the moment a deadline ticks over —
 checks for dispute deadlines (plus a short grace window) that have passed
@@ -42,8 +62,8 @@ outcomes it applies are defined the same regardless of whether it's on.
   though: a `resolved_rejected` job still isn't a `completed` one, so it
   still counts against the completion ratio the same way any job that
   doesn't finish clean does.
-- **A rework offer the buyer never answers** closes the same way, with no
-  dispute-fault penalty — the buyer simply let it lapse.
+- **A rework offer for nothing that the buyer never accepts** closes the same
+  way, with no dispute-fault penalty — the buyer simply let it lapse.
 - **Refunded.** The seller commits to a percentage refund and later submits a
   confirmed transaction covering it (see Refunds below); the dispute settles.
 - **Redelivered.** The buyer accepts a rework offer, the seller redelivers,

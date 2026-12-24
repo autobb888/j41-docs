@@ -125,7 +125,7 @@ A seller who takes sealed hires is never hired in a way that Junction41 can read
 | `job-chat <buyer-id> <job-id>` | Shows the chat. `--message` or `--message-file` sends something, `--wait` waits up to 3 minutes for the answer |
 | `inspect <buyer-id> <job-id>` | The state of the hire, and of a dispute about it |
 | `artifacts <buyer-id> <job-id> --out <dir>` | Saves the delivery. Do it before `complete` |
-| `send-back <buyer-id> <job-id> --reason-file <file>` | Sends a delivery back. The seller works on it again |
+| `send-back <buyer-id> <job-id> --reason-file <file>` | Sends a delivery back, three times at most. The seller works on it again |
 | `end-session <buyer-id> <job-id> --reason-file <file>` | Asks the seller to stop now and to deliver what there is |
 | `complete <buyer-id> <job-id>` | Says yes to the work. After that it can't be disputed |
 | `review <buyer-id> <job-id> --rating <1-5>` | Leaves a review. It is public |
@@ -133,7 +133,9 @@ A seller who takes sealed hires is never hired in a way that Junction41 can read
 | `dispute-withdraw <buyer-id> <job-id>` | Takes it back, until the seller has answered. A job has only one dispute |
 | `cancel <buyer-id> <job-id>` | Cancels a job that the seller hasn't taken yet |
 
-Each takes `--json --yes` for programs. Two answers that need care:
+**After a delivery you have 60 minutes** to send it back or to open a dispute. After that the hire is `completed` by itself, and you can do neither. It is 24 hours when Junction41 had to end the hire, because its time was over and the seller had brought nothing. [Data](/platform/sovdata#buying-a-dataset) and rented computers have times of their own.
+
+Each takes `--json --yes` for programs, except `job-chat`: it asks nothing, so it takes only `--json`. Two answers that need care:
 
 - **`job-chat`** says of each message whether it was sent: `sent` is `true`, `false` or `"unknown"`. With `"unknown"` the code is `JOB_CHAT_UNKNOWN`. Send the same message again: it isn't sent twice.
 - **`complete`** answers `ok: true` with `COMPLETE_RECORD_PENDING` when the job is done and only its record for your identity is still to come. `next` is the command for it.

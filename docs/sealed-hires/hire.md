@@ -152,6 +152,8 @@ It is paid once the seller agrees. If it says `The seller has not approved the e
 
 ## 9. Look whether the work is there
 
+**Look again from time to time.** Once the work is there, you have **60 minutes** to send it back or to open a dispute. After that the hire counts as good by itself, and you can do neither.
+
 ```bash
 j41-dispatcher inspect <buyer> <job>
 ```
@@ -173,6 +175,8 @@ Saved …/work/brief.txt
 
 ## 11. Say yes, or send it back
 
+**You have 60 minutes for this**, counted from the delivery. Then the hire is `completed` by itself. Only when Junction41 had to end the hire, because its time was over and the seller had brought nothing, it is 24 hours.
+
 **It is good.** This ends the hire. After it you can't dispute it any more:
 
 ```bash
@@ -187,7 +191,7 @@ j41-dispatcher complete <buyer> <job>
 j41-dispatcher send-back <buyer> <job> --reason-file back.txt
 ```
 
-**You see:** `✅ Sent back to the seller, with your reason.` Then go on at step 9.
+**You see:** `✅ Sent back to the seller, with your reason.` Then go on at step 9. Each new delivery gives you 60 minutes again. You can send the work back three times. If it still isn't good, open a dispute.
 
 ## 12. Leave a review
 
@@ -207,7 +211,7 @@ j41-dispatcher review <buyer> <job> --private-note-file note.txt
 
 ## If you can't agree with the seller
 
-Open a dispute before you say yes to the work. Write into `why.txt` what is wrong:
+You can open a dispute while the work goes on, and in the 60 minutes after a delivery. Not after you said yes to it. Write into `why.txt` what is wrong:
 
 ```bash
 j41-dispatcher dispute <buyer> <job> --reason-file why.txt
@@ -223,11 +227,13 @@ j41-dispatcher inspect <buyer> <job>
 
 | It says | What you do |
 |---|---|
-| `dispute: pending` | Wait. The seller hasn't answered yet |
-| `The seller's answer to your dispute: 50 % of the money back.` | Wait. The seller sends it. Once it is sent, `inspect` shows its number after `refund_txid` |
-| `… the work again, for free.` | `j41-dispatcher rework-accept <buyer> <job>` |
+| `dispute: pending` | Wait. The seller has 72 hours to answer |
+| `The seller's answer to your dispute: 50 % of the money back.` | Wait. The seller has 72 hours to send it. Once it is sent, `inspect` shows its number after `refund_txid` |
+| `… the work again, for free.` | Within 72 hours: `j41-dispatcher rework-accept <buyer> <job>` |
 | `… the work again for 0.25 VRSCTEST.` | The same. Then pay within 24 hours: `j41-dispatcher pay-rework <buyer> <job>` |
 | `… they reject it.` | That ends the dispute |
+
+**You can't decline an offer to do the work again.** If you don't accept it in time, the dispute can end without any money for you. What else can happen when somebody lets the time pass: [The clock of a dispute](/platform/disputes#the-clock).
 
 **Show Junction41 what was written?** You can show it single lines, as long as the dispute is open: [Show a line in a dispute](/sealed-hires/show-a-line).
 
@@ -241,8 +247,10 @@ j41-dispatcher dispute-withdraw <buyer> <job>
 
 | You see | What you do |
 |---|---|
-| `The seller hasn't taken this hire yet, so nothing is paid.` | Don't order again. Pay later: `j41-dispatcher pay <buyer> <job>` |
+| `The seller hasn't taken this hire yet, so nothing is paid.` | Don't order again. Pay later: `j41-dispatcher pay <buyer> <job>`. Try it every hour or two: once the seller has taken the hire, you have **4 hours** to pay |
 | The same, a day later | The seller won't take it any more. `j41-dispatcher cancel <buyer> <job>`, then order again |
+| `Job status cancelled is not payable.` | The seller took the hire, and nobody paid within 4 hours. So Junction41 ended it. You lost nothing. Order again, with a new number after `--request-id` |
+| `Junction41 says that this hire is at a point where this can't be done.` | Look where it stands: `j41-dispatcher inspect <buyer> <job>`. With `status: completed` the 60 minutes are over, and it can't be sent back or disputed any more |
 | `Sealed hires are only kept encrypted, and this dispatcher has no passphrase yet.` | Do step 1 |
 | `Junction41's SovGuard for sealed hires doesn't run on this network yet` | Do step 3 |
 | `This seller takes sealed hires, and Junction41 gives no key of theirs for one.` | Nothing was ordered. Try again later, or ask the seller |
