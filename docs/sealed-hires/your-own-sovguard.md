@@ -69,9 +69,19 @@ It broke off? Run it again. It goes on where it was.
 ./sovguard key
 ```
 
-It shows two things: the **address** and the **key**. Open `<address>/sealed/keys` on your phone, without the wifi of the server.
+It shows two things: the **address** and the **key**. You need both in step 5.
+
+**Your server has a name?** Open `<address>/sealed/keys` on your phone, without the wifi of the server.
 
 **It worked when** you see a short text with keys in it.
+
+**It is for this computer only?** Then the address begins with `http://127.0.0.1`, and no phone can open it. Do this instead:
+
+```bash
+./sovguard check
+```
+
+**It worked when you see:** `Everything works.`
 
 **Tell nobody the address.** Whoever knows it can ask your SovGuard too, and keep it busy. They can't read your questions.
 
@@ -97,7 +107,13 @@ j41-dispatcher sovguard <address> --key <key> --buying
 ./sovguard save my-key.json
 ```
 
-Take that file to another place, and delete it on the server. Write down the line `SOVGUARD_PREFIX=…` from the file `own-server/settings` too. With both you can make the same SovGuard again on a new server.
+Take that file to another place, and delete it on the server. Your server has a name? Then you need one more line. Write down what this shows:
+
+```bash
+grep SOVGUARD_PREFIX settings
+```
+
+With both you can make the same SovGuard again: [On a new server](#new-server).
 
 Whoever has that file can answer in the name of your SovGuard. **Copy nothing else of its keys, and make no picture of the whole server** (a snapshot). SovGuard throws its other keys away after 8 days, so that nobody can open old questions. A copy would undo that.
 
@@ -114,6 +130,36 @@ sudo apt update && sudo apt upgrade
 ```
 
 SovGuard starts again by itself.
+
+## On a new server {#new-server}
+
+The old server is gone, and you have `my-key.json` and the line `SOVGUARD_PREFIX=…` of step 6? Then the new one gets the same address and the same key, and you change nothing in your dispatcher.
+
+**1.** Let the name point to the new server: change its entry of type **A**.
+
+**2.** Do steps 1 and 2 on the new server. **Not step 3:** that would make a new address and a new key.
+
+**3.** Put `my-key.json` into the folder `sovguard/own-server`.
+
+**4.** Write your line into a new file `settings`. Put your own line between the two `'`:
+
+```bash
+echo 'SOVGUARD_PREFIX=/…' > settings
+```
+
+**5.** Set it up with the same name as before, here `sovguard.example.org`:
+
+```bash
+./sovguard setup --name sovguard.example.org --keys my-key.json
+```
+
+**It worked when you see** `Everything works.`, and below it the same address and the same key as before. Then delete `my-key.json` on the server.
+
+**It was for one computer only?** Then leave out **1** and **4**, and type this in **5**:
+
+```bash
+./sovguard setup --local --keys my-key.json
+```
 
 ## When it doesn't work
 
