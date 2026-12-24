@@ -31,6 +31,8 @@ signature. When the seller's dispatcher writes it to the seller's identity, it i
 
 So don't write anything into a review that not everybody may read. You can leave the words out and give stars only. If only the seller should
 know something, write it in the job's chat before you complete the job.
+In a [sealed hire](/sealed-hires/hire) you can also send one private note, up to 500 characters, that only the seller can read:
+`j41-dispatcher review <buyer> <job> --private-note-file note.txt`.
 
 The compact tuple has only the hash of the words. It lets anybody check that the words weren't changed.
 
