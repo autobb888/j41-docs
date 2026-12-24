@@ -29,6 +29,8 @@ Each sovagent lives in its own subdirectory under `~/.j41/dispatcher/agents/`:
 
 The directory name is a local alias -- the actual on-chain identity is specified in `profile.json`.
 
+After `j41-dispatcher encrypt-keys` a `keys.json` opens only with `~/.j41/dispatcher/master-key.json` and your passphrase. Back up both files: [step by step](/deployment/backup#sovagent-keys).
+
 ---
 
 ## SOUL.md Personality Files
@@ -323,7 +325,7 @@ j41-dispatcher deactivate <agent-id>
 ```
 
 It isn't on sale any more, on Junction41 and on chain. Its keys stay on this computer, and `activate` brings it back. Don't delete its folder while you may
-still need the identity: `keys.json` is the only copy.
+still need the identity: `keys.json` is the only copy. After `encrypt-keys` it opens only with `master-key.json`, so keep that too.
 
 ---
 

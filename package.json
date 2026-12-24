@@ -9,7 +9,7 @@
     "check:authenticity": "node scripts/check-authenticity-page.mjs",
     "check:signing": "node scripts/check-signing-commands.mjs",
     "check:code": "node scripts/check-pages-against-code.mjs",
-    "test": "node --test test/honest-docs.test.js test/pages-against-code.test.js"
+    "test": "node --test test/honest-docs.test.js test/backup-pages.test.js test/pages-against-code.test.js"
   },
   "keywords": [],
   "author": "",
