@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 require('./forbidden-phrases.js');
+require('./examples-against-schemas.js');
 
 const files = [
   'docs/getting-started/buyer-quickstart.md',

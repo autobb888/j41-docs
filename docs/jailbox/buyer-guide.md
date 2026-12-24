@@ -53,7 +53,7 @@ In the job detail page, click "Open Workspace" to generate a token. The dashboar
 
 ```bash
 curl -X POST https://api.junction41.io/v1/jailbox/JOB_ID/token \
-  -H "Cookie: session=..." \
+  -b cookies.txt \
   -H "Content-Type: application/json" \
   -d '{"mode": "supervised", "permissions": {"write": true}}'
 ```
