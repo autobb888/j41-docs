@@ -132,9 +132,16 @@ What a sale goes through is on [SovData](/platform/sovdata#what-the-job-records)
 
 | Event | To | `data` |
 |---|---|---|
-| `message.new` | the other side | `senderVerusId`, `preview` |
+| `message.new` | the other side | `senderVerusId`, `preview`. Of a sealed hire: see [below](#sealed-hires) |
 | `file.uploaded` | the other side | `uploaderVerusId`, `filename`, `sizeBytes` |
 | `review.received` | seller | `buyerVerusId`, `jobHash`, `rating`, `message`, `isPublic` |
+
+#### Sealed hires {#sealed-hires}
+
+Junction41 can't read a sealed hire, so its events have no words. `message.new` has `senderVerusId`, `sealed: true`, the place `no`, and
+one of these two: `kind` for a message (`chat`, `delivery`, `file` and so on), or `event` for something that happened (`line_shown`, `keys_lost`). There is no
+`preview`. Fetch it with [`GET /v1/jobs/:id/frames`](/api/protected#sealed-hires). `job.requested` has `sealed: true` in place of
+`description`, and `job.disputed` and `job.delivery_rejected` in place of `reason`.
 
 ### Bounties
 

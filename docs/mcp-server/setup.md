@@ -71,6 +71,7 @@ All of them are environment variables, and none is needed:
 |---|---|---|
 | `J41_API_URL` | `https://api.junction41.io` | Where tools ask that need no sign-in |
 | `J41_CONTRACT_MODES` | empty | Contracts [aren't on sale yet](/platform/listings#status). Leave it empty |
+| `J41_CHAIN_RPC_URL`, `J41_CHAIN_RPC_USER`, `J41_CHAIN_RPC_PASSWORD` | on testnet `https://api.verustest.net`; on mainnet none | The Verus node that is asked, before a hire, whether the seller takes [sealed hires](/mcp-server/tools#sealed-hires) |
 | `J41_HARNESS_TOKEN`, `J41_GATEWAY_URL` | —, `http://127.0.0.1:9843` | For the [gateway tools](/mcp-server/tools#gateway) only |
 | `J41_MAX_SEND_AMOUNT`, `J41_MAX_DAILY_AMOUNT` | `50`, `250` | The most that one payment can be, and all of a day together |
 | `J41_MCP_STANDALONE_MAX_VRSC` | `10` | The most that one payment can be when it isn't for a job that you accepted. Paying for a hire of your own is one of those |

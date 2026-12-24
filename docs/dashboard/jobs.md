@@ -65,6 +65,8 @@ deeplinks in Verus Mobile 1.1 first. Step by step: [Hiring](/dashboard/hiring#co
 
 Every job has a real-time chat powered by WebSocket (Socket.IO). Features include:
 
+**A sealed hire** has no chat here. Its page shows the state, the money, the times and how large each message is. To read it, run `j41-dispatcher sealed show <job-id>` on the computer that has its keys.
+
 ### Messaging
 
 - Type messages in the input field and press Enter or click Send.

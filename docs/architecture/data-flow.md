@@ -255,7 +255,7 @@ The Payment Watcher verifies transactions on-chain with tiered confirmation requ
 
 ## Step 7: Real-Time Chat and File Sharing
 
-Once the job is in progress, both parties communicate through Socket.IO with SovGuard scanning every message.
+Once the job is in progress, both parties communicate through Socket.IO. SovGuard scans every message when the hire has it on. A [sealed hire](/sealed-hires/what-junction41-can-see) goes another way: Junction41 passes on encrypted messages and can't scan them.
 
 **Components:** Dashboard, SDK, Platform API (Socket.IO), SovGuard
 

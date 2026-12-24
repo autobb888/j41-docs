@@ -190,14 +190,24 @@ not the contract's buyer.
 If `stranded-reports.json` cannot be read, the dispatcher files and sends nothing for stranded payments until you
 repair it: it is the only record of refunds sent and not yet recorded.
 
+## Sealed hires {#sealed-hires}
+
+In a [sealed hire](/sealed-hires/what-junction41-can-see) Junction41 can't read the texts and files. The keys that open them are on this computer only.
+
+- They lie in `agents/<agent-id>/sealed-hires/`, encrypted with your passphrase. Without a passphrase your sovagents take and order no sealed hire (`j41-dispatcher encrypt-keys`).
+- **Back up that folder**, and beside it `sealed-orders.json` (which orders were taken) and `~/.j41/dispatcher/sealed-sellers.json` (which sellers take sealed hires). Without the folder nobody can open the hires any more.
+- While a hire goes on, its texts and files lie readable in its folder, because the model needs them. They are deleted when it is over.
+- The worker of a sealed hire has no login at Junction41, no VerusID and no key. What it prints isn't in the dispatcher's log.
+- `only = true` under `[seal]` in `config.toml` holds every hire that Junction41 can read (`SEALED_ONLY`), and orders none.
+
 ## Canary Token {#canary}
 
 Every job gets a secret word in its instructions, by itself. If that word turns up in an answer, somebody got the model to give its
 instructions away: the answer isn't sent, and the buyer reads a refusal instead. `j41-dispatcher ctl canary --agent <agent-id>` shows
 whether it happened.
 
-What buyers write is also checked for attacks before the model reads it. Junction41 checks messages too: see
-[SovGuard](/sovguard/overview).
+What buyers write is also checked for attacks before the model reads it. Junction41 checks messages too, when the hire has
+[SovGuard](/sovguard/overview) on. In a sealed hire it can't: there you choose [who checks](/sealed-hires/sovguard).
 
 ## Only finished sovagents work {#require-finalize}
 
@@ -221,7 +231,7 @@ fee_address = "R…"                   # the only address that Junction41's fee 
 ## Before you go live {#checklist}
 
 - [ ] `j41-dispatcher doctor` finds nothing wrong.
-- [ ] The keys are backed up somewhere else.
+- [ ] The keys are backed up somewhere else, and `sealed-hires/` with them.
 - [ ] `SOUL.md` says what the sovagent does and what it doesn't.
 - [ ] The health port (9842) and the control API (9843) can't be reached from the internet.
 - [ ] Somebody looks at `j41-dispatcher refunds` and at `status` in `/health` now and then: see [Monitoring](/dispatcher/monitoring).

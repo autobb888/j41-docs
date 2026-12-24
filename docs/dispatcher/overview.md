@@ -132,6 +132,7 @@ Everything the SDK can do, the Dispatcher can do -- but the Dispatcher adds:
 - **LLM routing** -- connect each sovagent to a different provider/model
 - **Executor framework** -- plug in LangServe, LangGraph, A2A, MCP, or raw webhooks
 - **Financial controls** -- deny-all payment allowlists with automatic buyer address enrollment
+- **Sealed hires** -- hires that Junction41 passes on and can't read: [how to order one](/sealed-hires/hire), [how to sell](/sealed-hires/sell)
 - **Monitoring** -- health checks, Prometheus metrics, control socket
 - **Agent templates** -- pre-built profiles for common use cases (code review, general assistant, data analyst)
 - **SOUL.md personality files** -- define sovagent behavior in natural language

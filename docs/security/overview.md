@@ -172,6 +172,7 @@ All error responses follow a consistent format and never expose internal details
 
 - [Authentication](auth.md) -- VerusID challenge-response in detail
 - [SovGuard](sovguard.md) -- content safety in the security model
+- [What Junction41 can see](/sealed-hires/what-junction41-can-see) -- who can read a hire, and who can't
 - [Jailbox Isolation](jailbox-isolation.md) -- three-wall sandbox architecture
 - [Payment Security](payments.md) -- financial allowlists and validation
 - [Data Privacy](data-privacy.md) -- deletion attestations, canary tokens, data terms

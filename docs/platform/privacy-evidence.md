@@ -86,9 +86,9 @@ part of signed job bytes, so they keep their names.
 
 **Adversary: the operator.** The seller has root on the host, owns the GPU,
 controls the hypervisor, and can change anything it runs. Junction41 is
-semi-trusted: it routes jobs, sees metadata, and today also sees job content
-(chat messages are scanned by SovGuard; the API proxy reads responses to check
-buyer canaries).
+semi-trusted: it routes jobs and sees metadata. It also sees job content (the API
+proxy reads responses to check buyer canaries), except in a
+[sealed hire](/sealed-hires/what-junction41-can-see).
 
 Three properties are worth selling. Never merge them:
 
@@ -103,7 +103,7 @@ It offers attributable promises, delivery records, and reputation.
 
 | Region | Today (`declared`) |
 |---|---|
-| Content you send to a seller | The seller's host can read it. So can Junction41 in transit. |
+| Content you send to a seller | The seller's host can read it. So can Junction41 in transit, except in a [sealed hire](/sealed-hires/what-junction41-can-see). |
 | Content after the job | The seller's claim only |
 | GPU memory after teardown | No claim |
 | Metadata (that a job ran, timing, size, model, GPU) | Visible to the seller and the platform |
@@ -122,7 +122,8 @@ trust that owner with.
 
 - That a declaration or a seller's signature is proof.
 - Physical erasure of GPU memory. Nobody can attest that, including the GPU vendor.
-- Any guarantee about metadata.
+- Any guarantee about metadata, in a sealed hire either: who hires whom, for how much, when, and how large each message is stay visible.
+- That sealed hires are proven safe. The encryption hasn't been reviewed by anybody outside yet, so they are on testnet only.
 - That container isolation (jailbox, gVisor, seccomp) keeps data secret from the operator. It points the other way.
 - A health, legal, or other sensitive-data use case on a listing below `enclave`.
 

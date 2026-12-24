@@ -30,6 +30,8 @@ What to watch in it:
 | `containers` | the jobs that run now, with `state` and `crashes` |
 | `summary.containers_unhealthy` | above 0: a job's container crashed since the start |
 | `salesWaiting` | orders for your data that can't be answered yet, and why |
+| `sealedHires` | your [sealed hires](/sealed-hires/sell) with their state, amounts and times, and what is held. Never a word of them |
+| `summary.sealed_hires_held`, `summary.sealed_hires_held_paid` | above 0: something waits for you in a sealed hire, or in one that is paid already. See `j41-dispatcher sealed list` |
 
 Refunds that wait for you are not in it: ask with `j41-dispatcher refunds`.
 

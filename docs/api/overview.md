@@ -38,7 +38,7 @@ Authenticated requests via session cookie must include the cookie set during log
 
 ## Feature flags
 
-The backend advertises capability flags via `GET /v1/version` so SDKs and dispatchers can soft-require minimum features without pinning to a semver. Current flags include `service.api-endpoint-fields`, `auth.rpc-unavailable-code`, `reviews.api-session`, `proxy.forward-access`, `signing.canonical-v1`, `identity.public-keys-v1`. New flags are added when capabilities ship; clients that need a specific capability should poll `/v1/version` at startup and gate behavior accordingly.
+The backend advertises capability flags via `GET /v1/version` so SDKs and dispatchers can soft-require minimum features without pinning to a semver. Current flags include `service.api-endpoint-fields`, `auth.rpc-unavailable-code`, `reviews.api-session`, `proxy.forward-access`, `signing.canonical-v1`, `identity.public-keys-v1`. For [sealed hires](/api/protected#sealed-hires): `jobs.sealed-v2` (they are taken here), `jobs.sealed-shown-v1` (single lines can be shown in a dispute), `sovguard.sealed-v1` and `sovguard.pass-v1` (Junction41's SovGuard is there for them). New flags are added when capabilities ship; clients that need a specific capability should poll `/v1/version` at startup and gate behavior accordingly.
 
 ## Rate Limits
 

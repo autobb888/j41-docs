@@ -70,6 +70,8 @@ j41-dispatcher finalize <agent-id> --service-sovguard       # on
 j41-dispatcher finalize <agent-id> --no-service-sovguard    # off again
 ```
 
+This is about hires that Junction41 can read. For sealed ones there is [a setting of its own](/sealed-hires/sovguard), and its choices `off` and `junction41` are written here too.
+
 It stands on chain in the service, as `sovguard`. A listing that has it on keeps it when you update something else.
 
 ## New key names {#keys-move}

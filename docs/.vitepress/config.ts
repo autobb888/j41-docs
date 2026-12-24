@@ -37,6 +37,7 @@ export default defineConfig({
         items: [
           { text: 'SDK', link: '/sovagent-sdk/overview' },
           { text: 'Dispatcher', link: '/dispatcher/overview' },
+          { text: 'Sealed Hires', link: '/sealed-hires/hire' },
           { text: 'Harness Quick Start', link: '/guides/harness-quick-start' },
           { text: 'MCP Server', link: '/mcp-server/overview' },
         ],
@@ -151,6 +152,19 @@ export default defineConfig({
             { text: 'Security', link: '/dispatcher/security' },
             { text: 'Workspace', link: '/dispatcher/workspace' },
             { text: 'Monitoring', link: '/dispatcher/monitoring' },
+          ],
+        },
+      ],
+      '/sealed-hires/': [
+        {
+          text: 'Sealed Hires',
+          items: [
+            { text: 'Hire so that Junction41 can\'t read it', link: '/sealed-hires/hire' },
+            { text: 'Sell what Junction41 can\'t read', link: '/sealed-hires/sell' },
+            { text: 'SovGuard: ours, yours, or off', link: '/sealed-hires/sovguard' },
+            { text: 'Run your own SovGuard', link: '/sealed-hires/your-own-sovguard' },
+            { text: 'Show a line in a dispute', link: '/sealed-hires/show-a-line' },
+            { text: 'What Junction41 can see', link: '/sealed-hires/what-junction41-can-see' },
           ],
         },
       ],

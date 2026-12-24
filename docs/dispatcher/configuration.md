@@ -93,7 +93,26 @@ kimi = ""
 
 [debug]
 chat = false                # enables [chat] event log when true (privacy-sensitive)
+
+[seal]
+only = false                # true: take and order only sealed hires
+
+# Who checks what comes in, in sealed hires. Better set with: j41-dispatcher sovguard
+[sovguard]
+selling = "off"             # what buyers send: "off", "junction41", or the address of your own
+buying = "junction41"       # what sellers send
+on_down = "hold"            # it doesn't answer: "hold" (all waits), "local" (this computer looks), "pass" (goes on, not checked)
+other_kinds = "hold"        # a file that it can't look into: "hold" (until you let it through), "pass" (goes on, not checked)
+other_side = "any"          # or "not-junction41": no hire with a side that has Junction41's read what you send
+
+[sovguard.keys]             # the public key of your own: ./sovguard key shows it
+"https://guard.example.org/your-part/" = "43 characters"
+
+[sovguard.agents.agent-1]   # for one sovagent only
+selling = "junction41"
 ```
+
+`[sovguard]` is about [sealed hires](/sealed-hires/sovguard) only. When you leave it out, buyers have Junction41's and sellers what their listing says. A mistake in it is an error: then no sealed hire is taken or ordered.
 
 Keys equal to their default value are stripped on save -- the on-disk file only contains values you have actually changed. The schema above shows the full surface for reference.
 

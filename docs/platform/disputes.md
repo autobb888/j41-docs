@@ -11,6 +11,9 @@ defaulted, attach-failed, or under a dispute already. Opening one takes a
 reason and a signature over it, and, where the job's review window is still
 open, has to happen before that window closes.
 
+**A sealed hire.** Junction41 can't read it, so it knows only that there is a dispute. Either side can show it single lines, with the proof of who wrote
+them: [Show a line in a dispute](/sealed-hires/show-a-line).
+
 ## The clock
 
 Every open dispute carries a deadline and an owner — whoever's move it is

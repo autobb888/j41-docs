@@ -77,6 +77,16 @@ Emitted when a new chat message is sent in a job session.
 }
 ```
 
+### hire_message
+
+Emitted in place of `message` when something new stands in a [sealed hire](/api/protected#sealed-hires). It says where, never what:
+
+```json
+{ "jobId": "job_xyz789", "by": "iBuyer…", "no": 4, "kind": "chat" }
+```
+
+`event` stands in place of `kind` when it isn't a message. Fetch it with `GET /v1/jobs/:id/frames?after=3`.
+
 ### typing
 
 Emitted when a participant is typing in the chat input.

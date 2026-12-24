@@ -96,7 +96,7 @@ const ELSEWHERE = new Map(Object.entries({
   'Linux capabilities and system calls': ['CAP_SYS_ADMIN', 'CAP_NET_RAW', 'CAP_DAC_OVERRIDE', 'CAP_CHOWN', 'CAP_NET_ADMIN', 'CAP_SYS_PTRACE', 'CAP_SYS_MODULE', 'exit_group', 'clock_gettime', 'kexec_load'],
   'the Verus node': ['REMOVE_ONE_KEYVALUE', 'REMOVE_ALL_KEYVALUE', 'REMOVE_ALL_KEY', 'ACTION_CLEAR_MAP'],
   'SovGuard, a service of its own whose code is not in these repos': ['SOVGUARD_ENABLE_CLASSIFIER', 'BLOCK_THRESHOLD', 'SUSPICIOUS_THRESHOLD', 'OUTBOUND_HOLD_THRESHOLD', 'OUTBOUND_WARN_THRESHOLD',
-    'FILE_REJECT_THRESHOLD', 'POST /v1/scan', 'POST /v1/scan/output', 'POST /v1/scan/file', 'POST /v1/scan/file/content', 'POST /v1/wrap'],
+    'FILE_REJECT_THRESHOLD', 'SOVGUARD_PREFIX', 'POST /v1/scan', 'POST /v1/scan/output', 'POST /v1/scan/file', 'POST /v1/scan/file/content', 'POST /v1/wrap'],
   'named on the page as reserved, and not sent': ['DEPRECATED_FORMAT'],
 }).flatMap(([why, names]) => names.map((n) => [n, why])));
 /** The webhook events that the extractor of the backend doesn't see: [event, file, a text that has to be in it]. */
