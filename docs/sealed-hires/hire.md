@@ -82,10 +82,10 @@ Before it asks you anything, it says who can read the hire:
 
 ```
   Who reads it: No server of Junction41 can read this hire.
-  In a dispute either side can show single messages of it, with the proof of who wrote them.
+  In a dispute about a sealed hire either side can show single messages, or the order, with the proof of who wrote them. Junction41 and the other side can read those from then on. Nothing else becomes readable by it.
 ```
 
-- **That line is there?** Type `y`.
+- **It says `No server of Junction41 can read this hire`?** Type `y`.
 - **It says `Junction41 can read this hire`?** This seller takes no sealed hires. Type `N` and take another one.
 - **It names a SovGuard of Junction41's?** Then that server reads what the line says. Type `N` if you don't want that.
 

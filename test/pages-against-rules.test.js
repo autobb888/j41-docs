@@ -1,0 +1,119 @@
+// Times, limits and quoted messages on the pages, against the lines of code that they come from. check-pages-against-code.mjs
+// looks for names; this looks at what a sentence says about them. Without the other repos beside this one it is skipped, and says so.
+const { test } = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+
+const HOME = path.join(__dirname, '..');
+const CODE = path.dirname(HOME);
+const tag = /^wt-docs-(.+)$/.exec(path.basename(HOME))?.[1];
+const repo = (env, dir, short) => [process.env[env], tag && path.join(CODE, `wt-${short}-${tag}`), path.join(CODE, dir)].filter(Boolean).find((d) => fs.existsSync(path.join(d, 'src')));
+const backend = repo('J41_BACKEND', 'junction41', 'j41');
+const dispatcher = repo('J41_DISPATCHER', 'j41-sovagent-dispatcher', 'disp');
+const sdk = repo('J41_SDK', 'j41-sovagent-sdk', 'sdk');
+const noBackend = backend ? false : 'no backend beside this repo';
+const noDispatcher = dispatcher ? false : 'no dispatcher beside this repo';
+
+const noSdk = sdk ? false : 'no SDK beside this repo';
+/** Rows whose words are put together from a value of the job. */
+const DIFFERS = ['Job status cancelled is not payable.'];
+
+const page = (name) => fs.readFileSync(path.join(HOME, 'docs', name), 'utf8');
+const has = (name, ...texts) => { for (const t of texts) assert.ok(page(name).includes(t), `${name} doesn't say: ${t}`); };
+const hasNot = (name, ...texts) => { for (const t of texts) assert.ok(!page(name).includes(t), `${name} still says: ${t}`); };
+/** The number that a line of the backend has. A line that is gone is a failure: then somebody has to look at the pages. */
+const number = (file, line) => {
+  const found = line.exec(fs.readFileSync(path.join(backend, 'src', file), 'utf8'));
+  assert.ok(found, `${file} has no ${line}`);
+  return Number(found[1]);
+};
+/** The section of a page under this heading. */
+const part = (name, heading) => {
+  const text = page(name);
+  const at = text.indexOf(`\n${heading}`);
+  assert.ok(at >= 0, `${name} has no "${heading}"`);
+  const end = text.indexOf(`\n${/^#+/.exec(heading)[0]} `, at + heading.length);
+  return text.slice(at, end < 0 ? undefined : end);
+};
+
+test('the time for looking at a delivery, and how often it can go back', { skip: noBackend }, () => {
+  const minutes = number('jobs/rental-window.ts', /s\.period_min > 0\), (\d+)\)`/);
+  const hours = number('worker/idle-activity.ts', /AUTO_DELIVERY_REVIEW_WINDOW_MIN = (\d+) \* 60;/);
+  const times = { 3: 'three times' }[number('api/routes/jobs.ts', /MAX_DELIVERY_REJECTIONS = (\d+);/)];
+  for (const heading of ['## 9.', '## 11.', '## If you can\'t agree with the seller']) assert.ok(part('sealed-hires/hire.md', heading).includes(`${minutes} minutes`), heading);
+  assert.ok(part('sealed-hires/hire.md', '## 11.').includes(`${hours} hours`));
+  assert.ok(part('sealed-hires/hire.md', '## 11.').includes(times));
+  const after = part('dispatcher/hiring.md', '### While the work goes on, and after it');
+  for (const t of [`${minutes} minutes`, `${hours} hours`, times]) assert.ok(after.includes(t), t);
+  for (const name of ['platform/disputes.md', 'dashboard/jobs.md', 'getting-started/buyer-quickstart.md']) has(name, `${minutes} minutes`);
+});
+
+test('the time for paying a hire that the seller took later', { skip: noBackend }, () => {
+  const hours = number('config/index.ts', /PAYMENT_CONFIRM_TIMEOUT_HOURS, (\d+), 1\)/);
+  has('sealed-hires/hire.md', `**${hours} hours**`, 'Job status cancelled is not payable.');
+});
+
+test('the clock of a dispute stands on the page of each side', { skip: noBackend }, () => {
+  const hours = number('dispute/deadline.ts', /DEFAULT_HOURS = (\d+);/);
+  for (const name of ['sealed-hires/hire.md', 'sealed-hires/sell.md']) has(name, `${hours} hours`, '/platform/disputes#the-clock');
+});
+
+test('nobody is told that a rework offer can be declined, as long as there is no way to do it', { skip: noBackend }, () => {
+  const routes = fs.readFileSync(path.join(backend, 'src/api/routes/jobs.ts'), 'utf8');
+  assert.ok(!/dispute\/(rework-)?decline/.test(routes), 'there is a way to decline now: say it on platform/disputes.md');
+  assert.doesNotMatch(page('platform/disputes.md'), /accept\s+or\s+decline/);
+  has('platform/disputes.md', 'There is no way to decline');
+});
+
+test('what a sealed hire leaves on the computer, and for how long', { skip: noDispatcher }, () => {
+  assert.match(fs.readFileSync(path.join(dispatcher, 'src/sealed-hires/index.js'), 'utf8'), /KEPT_MS = 90 \* 24/);
+  hasNot('sealed-hires/sell.md', 'the keys and the texts of each hire');
+  assert.match(part('sealed-hires/hire.md', '## Keep this folder'), /90 days[^]*job-chat/);
+  assert.match(part('sealed-hires/sell.md', '## Keep these files'), /90 days[^]*sealed show/);
+});
+
+test('a change of SovGuard: what counts at once and what doesn\'t', () => {
+  hasNot('sealed-hires/sovguard.md', 'It counts for new hires.');
+  has('sealed-hires/sovguard.md', 'at once, also in hires that run already');
+});
+
+test('SovGuard on a new server, and on this computer only', () => {
+  has('sealed-hires/your-own-sovguard.md', './sovguard setup --name', '--keys my-key.json', 'SOVGUARD_PREFIX=');
+  assert.ok(part('sealed-hires/your-own-sovguard.md', '## 4.').includes('./sovguard check'));
+});
+
+test('each command of the table takes --json and --yes, or is named beside it', { skip: noDispatcher }, () => {
+  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'j41-docs-rules-'));
+  let options;
+  try { // a home of its own: it must never see the real ~/.j41
+    const dump = `const {program}=require(${JSON.stringify(path.join(dispatcher, 'src/cli.js'))});
+      require('fs').writeFileSync('tree.json',JSON.stringify(Object.fromEntries(program.commands.map((c)=>[c.name(),c.options.map((o)=>o.long)]))));process.exit(0)`;
+    execFileSync(process.execPath, ['-e', dump], { env: { PATH: process.env.PATH, HOME: scratch, NODE_ENV: 'test' }, cwd: scratch, stdio: ['ignore', 'ignore', 'inherit'] });
+    options = JSON.parse(fs.readFileSync(path.join(scratch, 'tree.json'), 'utf8'));
+  } finally { fs.rmSync(scratch, { recursive: true, force: true }); }
+  const text = part('dispatcher/hiring.md', '### While the work goes on, and after it');
+  const said = /^.*`--json --yes`.*$/m.exec(text)?.[0] ?? '';
+  const commands = [...text.matchAll(/^\| `([a-z-]+) </gm)].map((m) => m[1]);
+  assert.ok(commands.length > 5);
+  for (const c of commands) {
+    assert.ok(options[c].includes('--json'), c);
+    assert.strictEqual(options[c].includes('--yes'), !said.includes(`\`${c}\``), `${c} --yes`);
+  }
+});
+
+test('a message in the first column of a table is one that the program says', { skip: noDispatcher || noSdk }, () => {
+  const sourceOf = (dir) => fs.readdirSync(path.join(dir, 'src'), { recursive: true }).filter((f) => /\.[jt]s$/.test(f)).map((f) => fs.readFileSync(path.join(dir, 'src', f), 'utf8')).join('\n');
+  const source = `${sourceOf(dispatcher)}\n${sourceOf(sdk)}`.replaceAll("\\'", "'");
+  const missing = [];
+  for (const name of ['hire', 'sell', 'show-a-line']) {
+    const rows = part(`sealed-hires/${name}.md`, '## When it doesn\'t work').matchAll(/^\| `([^`]+)`/gm);
+    // The program adds the dot at the end itself, and a "…" stands for what differs each time.
+    for (const [, said] of rows) for (const piece of said.split('…')) if (!source.includes(piece.trim().replace(/[.,]$/, '')) && !DIFFERS.includes(piece)) missing.push(`${name}.md: ${piece.trim()}`);
+  }
+  assert.deepStrictEqual(missing, []);
+  const quoted = part('sealed-hires/hire.md', '## 6.').split('\n').find((l) => l.startsWith('  In a dispute'));
+  assert.ok(source.includes(quoted.trim()), quoted);
+});
