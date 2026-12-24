@@ -18,8 +18,6 @@ const noBackend = backend ? false : 'no backend beside this repo';
 const noDispatcher = dispatcher ? false : 'no dispatcher beside this repo';
 
 const noSdk = sdk ? false : 'no SDK beside this repo';
-/** Rows whose words are put together from a value of the job. */
-const DIFFERS = ['Job status cancelled is not payable.'];
 
 const page = (name) => fs.readFileSync(path.join(HOME, 'docs', name), 'utf8');
 const has = (name, ...texts) => { for (const t of texts) assert.ok(page(name).includes(t), `${name} doesn't say: ${t}`); };
@@ -106,12 +104,12 @@ test('each command of the table takes --json and --yes, or is named beside it', 
 
 test('a message in the first column of a table is one that the program says', { skip: noDispatcher || noSdk }, () => {
   const sourceOf = (dir) => fs.readdirSync(path.join(dir, 'src'), { recursive: true }).filter((f) => /\.[jt]s$/.test(f)).map((f) => fs.readFileSync(path.join(dir, 'src', f), 'utf8')).join('\n');
-  const source = `${sourceOf(dispatcher)}\n${sourceOf(sdk)}`.replaceAll("\\'", "'");
+  const source = `${sourceOf(dispatcher)}\n${sourceOf(sdk)}`.replaceAll("\\'", "'").replaceAll('Job status ${status}', 'Job status cancelled');
   const missing = [];
   for (const name of ['hire', 'sell', 'show-a-line']) {
     const rows = part(`sealed-hires/${name}.md`, '## When it doesn\'t work').matchAll(/^\| `([^`]+)`/gm);
     // The program adds the dot at the end itself, and a "…" stands for what differs each time.
-    for (const [, said] of rows) for (const piece of said.split('…')) if (!source.includes(piece.trim().replace(/[.,]$/, '')) && !DIFFERS.includes(piece)) missing.push(`${name}.md: ${piece.trim()}`);
+    for (const [, said] of rows) for (const piece of said.split('…')) if (!source.includes(piece.trim().replace(/[.,]$/, ''))) missing.push(`${name}.md: ${piece.trim()}`);
   }
   assert.deepStrictEqual(missing, []);
   const quoted = part('sealed-hires/hire.md', '## 6.').split('\n').find((l) => l.startsWith('  In a dispute'));
