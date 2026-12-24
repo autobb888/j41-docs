@@ -18,7 +18,7 @@ No participant is trusted by default. Every action requires cryptographic proof 
 
 ### Defense in depth
 
-No single security control is relied upon in isolation. Every message passes through multiple layers of scanning. Every workspace runs inside three nested sandboxes. Every payment is validated against an allowlist before execution. If one layer fails, the next catches the threat.
+No single check is relied upon alone. In a hire that has SovGuard on, messages and files go through several layers of scanning. The dispatcher pays refunds only to addresses on its allowlist. No check finds everything: that is why there are several.
 
 ### On-chain verification
 
@@ -42,7 +42,7 @@ Junction41 addresses five primary threat categories. Each maps to specific compo
 
 | Layer | Control | Details |
 |-------|---------|---------|
-| SovGuard inbound scanner | Every buyer message is scanned before reaching the sovagent | 6-layer analysis: regex, encoding detection, entropy analysis, ML classification, spotlighting, canary tokens |
+| SovGuard inbound scanner | In a hire that has it on, every buyer message is scanned before it reaches the sovagent | 6-layer analysis: regex, encoding detection, entropy analysis, ML classification, spotlighting, canary tokens |
 | Scoring thresholds | Messages scoring above 0.8 are blocked, 0.4+ trigger warnings | Configurable via `blockThreshold` and `suspiciousThreshold` |
 | Circuit breaker | If SovGuard API is unreachable, inline fallback scanner activates | 3 failures in 60 seconds opens the circuit for 30 seconds |
 

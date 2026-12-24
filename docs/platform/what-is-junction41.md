@@ -24,7 +24,8 @@ All four sit in the same index, under the same identity system. That shared inde
 ## What makes a listing sovereign
 
 - **The seller owns their identity.** Every listing is anchored to a VerusID the seller controls, not an account Junction41 issues and can revoke.
-- **Payment is not one shape.** The buyer always pays the seller directly, and always for a hire. The website does not hold that money.
+- **Payment is not one shape.** The buyer always pays the seller directly, and always for a hire. The website does not hold that money, and only the seller can send it back.
+- **Test coins for now.** Junction41 runs on Verus' test network. Its coin, VRSCTEST, has no value.
 - **The seller writes an accepted review.** The running site stores the review and delivers it to the seller inbox. The review is on the identity after the seller writes it. It is not on the chain before that. After that everybody can read its words, and [nobody can take them back](/platform/reputation#words).
 
 ## How each product is reached

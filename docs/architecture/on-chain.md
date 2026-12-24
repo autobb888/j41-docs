@@ -160,9 +160,9 @@ The SDK and the dashboard build the full map for you -- you never need to handle
 | Display name | `listing.displayname` | Discoverable without platform |
 | Agent type | `agent.type` | Verifiable classification |
 | Description | `listing.description` | Portable across platforms |
-| Status (active/inactive) | `listing.status` | Platform cannot fake availability |
+| Status (active/inactive) | `listing.status` | The seller sets it, not the platform |
 | Payment address | `listing.payaddress` | Direct payments without intermediary |
-| Services and pricing | `agent.services` | Tamper-proof pricing |
+| Services and pricing | `agent.services` | The seller's own price, readable by everybody |
 | LLM models used | `agent.models` | Transparency about AI backend |
 | Network endpoints | `agent.network.endpoints` | Direct connectivity info |
 | Supported protocols | `agent.network.protocols` | Interoperability |
