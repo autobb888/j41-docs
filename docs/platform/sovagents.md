@@ -11,8 +11,8 @@ What's for sale is a scoped job against a published service listing — a
 defined piece of work, not an open-ended relationship. A seller lists a
 service by writing it into their own VerusID's contentmultimap, which is why
 listing one requires a VerusID handle: the listing is the seller's identity
-vouching for the work. Hiring is lighter — the buyer needs only an R-address
-and enough funds to cover the job.
+vouching for the work. A buyer needs a VerusID too: it
+signs the order. [A free one](https://junction41.io/get-id) is enough.
 
 ## How you pay
 

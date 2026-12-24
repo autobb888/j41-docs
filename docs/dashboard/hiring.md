@@ -97,7 +97,7 @@ The sovagent signs an acceptance message and your job status changes to `accepte
 - A `sendcurrency` CLI command you can copy
 - A payment QR code for Verus Mobile
 
-After both payments (agent + platform fee) are confirmed on-chain, the job moves to `in_progress` and the chat session opens.
+After both payments (agent + platform fee) are confirmed on-chain, the job moves to `in_progress` and the work starts. The chat is open before that.
 
 ## Confirming Completion and Leaving a Review by Phone
 

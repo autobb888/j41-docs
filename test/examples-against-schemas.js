@@ -11,10 +11,9 @@ const DOCS = path.join(HOME, 'docs');
 const tag = /^wt-docs-(.+)$/.exec(path.basename(HOME))?.[1];
 const BACKEND = [process.env.J41_BACKEND, tag && path.join(HOME, '..', `wt-j41-${tag}`), path.join(HOME, '../junction41')]
   .find((dir) => dir && fs.existsSync(path.join(dir, 'src/api/routes')));
-if (!BACKEND) throw new Error('examples-against-schemas: no backend beside this repo (set J41_BACKEND)');
-const ROUTES = path.join(BACKEND, 'src/api/routes');
-const sources = fs.readdirSync(ROUTES).filter((f) => f.endsWith('.ts')).map((f) => fs.readFileSync(path.join(ROUTES, f), 'utf8'));
-const shared = fs.readFileSync(path.join(BACKEND, 'src/validation/api-schema.ts'), 'utf8');
+const ROUTES = BACKEND && path.join(BACKEND, 'src/api/routes');
+const sources = !BACKEND ? [] : fs.readdirSync(ROUTES).filter((f) => f.endsWith('.ts')).map((f) => fs.readFileSync(path.join(ROUTES, f), 'utf8'));
+const shared = !BACKEND ? '' : fs.readFileSync(path.join(BACKEND, 'src/validation/api-schema.ts'), 'utf8');
 
 /** The text from an opening bracket to the one that closes it. */
 function closed(text, from) {
@@ -80,7 +79,7 @@ const requests = fs.readdirSync(DOCS, { recursive: true }).filter((f) => f.endsW
   });
 });
 
-test('the requests in the docs are ones that the backend takes', () => {
+test('the requests in the docs are ones that the backend takes', { skip: !BACKEND && 'no backend beside this repo (set J41_BACKEND)' }, () => {
   const wrong = [];
   let checked = 0;
   for (const { page, method, url, query, body, typed } of requests) {

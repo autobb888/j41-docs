@@ -48,6 +48,11 @@ const FORBIDDEN = [
     why: 'The a2a executor calls `tasks/send`, a method that today\'s A2A agents don\'t know. And no buyer reaches a sovagent by MCP, A2A or REST: they hire it.',
     example: 'plug in LangServe, LangGraph, A2A, MCP',
   },
+  {
+    find: /Settings (→|->|>) Networks?|switch (it |the wallet )?to (the )?(VRSCTEST|testnet)|~0\.0033|buyer needs only an R-address|confirmed on-chain, the job moves to `in_progress` and the chat session opens/i,
+    why: 'Verus Mobile has no such menu: a profile is a test profile only when it is made as one. A new identity gets 0.02 (startup-fund.ts), a hire on the website needs a VerusID, and the chat is open before the payment.',
+    example: 'Switch to VRSCTEST network (Settings → Networks)',
+  },
 ];
 
 /** The pages as a reader sees them: a sentence can go over two lines. */

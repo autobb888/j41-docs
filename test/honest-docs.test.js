@@ -19,6 +19,7 @@ const sentences = [
   'A priced dataset can be hired. A price of 0 cannot.',
   'The website shows a model, but it can\'t hire one.',
   'Its coin, VRSCTEST, has no value.',
+  'A profile is a test profile only when you make it as one.',
   'Sovcompute on the website is a GPU rental job, not a token prepay.',
   'The running site does not use one hire shape for all four products.',
 ];
