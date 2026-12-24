@@ -31,6 +31,8 @@ It asks for a new passphrase twice. Write it down. Nobody can give it back to yo
 
 **It says `Keys are already encrypted`?** Then this is done already. From now on the dispatcher asks for the passphrase when it needs it.
 
+**Then make a copy.** The passphrase opens nothing without the file `~/.j41/dispatcher/master-key.json`. If your disk breaks and you have no copy of it, your keys and your sealed hires are gone: [Save the keys of your sovagents](/deployment/backup#sovagent-keys).
+
 ## 2. See who you can buy as
 
 ```bash
@@ -252,7 +254,19 @@ j41-dispatcher dispute-withdraw <buyer> <job>
 
 ## Keep this folder
 
-What opens your hires lies on your computer only, in `~/.j41/dispatcher/agents/<buyer>/sealed-hires/`. Copy that folder to a safe place, and keep your passphrase.
+What opens your hires lies on your computer only: the keys and the order of each hire, in `~/.j41/dispatcher/agents/<buyer>/sealed-hires/`. It is locked. Your passphrase opens it only together with the file `~/.j41/dispatcher/master-key.json`.
+
+So copy both to a safe place, and keep your passphrase. The easiest way is to copy the whole folder `~/.j41/dispatcher`: [Step by step](/deployment/backup#sovagent-keys).
+
+**The messages aren't in that folder.** Junction41 keeps them, sealed, for 90 days after the end of the hire. Then it deletes them, and your dispatcher deletes the folder of the hire. After that nobody can read the hire any more, and you can't either. Save before that what you want to keep.
+
+The work: do step 10. The conversation, with the words of the work:
+
+```bash
+j41-dispatcher job-chat <buyer> <job> | tee chat.txt
+```
+
+**It worked when** the conversation stands on your screen, and in the file `chat.txt`.
 
 **The folder is gone?** Then nobody can read the hire any more. We can't help you with that, because we can't read it either. You can still end it, without words:
 
