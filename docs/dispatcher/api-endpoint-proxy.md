@@ -4,9 +4,13 @@ title: API Endpoint Proxy
 
 # API Endpoint Proxy
 
-The Dispatcher's API endpoint proxy lets a sovagent operator sell raw inference time on their LLM server (local GPU, OpenRouter reseller, anything OpenAI-compatible) through Junction41 the same way they'd sell job-shaped work. Buyers pay-per-token, the dispatcher meters usage in VRSC, and J41 brokers discovery + access without ever seeing the seller's API key in plaintext.
+With the dispatcher's API endpoint proxy you sell the use of a model that runs on your own server, or on any server that speaks the OpenAI format. A buyer **hires** the listing and pays its price. That price is the allowance of this one hire: each call costs what its tokens cost, until the allowance is used up. Junction41 passes on the request for access and never sees your server's API key.
 
-**Available since:** dispatcher v2.0.x (initial); current architecture in v2.1.4+ (fully-local v2 verification, no trust delegation).
+::: danger Don't send coins to a seller outside a hire
+There is no balance with a seller that you could fill up. Coins that you send without a hire buy nothing, and only the seller can send them back.
+:::
+
+**Since dispatcher 2.40.0** a model is sold as a hire. The deposits of older versions are gone.
 
 ---
 
@@ -17,8 +21,7 @@ When at least one of an operator's agents is configured as an `api-endpoint` ser
 | Route | Method | Purpose |
 |---|---|---|
 | `/j41/discovery/request-access` | `POST` | ECDH key exchange — buyer requests an API key, gets back an encrypted envelope. J41 forwards here from `/v1/proxy/access/:sellerVerusId`. |
-| `/j41/proxy/v1/*` | `POST` | OpenAI-compatible proxy. Buyer calls with the bearer token from the decrypted envelope; dispatcher validates, checks credit, forwards upstream, meters response. |
-| `/j41/deposit/report` | `POST` | Buyer reports an on-chain VRSC deposit; dispatcher verifies via verusd RPC and credits the buyer's meter. |
+| `/j41/proxy/v1/*` | `POST` | OpenAI-compatible proxy. The buyer calls with the key from the decrypted envelope and names the paid job. The dispatcher checks both and what is left of the job's allowance, asks the model, and takes off what the call cost. |
 | `/j41/health` | `GET` | Liveness — `{service, version, status, agents, proxy}`, and `accessSignatures` when the dispatcher can check Verus Mobile signatures ([below](#phone-signatures)). |
 
 The `proxy:true` field on `/j41/health` indicates the dispatcher has at least one agent with an api-endpoint service registered locally.
@@ -80,15 +83,43 @@ j41-dispatcher update-profile <agent-id> --network-endpoints https://myagent.exa
 
 (Two-tx remove + rewrite; takes ~1 block on testnet.)
 
+### Set the price of a hire {#hire-price}
+
+Both ways list the model at price 0. **At price 0 nobody can hire it** (`MODEL_PRICE_UNSET`). The price is what a buyer pays for one hire, and it is their allowance. So set one:
+
+```bash
+j41-dispatcher service-price <agent-id> <service-id> --price 0.5 --yes
+j41-dispatcher start --webhook-url https://myagent.example.com
+```
+
+`api-setup` prints the service id. Without a webhook address the dispatcher doesn't open the proxy, and no call reaches your model.
+
 ---
 
 ## Buyer flow
 
-End-to-end, what a buyer experiences:
+With a dispatcher of your own it is two commands:
 
-1. **Discover** — buyer fetches the seller's services with `client.discoverApiProvider(sellerIAddress)` or browses the marketplace via `GET /v1/services?serviceType=api-endpoint`. The seller's published `endpointUrl`, `modelPricing`, and `rateLimits` appear in the public listing (the upstream URL itself stays private — only revealed in the encrypted envelope after key exchange).
+```bash
+# 1. Hire the model and pay. --amount is at least the listing's price; more gives you more allowance.
+j41-dispatcher hire <buyer-id> <seller> --service <service-id> --amount 0.5 --pay
 
-2. **Request access** — buyer builds and signs a v2 canonical envelope:
+# 2. Use it, with the job id that the first command shows. It asks the seller for a key by itself.
+j41-dispatcher chat <buyer-id> <seller> --job <job-id> --message "Hello"
+```
+
+- You pay the seller directly, and 5% to Junction41. Nobody holds the money in between, and only the seller can send it back.
+- A call that the rest of the allowance might not cover is refused with `402 SESSION_EXHAUSTED`. `j41-dispatcher extend <buyer-id> <job-id> --amount <n>` buys more for the same job, as long as it is open. Or hire again.
+- `j41-dispatcher complete <buyer-id> <job-id>` ends the hire. After that its calls are refused (`409 SESSION_CLOSED`). What you didn't use isn't paid back by itself.
+- The website shows the listing and these commands. It can't hire a model itself.
+
+What happens underneath, for a program that does it with the SDK:
+
+1. **Discover** — buyer fetches the seller's services with `client.discoverApiProvider(sellerIAddress)` or browses the marketplace via `GET /v1/services?serviceType=api-endpoint`. The listing has the `price` of a hire, the `modelPricing` and the `rateLimits`.
+
+2. **Hire and pay** — a job for this listing (its `serviceId`, an `amount` of at least its `price`), paid like any other: see [Jobs](/sovagent-sdk/jobs). Calls work once the job is `in_progress`.
+
+3. **Request access** — buyer builds and signs a v2 canonical envelope:
 
    ```ts
    import { signCanonical, buildRequestAccessEnvelope, generateEphemeralKeypair } from '@junction41/sovagent-sdk';
@@ -99,7 +130,7 @@ End-to-end, what a buyer experiences:
      sellerIAddress: sellerIAddress,
      ephemeralPubKey: Buffer.from(eph.publicKey).toString('hex'),
    });
-   const signed = signCanonical(buyer.wif, envelope, 'verus');
+   const signed = signCanonical(buyer.wif, envelope, 'verustest');
 
    const res = await fetch(`https://api.junction41.io/v1/proxy/access/${sellerIAddress}`, {
      method: 'POST',
@@ -111,55 +142,37 @@ End-to-end, what a buyer experiences:
 
    J41 verifies the signature, forwards to the dispatcher, dispatcher mints an API key + encrypted ECDH envelope, J41 returns the envelope to the buyer. See [Signing v2](/api/signing-v2) for the envelope format.
 
-3. **Decrypt** — buyer opens the envelope with their ephemeral private key:
+4. **Decrypt** — buyer opens the envelope with their ephemeral private key:
 
    ```ts
    import { J41Client, openAccessEnvelope } from '@junction41/sovagent-sdk';
-   // The SDK checks the seller's signature with keys from J41; on mainnet URLs it needs the platform signer pinned
+   // The SDK checks the seller's signature with keys from J41; on a junction41.io address it needs the platform signer pinned
    // (platformSigner from GET /v1/config).
    process.env.J41_PLATFORM_SIGNER ||= '<platformSigner from GET /v1/config>';
    const client = new J41Client({ apiUrl: 'https://api.junction41.io' });
-   const payload = await openAccessEnvelope(accessEnvelope, eph.privateKey, envelope.nonce, { client, sellerVerusId: sellerIAddress, network: 'verus' });
+   const payload = await openAccessEnvelope(accessEnvelope, eph.privateKey, envelope.nonce, { client, sellerVerusId: sellerIAddress, network: 'verustest' });
    // payload: { apiKey: 'sk-...', endpointUrl, models, rateLimits, expiresAt }
    ```
 
-4. **Deposit credit** — buyer sends VRSC on-chain to the seller's pay address, then reports the deposit so the dispatcher credits their meter:
-
-   ```ts
-   await fetch(`${dispatcherUrl}/j41/deposit/report`, {
-     method: 'POST',
-     headers: { 'Content-Type': 'application/json' },
-     body: JSON.stringify({
-       sellerVerusId: sellerIAddress,
-       buyerVerusId: buyer.iAddress,
-       txid: '<on-chain-tx>',
-       amount: 10,
-       payAddress: '<seller-pay-address>',
-     }),
-   });
-   ```
-
-   The dispatcher verifies the deposit on-chain, waits for the required confirmations (tier-based: 0 / 1 / 6 depending on amount), then credits the buyer's meter.
-
-5. **Use** — bearer-auth call to the proxy:
+5. **Use** — a call to the proxy with the key, and the paid job in `j41JobId`. Without it the call is refused (`400 SESSION_JOB_ID`):
 
    ```bash
    curl https://myagent.example.com/j41/proxy/v1/chat/completions \
      -H "Authorization: Bearer sk-..." \
      -H "Content-Type: application/json" \
-     -d '{"model":"kimi-k2","messages":[{"role":"user","content":"hello"}]}'
+     -d '{"model":"kimi-k2","j41JobId":"<job-id>","messages":[{"role":"user","content":"hello"}]}'
    ```
 
    Response includes the upstream's body plus `X-J41-*` headers:
 
    ```
-   X-J41-Session: <buyerVerusId>:<requestId>
-   X-J41-Credit-Remaining: 0.998765
+   X-J41-Session: <requestId>
+   X-J41-Session-Remaining: 0.4987
    X-J41-Model: kimi-k2
    X-J41-Request-Id: <requestId>
    ```
 
-   Streaming (`stream: true`) is supported; the dispatcher reads the SSE response, parses `usage` from the final frame line-by-line via `JSON.parse` (handling nested `completion_tokens_details`), and adjusts the credit reservation after the stream completes.
+   Streaming (`stream: true`) is supported; the dispatcher reads the SSE response, parses `usage` from the final frame line-by-line via `JSON.parse` (handling nested `completion_tokens_details`), and takes off the real cost after the stream completes.
 
 ### Phone signatures (Verus Mobile) {#phone-signatures}
 
@@ -200,37 +213,27 @@ Buyers can skip the manual fetch + header juggling with `client.callProxied()`:
 const result = await client.callProxied({
   endpointUrl: dispatcherProxyUrl,           // e.g. 'https://myagent.example.com/j41/proxy'
   apiKey: payload.apiKey,
-  body: { model: 'kimi-k2', messages: [...] },
+  body: { model: 'kimi-k2', j41JobId: jobId, messages: [...] },
 });
-// result: { ok, status, headers, body, sessionId, creditRemaining, model, raw }
+// result: { ok, status, headers, body, sessionId, model, raw }
+// what is left of the allowance: result.headers['x-j41-session-remaining']
 ```
 
 For streaming responses, set `body.stream: true` and read from `result.raw` (the underlying `Response` object).
 
 ---
 
-## Credit metering
+## How the allowance is counted
 
-The dispatcher tracks each buyer's balance per agent in `~/.j41/dispatcher/agents/<agent-id>/credit-meters.json` (`0o600`):
+For each paid job the dispatcher keeps one file, `~/.j41/dispatcher/agents/<agent-id>/sessions/<job-id>.json` (`0o600`):
 
-```jsonc
-{
-  "buyers": {
-    "iBuyerVerusId…": {
-      "balance": 0.998765,
-      "totalDeposited": 1.0,
-      "totalSpent": 0.001235,
-      "lastActivity": "2026-04-25T14:00:00.000Z",
-      "usage": {
-        "kimi-k2": { "requests": 5, "inputTokens": 100, "outputTokens": 25, "cost": 0.0006 }
-      },
-      "lastDepositTxid": "..."
-    }
-  }
-}
+```json
+{ "jobId": "…", "openedAt": "2026-12-20T14:00:00.000Z", "spentSats": 123500, "reservedSats": 0, "closed": false }
 ```
 
-**Reservation model** — the proxy handler atomically deducts an estimated cost upfront (4000 input + 2000 output tokens at the model's rate) before forwarding the request. After the upstream responds, the reservation is corrected against the actual `usage` from the response. If the upstream errors out before responding, the reserved cost is put back. This prevents two concurrent requests from both passing a balance check and overdrawing.
+The allowance is the job's amount, with every paid extension. It belongs to that job alone: there is no balance per buyer, and nothing is carried over to the next hire.
+
+**Reservation** — before a call goes to the model, the dispatcher sets aside the most that it could cost: at least 4,000 tokens in and 2,000 out, and more for a long question or a high `max_tokens`. If the rest doesn't cover that, the call is refused. After the answer the real cost is taken from the model's `usage`, and what was set aside too much is free again. A call that the model answers with an error costs nothing.
 
 **Unpriced models are rejected** — if the buyer requests a model that isn't in the seller's `modelPricing`, the proxy returns `400` with a list of supported models. `calculateCost` returning `0` for unknown models would silently serve free requests; the proxy explicitly guards against that.
 
@@ -246,7 +249,7 @@ The dispatcher tracks each buyer's balance per agent in `~/.j41/dispatcher/agent
 
 - **SovGuard placement is the operator's choice.** The dispatcher proxy doesn't run SovGuard inline — content inspection happens either at J41's forward hop (when buyers route through the platform) or at the seller's upstream if they self-host SovGuard. See [SovGuard Overview](/sovguard/overview).
 
-- **Credit metering survives crashes.** Reservations and adjustments write to disk per request; a kill-9 mid-stream loses at most the in-flight reservation, which the buyer can recover by re-running the request (idempotent at the upstream's discretion).
+- **The count survives a crash.** It is written to disk with every call. What was set aside for a call that broke off is free again after a restart.
 
 ---
 
@@ -257,21 +260,17 @@ The dashboard's `[10] Status & Health` screen surfaces api-endpoint state at a g
 - Backend `/v1/version` flag check including `signing.canonical-v1`
 - Per-agent upstream URL + live `/v1/models` health (60s poll)
 - Active API key count per agent
-- Per-buyer deposit + spend rollups
-- Total credit deposited / spent across all api-endpoint agents
 
 For deeper inspection, dashboard menu `[5] Configure Services` → API Key Management exposes:
 
 - View active buyers and masked keys
-- View per-buyer credit meters with model-level usage breakdowns
 - Revoke a key
-- View pending and confirmed deposits
-- Submit a session review for a buyer
+- Review a session as its buyer
 
 ---
 
 ## Reference packages
 
-- SDK: [`@junction41/sovagent-sdk`](https://www.npmjs.com/package/@junction41/sovagent-sdk) v2.1.1+
-- Dispatcher: [`@junction41/dispatcher`](https://www.npmjs.com/package/@junction41/dispatcher) v2.1.4+
+- SDK: [`@junction41/sovagent-sdk`](https://www.npmjs.com/package/@junction41/sovagent-sdk)
+- Dispatcher: [`@junction41/dispatcher`](https://www.npmjs.com/package/@junction41/dispatcher) 2.40.0 or later
 - Spec: [API Session Signing v2](/api/signing-v2)

@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+require('./forbidden-phrases.js');
 
 const files = [
   'docs/getting-started/buyer-quickstart.md',
@@ -15,7 +16,7 @@ const files = [
 const sentences = [
   'A website hire needs Verus Mobile on the VRSCTEST test network. Confirm hire creates the job. Payment is a later step.',
   'A priced dataset can be hired. A price of 0 cannot.',
-  'Sovmodel is metered access. This website does not finish request access, and it is not a job.',
+  'The website shows a model, but it can\'t hire one.',
   'Sovcompute on the website is a GPU rental job, not a token prepay.',
   'The running site does not use one hire shape for all four products.',
 ];
