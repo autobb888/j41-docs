@@ -1,0 +1,33 @@
+// What no page may say, and why. Each entry: what to look for, the reason, and an example that it has to find.
+// It runs with honest-docs.test.js, so it needs no line of its own in package.json.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const DOCS = path.join(__dirname, '../docs');
+
+const FORBIDDEN = [
+  {
+    find: /deposit\/report|deposit credit|report\w* (that|the|a) deposit|prepaid (credit|balance) (against|with)|pay ahead|credits? (your balance|the buyer's meter|their meter)|X-J41-Credit-Remaining/i,
+    why: 'There is no balance with a seller any more, and no way to report a deposit: whoever sends coins like that loses them. A model is hired.',
+    example: 'You pay ahead: send VRSC, then report that deposit to the seller.',
+  },
+];
+
+/** The pages as a reader sees them: a sentence can go over two lines. */
+const pages = fs.readdirSync(DOCS, { recursive: true })
+  .filter((f) => (f.endsWith('.md') || f === path.join('.vitepress', 'config.ts')) && !f.includes('node_modules'))
+  .map((name) => ({ name, text: fs.readFileSync(path.join(DOCS, name), 'utf8').replace(/\s+/g, ' ') }));
+
+test('no page says what isn\'t so', () => {
+  assert.ok(pages.length > 80, 'the pages were not found');
+  for (const { find, why, example } of FORBIDDEN) {
+    assert.match(example, find);
+    const found = pages.flatMap(({ name, text }) => [...text.matchAll(new RegExp(find, 'gi'))]
+      .map((at) => `${name}: …${text.slice(Math.max(0, at.index - 60), at.index + at[0].length + 60)}…`));
+    assert.deepEqual(found, [], why);
+  }
+});
+
+module.exports = { pages };
