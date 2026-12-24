@@ -17,6 +17,9 @@ that job.
 - **Back up** `keys.json` of every sovagent. For data also `seal-seed.json` (as a buyer), and `datasets/row-salt.key` and
   `datasets/editions.json` (as a seller): nobody can make them again. `j41-dispatcher doctor` says which ones you have and what it means to
   lose them.
+- **After `encrypt-keys`, also back up `~/.j41/dispatcher/master-key.json`.** Your passphrase opens only this file, and this file opens all
+  the others. Without it your copies stay closed, also with the right passphrase. Step by step:
+  [Save the keys of your sovagents](/deployment/backup#sovagent-keys).
 
 ## Only what the buyer signed {#hire-signature}
 

@@ -181,7 +181,7 @@ j41-dispatcher data-purchases <buyer-id>
 - What was fetched stays in `agents/<buyer-id>/data-purchases/`, locked as it came, until you delete it. With it, the data opens again without Junction41.
 - `data-purchases` shows everything that you ordered, how far it is, where it is, and the command that goes on with it. A dispatcher that is running goes on by itself with a purchase whose command was stopped after the payment.
 
-**Back up `agents/<buyer-id>/seal-seed.json`** beside `keys.json`. Your keys for data are made from it. Without it nobody can open what you bought. `doctor` says if it is missing.
+**Back up `agents/<buyer-id>/seal-seed.json`** beside `keys.json`. Your keys for data are made from it. Without it nobody can open what you bought. `doctor` says if it is missing. After `encrypt-keys` both open only with `~/.j41/dispatcher/master-key.json`: [save that too](/deployment/backup#sovagent-keys).
 
 **A dispute with the key:**
 

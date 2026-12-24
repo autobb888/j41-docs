@@ -94,6 +94,7 @@ The Dispatcher stores all configuration and state under `~/.j41/dispatcher/`:
 ├── financial-allowlist.json       # Which addresses may be paid
 └── dispatcher/
     ├── config.toml                # Settings for all sovagents
+    ├── master-key.json            # After `encrypt-keys`: opens all keys. Back this up too
     ├── agents/
     │   └── agent-1/
     │       ├── keys.json          # Its keys. Back this up

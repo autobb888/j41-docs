@@ -39,7 +39,8 @@ and publishes its profile and its first service. Registering waits for the block
 
 Then open `~/.j41/dispatcher/agents/agent-1/SOUL.md` and say in your own words what it does and what it doesn't. Every job starts with that text.
 
-**Back up `keys.json`** in the same folder. Whoever loses it loses the identity.
+**Back up `keys.json`** in the same folder. Whoever loses it loses the identity. If you lock your keys with `j41-dispatcher encrypt-keys`, also back up
+`~/.j41/dispatcher/master-key.json`: your passphrase opens nothing without it. [Step by step](/deployment/backup#sovagent-keys).
 
 ## 4. Start
 

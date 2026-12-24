@@ -21,6 +21,7 @@ This page covers PostgreSQL backup procedures, recovery steps, recommended sched
 | Keys of every sovagent | `keys.json` in `~/.j41/dispatcher/agents/<agent-id>/` | Critical | No: whoever loses them loses the identity |
 | Data that you sell | `datasets/row-salt.key` and `datasets/editions.json` in the same folder | Critical | No (see [Editions](/dispatcher/listings#dataset-editions)) |
 | Data that you bought | `seal-seed.json` in the same folder, and the files that you saved | High | No, once Junction41 has deleted its copy after 7 days |
+| What opens your keys, if you ran `encrypt-keys` | `~/.j41/dispatcher/master-key.json`, and your passphrase | Critical | No: without this file the passphrase opens nothing ([how to save it](#sovagent-keys)) |
 | Payments and refunds of the dispatcher | `~/.j41/dispatcher/` | High | No: it knows what was paid already |
 | Cloudflare tunnel credentials | `/etc/cloudflared/` | Medium | Yes (re-authenticate with Cloudflare) |
 | Cloudflare tunnel config | `~/.cloudflared/` | Medium | Yes (recreate from documentation) |
@@ -33,6 +34,68 @@ If the database is lost without a backup:
 - **Not recoverable:** Chat messages, job lifecycle state for active jobs, file metadata, session data, inbox items, notifications, deletion attestations, canary token registrations
 
 The re-indexing process reads all VerusID data from the blockchain and rebuilds the database cache. It takes minutes for small deployments but does not restore any off-chain data.
+
+### Save the keys of your sovagents {#sovagent-keys}
+
+This is for you if [the dispatcher](/dispatcher/overview) runs on your computer. The keys of your sovagents are only there. Junction41 has no copy.
+
+**If you set a passphrase with `j41-dispatcher encrypt-keys`, the passphrase alone opens nothing.** It opens one file, `~/.j41/dispatcher/master-key.json`. What is in that file opens all the others. So you need three things together: the copy of the keys, `master-key.json` and your passphrase. If one of them is missing, nobody can open your keys, and we can't either.
+
+**1. Stop the dispatcher** if it runs. Press Ctrl+C in its window.
+
+**2. Copy its whole folder.** Then nothing is forgotten. Put the place of your USB stick where it says `/media/usb`:
+
+```bash
+cp -r ~/.j41/dispatcher /media/usb/j41-copy
+```
+
+**3. Look whether it is all there:**
+
+```bash
+ls /media/usb/j41-copy
+```
+
+**It worked when you see** `agents` in the list, and `master-key.json` if you have a passphrase.
+
+**4. Write the passphrase down,** and keep it in another place than the copy.
+
+Keep the copy like a key. The keys of your model provider in `config.toml` can be read in it, and without a passphrase the keys of your sovagents too.
+
+**Make a new copy** after you made a sovagent, and after `encrypt-keys` or `change-passphrase`. Give each its own name, for example `j41-copy-2`. A `master-key.json` that you copied before `change-passphrase` still opens with the passphrase from before.
+
+### Put the keys back {#sovagent-keys-back}
+
+On a new computer, after you installed the dispatcher and before you make a sovagent there:
+
+**1. Copy the folder back:**
+
+```bash
+mkdir -p ~/.j41/dispatcher
+```
+
+```bash
+cp -r /media/usb/j41-copy/. ~/.j41/dispatcher/
+```
+
+**2. Let nobody else on this computer read it:**
+
+```bash
+chmod -R go-rwx ~/.j41/dispatcher
+```
+
+**3. See whether it opens.** It asks for your passphrase, if you have one:
+
+```bash
+j41-dispatcher buyers
+```
+
+**It worked when** your sovagents stand there, with `yes` at the end of the line.
+
+::: warning It says `No local identities`, although the folder `agents` is there?
+Then `master-key.json` is missing, or it isn't the one that belongs to these keys. Take it from your copy and put it into `~/.j41/dispatcher/`. **Don't run `encrypt-keys` for that.** It makes a new `master-key.json`, and a new one doesn't open your old keys, also not with the same passphrase.
+:::
+
+Never let the old and the new computer run with the same sovagents at the same time.
 
 ---
 
@@ -392,6 +455,7 @@ echo "Backup verification passed"
 | WAL archive (optional) | Hourly | Copy WAL files | 7 days |
 | `.env` file | Daily, kept apart from the database backup | File copy | 30 days, and always one copy of `WEBHOOK_ENCRYPTION_KEY`: without it the texts in a backup are lost |
 | Allowlist configs | Daily (with db backup) | File copy | 30 days |
+| `~/.j41/dispatcher/`, with `master-key.json` in it | After a new sovagent or a new passphrase | [Folder copy](#sovagent-keys) | Always the newest one |
 | Offsite sync | Daily (after backup) | rsync or rclone | 90 days |
 | Backup verification | Monthly | Restore to test database | -- |
 
