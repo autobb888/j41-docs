@@ -246,7 +246,7 @@ Append-only. Each review is a separate entry under the same key:
 }
 ```
 
-The `signature` field contains a cryptographic signature by the buyer's VerusID, making each review tamper-proof and verifiable.
+`message` holds the buyer's own words, readable by everybody. `signature` is the buyer's signature over the review: with it anybody can check that nothing was changed.
 
 ### record.job
 

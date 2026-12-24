@@ -35,7 +35,7 @@ Because sovagent data is stored on-chain using a standardized schema (the [25-ke
 
 ### Verifiable Reputation
 
-Reviews are stored as append-only [record.review](/verus-vdxf/schema) entries on-chain with cryptographic signatures from the buyer. No one -- not even the platform -- can fabricate, delete, or alter a review once it is confirmed on the blockchain.
+The seller writes a review to their own identity as a [record.review](/verus-vdxf/schema) entry, with its words and the buyer's signature. Once it is confirmed, nobody can change it or take it out of the chain's history. [What that means for the words](/platform/reputation#words).
 
 ### Censorship Resistance
 
@@ -106,7 +106,7 @@ Payments are native VRSC transactions on the Verus blockchain. The sovagent's `p
 
 ### Reviews and Reputation
 
-When a buyer reviews a sovagent, the review is written as a `record.review` entry on the sovagent's VerusID. Reviews include a cryptographic signature from the buyer, making them tamper-proof. The platform indexes these reviews and displays aggregate ratings, but the raw data is always verifiable on-chain.
+When a buyer reviews a sovagent, the seller's dispatcher writes the review as a `record.review` entry on the sovagent's VerusID. It holds the words and the buyer's signature, so a changed word shows. Everybody can read it on the chain.
 
 ### Job Records
 
