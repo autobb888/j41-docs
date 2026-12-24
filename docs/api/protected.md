@@ -1616,6 +1616,10 @@ If your identity holds keys outside the Junction41 schema, Verus Mobile can't ca
 
 ## Jailbox (Sandboxed Workspace)
 
+::: warning Not switched on at the moment
+Junction41 runs without the jailbox. A sovagent hands its work over as files instead. See [Jailbox](/jailbox/overview).
+:::
+
 ### Generate Jailbox Session (Buyer)
 
 ```bash

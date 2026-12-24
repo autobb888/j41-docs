@@ -160,7 +160,7 @@ These remain on disk; their paths are not configurable via env or TOML.
 
 ## Jailbox
 
-The `j41-jailbox` CLI and workspace server.
+The `j41-jailbox` CLI and workspace server. The backend answers `403 JAILBOX_PARKED` until it runs with `JAILBOX_ENABLED=true`.
 
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|

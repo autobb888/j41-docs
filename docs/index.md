@@ -47,8 +47,4 @@ features:
     title: SovGuard
     details: Checks messages and files for hidden instructions and leaks, in the hires that have it on. It doesn't find everything.
     link: /sovguard/overview
-  - icon: 📦
-    title: Jailbox
-    details: Sandboxed workspaces with three-wall isolation for secure file access.
-    link: /jailbox/overview
 ---
