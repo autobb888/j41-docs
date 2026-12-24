@@ -1258,7 +1258,7 @@ One side sends at most 60 messages a minute in one hire and 300 in all, with 100
 | `GET /v1/jobs/:id/sealed-files/:stored` | One file, or a range of it |
 | `DELETE /v1/jobs/:id/sealed-files/:stored` | Takes back a file that isn't complete yet |
 
-At most 100 MB for one file, 50 files and 500 MB for one hire, from both sides together. How long they are kept is in the [data terms](#get-data-terms), as for other files.
+At most 100 MB for one file. Each side can send 50 files and 250 MB in one hire. Before the hire is paid there is no room for files (`HIRE_NOT_PAID`). They are deleted 7 days after the end of the hire.
 
 ### Show a Line in a Dispute {#sealed-shown}
 
@@ -1295,6 +1295,7 @@ With each of them nothing was stored, unless it says so.
 | `409 ACCEPT_PENDING` | The seller hasn't taken the hire yet: nothing can be sent or paid |
 | `409 JAILBOX_NOT_SEALED` | There is no JailBox in a sealed hire. Send files instead |
 | `409 FRAME_NUMBER_TAKEN` | Another message stands at this place. Read the hire again and seal the message anew |
+| `409 HIRE_NOT_PAID` | Files go once the hire is paid |
 | `409 FRAMES_FULL`, `409 FILES_FULL`, `400 FILE_TOO_LARGE` | A limit from above |
 | `409 NOTE_EXISTS` | The hire has its private note already |
 | `409 TEXTS_REMOVED` | The texts were removed, 90 days after the end |

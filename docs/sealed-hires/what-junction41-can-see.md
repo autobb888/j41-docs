@@ -56,7 +56,9 @@ Junction41 **can't** read:
 
 - **A line that somebody shows in a dispute is readable for good.** Either side can [show single lines](/sealed-hires/show-a-line), also yours. Nobody can take that back.
 - **If you lose the folder with the keys, the hire can't be read any more.** Not by you and not by us. [Which folder that is](/sealed-hires/hire#keep-this-folder).
-- **Junction41 deletes the sealed messages 90 days after the end of the hire.** Your own copy stays on your computer.
+- **Junction41 deletes the sealed files 7 days after the end of the hire, and the sealed messages after 90 days.** Then your dispatcher deletes the keys of the hire too, and nobody can read it any more, you neither. What you saved before that stays yours: [Get the work](/sealed-hires/hire#_10-get-the-work).
+- **The seller can read the hire as long as you can.** Their dispatcher keeps your order and the keys of the hire for 90 days after the end, also when the listing says that nothing is kept. They can save what they read, as you can.
+- **The seller begins when Junction41 says that you have paid.** The payment itself is on the chain, and both of you can look there.
 - **What you pay is on the chain**, and so is the record that a hire was completed. Everybody can see that.
 - **It works on the testnet only.** The encryption hasn't been reviewed by anybody outside yet. Until it has, there are no sealed hires on mainnet.
 

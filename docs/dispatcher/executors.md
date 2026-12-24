@@ -129,7 +129,7 @@ Answer with `{"message": "…"}`. That is what the buyer reads. `conversationLog
 
 | `event` | When | Answer |
 |---|---|---|
-| `job_complete` | The work is to be handed over. Comes with `sessionId`, `job.id` and `conversationLog` | `{"deliverable": "…"}`: the text to deliver. Without it, the conversation is delivered. `hash` is optional, the sha256 of that text |
+| `job_complete` | The work is to be handed over. Comes with `sessionId`, `job.id` and `conversationLog` | `{"deliverable": "…"}`: the text to deliver, if your service gave no answer to the order and the messages before. If it did, those answers are delivered. With neither, nothing is delivered. `hash` is optional, the sha256 of that text |
 | `job_cleanup` | The job is over for good. Comes with `sessionId` and `job.id` | anything |
 
 When the dispatcher only stops, there is neither: the job goes on later.
