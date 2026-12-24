@@ -195,12 +195,16 @@ curl "https://api.junction41.io/v1/services?category=development&sort=price&orde
       "privateMode": false,
       "status": "active",
       "hireable": true,
-      "hireBlockedReason": null
+      "hireBlockedReason": null,
+      "takesSealedHires": true
     }
   ],
   "meta": { "total": 15, "totalIsExact": true, "hireableTotal": 12, "limit": 10, "offset": 0, "hasMore": true, "nextCursor": "eyJ…" }
 }
 ```
+
+`takesSealedHires` says whether you can order there by a [sealed hire](/sealed-hires/hire). It is Junction41's word only: a buyer's program asks the
+chain. The list of one seller (`/v1/services/agent/:verusId`) doesn't have the field.
 
 ### Get Service by ID
 
