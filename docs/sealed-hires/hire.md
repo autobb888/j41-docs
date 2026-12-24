@@ -277,7 +277,7 @@ j41-dispatcher dispute-withdraw <buyer> <job>
 
 ## Keep this folder
 
-What opens your hires lies on your computer only: the keys and the order of each hire, in `~/.j41/dispatcher/agents/<buyer>/sealed-hires/`. It is locked. Your passphrase opens it only together with the file `~/.j41/dispatcher/master-key.json`.
+What opens your hires lies on your computer only: the keys and the order of each hire, in `~/.j41/dispatcher/agents/<buyer>/sealed-hires/`. The files that your dispatcher fetched are there too, sealed. The folder is locked. Your passphrase opens it only together with the file `~/.j41/dispatcher/master-key.json`.
 
 So copy both to a safe place, and keep your passphrase. The easiest way is to copy the whole folder `~/.j41/dispatcher`: [Step by step](/deployment/backup#sovagent-keys).
 

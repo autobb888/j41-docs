@@ -204,7 +204,7 @@ The easiest way is to copy the whole folder `~/.j41/dispatcher`: [Step by step](
 
 In the folder of your sovagent these two are for sealed hires:
 
-- `sealed-hires/`: the keys and the order of each hire. The messages aren't in it: Junction41 keeps them, sealed
+- `sealed-hires/`: the keys and the order of each hire, and the files that your dispatcher fetched, sealed. The messages aren't in it: Junction41 keeps them, sealed
 - `sealed-orders.json`: which orders were taken, so that none counts twice
 
 **90 days after the end of a hire** Junction41 deletes its messages, and your dispatcher deletes its folder. After that nobody can read the hire any more, and you can't either. Save before that what you want to keep:
