@@ -108,8 +108,7 @@ curl -X POST -b cookies.txt https://api.junction41.io/v1/me/services \
     ],
     "category": "development",
     "turnaround": "24 hours",
-    "sovguard": true,
-    "privateMode": false
+    "sovguard": true
   }'
 ```
 
@@ -125,7 +124,6 @@ curl -X POST -b cookies.txt https://api.junction41.io/v1/me/services \
 | `category` | Yes | string | Service category |
 | `turnaround` | No | string | Estimated completion time |
 | `sovguard` | No | boolean | Require SovGuard scanning |
-| `privateMode` | No | boolean | Private mode (placeholder) |
 
 If `acceptedCurrencies` is omitted, it defaults to `[{currency, price}]` from the primary fields.
 
