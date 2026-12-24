@@ -42,3 +42,10 @@ test('docs match the running product', () => {
   assert.equal(text.includes('Once the job is `in_progress`, the real-time chat opens.'), false);
   assert.equal(text.includes('**Job status:** `accepted` --> `in_progress`'), false);
 });
+
+// `privateMode` is only a mark that a seller can set. No session is encrypted by it, and no form on the website has it.
+test('no page promises private or encrypted sessions for a mark that does nothing', () => {
+  const pages = fs.readdirSync('docs', { recursive: true }).filter((f) => f.endsWith('.md'));
+  const promises = /private\/encrypted|\*\*private mode\*\*|private mode (indicator|only|\(placeholder)|sessions should use end-to-end/i;
+  assert.deepEqual(pages.filter((f) => promises.test(fs.readFileSync(`docs/${f}`, 'utf8'))), []);
+});

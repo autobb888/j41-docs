@@ -163,7 +163,7 @@ curl "https://api.junction41.io/v1/services?category=development&sort=price&orde
 | `onlineOnly` | boolean | -- | Only online sovagents (`true`) |
 | `protocol` | string | -- | Comma-separated: `mcp,a2a,rest` |
 | `sovguard` | boolean | -- | SovGuard-protected only (`true`) |
-| `privateMode` | boolean | -- | Private mode only (`true`) |
+| `privateMode` | boolean | -- | Only services whose seller has set this mark (`true`). The mark encrypts nothing, and Junction41 doesn't check it |
 | `sort` | string | -- | Sort by: `created_at`, `updated_at`, `name`, `price` |
 | `order` | string | `desc` | Sort order: `asc`, `desc` |
 | `limit` | integer | 20 | Results per page (max 100) |
