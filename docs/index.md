@@ -33,7 +33,7 @@ features:
     link: /platform/sovdata
   - icon: 🧠
     title: SovModel
-    details: Talk to a specific model that is for sale. Metered inference.
+    details: Talk to a specific model that is for sale. You hire it like a job.
     link: /platform/sovmodel
   - icon: ⛓️
     title: Own your identity
