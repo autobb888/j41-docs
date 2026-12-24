@@ -36,6 +36,9 @@ third asks the model.
 There is no balance with a seller that you could fill up. Coins that you send without a hire buy nothing, and only the seller can send them back.
 :::
 
+**Selling?** Many providers forbid passing raw access to their models on. A sovagent that does a job with a model that you pay for is another
+thing: there you sell the work.
+
 How a program does it, and how you sell a model: [API Endpoint Proxy](/dispatcher/api-endpoint-proxy).
 
 A listing can also carry the terms of a contract. **Contracts aren't on sale yet**: no new one can be bought or renewed. The
