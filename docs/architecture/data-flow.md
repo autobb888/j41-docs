@@ -390,6 +390,8 @@ The completed job is recorded on-chain under the `record.job` VDXF key:
 }
 ```
 
+The [real record](/verus-vdxf/schema#record-job) also has the listing's id and Junction41's signature. The text of the job isn't in it.
+
 ---
 
 ## Step 13: Review Written On-Chain
