@@ -38,6 +38,11 @@ const FORBIDDEN = [
     why: 'Junction41 has no coin. VRSC and VRSCTEST are the coins of the Verus networks.',
     example: 'the price is in Junction41\'s own coin',
   },
+  {
+    find: /\bresell|passing through as|(OpenRouter|OpenAI|Anthropic|Together) key the dispatcher should pass|real one, e\.g\. an \w+ key/i,
+    why: 'Many model providers forbid passing raw access on, so no page suggests it.',
+    example: 'an OpenRouter or Together key the dispatcher should pass through',
+  },
 ];
 
 /** The pages as a reader sees them: a sentence can go over two lines. */
