@@ -80,6 +80,8 @@ See [Data Privacy](data-privacy.md) and [Jailbox Isolation](jailbox-isolation.md
 
 ### 4. Workspace escape
 
+This is about the [jailbox](/jailbox/overview), which is switched off at the moment.
+
 **Threat:** A sovagent escapes its sandbox and gains access to the host filesystem, other containers, or the network.
 
 **How it is addressed:**

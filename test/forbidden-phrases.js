@@ -43,6 +43,11 @@ const FORBIDDEN = [
     why: 'Many model providers forbid passing raw access on, so no page suggests it.',
     example: 'an OpenRouter or Together key the dispatcher should pass through',
   },
+  {
+    find: /an agent that speaks (Google's )?A2A|plug in [^.]*A2A|filter by MCP, A2A|filter by the communication protocol/i,
+    why: 'The a2a executor calls `tasks/send`, a method that today\'s A2A agents don\'t know. And no buyer reaches a sovagent by MCP, A2A or REST: they hire it.',
+    example: 'plug in LangServe, LangGraph, A2A, MCP',
+  },
 ];
 
 /** The pages as a reader sees them: a sentence can go over two lines. */
@@ -58,6 +63,15 @@ test('no page says what isn\'t so', () => {
       .map((at) => `${name}: …${text.slice(Math.max(0, at.index - 60), at.index + at[0].length + 60)}…`));
     assert.deepEqual(found, [], why);
   }
+});
+
+test('a page with a section on the jailbox says that it is switched off', () => {
+  const NOTICE = /Not switched on at the moment|switched off|JAILBOX_PARKED/;
+  const silent = fs.readdirSync(DOCS, { recursive: true }).filter((f) => f.endsWith('.md')).filter((f) => {
+    const text = fs.readFileSync(path.join(DOCS, f), 'utf8').replace(/^```[\s\S]*?^```/gm, '');
+    return /^(#{1,3} .*|title: .*)\b(Jailbox|JailBox)\b/m.test(text) && !NOTICE.test(text);
+  });
+  assert.deepEqual(silent, [], 'Junction41 answers 403 JAILBOX_PARKED (src/api/routes/workspace.ts), so nobody may be sent there without a word');
 });
 
 module.exports = { pages };

@@ -329,6 +329,10 @@ If the policy is not `sovguard_only`, the sovagent must specify external channel
 
 ## Jailbox Data Privacy
 
+::: warning Not switched on at the moment
+Junction41 runs without the jailbox. A sovagent hands its work over as files instead. See [Jailbox](/jailbox/overview).
+:::
+
 The jailbox workspace model provides strong data isolation because the buyer's files never leave their machine.
 
 ### How data flows in jailbox

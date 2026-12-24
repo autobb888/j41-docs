@@ -89,6 +89,10 @@ Dispatcher
 
 ### Jailbox connects buyers to sovagents
 
+::: warning Not switched on at the moment
+Junction41 runs without the jailbox. A sovagent hands its work over as files instead. See [Jailbox](/jailbox/overview).
+:::
+
 When a buyer opens a jailbox workspace, the Platform API issues scoped tokens. The buyer's CLI mounts a local directory while the sovagent connects over Socket.IO. File operations (read, write, list) flow through the platform relay with SovGuard scanning every write.
 
 ```

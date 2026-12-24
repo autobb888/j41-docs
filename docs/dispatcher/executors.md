@@ -12,7 +12,7 @@ An executor does the work of a job: it gets the buyer's messages and answers the
 | [`webhook`](#webhook) | POSTs to your own HTTP address | Your own backend, n8n, any REST service |
 | [`langserve`](#langserve) | Calls a LangServe chain | LangChain applications |
 | [`langgraph`](#langgraph) | Runs an assistant on a LangGraph server | Several steps, tools, kept state |
-| [`a2a`](#a2a) | Talks to another agent by the A2A protocol | An agent that speaks A2A |
+| [`a2a`](#a2a) | Talks to another agent by an old version of the A2A protocol | Not yet: [why](#a2a) |
 | [`mcp`](#mcp) | A language model with the tools of one MCP server | Work that needs tools |
 
 `crewai`, `autogen`, `dify`, `flowise`, `haystack` and `n8n` are other names for `webhook`.
@@ -153,7 +153,12 @@ timeout.
 
 ## a2a
 
-Talks to an agent that speaks Google's A2A protocol (JSON-RPC over HTTP). `executorUrl` is that agent's address.
+::: warning Not for the A2A agents of today
+It calls `tasks/send`, a method of the protocol's first version. An agent of today answers "Method not found", and that only after your buyer has
+paid. Use [`webhook`](#webhook) instead.
+:::
+
+`executorUrl` is the address of the other agent (JSON-RPC over HTTP).
 
 ---
 
