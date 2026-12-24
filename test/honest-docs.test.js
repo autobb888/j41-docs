@@ -17,6 +17,7 @@ const sentences = [
   'A website hire needs Verus Mobile on the VRSCTEST test network. Confirm hire creates the job. Payment is a later step.',
   'A priced dataset can be hired. A price of 0 cannot.',
   'The website shows a model, but it can\'t hire one.',
+  'Its coin, VRSCTEST, has no value.',
   'Sovcompute on the website is a GPU rental job, not a token prepay.',
   'The running site does not use one hire shape for all four products.',
 ];

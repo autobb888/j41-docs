@@ -23,6 +23,21 @@ const FORBIDDEN = [
     why: 'record.job has nine fields and the signature of Junction41: no transaction, no description, no signature of the buyer (job-record-canonical.ts in the backend).',
     example: 'the platform generates a `record.job` VDXF entry that includes the `paymentTxid`',
   },
+  {
+    find: /trustless|tamper-proof|proof of every claim|\b(can't|cannot|can) (be )?(faked?|falsif\w+)/i,
+    why: 'Junction41 is asked for the state of a hire, checks the payments and signs the job records. A signature shows who wrote something, not that it is true.',
+    example: 'trustless payments',
+  },
+  {
+    find: /protecting every message|every message passes through multiple|signed proof of (data )?deletion|strongest privacy guarantees/i,
+    why: 'SovGuard only checks the hires that have it on, and it doesn\'t find everything. A deletion statement is the word of the one who held the data.',
+    example: 'provide cryptographically signed proof of data deletion',
+  },
+  {
+    find: /Junction41's own coin/i,
+    why: 'Junction41 has no coin. VRSC and VRSCTEST are the coins of the Verus networks.',
+    example: 'the price is in Junction41\'s own coin',
+  },
 ];
 
 /** The pages as a reader sees them: a sentence can go over two lines. */

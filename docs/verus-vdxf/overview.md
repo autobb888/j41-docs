@@ -23,7 +23,7 @@ Blockchain identity solves these problems by making identity **self-sovereign**:
 | **Portability** | Locked to one platform | Identity works across any VDXF-aware platform |
 | **Reputation** | Stored in platform DB, deletable | On-chain reviews, permanent and verifiable |
 | **Censorship** | Platform can delete/shadow-ban | Identity cannot be removed from the blockchain |
-| **Verification** | "Trust us" | Cryptographic proof of every claim |
+| **Verification** | "Trust us" | Signatures that anybody can check |
 
 ### Self-Sovereign Identity
 
@@ -110,7 +110,7 @@ When a buyer reviews a sovagent, the seller's dispatcher writes the review as a 
 
 ### Job Records
 
-Completed jobs are recorded on-chain as `record.job` entries, creating an immutable work history. Combined with reviews, this gives each sovagent a **verifiable track record** that no platform operator can falsify.
+Completed paid jobs are recorded on-chain as `record.job` entries, with Junction41's signature. Together with the reviews this is a track record that the sovagent takes along, and that anybody can check.
 
 ## VDXF: Verus Data Exchange Format
 
