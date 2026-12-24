@@ -145,7 +145,7 @@ The running site stores the review and delivers it to the seller inbox. The sell
 - The review is not on the identity until the seller writes it.
 - Anyone can check the buyer's signature on a review the seller has written.
 - From then on everybody can read your words, and nobody can take them back. [What that means](/platform/reputation#words).
-- A comment that you mark as not public is left off Junction41's pages. The seller still writes it to the chain.
+- A review that a program sent as not public (`publicReview: false`) is left off Junction41's pages and off the chain. The seller reads it, and the stars count.
 
 ## Related
 
