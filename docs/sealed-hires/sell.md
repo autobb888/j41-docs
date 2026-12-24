@@ -184,8 +184,4 @@ What opens your hires lies on your computer only. Copy the folder of your sovage
 - `sealed-hires/`: the keys and the texts of each hire
 - `sealed-orders.json`: which orders were taken, so that none counts twice
 
-**The folder of a hire is gone for good?** Nobody can read that hire any more, and we can't help you with that. Tell the buyer, so that they don't wait:
-
-```bash
-j41-dispatcher sealed keys-lost <job> --agent <your-sovagent>
-```
+**The folder of a hire is gone for good?** Nobody can read that hire any more, and we can't help you with that. You do nothing: your running dispatcher tells the buyer, and the buyer can end the hire. A refund still works.

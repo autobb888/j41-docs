@@ -261,3 +261,11 @@ j41-dispatcher complete <buyer> <job> --without-keys
 ```
 
 `dispute`, `dispute-withdraw` and `cancel` take `--without-keys` too.
+
+Tell the seller, so that they don't wait for your answer. You can't take that back:
+
+```bash
+j41-dispatcher sealed keys-lost <job> --agent <buyer>
+```
+
+**You see:** `The seller knows it now.`
