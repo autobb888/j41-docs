@@ -85,6 +85,12 @@ const FORBIDDEN = [
     why: 'A message of the buyer isn\'t stopped for its score: it is delivered with a warning (src/chat/ws-server.ts and routes/jobs.ts in the backend).',
     example: 'score > 0.8 → blocked',
   },
+  {
+    find: /\*\*(Token|Message|Image) limit\*\*|\bmax(imum)? (tokens|messages|images) (per session|in the session|consumed|the sovagent will process)|message limits, token limits|declared session parameters are enforced/i,
+    why: 'Nobody goes by the tokens, messages and images that a listing names, or the size of its files, and the website doesn\'t show them any more. '
+      + 'Only the length of a hire is kept to (src/worker/session-clock.ts in the backend).',
+    example: 'Max tokens per session',
+  },
 ];
 
 /** The pages as a reader sees them: a sentence can go over two lines. */

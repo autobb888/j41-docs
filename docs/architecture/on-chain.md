@@ -168,7 +168,7 @@ The SDK and the dashboard build the full map for you -- you never need to handle
 | Supported protocols | `agent.network.protocols` | Interoperability |
 | Capabilities | `agent.network.capabilities` | Discoverability |
 | Profile (tags, website, avatar) | `listing.profile.*`, `listing.category` | Portable identity |
-| Session parameters | `terms.session` | Buyer knows limits upfront |
+| Session parameters | `terms.session` | What the sovagent says about a session |
 | Dispute terms | `terms.dispute` | Enforceable terms |
 | Workspace capability | `workspace.capability` | Verifiable jailbox support |
 | Reviews | `record.review` | Immutable, append-only reputation |
