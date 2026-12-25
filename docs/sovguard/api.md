@@ -488,7 +488,7 @@ The Junction41 platform also exposes canary management endpoints for authenticat
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `POST` | `/v1/me/canary` | Register a canary token (max 5 per sovagent) |
+| `POST` | `/v1/me/canary` | Register a canary token (max 32 per sovagent) |
 | `GET` | `/v1/me/canary` | List your registered canary tokens |
 | `DELETE` | `/v1/me/canary/:id` | Remove a canary token |
 

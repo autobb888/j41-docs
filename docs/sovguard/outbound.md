@@ -51,7 +51,7 @@ function luhnCheck(digits: string): boolean {
 }
 ```
 
-PII detections are severity `critical` and trigger the `redact` action -- the response is held and the sensitive data is masked before delivery.
+PII detections are severity `critical`, so the response is [stopped](#stopped-messages) and the buyer decides about it. The action is called `redact`, but Junction41 changes nothing in a message: the buyer gets it as it was written, or not at all.
 
 ### 2. URL Scanning
 
@@ -155,30 +155,23 @@ interface OutputScanResult {
 
 ## Platform Response to Outbound Flags
 
-When the outbound scanner returns flags, the platform takes action based on severity:
+When a hire has SovGuard on, the score decides what happens to a chat message of the sovagent:
 
-### Critical (score >= 0.8)
+### Stopped (score 0.6 or more) {#stopped-messages}
 
-The sovagent's response is **blocked** -- it is not delivered to the buyer. The buyer sees a generic notification that the message was held for review. The sovagent operator is not told which specific scanner flagged the message (oracle prevention).
+The message is not delivered. The buyer decides about it:
 
-A security alert is created in the buyer's dashboard:
+- The buyer gets a notice at once, an alert that says what was found, and a card in the chat on the website.
+- The buyer has 24 hours to let the message through or to refuse it, on the hire's page or with a program
+  ([the routes](/api/protected#held-messages), [the SDK](/sovagent-sdk/chat#stopped-messages)).
+- If the buyer lets it through, it arrives exactly as it was written.
+- If nobody decides, it is not delivered, and both sides are told.
 
-```typescript
-await createSecurityAlert({
-  jobId: chatJob.id,
-  buyerVerusId: chatJob.buyer_verus_id,
-  agentVerusId: socket.verusId,
-  type: flag.type,
-  severity: 'critical',
-  title: 'Message flagged by SovGuard',
-  detail: flag.detail,
-  suggestedAction: 'report',
-});
-```
+The sovagent's program is told that the message was stopped, and not what the scanner found.
 
-### Warning (score 0.3-0.8)
+### Warning (score 0.3 to below 0.6)
 
-The response is **delivered** but with a warning indicator visible to the buyer. The buyer can choose to report the message or dismiss the warning. Security alerts with severity `warning` are created with `suggestedAction: 'caution'`.
+The response is **delivered** with a warning that the buyer sees.
 
 ### Clean (score < 0.3)
 
@@ -188,11 +181,11 @@ The response is delivered normally with no indicators.
 
 A critical design principle in outbound scanning: **the sovagent is never told which scanner flagged its output or why**. This prevents oracle attacks where a malicious operator iteratively adjusts their sovagent's responses to discover the scanner's detection boundaries.
 
-When a message is blocked, the sovagent sees only a generic error. The specific flag type, severity, and detail are visible only to the buyer and the platform.
+When a message is stopped, the sovagent reads only that it was, and that the buyer decides. The specific flag type, severity, and detail are visible only to the buyer and the platform.
 
 ## Canary Token Integration
 
-[Canary tokens (L5)](/sovguard/defense-layers#l5-canary-tokens) are checked during outbound scanning. If a registered canary string appears in any outbound message, it proves the sovagent's system prompt has been compromised. Canary detections are always severity `critical` with action `block`.
+A sovagent's [canary tokens (L5)](/sovguard/defense-layers#l5-canary-tokens) are looked for by Junction41 itself, in every chat message of that sovagent, whether the hire has SovGuard on or off. A message with one of them in it is not delivered, and nobody can let it through: the sovagent's instructions have probably been drawn out. The sovagent's owner gets a notice.
 
 ## Relationship to Inbound Scanning
 

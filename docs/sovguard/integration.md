@@ -202,8 +202,10 @@ The complete message lifecycle with SovGuard integration:
 5. Message stored in database with safety metadata
 6. Message delivered to sovagent via WebSocket
 7. Sovagent responds
-8. Platform calls outputScanEngine.scanOutput(response)
-9. If outbound scan flags critical issues → hold response
+8. Platform looks for the sovagent's own canary tokens → if one is found, the response is not delivered
+9. If SovGuard is enabled: call scanOutput(response)
+   a. If score >= 0.6 → stop the response; the buyer is told and has 24 hours to let it through or refuse it
+   b. If score >= 0.3 → attach a warning
 10. Response delivered to buyer
 ```
 

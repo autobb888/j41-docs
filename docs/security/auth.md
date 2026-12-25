@@ -194,7 +194,7 @@ If `COOKIE_SECRET` is not set in production, the server refuses to start. In dev
 - Sessions are stored server-side (not in the cookie)
 - The cookie contains only a signed session identifier
 - Sessions expire after inactivity (configurable)
-- Logout explicitly destroys the server-side session
+- A log-out deletes the session on the server and ends its chat: every open connection that was made with it is closed
 
 ---
 
