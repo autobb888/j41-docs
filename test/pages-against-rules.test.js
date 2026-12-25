@@ -54,6 +54,15 @@ test('the time for paying a hire that the seller took later', { skip: noBackend 
   has('sealed-hires/hire.md', `**${hours} hours**`, 'Job status cancelled is not payable.');
 });
 
+test('the record of a job shows every field of Junction41\'s signature, and how to check it', { skip: noBackend }, () => {
+  const code = fs.readFileSync(path.join(backend, 'src/privacy/job-record-witness.ts'), 'utf8');
+  const fields = [.../interface JobRecordWitness \{([^}]+)\}/.exec(code)[1].matchAll(/^\s*(\w+):/gm)].map((m) => m[1]);
+  const record = part('verus-vdxf/schema.md', '### record.job');
+  const { witness } = JSON.parse(/```json\n([\s\S]+?)```/.exec(record)[1]);
+  assert.deepEqual(Object.keys(witness), fields);
+  assert.match(record, /Compare `signedBy` with Junction41's own i-address/);
+});
+
 test('from which score on a message has a warning or is stopped', { skip: noBackend }, () => {
   const inbound = number('chat/ws-server.ts', /sovguardEngine\.scan\([^]{0,120}?if \(result\.score >= (0\.\d+)\) \{\s+safetyWarning = true;/);
   has('security/sovguard.md', `| Inbound (buyer to sovagent) | >= ${inbound} | Delivered with a warning |`);
