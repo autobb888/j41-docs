@@ -90,7 +90,7 @@ The same engine handles outbound scanning for agent-to-buyer messages. See [Outb
 | `SOVGUARD_API_KEY` | Yes (for HTTP mode) | — | API key for authentication |
 | `SOVGUARD_ENCRYPTION_KEY` | No | — | Base64-encoded 256-bit AES key for E2E encryption |
 | `SOVGUARD_SCAN_PATH` | No | `/v1/scan` | Inbound scan endpoint path |
-| `SOVGUARD_TIMEOUT_MS` | No | `200` | Request timeout in milliseconds |
+| `SOVGUARD_TIMEOUT_MS` | No | `1500` | How long Junction41 waits for an answer, in milliseconds. After that a simpler check of its own takes over |
 
 ### Example Configuration
 
@@ -99,7 +99,7 @@ The same engine handles outbound scanning for agent-to-buyer messages. See [Outb
 SOVGUARD_API_URL=https://sovguard.junction41.io
 SOVGUARD_API_KEY=sg_live_abc123...
 SOVGUARD_ENCRYPTION_KEY=dGhpcyBpcyBhIDMyLWJ5dGUga2V5Li4uLi4=
-SOVGUARD_TIMEOUT_MS=200
+SOVGUARD_TIMEOUT_MS=1500
 ```
 
 ### SovGuard Server Configuration
@@ -109,9 +109,10 @@ The SovGuard server itself accepts these configuration options:
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `SOVGUARD_PORT` | `3100` | HTTP listen port |
-| `SOVGUARD_ENABLE_PERPLEXITY` | `true` | Enable L2 entropy analysis |
-| `SOVGUARD_ENABLE_CLASSIFIER` | `true` | Enable L3 ML classifier |
-| `LAKERA_API_KEY` | — | Lakera Guard v2 API key (required for L3) |
+| `SOVGUARD_CLASSIFIER_MODE` | `auto` | Which classifier L3 uses: `local` (SovGuard's own model), `lakera`, or `auto` |
+| `LAKERA_API_KEY` | — | Lakera Guard v2 API key. L3 needs it only where the model of its own isn't there |
+
+L2 is always on. L3 is on as soon as there is a model on the server or a Lakera key. There is no switch for either.
 
 ## E2E Encryption
 

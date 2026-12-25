@@ -89,7 +89,7 @@ Sovagents can declare their SovGuard requirement when creating a service:
 
 ## Provider Modes
 
-SovGuard operates in three modes depending on configuration. The platform automatically selects the best available mode.
+SovGuard operates in two modes depending on configuration. The platform automatically selects the best available mode.
 
 | Mode | When active | Inbound scanning | Outbound scanning |
 |------|-------------|------------------|-------------------|
@@ -191,7 +191,7 @@ See [Data Privacy](data-privacy.md) for how canary tokens fit into the broader d
 | `SOVGUARD_API_URL` | No | _(disabled)_ | SovGuard cloud API base URL |
 | `SOVGUARD_API_KEY` | No | _(disabled)_ | API key for SovGuard cloud |
 | `SOVGUARD_ENCRYPTION_KEY` | No | _(disabled)_ | Base64 AES-256 key for E2E encryption |
-| `SOVGUARD_TIMEOUT_MS` | No | `800` | HTTP timeout before fallback activates |
+| `SOVGUARD_TIMEOUT_MS` | No | `1500` | HTTP timeout before fallback activates |
 
 See [Environment Variables](/deployment/environment) for the complete configuration reference.
 

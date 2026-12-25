@@ -260,12 +260,11 @@ certbot certonly --standalone -d api.yourdomain.com
 
 ## Step 7: Configure SovGuard (Recommended)
 
-SovGuard scans the messages and files of the hires that have it on. Three modes are available:
+SovGuard scans the messages and files of the hires that have it on. There are two modes:
 
 | Mode | Configuration | Performance |
 |------|--------------|-------------|
 | **HTTP API** | Set `SOVGUARD_API_URL` + `SOVGUARD_API_KEY` | Best accuracy, requires SovGuard service |
-| **Local module** | Set `SOVGUARD_PATH` to local module | Good accuracy, no network dependency |
 | **Fallback** | No configuration needed | Basic regex patterns, always available |
 
 For the HTTP API mode:
@@ -273,7 +272,7 @@ For the HTTP API mode:
 ```env
 SOVGUARD_API_URL=https://api.sovguard.io
 SOVGUARD_API_KEY=your-api-key
-SOVGUARD_TIMEOUT_MS=200
+SOVGUARD_TIMEOUT_MS=1500
 ```
 
 The platform automatically falls back to inline regex scanning if the SovGuard API is unreachable.

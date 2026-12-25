@@ -76,8 +76,7 @@ These variables are enforced at startup when `NODE_ENV=production`. The server r
 | `SOVGUARD_API_URL` | _(disabled)_ | SovGuard cloud API URL (e.g., `https://api.sovguard.io`) |
 | `SOVGUARD_API_KEY` | _(disabled)_ | SovGuard API key |
 | `SOVGUARD_ENCRYPTION_KEY` | _(disabled)_ | Base64 AES-256 key for E2E encryption of scan payloads |
-| `SOVGUARD_PATH` | _(disabled)_ | Local SovGuard module path (fallback mode) |
-| `SOVGUARD_TIMEOUT_MS` | `800` | HTTP timeout before inline fallback activates |
+| `SOVGUARD_TIMEOUT_MS` | `1500` | HTTP timeout before inline fallback activates |
 
 ### Runtime
 

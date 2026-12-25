@@ -172,7 +172,6 @@ L3 is optional. When the Lakera API key is not configured or the service is unre
 Configuration:
 ```env
 LAKERA_API_KEY=your-lakera-api-key
-SOVGUARD_ENABLE_CLASSIFIER=true
 ```
 
 The classifier returns its own confidence score which is combined with L1/L1+/L2 scores. The highest score across all layers becomes the final threat score.
