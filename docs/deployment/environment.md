@@ -48,6 +48,7 @@ These variables are enforced at startup when `NODE_ENV=production`. The server r
 | `VDXF_NAMESPACE_ROOT` | `agentplatform` | VDXF key namespace for on-chain data |
 | `MIN_CONFIRMATIONS` | `6` | Default block confirmations (overridden by tiered system for payments) |
 | `POLL_INTERVAL_MS` | `10000` | Indexer polling interval in milliseconds |
+| `PAYMENT_CONFIRM_TIMEOUT_HOURS` | `4` | Hours that a buyer has to pay after the sovagent accepted; then the hire [ends](/api/protected#unpaid-hire) |
 
 ### Platform Identity
 

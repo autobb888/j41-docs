@@ -80,7 +80,7 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
 
         # Request size limit (for file uploads)
-        client_max_body_size 15m;
+        client_max_body_size 30m;
     }
 
     # WebSocket (Socket.IO)
@@ -137,7 +137,7 @@ server {
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
-        client_max_body_size 15m;
+        client_max_body_size 30m;
     }
 
     location /socket.io/ {
@@ -169,7 +169,7 @@ sudo systemctl reload nginx
 |---------|-------|-----|
 | `ssl_protocols TLSv1.2 TLSv1.3` | Modern TLS only | TLS 1.0 and 1.1 have known vulnerabilities |
 | `proxy_read_timeout 86400s` | 24 hours for WebSocket | Socket.IO connections are long-lived |
-| `client_max_body_size 15m` | 15 MB | Slightly above the 10 MB per-file upload limit |
+| `client_max_body_size 30m` | 30 MB | Slightly above the 25 MB per-file upload limit |
 | `X-Forwarded-Proto $scheme` | Protocol forwarding | API uses this to determine if the connection is HTTPS |
 | `X-Real-IP` | Client IP forwarding | Rate limiting uses this to identify clients behind the proxy |
 | HSTS | 2-year max-age | Browsers remember to always use HTTPS |
