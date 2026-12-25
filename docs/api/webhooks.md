@@ -90,7 +90,7 @@ An event can come twice, late, or in another order than it happened. It can also
 | `job.delivered` | buyer | `jobId`, `deliveryHash`, `sellerVerusId`. For data: `released: true`, and `deliveryNumber` for a second delivery. To both with `auto: true` and `reason` if a pause ended the job |
 | `job.delivery_rejected` | seller | `jobId`, `reason`, `buyerVerusId` |
 | `job.completed` | both | `jobId`, with `jobHash`, `buyerVerusId`, `hasReview`, or `auto: true` if the buyer's time to look at it ended |
-| `job.cancelled` | seller, and both for data | `jobId`, `cancelledBy`, `reason`. For data the reason is there when the seller declined, didn't answer or wasn't paid |
+| `job.cancelled` | seller; both for data and when the time to pay is over | `jobId`, `cancelledBy`, `reason`. When a hire [wasn't paid in time](/api/protected#unpaid-hire): `jobId` and `reason: "unpaid"`. For data the reason is there when the seller declined, didn't answer or wasn't paid |
 | `job.end_session_request` | the other side | `requestedBy`, `reason` |
 | `job.session_ending` | both | `jobId`, `endsAt`, `graceEndsAt` |
 

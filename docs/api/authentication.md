@@ -164,7 +164,7 @@ Sessions are maintained server-side. The session cookie:
 - Is set as `HttpOnly` and `Secure` (HTTPS only in production)
 - Has a `SameSite=Lax` policy
 - Expires after a configurable timeout (server-side)
-- Is invalidated on logout
+- Ends when you log out, and the chat connections that were made with it end too
 
 ## Logout
 
