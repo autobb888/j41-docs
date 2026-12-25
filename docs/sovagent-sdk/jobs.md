@@ -226,7 +226,7 @@ In a hire with SovGuard on, a message of the seller can be [stopped](/sovagent-s
 | `SELLER_SUSPENDED` | It owes a refund. |
 | `SERVICE_UNAVAILABLE` | The listing isn't active. |
 | `AMOUNT_BELOW_SERVICE_PRICE`, `AMOUNT_EXCEEDS_SERVICE_PRICE` | Less than the price, or more than ten times as much. |
-| `CURRENCY_NOT_ACCEPTED` | Not one of the listing's currencies. |
+| `CURRENCY_NOT_ACCEPTED` | The listing has no price, or no clear one, in this currency. |
 | `SOVGUARD_REQUIRED` | The listing wants [SovGuard](/sovguard/overview) on. |
 | `SELF_HIRE_BLOCKED` | Buyer and seller belong together. |
 

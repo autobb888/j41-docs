@@ -50,6 +50,9 @@ nothing is started for it, and the log says how you can give the money back. It 
 | `HIRE_NOT_AS_TAKEN` | The job is another order now than the one that was accepted here. |
 | `HIRE_LINE_NOT_NOTED` | `taken-lines/` can't be read or written. It is tried again with every poll. |
 
+A hire can also be held for its price. If your listing has no clear price in the currency of the hire, the code is `LISTING_CURRENCY`:
+see [Several currencies](/dispatcher/listings#several-currencies).
+
 The job of a bounty has no such line, so nothing of this is checked. Whether a job comes from a bounty is what Junction41 says of it; the
 dispatcher doesn't compare it with the bounties that your sovagent applied for. It accepts the job, and the log says that this wasn't checked.
 

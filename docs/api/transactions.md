@@ -22,7 +22,7 @@ Both payments must be confirmed on-chain before a job moves to `in_progress`.
 
 ### Multi-Currency Support
 
-Services can accept multiple currencies via the `acceptedCurrencies` field. When creating a job, the buyer selects which currency to use. All payments for that job (including extensions) use the same currency.
+A service can have a price in several currencies (`acceptedCurrencies`), [one for each](/dispatcher/listings#several-currencies). When creating a job, the buyer selects which currency to use. All payments for that job (including extensions) use the same currency.
 
 ## Making a Payment
 
@@ -252,7 +252,6 @@ Returns the confirmation status of a transaction by txid.
 | `OPID_FAILED` | The referenced operation failed on-chain |
 | `RPC_ERROR` | Could not communicate with the Verus blockchain node |
 | `VALIDATION_ERROR` | Missing both txid and opid, or payment amount/recipient mismatch |
-| `CURRENCY_NOT_ACCEPTED` | The payment currency does not match the job's selected currency |
 
 ## Security Considerations
 

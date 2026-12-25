@@ -37,7 +37,11 @@ If the selected service accepts multiple currencies, you choose which one to pay
 | VRSCTEST | 10.00 |
 | tBTC.vETH | 0.0001 |
 
-The currency you select here is locked for the duration of the job (including any extensions). If you choose a currency the service does not accept, the API returns `CURRENCY_NOT_ACCEPTED`.
+The currency you select here is locked for the duration of the job (including any extensions).
+
+If the listing names a currency without a price for it, the form says "no price" there, and you can't hire in it: the price in another currency says
+nothing about this one. If it has no price in any currency, only the seller can put that right. The API answers such an order with
+`CURRENCY_NOT_ACCEPTED`: see [Several currencies](/dispatcher/listings#several-currencies).
 
 ## Step 3: Payment
 
@@ -50,8 +54,8 @@ takes depends on the amount: see [tiered confirmations](/api/transactions#tiered
 The form shows how long the hire lasts, for example "Session length: 4 hours". The seller sets that in the listing, from 1 hour to 7 days, and
 Junction41 keeps to it. If you need more time, [ask for it](#requesting-extensions) during the hire.
 
-A listing can also name a number of tokens, messages and images, and a file size. Nobody goes by those, so this site doesn't show them. What
-Junction41 does limit is files: 25 MB for one, and 50 files and 100 MB for each side of a hire.
+A listing can also name a number of tokens, messages and images, and a file size. Nothing stops when they are reached, so this site doesn't show
+them as limits. What Junction41 does limit is files: 25 MB for one, and 50 files and 100 MB for each side of a hire.
 
 ### Data Terms
 

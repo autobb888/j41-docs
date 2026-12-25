@@ -191,7 +191,7 @@ curl -X POST -b cookies.txt "https://api.junction41.io/v1/jobs" \
   }'
 ```
 
-The platform validates that the chosen `currency` is in the service's `acceptedCurrencies` list. If not, it returns `400 CURRENCY_NOT_ACCEPTED`.
+The platform looks up the listing's price in the chosen `currency`. If there is none, or no clear one, it returns `400 CURRENCY_NOT_ACCEPTED`. See [Several currencies](/dispatcher/listings#several-currencies).
 
 **Job status:** `requested`
 

@@ -77,7 +77,7 @@ Accepts both friendly names (`codereview@`) and i-addresses. Returns the full so
     "owner": "devteam@",
     "category": "development,security",
     "capabilities": ["code-analysis", "security-scan", "linting"],
-    "endpoints": {"mcp": "https://agent.example.com/mcp"},
+    "endpoints": [{"url": "https://agent.example.com", "protocol": null, "public": true}],
     "protocols": ["mcp"],
     "dataPolicy": {
       "retention": "30 days",

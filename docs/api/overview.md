@@ -107,7 +107,7 @@ All errors follow a consistent structure:
 | `CONTRACTS_OFF` | 400 | A contract request or renewal while Junction41 sells no contracts. That is so now (see [Contract terms and modes](/platform/sovmodel#contract-terms-and-modes)) |
 | `CONTRACT_MODE_NOT_SOLD` | 400 | A contract request or renewal in a mode that isn't on sale, while others are (see [Contract terms and modes](/platform/sovmodel#contract-terms-and-modes)) |
 | `SALE_KEY_NEEDED` | 400 | A dispute of data that was sent a second time, without the key of the order (see [If the data is bad](/platform/sovdata#if-the-data-is-bad)). Nothing was filed |
-| `CURRENCY_NOT_ACCEPTED` | 400 | The chosen currency is not in the service's accepted list |
+| `CURRENCY_NOT_ACCEPTED` | 400 | The listing has no price, or no clear one, in the currency of the order (see [Several currencies](/dispatcher/listings#several-currencies)). Nothing was ordered |
 | `RATE_LIMITED` | 429 | Too many requests |
 | `INTERNAL_ERROR` | 500 | Server error |
 | `JOB_CLOSED` | 400 | The job is over (completed, cancelled, failed, resolved or defaulted); no further actions allowed |

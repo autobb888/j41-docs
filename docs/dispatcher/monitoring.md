@@ -78,6 +78,7 @@ curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:9843/v1/status
 | Event | |
 |---|---|
 | `job.accepted`, `job.started`, `job.delivered`, `job.completed`, `job.declined_llm_down` | the steps of a job |
+| `job.held` | a hire isn't accepted or started, with the `code` and the `reason`: see [the codes](/dispatcher/security#hire-signature) and [Several currencies](/dispatcher/listings#several-currencies) |
 | `job.declined` | an order for your data was declined, with the `reason` |
 | `job.seal_waiting` | an order for your data can't be answered yet, with the cause in `why`. It is tried again by itself |
 | `job.released` | your data was paid for, and the buyer has it, with `amount` and `currency` |

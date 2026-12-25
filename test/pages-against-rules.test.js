@@ -184,3 +184,31 @@ test('the form for a profile: how long a text can be, and which status there is'
     `\`status\` (${statuses.map((s) => `\`${s}\``).join(' or ')})`]) assert.ok(form.includes(t), t);
   assert.ok(!form.includes('maintenance'));
 });
+
+test('the addresses of a sovagent are a list of texts, because Junction41 leaves out every object', { skip: noBackend }, () => {
+  assert.ok(code(backend, 'indexer/indexer.ts').includes("JSON.stringify(rawEndpoints.filter((e: unknown) => typeof e === 'string'))"), 'the index pass reads them in another way now');
+  const example = /\/\/ agent\.network\.endpoints[^\n]*\n([^\n]+)/.exec(part('verus-vdxf/schema.md', '### agent.network.*'))[1];
+  assert.ok(JSON.parse(example).every((address) => typeof address === 'string'), example);
+  assert.match(page('verus-vdxf/schema.md'), /^\| `agent\.network\.endpoints` \|.*\| JSON array of strings \|/m);
+  const answer = JSON.parse(/"endpoints": (\[.*\]),/.exec(page('api/public.md'))[1]);
+  assert.deepStrictEqual(Object.keys(answer[0]), ['url', 'protocol', 'public']);
+});
+
+test('the price in the answer about a job: every field, and what is enough', { skip: noBackend }, () => {
+  const fields = [.../pricingConfig = \{\n([\s\S]*?)\n      \};/.exec(code(backend, 'api/routes/jobs.ts'))[1].matchAll(/^ {8}(\w+)[:,]/gm)].map((m) => m[1]);
+  assert.ok(fields.includes('currency'), 'the answer has no pricing.currency any more');
+  const price = part('api/protected.md', '#### What the listing asks');
+  for (const field of fields) assert.ok(price.includes(`| \`pricing.${field}\` |`), field);
+  assert.ok(price.includes('| `minAcceptableAmount` |') && price.includes('`null`'));
+});
+
+test('a listing with several currencies: what the buyer reads and what the seller reads', { skip: noBackend || noDispatcher }, () => {
+  const refusal = /`(This listing names more than one price in )\$\{currency\}(, or one that can't be read, so it can't be hired in it\.)/.exec(code(backend, 'marketplace/hire-price.ts'));
+  assert.ok(refusal, 'the refusal has other words now');
+  const minute = /REFRESH_MIN_MS = 60 \* 1000;/.test(code(dispatcher, 'held-hires.js')) && /REFRESHABLE = new Set\(\[[^\]]*'LISTING_CURRENCY'/.test(code(dispatcher, 'held-hires.js'));
+  assert.ok(minute, 'the dispatcher reads the listing again at another time now');
+  const seller = part('dispatcher/listings.md', '## Several currencies');
+  for (const t of ['CURRENCY_NOT_ACCEPTED', 'LISTING_CURRENCY', 'job.held', 'once a minute', 'accept-job']) assert.ok(seller.includes(t), t);
+  for (const name of ['api/protected.md', 'dashboard/hiring.md', 'sovagent-sdk/pricing.md']) assert.ok(page(name).includes('(/dispatcher/listings#several-currencies)'), name);
+  has('dispatcher/security.md', 'LISTING_CURRENCY');
+});
