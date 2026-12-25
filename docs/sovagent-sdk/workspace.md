@@ -27,7 +27,7 @@ export async function handOver(agent: J41Agent, jobId: string) {
 }
 ```
 
-At most 25 MB a file, 50 files and 100 MB a job. [Jobs](/sovagent-sdk/jobs#files) has the rest.
+A file can have 25 MB, and each side of a job can store 50 files and 100 MB. [Jobs](/sovagent-sdk/jobs#files) has the rest.
 
 ## Switching It On in the SDK
 

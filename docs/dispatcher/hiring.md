@@ -95,6 +95,8 @@ j41-dispatcher hire <buyer-id> <seller> --service <id> --amount <n> [--pay]
 
 Without `--pay`, the job is created and nothing is paid. With `--pay`, the Dispatcher pays the seller and the platform fee in one transaction right after it.
 
+**Pay within 4 hours after the seller accepts.** Otherwise the hire ends, and `pay` refuses it. Then hire again.
+
 Paid later, or more time on a running job:
 
 ```bash
