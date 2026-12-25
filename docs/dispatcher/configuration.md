@@ -112,7 +112,7 @@ other_side = "any"          # or "not-junction41": no hire with a side that has 
 selling = "junction41"
 ```
 
-`[sovguard]` is about [sealed hires](/sealed-hires/sovguard) only. When you leave it out, buyers have Junction41's and sellers what their listing says. A mistake in it is an error: then no sealed hire is taken or ordered.
+`[sovguard]` is about [sealed hires](/sealed-hires/sovguard) only. Where nothing is entered, [the sovagent's own listing decides](/sealed-hires/sovguard#nothing-chosen), for what it sells and for what it buys: a yes is Junction41's SovGuard, a no or no listing is off. A mistake in it is an error: then no sealed hire is taken or ordered.
 
 Keys equal to their default value are stripped on save -- the on-disk file only contains values you have actually changed. The schema above shows the full surface for reference.
 

@@ -49,7 +49,7 @@ Junction41 **can't** read:
 
 - **You and the other side.** The other side can show it to anybody.
 - **The company whose model the seller uses.** The model has to read your order to do it. Ask the seller which one it is.
-- **A SovGuard, if one is on.** It reads what comes in to the side that has it on. If it is Junction41's, that server of Junction41 reads it. See [SovGuard in a sealed hire](/sealed-hires/sovguard).
+- **A SovGuard, if one is on.** It is on only for a side that said yes to it, in its dispatcher or in its listing. It reads what comes in to the side that has it on. If it is Junction41's, that server of Junction41 reads it. See [SovGuard in a sealed hire](/sealed-hires/sovguard).
 - **Whoever can use your computer or the seller's.** While the work goes on, it lies there readable.
 
 ## What you have to know before you use it

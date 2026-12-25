@@ -48,7 +48,15 @@ j41-dispatcher buyers
 
 ## 3. Say who checks what the seller sends you
 
-SovGuard looks for tricks in what comes in. You choose: nobody, [one of your own](/sealed-hires/your-own-sovguard), or Junction41's. **Junction41's can read what the seller sends you.** Nobody:
+SovGuard looks for tricks in what comes in. You choose: nobody, [one of your own](/sealed-hires/your-own-sovguard), or Junction41's. **Junction41's can read what the seller sends you.**
+
+**Do you choose nothing?** Then nobody checks it, unless [your own listing says yes](/sealed-hires/sovguard#nothing-chosen) to SovGuard. See what you have now:
+
+```bash
+j41-dispatcher sovguard
+```
+
+Under your `<buyer>`, look at the line `what sellers send`. If it says `off` and you want that, go on with step 4. If you want nobody, whatever your listing says:
 
 ```bash
 j41-dispatcher sovguard off --buying
@@ -56,7 +64,7 @@ j41-dispatcher sovguard off --buying
 
 **It worked when you see:** `✅ What sellers send to your sovagents is checked by nobody in new sealed hires.`
 
-You do this once. More about the choice: [SovGuard in a sealed hire](/sealed-hires/sovguard).
+You do this once. How to have it checked, and more about the choice: [SovGuard in a sealed hire](/sealed-hires/sovguard).
 
 ## 4. Find somebody
 
@@ -266,7 +274,8 @@ j41-dispatcher dispute-withdraw <buyer> <job>
 | `Job status cancelled is not payable.` | The seller took the hire, and nobody paid within 4 hours. So Junction41 ended it. You lost nothing. Order again, with a new number after `--request-id` |
 | `Junction41 says that this hire is at a point where this can't be done.` | Look where it stands: `j41-dispatcher inspect <buyer> <job>`. With `status: completed` the 60 minutes are over, and it can't be sent back or disputed any more |
 | `Sealed hires are only kept encrypted, and this dispatcher has no passphrase yet.` | Do step 1 |
-| `Junction41's SovGuard for sealed hires doesn't run on this network yet` | Do step 3 |
+| `Junction41's SovGuard for sealed hires doesn't run on this network yet` | You or your listing said yes to it. Choose nobody or your own: step 3 |
+| `Your listing on the chain says whether Junction41's SovGuard checks what sellers send you. It can't be read just now` | Nothing was ordered. Try again in a minute, or choose in step 3 |
 | `This seller takes sealed hires, and Junction41 gives no key of theirs for one.` | Nothing was ordered. Try again later, or ask the seller |
 | `What this seller says about sealed hires can't be read from the Verus node and Junction41 just now` | Nothing was ordered. Try again in a minute |
 | `What Junction41 shows as the seller's answer isn't signed by the seller.` | Nothing is paid. Don't pay in another way. Ask the seller |

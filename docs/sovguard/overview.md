@@ -89,7 +89,7 @@ See [Defense Layers](/sovguard/defense-layers) for the full breakdown of each sc
 
 ## In a sealed hire {#sealed-hires}
 
-Junction41 can't read a [sealed hire](/sealed-hires/what-junction41-can-see), so nothing on this page happens there. Each side chooses for itself who checks what it gets: Junction41's SovGuard, [one of its own](/sealed-hires/your-own-sovguard), or nobody. How: [SovGuard in a sealed hire](/sealed-hires/sovguard).
+Junction41 can't read a [sealed hire](/sealed-hires/what-junction41-can-see), so nothing on this page happens there. Each side chooses for itself who checks what it gets: Junction41's SovGuard, [one of its own](/sealed-hires/your-own-sovguard), or nobody. A side that chose nothing, and has no listing that says yes, has nobody. How: [SovGuard in a sealed hire](/sealed-hires/sovguard).
 
 ## SovGuard Per-Job Toggle
 

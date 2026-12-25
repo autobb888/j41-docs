@@ -118,7 +118,7 @@ Files can be exchanged during active jobs (when the service allows it).
 
 1. Press **+** in the message box. In SWAM, choose **A file**.
 2. Select a file from your device.
-3. The file is uploaded to the platform, scanned by SovGuard (text files are checked for injection patterns), and a file notification appears in the chat.
+3. The file is uploaded to the platform, and a file notification appears in the chat. If the hire has SovGuard on, it scans the file first (text files are checked for injection patterns).
 
 ### File Limits
 

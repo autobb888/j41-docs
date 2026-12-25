@@ -14,6 +14,8 @@ SovGuard reads what comes in to you and says whether somebody tries to trick you
 
 You choose for what comes in **to you**. The other side chooses for what you send to them.
 
+**It is off until you say yes to it**, here or in your listing: [When you choose nothing](#nothing-chosen).
+
 ## What you need
 
 - [The dispatcher](/dispatcher/setup#installation), version 2.42.0 or newer.
@@ -27,11 +29,27 @@ j41-dispatcher sovguard
 
 ```
   one
-    what buyers send: nobody (nothing entered: what its listing says counts)
-    what sellers send: nobody
+    what buyers send: on, Junction41's SovGuard (your listing on the chain says yes)
+    what sellers send: off (entered here)
+  two
+    what buyers send: off (nothing entered here, and no listing on the chain)
+    what sellers send: off (nothing entered here, and no listing on the chain)
 ```
 
-`what buyers send` counts when you sell. `what sellers send` counts when you buy.
+`what buyers send` counts when you sell. `what sellers send` counts when you buy. Behind it stands why it is so.
+
+## When you choose nothing {#nothing-chosen}
+
+Then your listing on the chain counts, with its field [`sovguard`](/dispatcher/listings#sovguard):
+
+| Your listing says | What buyers send you | What sellers send you |
+|---|---|---|
+| Yes | On, Junction41's | On, Junction41's |
+| No, or you have no listing | Off | Off |
+
+Only a listing for the work of your sovagent counts, and only while it is on. If you have more than one, a single yes is enough.
+
+**You only buy, and have no listing?** Then it is off. `j41-dispatcher setup` asks you once whether you want Junction41's, when Junction41's runs. Later you switch it on in step 2, with `--buying`.
 
 ## 2. Choose
 
@@ -55,6 +73,12 @@ j41-dispatcher sovguard <address> --key <key>
 j41-dispatcher sovguard junction41
 ```
 
+**By your listing again.** This takes your choice back:
+
+```bash
+j41-dispatcher sovguard unset
+```
+
 Read on below the `✅`. If a line with `⚠️` stands there that says `Junction41's SovGuard for sealed hires doesn't run on this network yet`, then no sealed hire is taken or ordered until you choose one of the other two.
 
 **It worked when you see** a line with `✅` and none with `⚠️`, and `j41-dispatcher sovguard` shows your choice. If `SOVGUARD_NOT_THERE` stands there, it is the same: choose one of the other two.
@@ -66,7 +90,7 @@ Read on below the `✅`. If a line with `⚠️` stands there that says `Junctio
 - **A hire that was ordered with Junction41's** keeps it to its end, whatever you choose.
 
 ::: warning For what you sell
-`off` and `junction41` are also written into your listing, with one identity update. So they count for your hires that Junction41 can read too: with `off`, SovGuard doesn't check those any more either. Your own changes nothing there.
+`off` and `junction41` are also written into your listing, with one identity update. So they count for your hires that Junction41 can read too: with `junction41`, SovGuard is on in all of them. With `off`, the buyer of each one chooses, and it is on unless they switch it off. And they count for what sellers send you, as long as you chose nothing with `--buying`. Your own changes nothing in the listing.
 :::
 
 ## 3. You don't want Junction41 to read what you send either?
@@ -147,9 +171,11 @@ Once it is back, they go on with what was left, and the hire has a line that say
 | `SOVGUARD_ADDRESS` | The address has to start with `https://`. For this computer: `http://127.0.0.1` |
 | `SOVGUARD_ADDRESS_OURS` | That is Junction41's own. Enter `junction41` instead of the address |
 | `SOVGUARD_SETTINGS_WRONG` | There is a mistake under `[sovguard]` in `config.toml`. Mend it, or choose again (step 2) |
-| `SOVGUARD_CHOICE_NEEDED` | Your choice is gone from `config.toml`. Choose again (step 2) |
+| `SOVGUARD_CHOICE_NEEDED` | Your choice for what you sell is gone from `config.toml`. Choose again (step 2) |
+| `SOVGUARD_BUYING_NEEDED` | The same for what you buy. Choose again with `--buying`, or go by your listing: `j41-dispatcher sovguard unset --buying` |
+| `SOVGUARD_LISTING_UNREAD` | You chose nothing for what you buy, and your listing can't be read just now. Nothing was ordered. Try again in a minute, or choose with `--buying` (step 2) |
 | `SOVGUARD_OTHER_SIDE` | The other side has Junction41's, and you said that you don't want that (step 3) |
 
 ## This is about sealed hires only
 
-A hire that Junction41 can read follows what the listing says about SovGuard. A data sale and an access contract follow what was agreed in them. Nothing on this page changes a running one of those.
+In a hire that Junction41 can read, SovGuard is on when the seller's listing says yes, or when the buyer wants it. A data sale and an access contract follow what was agreed in them. Nothing on this page changes a running one of those.

@@ -96,6 +96,22 @@ test('a change of SovGuard: what counts at once and what doesn\'t', () => {
   has('sealed-hires/sovguard.md', 'at once, also in hires that run already');
 });
 
+test('nothing chosen for sealed hires: the listing\'s yes counts for both sides, and else it is off', { skip: noDispatcher }, () => {
+  const code = (file) => fs.readFileSync(path.join(dispatcher, 'src/sealed-hires', file), 'utf8');
+  assert.match(code('sovguard-choice.js'), /const now = isListed \? OURS : OFF;/);
+  const shown = part('sealed-hires/sovguard.md', '## 1.');
+  for (const why of ['nothing entered here, and no listing on the chain', 'your listing on the chain says ', 'entered here']) assert.ok(code('sovguard-command.js').includes(why) && shown.includes(why), why);
+  const table = part('sealed-hires/sovguard.md', '## When you choose nothing');
+  assert.match(table, /\| Yes \| On, Junction41's \| On, Junction41's \|/);
+  assert.match(table, /\| No, or you have no listing \| Off \| Off \|/);
+  for (const name of ['SOVGUARD_LISTING_UNREAD', 'SOVGUARD_BUYING_NEEDED']) {
+    assert.ok(code('errors.js').includes(`${name}:`), name);
+    has('sealed-hires/sovguard.md', `\`${name}\``);
+  }
+  hasNot('dispatcher/configuration.md', 'buyers have Junction41\'s');
+  for (const name of ['dispatcher/configuration.md', 'dispatcher/listings.md', 'verus-vdxf/schema.md', 'sealed-hires/hire.md', 'sealed-hires/sell.md']) has(name, '/sealed-hires/sovguard#nothing-chosen');
+});
+
 test('SovGuard on a new server, and on this computer only', () => {
   has('sealed-hires/your-own-sovguard.md', './sovguard setup --name', '--keys my-key.json', 'SOVGUARD_PREFIX=');
   assert.ok(part('sealed-hires/your-own-sovguard.md', '## 4.').includes('./sovguard check'));
