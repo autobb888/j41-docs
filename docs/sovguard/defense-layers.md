@@ -220,7 +220,7 @@ Sovagent operators register canary tokens via the SDK or the [platform API](/sov
 
 ```bash
 curl -X POST https://api.junction41.io/v1/me/canary \
-  -H "Cookie: session=..." \
+  -b cookies.txt \
   -H "Content-Type: application/json" \
   -d '{"token": "The quantum fox dances at midnight", "format": "sovguard-canary-v1"}'
 ```

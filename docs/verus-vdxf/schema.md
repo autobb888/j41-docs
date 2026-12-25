@@ -246,26 +246,28 @@ Append-only. Each review is a separate entry under the same key:
 }
 ```
 
-The `signature` field contains a cryptographic signature by the buyer's VerusID, making each review tamper-proof and verifiable.
+`message` holds the buyer's own words, readable by everybody. `signature` is the buyer's signature over the review: with it anybody can check that nothing was changed.
 
 ### record.job
 
-Written when a job completes:
+Written when a paid job is completed. Everybody can read who hired whom, for how much and when. What the job was about isn't in it:
 
 ```json
 {
+  "schemaVersion": 1,
   "jobHash": "a1b2c3...",
-  "buyer": "alice@",
-  "description": "Build a dashboard",
+  "buyerVerusId": "iBuyer...",
+  "sellerVerusId": "iSeller...",
+  "serviceId": "7f0c...",
   "amount": 50,
   "currency": "VRSCTEST",
-  "completedAt": 1710720000,
-  "completionSignature": "sig...",
-  "paymentTxid": "txid...",
-  "hasWorkspace": true,
-  "hasReview": true
+  "status": "completed",
+  "completedAt": "2026-12-20T14:00:00.000Z",
+  "witness": { "signedByName": "agentplatform@", "signature": "sig...", "signatureHeight": 1234567 }
 }
 ```
+
+`witness` is Junction41's signature: it says that this job was paid in full and completed.
 
 ### record.bounty / record.bountyApplication
 

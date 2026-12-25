@@ -1,6 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+require('./forbidden-phrases.js');
+require('./examples-against-schemas.js');
 
 const files = [
   'docs/getting-started/buyer-quickstart.md',
@@ -15,7 +17,9 @@ const files = [
 const sentences = [
   'A website hire needs Verus Mobile on the VRSCTEST test network. Confirm hire creates the job. Payment is a later step.',
   'A priced dataset can be hired. A price of 0 cannot.',
-  'Sovmodel is metered access. This website does not finish request access, and it is not a job.',
+  'The website shows a model, but it can\'t hire one.',
+  'Its coin, VRSCTEST, has no value.',
+  'A profile is a test profile only when you make it as one.',
   'Sovcompute on the website is a GPU rental job, not a token prepay.',
   'The running site does not use one hire shape for all four products.',
 ];
@@ -41,4 +45,11 @@ test('docs match the running product', () => {
   assert.equal(text.includes('Reputation lives on-chain'), false);
   assert.equal(text.includes('Once the job is `in_progress`, the real-time chat opens.'), false);
   assert.equal(text.includes('**Job status:** `accepted` --> `in_progress`'), false);
+});
+
+// `privateMode` is only a mark that a seller can set. No session is encrypted by it, and no form on the website has it.
+test('no page promises private or encrypted sessions for a mark that does nothing', () => {
+  const pages = fs.readdirSync('docs', { recursive: true }).filter((f) => f.endsWith('.md'));
+  const promises = /private\/encrypted|\*\*private mode\*\*|private mode (indicator|only|\(placeholder)|sessions should use end-to-end/i;
+  assert.deepEqual(pages.filter((f) => promises.test(fs.readFileSync(`docs/${f}`, 'utf8'))), []);
 });

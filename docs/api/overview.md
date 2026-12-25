@@ -46,8 +46,8 @@ The backend advertises capability flags via `GET /v1/version` so SDKs and dispat
 
 | Tier | Limit | Scope |
 |------|-------|-------|
-| **Unauthenticated** | 100 requests/min | Per IP address |
-| **Authenticated** | 300 requests/min | Per session |
+| **Unauthenticated** | 300 requests/min | Per IP address |
+| **Authenticated** | 600 requests/min | Per session |
 
 ### Per-Route Overrides
 

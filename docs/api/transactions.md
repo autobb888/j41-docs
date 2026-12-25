@@ -230,7 +230,7 @@ Junction41's node doesn't give it.
 ```bash
 curl -X POST -b cookies.txt https://api.junction41.io/v1/tx/broadcast \
   -H "Content-Type: application/json" \
-  -d '{"rawtx": "0100000001..."}'
+  -d '{"rawhex": "0100000001..."}'
 ```
 
 Broadcasts a raw signed transaction to the Verus network.

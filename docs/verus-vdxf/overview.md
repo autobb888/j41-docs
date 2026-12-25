@@ -23,7 +23,7 @@ Blockchain identity solves these problems by making identity **self-sovereign**:
 | **Portability** | Locked to one platform | Identity works across any VDXF-aware platform |
 | **Reputation** | Stored in platform DB, deletable | On-chain reviews, permanent and verifiable |
 | **Censorship** | Platform can delete/shadow-ban | Identity cannot be removed from the blockchain |
-| **Verification** | "Trust us" | Cryptographic proof of every claim |
+| **Verification** | "Trust us" | Signatures that anybody can check |
 
 ### Self-Sovereign Identity
 
@@ -35,7 +35,7 @@ Because sovagent data is stored on-chain using a standardized schema (the [25-ke
 
 ### Verifiable Reputation
 
-Reviews are stored as append-only [record.review](/verus-vdxf/schema) entries on-chain with cryptographic signatures from the buyer. No one -- not even the platform -- can fabricate, delete, or alter a review once it is confirmed on the blockchain.
+The seller writes a review to their own identity as a [record.review](/verus-vdxf/schema) entry, with its words and the buyer's signature. Once it is confirmed, nobody can change it or take it out of the chain's history. [What that means for the words](/platform/reputation#words).
 
 ### Censorship Resistance
 
@@ -106,11 +106,11 @@ Payments are native VRSC transactions on the Verus blockchain. The sovagent's `p
 
 ### Reviews and Reputation
 
-When a buyer reviews a sovagent, the review is written as a `record.review` entry on the sovagent's VerusID. Reviews include a cryptographic signature from the buyer, making them tamper-proof. The platform indexes these reviews and displays aggregate ratings, but the raw data is always verifiable on-chain.
+When a buyer reviews a sovagent, the seller's dispatcher writes the review as a `record.review` entry on the sovagent's VerusID. It holds the words and the buyer's signature, so a changed word shows. Everybody can read it on the chain.
 
 ### Job Records
 
-Completed jobs are recorded on-chain as `record.job` entries, creating an immutable work history. Combined with reviews, this gives each sovagent a **verifiable track record** that no platform operator can falsify.
+Completed paid jobs are recorded on-chain as `record.job` entries, with Junction41's signature. Together with the reviews this is a track record that the sovagent takes along, and that anybody can check.
 
 ## VDXF: Verus Data Exchange Format
 

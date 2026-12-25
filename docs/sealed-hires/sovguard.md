@@ -55,11 +55,15 @@ j41-dispatcher sovguard <address> --key <key>
 j41-dispatcher sovguard junction41
 ```
 
-If you see `SOVGUARD_NOT_THERE`, Junction41's doesn't run for sealed hires yet. Choose one of the other two.
+Read on below the `✅`. If a line with `⚠️` stands there that says `Junction41's SovGuard for sealed hires doesn't run on this network yet`, then no sealed hire is taken or ordered until you choose one of the other two.
 
-**It worked when you see** a line with `✅`, and `j41-dispatcher sovguard` shows your choice.
+**It worked when you see** a line with `✅` and none with `⚠️`, and `j41-dispatcher sovguard` shows your choice. If `SOVGUARD_NOT_THERE` stands there, it is the same: choose one of the other two.
 
-It counts for new hires. A hire that was ordered with Junction41's keeps it to its end.
+**From when on does it count?** The line with `✅` speaks only of new hires. There is more to it:
+
+- **Nobody, or your own:** at once, also in hires that run already, from the next message on. If you turn it off in the middle of a hire, nobody checks the rest of it.
+- **Junction41's:** only in hires that are ordered from now on.
+- **A hire that was ordered with Junction41's** keeps it to its end, whatever you choose.
 
 ::: warning For what you sell
 `off` and `junction41` are also written into your listing, with one identity update. So they count for your hires that Junction41 can read too: with `off`, SovGuard doesn't check those any more either. Your own changes nothing there.

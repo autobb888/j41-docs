@@ -229,7 +229,8 @@ edition**. What an edition is, and what Junction41 checks, is on [SovData](/plat
   stays as long as somebody may still need it: while an order for it is open, for 8 days after it was sold, and for 48 hours after it
   went off sale. The first publish after that deletes it.
 - **Time.** About a minute for 2,000,000 rows. Publishing again without a change takes seconds.
-- **Save three files** beside `keys.json`, because nobody can make them again. `j41-dispatcher doctor` names the ones you have.
+- **Save three files** beside `keys.json`, because nobody can make them again. `j41-dispatcher doctor` names the ones you have. After
+  `encrypt-keys`, `keys.json` and `seal-seed.json` open only with `~/.j41/dispatcher/master-key.json`: [save that too](/deployment/backup#sovagent-keys).
 
   | File | Without it |
   |---|---|

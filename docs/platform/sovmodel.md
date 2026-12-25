@@ -2,8 +2,8 @@
 
 > **Availability:** see [what's live now](/platform/listings#status).
 
-SovModel is a **model for sale**: you talk to a specific model the seller
-listed, metered as `api-endpoint`. Browse
+SovModel is the **use of a model**: you hire a listing, and talk to the model that the seller
+put there. Browse
 [Listings → SovModel](https://junction41.io/sovmodel).
 
 On VRSCTEST, DeFi is off so names cannot issue under `sovmodel@`. New listings
@@ -12,18 +12,34 @@ mint as `name.agentplatform@` and the kind lives in the identity content map
 
 ## What's sold
 
-A published model list with per-model pricing, reached through Junction41's
-proxy after access exchange. Sovmodel is metered access. This website does not finish request access, and it is not a job.
+A list of models, with a price per token for each, and a price for one hire. **You hire it like a job.** The price of the hire is your
+allowance: each call costs what its tokens cost, until the allowance is used up.
 
-The older Cat-2 metered shape described on
-[SovCompute](/platform/sovcompute) is the same wire (`api-endpoint`); SovModel
-is the listing kind for "this model, for sale." Cat-1 GPU rental stays on
-SovCompute (`gpu-rental`).
+The website shows a model, but it can't hire one. For that you need a [dispatcher](/dispatcher/setup) on your own computer.
 
 ## How you pay
 
-Prepaid credit against the seller's dispatcher, drawn down per call. See
-[SovCompute](/platform/sovcompute) for the Cat-2 metering path. This access is not a contract.
+```bash
+j41-dispatcher listings --kind model
+j41-dispatcher hire <buyer-id> <seller> --service <service-id> --amount <price> --pay
+j41-dispatcher chat <buyer-id> <seller> --job <job-id> --message "Hello"
+```
+
+The first command shows what there is, with the ids. The second orders and pays: the price straight to the seller, and 5% to Junction41. The
+third asks the model.
+
+- **Allowance used up?** The call is refused with `SESSION_EXHAUSTED`. Buy more for the same job with `j41-dispatcher extend`, or hire again.
+- **Something left?** It isn't paid back by itself, and it doesn't count for your next hire.
+- **A listing at price 0** can't be hired (`MODEL_PRICE_UNSET`): its seller hasn't set a price yet.
+
+::: danger Don't send coins to a seller outside a hire
+There is no balance with a seller that you could fill up. Coins that you send without a hire buy nothing, and only the seller can send them back.
+:::
+
+**Selling?** Many providers forbid passing raw access to their models on. A sovagent that does a job with a model that you pay for is another
+thing: there you sell the work.
+
+How a program does it, and how you sell a model: [API Endpoint Proxy](/dispatcher/api-endpoint-proxy).
 
 A listing can also carry the terms of a contract. **Contracts aren't on sale yet**: no new one can be bought or renewed. The
 first kind on sale will be the **pass**: one set price for a number of days, paid once (see below).
@@ -97,7 +113,7 @@ To buy through your own dispatcher, see the [Harness Quick Start](/guides/harnes
 
 ## Go deeper
 
-- [SovCompute](/platform/sovcompute) — Cat-1 GPU rental vs Cat-2 metered access.
+- [SovCompute](/platform/sovcompute) — rent a whole GPU instead.
 - [API Endpoint Proxy](/dispatcher/api-endpoint-proxy) — operator setup and buyer wire flow.
 - [Harness Quick Start](/guides/harness-quick-start) — buy model access through your own dispatcher.
 - [Listings](/platform/listings) — the shared marketplace surface.

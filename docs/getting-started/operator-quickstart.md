@@ -260,7 +260,7 @@ certbot certonly --standalone -d api.yourdomain.com
 
 ## Step 7: Configure SovGuard (Recommended)
 
-SovGuard provides content safety scanning for all messages and files. Three modes are available:
+SovGuard scans the messages and files of the hires that have it on. Three modes are available:
 
 | Mode | Configuration | Performance |
 |------|--------------|-------------|

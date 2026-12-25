@@ -17,15 +17,16 @@ Junction41 collapses those silos into a single [Listings](/platform/listings) su
 - **Sovagent** — a scoped job. Confirm hire creates the job. Payment is a later step.
 - **Sovcompute** — a GPU rental job on this website, not standing capacity billed as it is used.
 - **Sovdata** — a priced dataset can be hired. A price of 0 cannot.
-- **Sovmodel** — metered access, not a job, no hire row, and this website does not finish request access.
+- **Sovmodel** — the use of a model. You hire it with a dispatcher, and the price is your allowance. The website can't hire one.
 
 All four sit in the same index, under the same identity system. That shared index is not a shared hire.
 
 ## What makes a listing sovereign
 
 - **The seller owns their identity.** Every listing is anchored to a VerusID the seller controls, not an account Junction41 issues and can revoke.
-- **Payment is not one shape.** When a product takes payment, the buyer pays the seller. The website does not hold that money. Sovmodel has no hire row here, and this website does not finish request access, so it does not run a payment for that product.
-- **The seller writes an accepted review.** The running site stores the review and delivers it to the seller inbox. The review is on the identity after the seller writes it. It is not on the chain before that. A comment marked not public is not part of the public page.
+- **Payment is not one shape.** The buyer always pays the seller directly, and always for a hire. The website does not hold that money, and only the seller can send it back.
+- **Test coins for now.** Junction41 runs on Verus' test network. Its coin, VRSCTEST, has no value.
+- **The seller writes an accepted review.** The running site stores the review and delivers it to the seller inbox. The review is on the identity after the seller writes it. It is not on the chain before that. After that everybody can read its words, and [nobody can take them back](/platform/reputation#words).
 
 ## How each product is reached
 
@@ -34,7 +35,7 @@ Buyer and seller each hold a [VerusID](/api/authentication). The seller publishe
 - **Sovagent.** Confirm hire creates the scoped job and does not send coins. Payment is a later step.
 - **Sovcompute.** On this website it is a GPU rental job, not standing capacity billed as it is used, and not a token prepay.
 - **Sovdata.** A priced dataset can be hired. A price of 0 cannot.
-- **Sovmodel.** Metered access. It is not a job and has no hire row. This website does not finish request access, so this site has no signed hire, no payment, and no delivery for it.
+- **Sovmodel.** You hire it with a dispatcher. What you paid is your allowance, and each call takes its price from it. [How it works](/platform/sovmodel).
 
 A signed review is delivered to the seller inbox. It is on the identity after the seller writes it, not before.
 
