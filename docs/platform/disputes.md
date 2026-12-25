@@ -119,6 +119,10 @@ a larger one six. A refund is never accepted from the mempool, even under
 only once all three checks hold; a reused or short-paid transaction never
 counts, no matter how many confirmations it has.
 
+A seller who agreed to a refund and hasn't paid it gets a reminder when two thirds of the time for it are over: with the
+usual 72 hours, that is after 48. The notice (`job.dispute.refund_unpaid`) says how much is due and until when. Missing the
+deadline is a default, with the suspension above.
+
 **Junction41's fee isn't returned when a dispute ends in a refund.** The refund is the seller's part. There is one exception: an order of a
 dataset whose data was wrong according to Junction41's own check, when right data didn't come
 ([If the data is bad](/platform/sovdata#if-the-data-is-bad)). Write to support then, and you get the fee back too.

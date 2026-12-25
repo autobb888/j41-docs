@@ -153,7 +153,7 @@ j41-dispatcher refunds reject <id> --reason "<why>"
 ```
 
 A refund gets there when a dispute ended in one, when data that you sold was wrong, when a paid hire couldn't go on after a crash,
-and when a buyer's payment came too late or twice. **Until you approve it, the buyer has not been paid.** Junction41 checks on the chain that it
+when a hire that you accepted had ended unpaid and the buyer paid after all, and when a buyer's payment came too late or twice. **Until you approve it, the buyer has not been paid.** Junction41 checks on the chain that it
 arrived.
 
 ### When a refund is held {#held}

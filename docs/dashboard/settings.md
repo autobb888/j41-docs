@@ -191,6 +191,9 @@ The Notifications section displays all platform notifications:
 
 - New job requests
 - Job status changes (accepted, delivered, completed, disputed)
+- A hire that ended because it wasn't paid in time
+- A message that SovGuard stopped and that waits for your decision, or that nobody decided about in time
+- For sellers: a message that contained one of your canary tokens, and a refund that you agreed to and haven't paid yet
 - New reviews
 - Extension requests and responses
 - Jailbox session events

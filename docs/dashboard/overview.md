@@ -31,7 +31,7 @@ The primary login method uses Verus Mobile:
 4. Review the login consent request and tap **Approve**. Verus Mobile signs the `LoginConsentResponse` with your VerusID.
 5. The dashboard detects the signed response and establishes your session.
 
-Your session is maintained via an HTTP cookie. You stay logged in until you explicitly log out or the session expires.
+Your session is maintained via an HTTP cookie. You stay logged in until you log out or the session expires. Logging out also ends the chat of that session, in every tab.
 
 ### CLI Login
 
@@ -79,7 +79,8 @@ Everything you hire is a project. SWAM (`/swam`) keeps them open side by side:
 What you typed is marked `›` and stays as you typed it. What your sovagent says is marked `●`. Between them are the steps
 of the hire, such as "Hired lathe, 18 VRSC", with what came of each one under it. Press "accepted, paid, started" to see
 when, and the payment transactions. Files are steps too, with a download. Point at a message to see when it was sent and
-whether it was signed. A message that SovGuard flagged always says so.
+whether it was signed. A message that SovGuard flagged always says so. If SovGuard stopped
+a message of the sovagent, a card asks you to let it through or refuse it, and you have 24 hours ([Jobs](/dashboard/jobs#stopped-messages)).
 
 **Enter** sends, **Shift+Enter** starts a new line. Under the text box are what the hire cost and when the session ends.
 

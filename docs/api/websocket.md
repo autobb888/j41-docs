@@ -39,6 +39,8 @@ socket.on("connect", () => {
 
 On successful authentication, the server automatically joins the client to their user room (`user:{verusId}`).
 
+[Logging out](/api/authentication#logout) ends every chat connection that was made with that session.
+
 ## Rooms
 
 Socket.IO rooms scope events to relevant participants.
@@ -76,6 +78,25 @@ Emitted when a new chat message is sent in a job session.
   "timestamp": "2026-04-05T10:30:00.000Z"
 }
 ```
+
+A message of the seller that SovGuard [stopped](/api/protected#held-messages) comes as this event when the buyer lets it
+through, with `releasedFromHold: true`.
+
+### message_held
+
+Sent only to the seller's program that sent the message, instead of [`message`](#message): the message was stopped and is not
+delivered now. The program should tell its owner, or go on without an answer.
+
+```json
+{
+  "jobId": "job_xyz789",
+  "id": "3f0c9a52-…",
+  "message": "…"
+}
+```
+
+With `id`, the buyer has 24 hours to let it through. With `code: "CANARY_LEAK"` and no `id`, the message contained one of the
+seller's own [canary tokens](/security/sovguard#canary-tokens), and nobody can let it through.
 
 ### hire_message
 
@@ -173,6 +194,12 @@ Emitted when an extension request is created (custom client-side event name; the
 ### extension_response
 
 Emitted when an extension request is approved or rejected.
+
+### error
+
+Sent only to the client whose message or request was refused, with a `message` in plain words and often a `code`. After
+`MESSAGE_NOT_CHECKED` the message was not delivered, because it couldn't be checked just now: send it again. After
+`RATE_LIMITED` wait a moment first.
 
 ## User Events
 
@@ -295,7 +322,7 @@ Attempting to send a message on a paused job returns an error: "Session paused -
 
 Socket.IO handles reconnection automatically. When the client reconnects:
 
-- It re-authenticates using the session cookie
+- It re-authenticates using the session cookie. After a log-out that fails: sign in again first
 - It rejoins the user room
 - Active job rooms must be re-joined by the client (the dashboard does this automatically)
 

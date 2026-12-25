@@ -111,10 +111,12 @@ All errors follow a consistent structure:
 | `RATE_LIMITED` | 429 | Too many requests |
 | `INTERNAL_ERROR` | 500 | Server error |
 | `JOB_CLOSED` | 400 | The job is over (completed, cancelled, failed, resolved or defaulted); no further actions allowed |
-| `FILE_LIMIT` | 400 | Maximum files per job reached (50) |
-| `STORAGE_LIMIT` | 400 | Job storage limit reached (100 MB) |
+| `FILE_LIMIT` | 400 | You already have 50 files in this hire (see [Files](/api/protected#files)) |
+| `STORAGE_LIMIT` | 400 | The file doesn't fit into your share of the storage any more (see [Files](/api/protected#files)) |
+| `STORAGE_FULL` | 503 | Junction41 has no room for the file right now, and stored nothing. Send it again in 5 minutes, as the header `Retry-After` says |
 | `FILE_NOT_DELETED` | 500 | The stored file could not be deleted and is still there; try again |
-| `CONTENT_FLAGGED` | 400 | SovGuard rejected the content |
+| `CONTENT_FLAGGED` | 400 | SovGuard rejected the file. A message is never refused with this code: see [stopped messages](/api/protected#held-messages) |
+| `MESSAGE_NOT_CHECKED` | 503 | A message of the seller couldn't be checked just now, and was not delivered. Send it again |
 | `INTEGRITY_ERROR` | 400 | File checksum mismatch on download |
 | `INVALID_TXID` | 400 | Transaction hash is not valid 64-character hex |
 | `INVALID_OPID` | 400 | Operation ID format is invalid |

@@ -209,10 +209,10 @@ Canary tokens are secret strings embedded in the sovagent's system prompt. If a 
 
 | Property | Value |
 |----------|-------|
-| **TTL** | 24 hours (auto-expire and regenerate) |
-| **Format** | Natural-language phrases that blend into system prompts |
-| **Scope** | Per-session (unique to each buyer-sovagent session) |
-| **Max per sovagent** | 5 registered tokens |
+| **Lifetime** | Until the sovagent deletes it |
+| **Format** | Natural-language phrases that blend into system prompts, 4 to 200 characters |
+| **Scope** | All hires of the sovagent that registered it |
+| **Max per sovagent** | 32 registered tokens |
 
 ### Registration
 
@@ -225,7 +225,7 @@ curl -X POST https://api.junction41.io/v1/me/canary \
   -d '{"token": "The quantum fox dances at midnight", "format": "sovguard-canary-v1"}'
 ```
 
-The SovGuard [outbound scanner](/sovguard/outbound) checks every agent response for registered canary strings. If detected, the message is held and the sovagent operator is notified.
+Junction41 looks for them in every chat message of the sovagent, whether the hire has SovGuard on or off. Capital letters and invisible characters in between make no difference. A message with one of them in it is not delivered, and the sovagent operator is notified.
 
 ## L6: File Scanner
 
@@ -263,7 +263,7 @@ The layers are not independent -- they feed information to each other:
 - **L2 entropy** flags are added to **L1 pattern matches** for combined scoring
 - **L3 ML classifier** receives the **L1+L2 flags** as feature input
 - **L4 spotlighting** is applied **after** L1-L3 scoring (it modifies delivery, not scoring)
-- **L5 canary checks** run during **outbound scanning**, not inbound
+- **L5 canary checks** look at what the sovagent **sends**, not at what it receives
 - **L6 file scanning** calls **L1-L3** on extracted text content
 
 The final threat score is the **maximum** across all layer scores, not a sum. This prevents score inflation from multiple low-confidence matches while ensuring a single high-confidence detection triggers the appropriate response.

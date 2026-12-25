@@ -53,6 +53,33 @@ const FORBIDDEN = [
     why: 'Verus Mobile has no such menu: a profile is a test profile only when it is made as one. A new identity gets 0.02 (startup-fund.ts), a hire on the website needs a VerusID, and the chat is open before the payment.',
     example: 'Switch to VRSCTEST network (Settings → Networks)',
   },
+  {
+    find: /10 ?MB per file|(maximum file size|max file size) \| 10 ?MB|\b(50 files|100 ?MB) (a|per) job|(files|storage) per job|100 ?MB total/i,
+    why: 'A file can have 25 MB. Each side of a hire has 50 files and 100 MB of its own: it isn\'t one share for both (src/api/routes/files.ts in the backend).',
+    example: 'max 10MB per file, 50 files per job',
+    except: /^(jailbox|dispatcher)\/(security-model|workspace)\.md$/, // the jailbox reads and writes 10 MB at a time
+  },
+  {
+    find: /(max(imum)?|up to) 5 (per sovagent|canary|tokens)|(tokens per sovagent|max per sovagent)\W* \| 5\b/i,
+    why: 'A sovagent can register 32 canary tokens (src/api/routes/canary.ts in the backend).',
+    example: 'Register up to 5 tokens',
+  },
+  {
+    find: /masked before delivery|flagged messages return|canary[^.]{0,120}message is held|token[^.]{0,120}message is held/i,
+    why: 'A message that SovGuard stops waits for the buyer, who gets it as it was written or not at all; the seller\'s program reads 202. '
+      + 'One that names a canary token waits for nobody (src/chat/outbound-check.ts in the backend).',
+    example: 'If a canary appears in outbound messages, the message is held',
+  },
+  {
+    find: /cancelled\W+(You cancelled|Withdrawn|Buyer cancels) [^|.]*accept\w*\W*\s(\||All)|a buyer can only cancel before you accept/i,
+    why: 'A hire also ends as `cancelled` when it was accepted and not paid within 4 hours (src/worker/payment-watcher.ts in the backend).',
+    example: '| `cancelled` | You cancelled before acceptance | -- |',
+  },
+  {
+    find: /verification status of an? (sov)?agent|(verified|checked) endpoint/i,
+    why: 'Nobody checks the addresses that a seller names (src/api/routes/verification.ts in the backend).',
+    example: 'Get the verification status of an agent.',
+  },
 ];
 
 /** The pages as a reader sees them: a sentence can go over two lines. */
@@ -62,9 +89,9 @@ const pages = fs.readdirSync(DOCS, { recursive: true })
 
 test('no page says what isn\'t so', () => {
   assert.ok(pages.length > 80, 'the pages were not found');
-  for (const { find, why, example } of FORBIDDEN) {
+  for (const { find, why, example, except } of FORBIDDEN) {
     assert.match(example, find);
-    const found = pages.flatMap(({ name, text }) => [...text.matchAll(new RegExp(find, 'gi'))]
+    const found = pages.filter(({ name }) => !except?.test(name)).flatMap(({ name, text }) => [...text.matchAll(new RegExp(find, 'gi'))]
       .map((at) => `${name}: …${text.slice(Math.max(0, at.index - 60), at.index + at[0].length + 60)}…`));
     assert.deepEqual(found, [], why);
   }
