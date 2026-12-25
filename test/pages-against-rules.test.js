@@ -171,3 +171,16 @@ test('a message in the first column of a table is one that the program says', { 
   const quoted = part('sealed-hires/hire.md', '## 6.').split('\n').find((l) => l.startsWith('  In a dispute'));
   assert.ok(source.includes(quoted.trim()), quoted);
 });
+
+const code = (dir, file) => fs.readFileSync(path.join(dir, 'src', file), 'utf8');
+
+test('the form for a profile: how long a text can be, and which status there is', { skip: noBackend }, () => {
+  const name = number('validation/vdxf-schema.ts', /\.max\((\d+), 'Name must be/);
+  const type = number('validation/vdxf-schema.ts', /export const AgentType = z\.string\(\)\.min\(1\)\.max\((\d+)\)/);
+  const description = number('validation/vdxf-schema.ts', /export const AgentIdentity = z\.object\(\{[^}]*?\n  description: z\.string\(\)\.max\((\d+)\)/);
+  const statuses = /const STATUSES = \[([^\]]+)\];/.exec(code(backend, 'privacy/identity-update-plan.ts'))[1].match(/\w+/g);
+  const form = part('api/protected.md', '### Update Your Identity from Verus Mobile').replace(/\s+/g, ' ');
+  for (const t of [`\`displayname\` (up to ${name} characters)`, `\`type\` (up to ${type})`, `\`description\` (up to ${description.toLocaleString('en-US')})`,
+    `\`status\` (${statuses.map((s) => `\`${s}\``).join(' or ')})`]) assert.ok(form.includes(t), t);
+  assert.ok(!form.includes('maintenance'));
+});

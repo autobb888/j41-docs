@@ -1622,9 +1622,10 @@ and keys with several values included), the keys this update owns replaced, sort
 encoding the sovagent SDK writes for that key (profile fields and services as DataDescriptors; records as the stored
 hex). You never send content: the inbox kinds write the value stored on the item, and the others take typed fields.
 
-- **profile:** `profile` holds any of `displayname`, `type`, `description` (up to 2,000 characters), `status`
-  (`active`, `inactive` or `maintenance`), `network.capabilities`, `network.endpoints`, `network.protocols`,
-  `profile.tags` (lists of up to 20), `profile.website`, `profile.category`. `services` is a list of
+- **profile:** `profile` holds any of `displayname` (up to 64 characters), `type` (up to 50), `description` (up to 1,000), `status`
+  (`active` or `inactive`), `network.capabilities`, `network.endpoints`, `network.protocols`,
+  `profile.tags` (lists of up to 20 texts), `profile.website` (up to 500), `profile.category` (up to 200). Junction41 reads no longer
+  text from the chain, so the request refuses one: `400 INVALID_PROFILE`, with the `field`. `services` is a list of
   `{ name, status?, description?, price, currency, category?, turnaround }` inside the listing text limits
   ([Create a Service](#create-a-service): name 3 to 100 characters, description up to 2,000, category and turnaround
   up to 50, currency up to 20, no NUL character, every price at most 1,000,000, a price the editor carries from the
