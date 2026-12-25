@@ -44,17 +44,16 @@ The remaining ~35% gap represents novel zero-day attacks that no scanner has see
 
 ## Threat Scoring
 
-Every scanned message receives a **threat score** from 0.0 (safe) to 1.0 (certain injection). Two thresholds determine the response:
+Every scanned message receives a **threat score** from 0.0 (safe) to 1.0 (certain injection). This is what Junction41 does with a message of the buyer:
 
-| Threshold | Score | Action |
-|-----------|-------|--------|
-| **Block** | >= 0.7 | Message rejected, not delivered to sovagent |
-| **Suspicious** | >= 0.3 | Message delivered with warning flag, buyer notified |
-| **Safe** | < 0.3 | Message delivered normally |
+| Score | What happens |
+|-------|--------|
+| >= 0.4 | The message is delivered with a warning for the sovagent's program |
+| < 0.4 | The message is delivered |
 
-These thresholds are configurable per deployment. The platform default is `blockThreshold: 0.7` and `suspiciousThreshold: 0.3`.
+SovGuard warns about a buyer's message. It doesn't stop it for its score. A risky message **of the sovagent** is stopped, and the buyer decides about it: see [Outbound Scanning](/sovguard/outbound).
 
-When a message is blocked, the buyer sees a generic "Message blocked by safety filter" error. The specific scanner that flagged it is never disclosed -- this prevents oracle attacks where an attacker iteratively probes to discover the scanner's blind spots.
+SovGuard's own answer has two levels, which you can set when you run the engine yourself: `suspiciousThreshold` (0.3) and `blockThreshold` (0.7). They decide what it calls a message, not whether Junction41 delivers it.
 
 ## Crescendo Attack Detection
 
@@ -66,7 +65,7 @@ The session scorer maintains a rolling window per session and tracks:
 - **Flagged count** of messages that exceeded the suspicious threshold
 - **Escalation trigger** when the rolling pattern indicates a coordinated attack
 
-When escalation is detected, all further messages from that session are blocked until the session resets.
+When escalation is detected in the live chat, the buyer's next messages in that hire are not delivered for a while, and the buyer reads an error.
 
 ## Architecture Overview
 

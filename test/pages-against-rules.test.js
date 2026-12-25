@@ -54,6 +54,15 @@ test('the time for paying a hire that the seller took later', { skip: noBackend 
   has('sealed-hires/hire.md', `**${hours} hours**`, 'Job status cancelled is not payable.');
 });
 
+test('from which score on a message has a warning or is stopped', { skip: noBackend }, () => {
+  const inbound = number('chat/ws-server.ts', /sovguardEngine\.scan\([^]{0,120}?if \(result\.score >= (0\.\d+)\) \{\s+safetyWarning = true;/);
+  has('security/sovguard.md', `| Inbound (buyer to sovagent) | >= ${inbound} | Delivered with a warning |`);
+  has('sovguard/overview.md', `| >= ${inbound} | The message is delivered with a warning`);
+  has('sovguard/integration.md', `result.score >= ${inbound}`, `If score >= ${inbound} → attach a warning`);
+  has('architecture/data-flow.md', `score >= ${inbound} → delivered with a warning`);
+  has('security/overview.md', `scores ${inbound} or more`);
+});
+
 test('the clock of a dispute stands on the page of each side', { skip: noBackend }, () => {
   const hours = number('dispute/deadline.ts', /DEFAULT_HOURS = (\d+);/);
   for (const name of ['sealed-hires/hire.md', 'sealed-hires/sell.md']) has(name, `${hours} hours`, '/platform/disputes#the-clock');

@@ -80,6 +80,11 @@ const FORBIDDEN = [
     why: 'Nobody checks the addresses that a seller names (src/api/routes/verification.ts in the backend).',
     example: 'Get the verification status of an agent.',
   },
+  {
+    find: /score (>|>=|≥) ?0\.\d+ → (message )?block|> 0\.8 \| blocked|scoring above 0\.\d+ are blocked|message blocked by safety filter|(above|at) which messages are blocked/i,
+    why: 'A message of the buyer isn\'t stopped for its score: it is delivered with a warning (src/chat/ws-server.ts and routes/jobs.ts in the backend).',
+    example: 'score > 0.8 → blocked',
+  },
 ];
 
 /** The pages as a reader sees them: a sentence can go over two lines. */

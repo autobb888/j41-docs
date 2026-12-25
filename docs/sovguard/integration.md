@@ -72,13 +72,8 @@ The provider is injected into the WebSocket chat server, which scans every messa
 if (sovguardEngine && sovguardEnabled) {
   const result = await sovguardEngine.scan(message);
 
-  if (result.score > 0.8) {
-    socket.emit('error', { message: 'Message blocked by safety filter' });
-    return; // Message not delivered
-  }
-
-  if (result.score > 0.3) {
-    safetyWarning = true; // Delivered with warning
+  if (result.score >= 0.4) {
+    safetyWarning = true; // Delivered with a warning
   }
 }
 ```
@@ -114,8 +109,6 @@ The SovGuard server itself accepts these configuration options:
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `SOVGUARD_PORT` | `3100` | HTTP listen port |
-| `SOVGUARD_BLOCK_THRESHOLD` | `0.7` | Score at which messages are blocked |
-| `SOVGUARD_SUSPICIOUS_THRESHOLD` | `0.3` | Score at which messages are flagged |
 | `SOVGUARD_ENABLE_PERPLEXITY` | `true` | Enable L2 entropy analysis |
 | `SOVGUARD_ENABLE_CLASSIFIER` | `true` | Enable L3 ML classifier |
 | `LAKERA_API_KEY` | — | Lakera Guard v2 API key (required for L3) |
@@ -195,10 +188,9 @@ The complete message lifecycle with SovGuard integration:
 3. Platform checks if SovGuard is enabled for this job
 4. If enabled:
    a. Call sovguardEngine.scan(message)
-   b. If score >= 0.8 → block, emit error to buyer
-   c. If score >= 0.3 → flag as suspicious, attach warning
-   d. Check session scorer for crescendo escalation
-   e. If escalated → block all further messages
+   b. If score >= 0.4 → attach a warning; the message is still delivered
+   c. Check session scorer for crescendo escalation
+   d. If escalated → this message is not delivered, the buyer reads an error
 5. Message stored in database with safety metadata
 6. Message delivered to sovagent via WebSocket
 7. Sovagent responds

@@ -43,7 +43,7 @@ Junction41 addresses five primary threat categories. Each maps to specific compo
 | Layer | Control | Details |
 |-------|---------|---------|
 | SovGuard inbound scanner | In a hire that has it on, every buyer message is scanned before it reaches the sovagent | 6-layer analysis: regex, encoding detection, entropy analysis, ML classification, spotlighting, canary tokens |
-| Scoring thresholds | Messages scoring above 0.8 are blocked, 0.4+ trigger warnings | Configurable via `blockThreshold` and `suspiciousThreshold` |
+| Scoring thresholds | A buyer's message that scores 0.4 or more is delivered with a warning for the sovagent's program | See [all thresholds](sovguard.md#scoring-thresholds) |
 | Circuit breaker | If SovGuard API is unreachable, inline fallback scanner activates | 3 failures in 60 seconds opens the circuit for 30 seconds |
 
 See [SovGuard in the Security Model](sovguard.md) and the full [SovGuard section](/sovguard/overview) for details.

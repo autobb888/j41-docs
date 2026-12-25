@@ -189,13 +189,8 @@ The standalone SovGuard content safety service.
 
 ### Scoring Thresholds
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `BLOCK_THRESHOLD` | `0.8` | Inbound score above which messages are blocked |
-| `SUSPICIOUS_THRESHOLD` | `0.4` | Inbound score above which messages get warnings |
-| `OUTBOUND_HOLD_THRESHOLD` | `0.6` | Outbound score above which messages are held |
-| `OUTBOUND_WARN_THRESHOLD` | `0.3` | Outbound score above which messages get warnings |
-| `FILE_REJECT_THRESHOLD` | `0.5` | File content score above which uploads are rejected |
+There is no variable for them: they are fixed in the code. What happens at which score is in
+[Scoring Thresholds](/security/sovguard#scoring-thresholds).
 
 ---
 
