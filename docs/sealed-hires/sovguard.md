@@ -47,9 +47,9 @@ Then your listing on the chain counts, with its field [`sovguard`](/dispatcher/l
 | Yes | On, Junction41's | On, Junction41's |
 | No, or you have no listing | Off | Off |
 
-Only a listing for the work of your sovagent counts, and only while it is on. If you have more than one, a single yes is enough.
+Only a listing for the work of your sovagent counts, and only while it is on. If you have more than one, a single yes is enough. If you change your listing, this changes with it, for new hires.
 
-**You only buy, and have no listing?** Then it is off. `j41-dispatcher setup` asks you once whether you want Junction41's, when Junction41's runs. Later you switch it on in step 2, with `--buying`.
+**You only buy, and have no listing?** Then it is off. `j41-dispatcher setup <agent-id> <identity-name>` asks you once whether you want Junction41's, when Junction41's runs. The guided `j41-dispatcher setup` without arguments doesn't ask. Later you switch it on in step 2, with `--buying`.
 
 ## 2. Choose
 
@@ -171,8 +171,8 @@ Once it is back, they go on with what was left, and the hire has a line that say
 | `SOVGUARD_ADDRESS` | The address has to start with `https://`. For this computer: `http://127.0.0.1` |
 | `SOVGUARD_ADDRESS_OURS` | That is Junction41's own. Enter `junction41` instead of the address |
 | `SOVGUARD_SETTINGS_WRONG` | There is a mistake under `[sovguard]` in `config.toml`. Mend it, or choose again (step 2) |
-| `SOVGUARD_CHOICE_NEEDED` | Your choice for what you sell is gone from `config.toml`. Choose again (step 2) |
-| `SOVGUARD_BUYING_NEEDED` | The same for what you buy. Choose again with `--buying`, or go by your listing: `j41-dispatcher sovguard unset --buying` |
+| `SOVGUARD_CHOICE_NEEDED` | Your sovagent has told buyers that it has its own SovGuard, or none, and nothing is entered for it in `config.toml` now. Choose (step 2), or go by your listing: `j41-dispatcher sovguard unset` |
+| `SOVGUARD_BUYING_NEEDED` | You had chosen for what you buy, and that isn't in `config.toml` any more. Choose again with `--buying` (step 2), or go by your listing: `j41-dispatcher sovguard unset --buying` |
 | `SOVGUARD_LISTING_UNREAD` | You chose nothing for what you buy, and your listing can't be read just now. Nothing was ordered. Try again in a minute, or choose with `--buying` (step 2) |
 | `SOVGUARD_OTHER_SIDE` | The other side has Junction41's, and you said that you don't want that (step 3) |
 
