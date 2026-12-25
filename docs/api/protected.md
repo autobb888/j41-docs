@@ -1284,6 +1284,8 @@ One side sends at most 60 messages a minute in one hire and 300 in all, with 100
 | Everything that one VerusID sent, in all sealed hires | 500 MB, and 100 MB more for each completed hire for which at least 0.1 VRSCTEST was paid. At most 20 GB |
 | Of that, in all hires together for which less than 0.1 VRSCTEST was paid | 250 MB, so that a paid hire always finds room |
 
+Only VRSCTEST counts here. A hire in another currency has the room of one for which less was paid, and gives no more when it is completed, because nobody can say what that currency is worth.
+
 Before the hire is paid there is no room for files (`HIRE_NOT_PAID`). Files are deleted 7 days after the end of the hire, or 30 days after it if its order says `30-days`, and then their room is free again. A file that you began counts with its whole size. Take it back with `DELETE` if you don't go on with it; after a day without a new part it goes by itself.
 
 `GET /v1/jobs/:id/files` is for all other hires. For a sealed one it answers with an empty list, with zeros and with `sealed: true`.
