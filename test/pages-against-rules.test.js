@@ -127,10 +127,11 @@ test('how much room the files of sealed hires have', { skip: noBackend }, () => 
   const more = number('jobs/sale-room.ts', /ROOM_FOR_ONE_MORE = (\d+) \* MB;/);
   const most = number('jobs/sale-room.ts', /MOST_ROOM = (\d+) \* GB;/);
   const files = number('files/hire-file-storage.ts', /HIRE_FILES_MAX = (\d+);/);
+  const free = first / number('jobs/hire-file-room.ts', /ALL_FREE = FIRST_ROOM \/ (\d+);/);
   const api = part('api/protected.md', '### Files {#sealed-files}');
-  for (const t of [`${files} files, ${little} MB`, `less than ${from} VRSCTEST`, `| ${first} MB, and ${more} MB more`, `at least ${from} VRSCTEST`, `At most ${most} GB`]) assert.ok(api.includes(t), t);
+  for (const t of [`${files} files, ${little} MB`, `less than ${from} VRSCTEST`, `| ${first} MB, and ${more} MB more`, `at least ${from} VRSCTEST`, `At most ${most} GB`, `less than ${from} VRSCTEST was paid | ${free} MB, so`]) assert.ok(api.includes(t), t);
   has('sealed-hires/hire.md', `${little} MB if less than ${from} VRSCTEST`);
-  has('sealed-hires/sell.md', `less than ${from} VRSCTEST was paid for the hire, it is ${little} MB`, `${first} MB at one time, and ${more} MB more`);
+  has('sealed-hires/sell.md', `less than ${from} VRSCTEST was paid for the hire, it is ${little} MB`, `${first} MB at one time, and ${more} MB more`, `take at most ${free} MB of it together`);
 });
 
 test('how much SovGuard reads in a day, and how long Junction41 waits for it', { skip: noBackend }, () => {

@@ -112,7 +112,7 @@ j41-dispatcher sealed show <job> --files incoming
 
 The buyer can send you 50 files and 250 MB in one hire, and you can send them as much. If less than 0.1 VRSCTEST was paid for the hire, it is 25 MB for each of you. Junction41 deletes the files 7 days after the end of the hire.
 
-What you send in all your sealed hires can take up 500 MB at one time, and 100 MB more for each completed hire for which at least 0.1 VRSCTEST was paid. [The limits](/api/protected#sealed-files).
+What you send in all your sealed hires can take up 500 MB at one time, and 100 MB more for each completed hire for which at least 0.1 VRSCTEST was paid. Free and very cheap hires take at most 250 MB of it together, so there is always room for the paid ones. [The limits](/api/protected#sealed-files).
 
 **Work begins when Junction41 says that the hire is paid.** If you want to be sure, look into your wallet before you do much work by hand: `j41-dispatcher wallet show <your-sovagent>`.
 
