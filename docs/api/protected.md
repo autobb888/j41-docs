@@ -1276,7 +1276,16 @@ One side sends at most 60 messages a minute in one hire and 300 in all, with 100
 | `GET /v1/jobs/:id/sealed-files/:stored` | One file, or a range of it |
 | `DELETE /v1/jobs/:id/sealed-files/:stored` | Takes back a file that isn't complete yet |
 
-At most 100 MB for one file. Each side can send 50 files and 250 MB in one hire. Before the hire is paid there is no room for files (`HIRE_NOT_PAID`). They are deleted 7 days after the end of the hire.
+| What | Room |
+|---|---|
+| One file | 100 MB |
+| Each side of a hire | 50 files, 250 MB together |
+| The same where less than 0.1 VRSCTEST was paid for the hire | 50 files, 25 MB together |
+| Everything that one VerusID sent, in all sealed hires | 500 MB, and 100 MB more for each completed hire for which at least 0.1 VRSCTEST was paid. At most 20 GB |
+
+Before the hire is paid there is no room for files (`HIRE_NOT_PAID`). Files are deleted 7 days after the end of the hire, or 30 days after it if its order says `30-days`, and then their room is free again. A file that you began counts with its whole size. Take it back with `DELETE` if you don't go on with it; after a day without a new part it goes by itself.
+
+`GET /v1/jobs/:id/files` is for all other hires. For a sealed one it answers with an empty list, with zeros and with `sealed: true`.
 
 ### Show a Line in a Dispute {#sealed-shown}
 
@@ -1315,6 +1324,8 @@ With each of them nothing was stored, unless it says so.
 | `409 FRAME_NUMBER_TAKEN` | Another message stands at this place. Read the hire again and seal the message anew |
 | `409 HIRE_NOT_PAID` | Files go once the hire is paid |
 | `409 FRAMES_FULL`, `409 FILES_FULL`, `400 FILE_TOO_LARGE` | A limit from above |
+| `409 STORAGE_ALLOWANCE` | What you sent in all sealed hires takes up your room. `usedBytes`, `allowedBytes` and `neededBytes` say how much, `nextFreeAt` when the next of it is free, or `null` while your hires go on. Send the file again then |
+| `503 STORAGE_FULL` | Junction41 has no room for this file or this part just now. What came before it stays. Send it again after `Retry-After` |
 | `409 NOTE_EXISTS` | The hire has its private note already |
 | `409 TEXTS_REMOVED` | The texts were removed, 90 days after the end |
 | `409 NO_OPEN_DISPUTE` | A line can be shown only while a dispute is open |

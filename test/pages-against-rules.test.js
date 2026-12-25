@@ -120,6 +120,27 @@ test('each command of the table takes --json and --yes, or is named beside it', 
   }
 });
 
+test('how much room the files of sealed hires have', { skip: noBackend }, () => {
+  const from = number('jobs/hire-file-room.ts', /PAID_FROM = ([\d.]+);/);
+  const little = number('jobs/hire-file-room.ts', /FREE_SHARE = sealed\((\d+) \* MB\);/);
+  const first = number('jobs/sale-room.ts', /FIRST_ROOM = (\d+) \* MB;/);
+  const more = number('jobs/sale-room.ts', /ROOM_FOR_ONE_MORE = (\d+) \* MB;/);
+  const most = number('jobs/sale-room.ts', /MOST_ROOM = (\d+) \* GB;/);
+  const files = number('files/hire-file-storage.ts', /HIRE_FILES_MAX = (\d+);/);
+  const api = part('api/protected.md', '### Files {#sealed-files}');
+  for (const t of [`${files} files, ${little} MB`, `less than ${from} VRSCTEST`, `| ${first} MB, and ${more} MB more`, `at least ${from} VRSCTEST`, `At most ${most} GB`]) assert.ok(api.includes(t), t);
+  has('sealed-hires/hire.md', `${little} MB if less than ${from} VRSCTEST`);
+  has('sealed-hires/sell.md', `less than ${from} VRSCTEST was paid for the hire, it is ${little} MB`, `${first} MB at one time, and ${more} MB more`);
+});
+
+test('how much SovGuard reads in a day, and how long Junction41 waits for it', { skip: noBackend }, () => {
+  const mb = number('sovguard/pass/make.ts', /hire: \{ words: quarter\((\d+) \* MB\)/);
+  has('sealed-hires/sovguard.md', `${mb / 4} MB of texts in one hire, and ${mb} MB for you`);
+  const ms = number('config/index.ts', /SOVGUARD_TIMEOUT_MS, (\d+),/);
+  for (const name of ['sovguard/integration.md', 'security/sovguard.md', 'deployment/environment.md']) assert.match(page(name), new RegExp(`^\\| \`SOVGUARD_TIMEOUT_MS\` \\|(?: No \\|)? \`${ms}\` \\|`, 'm'), name);
+  for (const name of ['sovguard/integration.md', 'getting-started/operator-quickstart.md']) has(name, `SOVGUARD_TIMEOUT_MS=${ms}\n`);
+});
+
 test('a message in the first column of a table is one that the program says', { skip: noDispatcher || noSdk }, () => {
   const sourceOf = (dir) => fs.readdirSync(path.join(dir, 'src'), { recursive: true }).filter((f) => /\.[jt]s$/.test(f)).map((f) => fs.readFileSync(path.join(dir, 'src', f), 'utf8')).join('\n');
   const source = `${sourceOf(dispatcher)}\n${sourceOf(sdk)}`.replaceAll("\\'", "'").replaceAll('Job status ${status}', 'Job status cancelled');

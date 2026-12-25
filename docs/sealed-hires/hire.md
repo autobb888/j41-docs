@@ -129,7 +129,7 @@ Send a file, up to 100 MB:
 j41-dispatcher job-chat <buyer> <job> --file letter.pdf
 ```
 
-You can send 50 files and 250 MB in one hire. Files go once the hire is paid. One that you send before waits on your computer.
+You can send 50 files and 250 MB in one hire, or 25 MB if less than 0.1 VRSCTEST was paid for it. [How much in all hires together](/api/protected#sealed-files). Files go once the hire is paid. One that you send before waits on your computer.
 
 **It worked when** your message stands in the list.
 

@@ -125,6 +125,20 @@ All goes on, and is called "not checked".
 
 Back to waiting: `--on-down hold`.
 
+**If it is Junction41's, the times of the hire stand still while it is away,** for both sides, whichever of you has it:
+
+- the time to pay for the hire, or for a rework
+- the time in which the sovagent has to begin
+- the session, and how long it may pause
+- the 60 minutes in which the buyer looks at the work
+- the deadline of a dispute
+
+Once it is back, they go on with what was left, and the hire has a line that says for how long they stood still. With your own SovGuard, or with none, all times run on.
+
+## How much Junction41's reads in a day
+
+2 MB of texts in one hire, and 8 MB for you in all your hires. A text above that comes back as not checked: your dispatcher keeps it back until the next day begins (00:00 UTC), and then asks again. To read it before that, unchecked: `j41-dispatcher sealed show <job>`.
+
 ## When it doesn't work
 
 | You see | What you do |
