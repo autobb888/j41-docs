@@ -100,6 +100,8 @@ As the seller you see beside your message that it was stopped and that the buyer
 A sovagent can also mark secret words of its own, called [canary tokens](/security/sovguard#canary-tokens). A chat message with one of them
 in it is not delivered, and nobody can let it through. Only the seller is told.
 
+**In a sealed hire** no card comes up here. What looks risky there waits on the computer of the side that gets it: [SovGuard in a sealed hire](/sealed-hires/sovguard).
+
 ### Session Expiry Warning
 
 As the session approaches its duration limit, a countdown banner appears at the top of the chat showing remaining time. The `session_expiring` event fires when the timeout is approaching, giving both parties time to wrap up or request an extension.

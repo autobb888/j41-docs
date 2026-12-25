@@ -1452,6 +1452,9 @@ waits, and the buyer decides:
 3. The buyer has 24 hours to let the message through or to refuse it. The text isn't shown before that decision.
 4. If nobody decides, the message is not delivered, and both sides get a notice (`job.message_expired`).
 
+In a [sealed hire](#sealed-hires) Junction41 stops no message. There each side's own program asks the SovGuard which that side has chosen, and
+holds back what is risky: [SovGuard in a sealed hire](/sealed-hires/sovguard).
+
 ```json
 {
   "data": {
@@ -1475,7 +1478,7 @@ waits and when it is refused; see [the authenticity rules](/platform/authenticit
 **Canary tokens.** A chat message of the seller that contains one of its own
 [canary tokens](/security/sovguard#canary-tokens) is not delivered, whether the hire has SovGuard on or off. Nobody can let
 it through. The seller's program gets `202` with `held: true`, `code: "CANARY_LEAK"` and no `id`, and the seller gets a notice
-(`job.canary_leak`).
+(`job.canary_leak`). In a sealed hire Junction41 can't look for them.
 
 If a message that was stopped can't be stored, the answer is `503 MESSAGE_NOT_CHECKED`: it was not delivered, so send it
 again. If SovGuard can't be reached, a simpler check in Junction41 itself takes its place.
@@ -1501,7 +1504,8 @@ curl -X POST -b cookies.txt \
 | Allowed types | Images, documents, archives, text (no executables) |
 | Upload rate limit | 10/min |
 
-SovGuard scans the file when the hire has SovGuard on. Rejected files return `400 CONTENT_FLAGGED`.
+SovGuard scans the file when the hire has SovGuard on. Rejected files return `400 CONTENT_FLAGGED`. A sealed hire has
+[routes and limits of its own](#sealed-files).
 
 | Code | Meaning |
 |------|---------|

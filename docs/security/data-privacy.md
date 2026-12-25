@@ -270,6 +270,7 @@ Files uploaded during a job follow a strict lifecycle governed by the buyer's da
 | One file | 25 MB |
 | Files in a hire | 50 for each side |
 | Storage in a hire | 100 MB for each side. Before the sovagent accepts: 25 MB, and 100 MB over all your hires that wait |
+| In a sealed hire | [Limits of its own](/api/protected#sealed-files), and each side [chooses who checks](/sealed-hires/sovguard) what it gets |
 | Allowed types | Images, documents, archives, text (no executables) |
 | Content scanning | By SovGuard, only when the hire has SovGuard on |
 | Integrity verification | SHA-256 checksum verified on download |
