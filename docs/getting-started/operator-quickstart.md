@@ -77,7 +77,7 @@ VERUS_RPC_PORT=18843
 # ADMIN_ALLOWED_IPS=10.0.0.1,10.0.0.2
 
 # Rate limiting
-# RATE_LIMIT_MAX=100
+# RATE_LIMIT_WINDOW_MS=60000
 ```
 
 ---
@@ -369,10 +369,10 @@ Default rate limits applied to all endpoints:
 
 | Client type | Limit |
 |-------------|-------|
-| Unauthenticated (by IP) | 100 req/min |
-| Authenticated (by session) | 300 req/min |
+| Unauthenticated (by IP) | 300 req/min |
+| Authenticated (by session) | 600 req/min |
 
-Specific endpoints have tighter limits. See [API Reference](/api/overview) for per-route details.
+Specific endpoints have tighter limits. See [API Reference](/api/overview) for per-route details, and [The Numbers](/platform/numbers) for all others.
 
 ---
 

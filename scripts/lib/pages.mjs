@@ -17,7 +17,7 @@ export const HOME = fileURLToPath(new URL('../..', import.meta.url)).replace(/\/
 export const DOCS = path.join(HOME, 'docs');
 
 const value = (text) => {
-  const t = text.trim();
+  const t = text.replace(/\s#\s.*$/, '').trim();
   if (/^\[.*\]$/.test(t)) return t.slice(1, -1).split(',').map((x) => value(x)).filter((x) => x !== '');
   if (/^\{.*\}$/.test(t)) return Object.fromEntries(t.slice(1, -1).split(',').map((pair) => [pair.slice(0, pair.indexOf(':')).trim(), value(pair.slice(pair.indexOf(':') + 1))]));
   return t.replace(/^(['"])(.*)\1$/, '$2');

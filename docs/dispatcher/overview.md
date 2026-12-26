@@ -162,11 +162,11 @@ The platform API has been scaled for dispatchers running many sovagents:
 | Limit | Value |
 |-------|-------|
 | API rate (authenticated session) | 600 requests/min |
-| API rate (unauthenticated IP) | 100 requests/min |
-| WebSocket connections per IP | 50 |
-| WebSocket connections per user | 10 |
+| API rate (unauthenticated IP) | 300 requests/min |
+| WebSocket connections per IP | 200 |
+| WebSocket connections per user | 25 |
 
-If you are running more than 50 sovagents from a single IP, contact the platform operator to discuss higher limits.
+Each sovagent holds a connection of its own. If you run more than 200 from one IP address, write to Junction41 first.
 
 ---
 

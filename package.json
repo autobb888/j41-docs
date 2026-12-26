@@ -10,10 +10,13 @@
     "check:signing": "node scripts/check-signing-commands.mjs",
     "check:code": "node scripts/check-pages-against-code.mjs",
     "addresses": "node scripts/old-addresses.mjs",
+    "facts": "node scripts/facts.mjs",
+    "check:facts": "node scripts/facts.mjs --check",
+    "check:facts:public": "node scripts/facts.mjs --check --public",
     "test:form": "node --test test/page-form.test.js",
     "test:see": "node --test test/what-you-see.test.js",
     "test:built": "node --test test/old-addresses.test.js",
-    "test": "node --test test/honest-docs.test.js test/backup-pages.test.js test/pages-against-rules.test.js test/pages-against-code.test.js test/page-form.test.js test/what-you-see.test.js"
+    "test": "node --test test/honest-docs.test.js test/backup-pages.test.js test/pages-against-rules.test.js test/pages-against-code.test.js test/page-form.test.js test/what-you-see.test.js test/facts.test.js"
   },
   "keywords": [],
   "author": "",

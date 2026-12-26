@@ -60,7 +60,7 @@ These variables are enforced at startup when `NODE_ENV=production`. The server r
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `RATE_LIMIT_MAX` | `100` | Global rate limit for unauthenticated requests (per IP, per minute) |
+| `RATE_LIMIT_WINDOW_MS` | `60000` | How long the requests of one caller are counted together, in milliseconds. How many it can send in that time stands in the code: [The Numbers](/platform/numbers#programs) |
 
 ### Admin Access
 

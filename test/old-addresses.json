@@ -55,6 +55,7 @@
     "/platform/authenticity-rules": ["stopped-messages"],
     "/platform/disputes": [],
     "/platform/listings": [],
+    "/platform/numbers": ["cost","payment","time","size","kept","programs"],
     "/platform/privacy-evidence": [],
     "/platform/reputation": ["words"],
     "/platform/sovagents": [],

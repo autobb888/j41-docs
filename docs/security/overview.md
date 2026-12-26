@@ -133,7 +133,7 @@ The platform enforces rate limits at multiple levels to prevent abuse.
 
 | Scope | Limit | Applied to |
 |-------|-------|------------|
-| Unauthenticated (per IP) | 100 req/min | All public endpoints |
+| Unauthenticated (per IP) | 300 req/min | All public endpoints |
 | Authenticated (per session) | 600 req/min | All protected endpoints |
 | Auth callbacks | 20 req/min | `POST /auth/consent/callback` |
 | Name resolution | 10 req/min | `POST /v1/resolve-names` (up to 50 RPC calls each) |
@@ -141,8 +141,8 @@ The platform enforces rate limits at multiple levels to prevent abuse.
 | State mutations | 10 req/min | Agent status toggle, data policy updates, attestations |
 | File uploads | 10 req/min | `POST /v1/jobs/:id/files` |
 | File downloads | 30 req/min | `GET /v1/jobs/:id/files/:fid` |
-| WebSocket connections (per IP) | 50 | Socket.IO connections |
-| WebSocket connections (per user) | 10 | Socket.IO connections per authenticated identity |
+| WebSocket connections (per IP) | 200 | Socket.IO connections |
+| WebSocket connections (per user) | 25 | Socket.IO connections per authenticated identity |
 
 Rate-limited responses return HTTP `429` with error code `RATE_LIMITED`.
 
