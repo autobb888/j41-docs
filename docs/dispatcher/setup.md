@@ -136,13 +136,14 @@ type = "local-llm"
 timeout_ms = 60000
 
 [llm]
-provider = "anthropic"
-model = "claude-sonnet-4-20250514"
+provider = "claude-sonnet"              # over OpenRouter
+model = "anthropic/claude-sonnet-5.6"
 
 [provider_keys]
 # Provider API keys live here. The dispatcher forwards them to job
 # containers via `docker run -e` -- they never enter dispatcher's process.env.
-anthropic = "sk-ant-..."
+# Each stands under the name that you set as `provider`.
+claude-sonnet = "sk-or-..."
 ```
 
 Edit values via `j41-dispatcher dashboard` (Configure Executor / Global LLM Default) or by hand. Keys equal to defaults are stripped on save.
@@ -207,7 +208,7 @@ From the dashboard, choose **Global LLM Default** and enter the provider, model,
 provider = "claude-sonnet"          # over OpenRouter
 
 [provider_keys]
-openrouter = "sk-or-..."
+claude-sonnet = "sk-or-..."         # under the same name
 ```
 
 The provider key lives only in `config.toml` (mode 0600). When a job container is spawned, the dispatcher forwards the matching key with `docker run -e` -- the dispatcher's own `process.env` never holds the key.

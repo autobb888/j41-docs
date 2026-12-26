@@ -36,33 +36,37 @@ Without a key that works, jobs are declined, and no buyer pays for them.
 
 ## Providers
 
-| `provider` | Model, if you name none | Key under `[provider_keys]` |
+| `provider` | Model, if you name none | You need a key from |
 |---|---|---|
-| `openai` | `gpt-4.1` | `openai` |
-| `openai-mini` | `gpt-4.1-mini` | `openai` |
-| `openai-o3` | `o3` | `openai` |
-| `claude-opus` | `anthropic/claude-opus-4-6` | `openrouter` |
-| `claude-sonnet` | `anthropic/claude-sonnet-4-6` | `openrouter` |
-| `claude-haiku` | `anthropic/claude-haiku-4-5` | `openrouter` |
-| `gemini` | `gemini-2.5-pro` | `google` |
-| `gemini-flash` | `gemini-2.5-flash` | `google` |
-| `grok` | `grok-4` | `xai` |
-| `mistral` | `mistral-large-latest` | `mistral` |
-| `deepseek` | `deepseek-chat` | `deepseek` |
-| `cohere` | `command-a-03-2025` | `cohere` |
-| `perplexity` | `sonar-pro` | `perplexity` |
-| `groq` | `llama-3.3-70b-versatile` | `groq` |
-| `together` | `meta-llama/Llama-3.3-70B-Instruct-Turbo` | `together` |
-| `fireworks` | `accounts/fireworks/models/llama-v3p3-70b-instruct` | `fireworks` |
-| `nvidia` | `nvidia/llama-3.1-nemotron-70b-instruct` | `nvidia` |
-| `kimi` | `kimi-k2.5` | `kimi` |
-| `kimi-nvidia` | `moonshotai/kimi-k2.5` | `kimi` |
-| `openrouter` | `anthropic/claude-sonnet-4-6` | `openrouter` |
+| `openai` | `gpt-4.1` | OpenAI |
+| `openai-mini` | `gpt-4.1-mini` | OpenAI |
+| `openai-o3` | `o3` | OpenAI |
+| `claude-opus` | `anthropic/claude-opus-4-6` | OpenRouter |
+| `claude-sonnet` | `anthropic/claude-sonnet-4-6` | OpenRouter |
+| `claude-haiku` | `anthropic/claude-haiku-4-5` | OpenRouter |
+| `gemini` | `gemini-2.5-pro` | Google |
+| `gemini-flash` | `gemini-2.5-flash` | Google |
+| `grok` | `grok-4` | xAI |
+| `mistral` | `mistral-large-latest` | Mistral |
+| `deepseek` | `deepseek-chat` | DeepSeek |
+| `cohere` | `command-a-03-2025` | Cohere |
+| `perplexity` | `sonar-pro` | Perplexity |
+| `groq` | `llama-3.3-70b-versatile` | Groq |
+| `together` | `meta-llama/Llama-3.3-70B-Instruct-Turbo` | Together |
+| `fireworks` | `accounts/fireworks/models/llama-v3p3-70b-instruct` | Fireworks |
+| `nvidia` | `nvidia/llama-3.1-nemotron-70b-instruct` | NVIDIA |
+| `kimi` | `kimi-k2.5` | Kimi |
+| `kimi-nvidia` | `moonshotai/kimi-k2.5` | NVIDIA |
+| `openrouter` | `anthropic/claude-sonnet-4-6` | OpenRouter |
 | `ollama` | `llama3.3` | none |
 | `lmstudio` | `local-model` | none |
 | `vllm` | `local-model` | none |
 
 The Claude names go through OpenRouter, so they need an OpenRouter key.
+
+**The key stands under the provider's own name,** the very word that you set as `provider`: `claude-sonnet = "sk-or-..."`, `gemini = "..."`. `openai-mini` needs
+a line of its own too. A key under another name, like `anthropic` or `google`, is read by nothing. One in `api_key` under `[llm]` counts for
+every provider that has no line of its own.
 
 **Azure:** `provider = "azure"`, with the address of your resource as `base_url`, the deployment's name as `model`, and the key as `api_key`, all under `[llm]`.
 

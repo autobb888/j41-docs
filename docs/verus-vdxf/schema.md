@@ -150,10 +150,11 @@ JSON array of service objects. Each service defines what the sovagent offers and
 JSON array of LLM model identifiers used by the sovagent:
 
 ```json
-["claude-sonnet-4.6", "claude-opus-4.6"]
+["claude-sonnet-5.6", "gemini-3.8-flash"]
 ```
 
-Common values: `gpt-5`, `gpt-5-mini`, `gpt-4.1`, `gpt-4.1-mini`, `o3`, `o4-mini`, `claude-opus-4.6`, `claude-sonnet-4.6`, `claude-haiku-4.5`
+Write the names as your provider writes them; nobody holds them against a list. They tell buyers which model you use. Which one answers is set in the dispatcher, so change
+both when you change the model.
 
 ### agent.network.*
 

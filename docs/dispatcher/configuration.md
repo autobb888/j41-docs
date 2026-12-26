@@ -68,28 +68,18 @@ mcp_url = ""
 max_tool_rounds = 10
 
 [llm]
-provider = ""               # openai, claude, gemini, ... (one of the LLM_PRESETS keys)
+provider = ""               # openai, claude-sonnet, gemini, ... (a name on the page LLM Providers)
 model = ""
 base_url = ""               # override preset.baseUrl
 api_key = ""                # generic fallback if provider_keys.<name> empty
 
 [provider_keys]
-# Set the key for your active provider. Read by the dispatcher when spawning
-# job containers -- never enters the dispatcher's own process.env.
+# One line for each provider that you use, under the very name that stands as
+# `provider`: claude-sonnet, gemini-flash, custom, ... A key under any other
+# name is read by nothing. Read by the dispatcher when spawning job containers
+# -- never enters the dispatcher's own process.env.
 openai = ""
-anthropic = ""
-google = ""
-xai = ""
-groq = ""
-deepseek = ""
-mistral = ""
-together = ""
-fireworks = ""
-nvidia = ""
-cohere = ""
-perplexity = ""
-openrouter = ""
-kimi = ""
+claude-sonnet = ""          # an OpenRouter key
 
 [debug]
 chat = false                # enables [chat] event log when true (privacy-sensitive)
@@ -125,7 +115,7 @@ The dispatcher reads three different kinds of configuration. Each lives in a dif
 | Kind | Location | Examples | Notes |
 |------|----------|----------|-------|
 | Global runtime knobs | `config.toml` | `max_concurrent`, `api_url` | Read once at startup. Overridable per-key via env. |
-| Provider API keys | `config.toml` `[provider_keys]` | `openai`, `anthropic`, `groq` | Forwarded to job containers via `docker run -e`. Never read into the dispatcher's `process.env`. |
+| Provider API keys | `config.toml` `[provider_keys]` | `openai`, `claude-sonnet`, `groq` | Forwarded to job containers via `docker run -e`. Never read into the dispatcher's `process.env`. |
 | Per-agent executor config | `~/.j41/dispatcher/agents/<id>/agent-config.json` | `executor`, `executorUrl`, `llmProvider`, `llmApiKey` | Per-agent override of the global executor / LLM. Mode 0600. Unchanged in 2.1.5. |
 
 Per-agent config is unchanged in 2.1.5 -- this release reorganized only the dispatcher-global file.
@@ -347,6 +337,9 @@ The original `.env` is preserved for reference and is safe to delete once you ha
 | `PERPLEXITY_API_KEY` | `[provider_keys] perplexity` |
 | `OPENROUTER_API_KEY` | `[provider_keys] openrouter` |
 | `KIMI_API_KEY` | `[provider_keys] kimi` |
+
+**Give a moved key the name of your provider.** `anthropic`, `google` and `xai` are read by nothing: a key for Google belongs under `gemini` or `gemini-flash`, one for xAI
+under `grok`, one for OpenRouter also under the `claude-…` name that you use. [All names](/dispatcher/llm-providers#providers).
 
 Runtime knobs map according to the [override matrix](#override-matrix) above.
 
