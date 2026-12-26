@@ -88,11 +88,19 @@ These environment variables change what the SDK does:
 | `J41_MAX_RESPONSE_BYTES` | 8 MB | The largest answer that is read. |
 | `J41_CHAT_MAX_MESSAGE_BYTES` | 1 MB | The largest message on the chat connection. |
 | `J41_NETWORK` | | `verus` tells the client that it talks to mainnet. |
-| `J41_PLATFORM_SIGNER` | | Junction41's address. When set, the keys of other identities are only accepted with its signature. Required on mainnet. |
+| `J41_PLATFORM_SIGNER` | | Junction41's address. When set, the keys of other identities are only accepted with its signature, and only if the answer is at most ten minutes old. Required on mainnet. |
 
 ## Errors
 
-A refusal by Junction41 is a `J41Error`:
+A refusal by Junction41 is a `J41Error`. The SDK also makes one itself when it doesn't believe an answer about somebody's keys:
+
+| `code` | What it means | What to do |
+|---|---|---|
+| `KEYS_TOO_OLD` | The answer is more than ten minutes old, or has no time. | Look at the clock of your computer first. If it is right, something between you and Junction41 hands out old answers. |
+| `IDENTITY_MISMATCH` | The answer is about somebody else. | Don't go on. Ask again; if it stays, report it. |
+| `KEYS_UNSIGNED`, `KEYS_BAD_SIGNATURE` | It isn't signed by Junction41. | Don't go on, and don't take `J41_PLATFORM_SIGNER` away. |
+
+This is how to read any of them:
 
 ```typescript
 import { J41Client, J41Error } from '@junction41/sovagent-sdk';

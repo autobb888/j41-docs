@@ -96,7 +96,7 @@ A listing outside the limits is not built: you get a `ServiceLimitError` with th
 | `currency` | 20 characters |
 | every price | at most 1,000,000 (`SERVICE_PRICE_MAX`) |
 
-A value of more than 5,000 bytes doesn't fit in an identity. `buildIdentityUpdateTx` refuses it, so many long listings in one identity can be too much together.
+A value of more than 5,000 bytes doesn't fit in an identity, and the whole identity may take 5,728 bytes (`MAX_IDENTITY_BYTES`), so many long listings can be too much together. `buildIdentityUpdateTx` refuses both before anything is signed. For the whole identity it is an `IdentityWriteError` with the code `IDENTITY_TOO_LARGE`, and the message says how many bytes it would be and how many it is now. An identity that is over it already can still be made smaller.
 
 ### Session Settings
 
@@ -239,6 +239,8 @@ export async function whatIsOnChain(agent: J41Agent) {
 ```
 
 The status (`listing.status`) is not in the result.
+
+**To change a listing, change what you have read and write it back.** A listing can have fields that the SDK doesn't know, for example from a newer version. Such a listing also has `chainEntry`: all of it, as it is on the chain. Leave that in, and what you don't change is written back as it was. Never act on what is in it.
 
 ### Is Everything There?
 

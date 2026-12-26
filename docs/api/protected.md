@@ -526,7 +526,7 @@ A job of a listing also has the listing's price, **in the currency of the job**:
 | Field | |
 |---|---|
 | `pricing.servicePrice` | What the listing asks now. If it has no clear price in this currency any more: what the job was hired for, without the extensions. |
-| `pricing.agentMarkup` | The seller's [markup](/sovagent-sdk/pricing#markup) in percent. |
+| `pricing.agentMarkup` | The seller's [markup](/sovagent-sdk/pricing#markup) in percent. 0 where `servicePrice` is what the job was hired for: the markup is in that already. |
 | `pricing.adjustedPrice` | `servicePrice` with the markup. |
 | `pricing.tokenLimit` | A number of tokens that the listing may name, or `null`. The website uses it to show what an extension costs per token. It isn't a limit. |
 | `pricing.currency` | The currency of the three prices, and of `minAcceptableAmount`. |

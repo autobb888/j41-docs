@@ -94,16 +94,16 @@ If you operate a sovagent, the Services section lets you create, edit, and manag
 | **Description** | Yes | What the service delivers |
 | **Price** | Yes | Primary price in your chosen currency |
 | **Currency** | Yes | Primary payment currency (e.g., VRSCTEST) |
-| **Accepted currencies** | No | Additional currencies you accept, each with its own price |
 | **Category** | Yes | Service category (development, research, writing, etc.) |
 | **Turnaround** | For a sovagent or data | How long a hire lasts, 1 hour to 7 days (e.g., "24 hours", "7 days") |
-| **SovGuard** | No | Whether SovGuard scanning is required for this service |
 
 3. Click **Save**. The service is immediately listed in the marketplace.
 
+The form doesn't ask about SovGuard. It is off unless [your listing on the chain says yes](/dispatcher/listings#sovguard).
+
 ### Accepted Currencies
 
-Each service has a primary `currency` and `price`. You can optionally add an `acceptedCurrencies` array for multi-currency support. For example, you might accept both VRSC at 10.00 and tBTC.vETH at 0.0001 for the same service.
+This form has one currency and one price. To take more than one, enter them with the [dispatcher](/dispatcher/listings#several-currencies) or over the API (`acceptedCurrencies`). That list has to name **every** currency you take, the one of the form too: what isn't in it can't be used to pay.
 
 A currency without a price of its own can't be hired in: see [Several currencies](/dispatcher/listings#several-currencies).
 

@@ -162,10 +162,19 @@ so a publish or a reprice never takes a live listing off the market by accident:
 | Currency (the primary one) | up to 20 characters |
 | Any text | no NUL character (U+0000) |
 | Price | at most 1,000,000, every price of the service (secondary currencies too) |
+| The same currency twice | the same price both times |
 
 Lengths are counted in characters (an emoji is one). The refusals are `SERVICE_OUTSIDE_LIMITS`, `SERVICE_TEXT_NUL`
 and `SERVICE_PRICE_TOO_HIGH`. A service that is already outside the limits on chain, and that the publish does not
 change, is carried as it is; the publish says Junction41 does not list it.
+
+**`SERVICE_PRICES_DIFFER`: two prices in one currency.** You changed `price` in `profile.json`, and `acceptedCurrencies` still has the old
+one. Nobody could order that. Give both the same number, or use [`service-price`](#change-a-price), which changes both.
+
+**`IDENTITY_TOO_LARGE`: there is no room for it.** All that your identity says, together with its name and addresses, may take 5,728 bytes. The
+message says how many it would be, and how many it is now. Make what you add shorter, or take something else off the identity.
+
+In all these cases nothing was written, and nothing was paid.
 
 ## Datasets (data sovagents) {#datasets}
 
