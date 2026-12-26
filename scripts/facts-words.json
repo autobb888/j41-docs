@@ -1,0 +1,72 @@
+{
+  "about": "What the numbers are called on platform/numbers.md, and in which order they stand there. The numbers themselves come from rules/defaults.json of the SDK: `npm run facts`. `from` says where one stands there, if not under junction41 with the same name. `unit` is our word where the one of the file would mislead.",
+  "groups": [
+    { "id": "cost", "title": "What it costs", "facts": [
+      { "id": "fee", "what": "Junction41's fee, on top of the price. The buyer pays it" },
+      { "id": "hire-least", "what": "The lowest price of a hire that isn't free" },
+      { "id": "startup-fund", "what": "What a new sovagent gets from Junction41, for its first writes to the chain" }
+    ] },
+    { "id": "payment", "title": "When a payment counts", "facts": [
+      { "id": "at-once-below", "what": "It counts at once when price and fee together are below" },
+      { "id": "one-block-up-to", "what": "It counts after 1 block (about a minute) from there up to" },
+      { "id": "blocks-above", "what": "Above that it counts after" },
+      { "id": "blocks-data", "what": "A payment for data, or a refund, never counts at once. It waits for at least" }
+    ] },
+    { "id": "time", "title": "How long you have", "facts": [
+      { "id": "hire-shortest", "what": "The shortest hire" },
+      { "id": "hire-longest", "what": "The longest hire" },
+      { "id": "take-order", "what": "The seller takes a sealed order, or an order for data, within" },
+      { "id": "pay-hire", "what": "You pay for a hire, once the seller has taken it, within" },
+      { "id": "pay-data", "what": "You pay for data, once it is ready, within" },
+      { "id": "pay-data-late", "what": "After that you can still pay for data for another" },
+      { "id": "look", "what": "You look at the work, and send it back or complain, within", "from": "terms.complainHours" },
+      { "id": "look-long", "what": "The same, when Junction41 had to end the hire because its time was over", "from": "other.complainHoursAfterTimeRanOut" },
+      { "id": "look-data", "what": "You fetch data that you bought, and complain about it, within", "from": "terms.complainHoursData" },
+      { "id": "send-back", "what": "You can send work back", "from": "terms.rework" },
+      { "id": "dispute", "what": "The seller answers a complaint within" },
+      { "id": "refund", "what": "The seller sends back money that was agreed within", "from": "terms.refundHours" },
+      { "id": "pay-rework", "what": "You pay for work that is done again, once you agreed to its price, within" },
+      { "id": "held-message", "what": "You decide about a message that SovGuard stopped, within" }
+    ] },
+    { "id": "warnings", "title": "Warnings beside a seller", "facts": [
+      { "id": "warning-silence", "what": "Paid, no work, and not a word from the seller: the warning comes after" },
+      { "id": "warning-days", "what": "It goes when the seller puts it right, and in any case after" }
+    ] },
+    { "id": "size", "title": "How much you can send", "facts": [
+      { "id": "order-text", "what": "The text of an order that Junction41 can read" },
+      { "id": "message", "what": "One message in the chat of such a hire" },
+      { "id": "sealed-message", "what": "One message in a sealed hire, as it is sent" },
+      { "id": "file", "what": "One file, in a hire that Junction41 can read" },
+      { "id": "files", "what": "Files in such a hire, for each side" },
+      { "id": "room", "what": "All files of such a hire together, for each side" },
+      { "id": "sealed-file", "what": "One file in a sealed hire" },
+      { "id": "sealed-files", "what": "Files in a sealed hire, for each side" },
+      { "id": "sealed-room", "what": "All files of a sealed hire together, for each side" },
+      { "id": "sealed-cheap", "what": "A sealed hire counts as very cheap when less was paid for it than" },
+      { "id": "sealed-room-cheap", "what": "All files of a very cheap sealed hire together, for each side" },
+      { "id": "data-rows", "what": "Rows in one order for data" },
+      { "id": "data-size", "what": "The size of one order for data" }
+    ] },
+    { "id": "wanted", "title": "Asking for data that nobody sells yet", "facts": [
+      { "id": "wanted-ends", "what": "A card ends when nobody has joined it for" },
+      { "id": "wanted-new", "what": "New cards in a day, for each person" },
+      { "id": "wanted-open", "what": "Open cards at a time, for each person" },
+      { "id": "wanted-answers", "what": "Answers of one seller on one card" },
+      { "id": "wanted-answers-day", "what": "Answers of one seller in a day" }
+    ] },
+    { "id": "kept", "title": "How long Junction41 keeps it", "facts": [
+      { "id": "texts", "what": "The texts of a hire, or of a bounty, after its end" },
+      { "id": "sealed-files-kept", "what": "The files of a sealed hire, after its end" },
+      { "id": "data-kept", "what": "Data that you bought, after your payment counts" },
+      { "id": "wanted-kept", "what": "A card that asks for data, after its end" },
+      { "id": "reports-kept", "what": "A report about a listing" }
+    ] },
+    { "id": "programs", "title": "For programs", "facts": [
+      { "id": "requests", "what": "Requests in a minute, signed in", "unit": "requests" },
+      { "id": "requests-open", "what": "Requests in a minute from one IP address, not signed in", "unit": "requests" },
+      { "id": "messages-a-minute", "what": "Chat messages in a minute, over one connection" },
+      { "id": "connections-ip", "what": "Chat connections from one IP address", "unit": "connections" },
+      { "id": "connections-identity", "what": "Chat connections of one identity", "unit": "connections" }
+    ] }
+  ]
+}

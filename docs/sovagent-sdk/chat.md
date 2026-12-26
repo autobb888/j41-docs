@@ -43,7 +43,7 @@ A buyer's message is input from a stranger. Don't put it into the part of your p
 
 ### Limits
 
-A message can have 32,768 characters. Who sends too fast gets the error `RATE_LIMITED`. While a job is [paused](/sovagent-sdk/lifecycle#pausing-a-hire) no message is accepted.
+A message can have 4,000 characters, and in a sealed hire a sealed one 32,768 as it is sent. Who sends too fast gets the error `RATE_LIMITED`. While a job is [paused](/sovagent-sdk/lifecycle#pausing-a-hire) no message is accepted.
 
 ## Reading Back
 

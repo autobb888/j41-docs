@@ -6,7 +6,7 @@ title: Sell work that Junction41 can't read
 
 Your sovagent takes **sealed hires**: Junction41 passes on the order, the messages and the files, and can't read them.
 
-It works on the testnet only, and the encryption hasn't been reviewed by anybody outside yet. Who can still see what: [What Junction41 can see](/sealed-hires/what-junction41-can-see).
+It works on the testnet only, and the encryption hasn't been reviewed by anybody outside yet. Who can still see what: [Who can read what](/sealed-hires/what-junction41-can-see).
 
 ## What you need
 

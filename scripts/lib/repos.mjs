@@ -16,3 +16,10 @@ export function repo(name) {
   return [process.env[env], tag && path.join(HOME, '..', `wt-${short}-${tag}`), path.join(HOME, '..', dir)].filter(Boolean).find((d) => fs.existsSync(path.join(d, 'src')));
 }
 export const repoNames = Object.keys(REPOS);
+
+/** A file of the rulebook, from `rules/` of the SDK: the words and numbers that all programs of Junction41 share. */
+export function rules(file) {
+  const dir = repo('sdk');
+  if (!dir) throw new Error('no SDK beside this repo: put j41-sovagent-sdk there, or name its folder with J41_SDK');
+  return JSON.parse(fs.readFileSync(path.join(dir, 'rules', file), 'utf8'));
+}

@@ -1,5 +1,5 @@
-// The numbers: facts.json has each one once. The table on platform/numbers.md is made from it, a page that names one says the same, and the code of
-// our other repos has it too (left out where they don't lie beside this one).
+// The numbers: facts.json has each one once, made from rules/defaults.json of the SDK (held against it where the SDK lies beside this repo). The table on
+// platform/numbers.md is made from it, and a page that names one says the same.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -33,12 +33,12 @@ test('a page that names one of the numbers says the same', async () => {
   const wrong = [];
   for (const [id, ways] of Object.entries(SAID)) {
     assert.ok(value.has(id), `SAID has ${id}, facts.json doesn't`);
-    for (const way of ways) {
+    for (const [way, turn = (n) => n] of ways.map((w) => [w].flat())) {
       let found = 0;
       for (const [file, text] of texts) {
         for (const m of text.matchAll(way)) {
           found += 1;
-          if (Number(m[1].replaceAll(',', '')) !== value.get(id)) wrong.push(`${file}: "${m[0]}", but ${id} is ${value.get(id)}`);
+          if (turn(Number(m[1].replaceAll(',', ''))) !== value.get(id)) wrong.push(`${file}: "${m[0]}", but ${id} is ${value.get(id)}`);
         }
       }
       if (!found) wrong.push(`no page says ${id} this way any more: ${way}`);
@@ -47,10 +47,20 @@ test('a page that names one of the numbers says the same', async () => {
   assert.deepEqual(wrong, []);
 });
 
-test('the code has the same numbers', async (t) => {
-  const { againstCode } = await facts;
-  const { repo } = await import('../scripts/lib/repos.mjs');
-  const gone = ['sdk', 'dispatcher'].filter((n) => !repo(n));
-  if (gone.length) return t.skip(`not beside this repo: ${gone.join(', ')}`);
-  assert.deepEqual(againstCode({ isPublicOnly: !repo('server') }).wrong, []);
+test('the numbers are those of the rulebook in the SDK', async (t) => {
+  const { FACTS, asText, makeFacts } = await facts;
+  const { repo, rules } = await import('../scripts/lib/repos.mjs');
+  if (!repo('sdk')) return t.skip('no SDK beside this repo');
+  assert.equal(fs.readFileSync(FACTS, 'utf8'), asText(makeFacts(rules('defaults.json'))), 'run: npm run facts');
+});
+
+test('a number that the seller can change comes from the edition that is in force, and one that is gone is named', async () => {
+  const { makeFacts } = await facts;
+  const book = (inForce) => ({ inForce, junction41: { fee: { value: 5, unit: '%' } }, termRules: { look: { unit: 'hours' } },
+    editions: [{ id: '0', terms: { look: 1 } }, { id: '2027-01-08', terms: { look: 168 } }] });
+  const words = { groups: [{ id: 'g', title: 'G', facts: [{ id: 'fee', what: 'the fee' }, { id: 'look', what: 'to look', from: 'terms.look' }] }] };
+  const made = (inForce, w = words) => makeFacts(book(inForce), w).groups[0].facts.map((f) => [f.value, f.unit]);
+  assert.deepEqual(made('0'), [[5, '%'], [1, 'hours']]);
+  assert.deepEqual(made('2027-01-08'), [[5, '%'], [7, 'days']]);
+  assert.throws(() => made('0', { groups: [{ facts: [{ id: 'gone', what: 'x' }] }] }), /has no junction41\.gone/);
 });

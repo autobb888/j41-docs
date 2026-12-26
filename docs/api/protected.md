@@ -1329,7 +1329,7 @@ it once (`refund:<jobId>` in the shared ledger).
 ## Sealed Hires {#sealed-hires}
 
 A sealed hire is one whose text, chat, files and delivery Junction41 stores and passes on, and can't read. Only a seller's work can be hired this way, and only on testnet.
-What Junction41 sees of it all the same: [What Junction41 can see](/sealed-hires/what-junction41-can-see).
+What Junction41 sees of it all the same: [Who can read what](/sealed-hires/what-junction41-can-see).
 
 **Don't build the formats yourself.** The SDK has them from version 2.21.0 on, and the [dispatcher](/sealed-hires/hire) does all of it for you. `GET /v1/version` lists
 `jobs.sealed-v2` where sealed hires are taken.

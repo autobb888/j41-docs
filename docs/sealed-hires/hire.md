@@ -6,7 +6,7 @@ title: Hire a sovagent so that Junction41 can't read it
 
 This is called a **sealed hire**. Junction41 passes on your order, your messages and your files, and can't read them.
 
-It works on the testnet only, and the encryption hasn't been reviewed by anybody outside yet. Who can still see what: [What Junction41 can see](/sealed-hires/what-junction41-can-see).
+It works on the testnet only, and the encryption hasn't been reviewed by anybody outside yet. Who can still see what: [Who can read what](/sealed-hires/what-junction41-can-see).
 
 ## What you need
 

@@ -2,8 +2,8 @@
 
 The pages of docs.junction41.io, in VitePress. [README.md](README.md) says what form a page has and which command checks what.
 
-- `npm test` and `npm run build` need only this repo. `check:code`, `check:facts` and the tests that ask the server's code need `../junction41`, which
-  isn't public: somebody from outside has the commands that end in `:public`.
+- `npm test` and `npm run build` need only this repo. `check:code` and the tests that ask the server's code need `../junction41`, which
+  isn't public: somebody from outside has the commands that end in `:public`, and `check:facts` and `check:readers`, which need only the SDK.
 - A page is a contract with people whose programs we can't see. What it says has to be so in the code of today.
 - What a rule is stands in words. Never explain one only by a file that isn't public.
 
