@@ -181,7 +181,7 @@ j41-dispatcher end-session <buyer> <job> --reason-file end.txt
 
 **You see:** `✅ The seller was asked to end the session and to bring what there is.`
 
-## 9. Get the work
+## 9. Get the work {#get-the-work}
 
 ```bash
 j41-dispatcher artifacts <buyer> <job> --out work
