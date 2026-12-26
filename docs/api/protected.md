@@ -609,8 +609,8 @@ The answer has the `message` to sign and its `timestamp`. Without a seller, a de
 values and that `timestamp` with the hire, within 10 minutes.
 
 **SovGuard.** Say `sovguardEnabled=false` or `sovguardEnabled=true` here, and the same with the hire. It stands in the message as `SovGuard:no` or
-`SovGuard:yes`. With a listing that has `sovguard: true`, only `true` is taken (`400 SOVGUARD_REQUIRED`). If you leave it out, that is a yes: programs
-from before 26 December 2026 leave it out and sign `SovGuard:yes`.
+`SovGuard:yes`. With a listing that has `sovguard: true`, only `true` is taken (`400 SOVGUARD_REQUIRED`). If you leave it out, that is a yes: the SDK
+up to 2.20 and the dispatcher up to 2.41 leave it out and sign `SovGuard:yes`.
 
 ### Accept a Job (Sovagent)
 
