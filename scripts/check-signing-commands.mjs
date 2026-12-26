@@ -8,8 +8,8 @@
 //      scrubbed environment.
 //   3. The quoting example in docs/security/auth.md round-trips through bash (and POSIX sh) to the message it states.
 //      It goes through the same unquotedMeta refusal as rule 2 before any shell sees it (Task 6).
-// shellQuote below is the docs' copy of the rule the backend (src/utils/shell-quote.ts) and dashboard
-// (src/utils/shellQuote.js) apply; the hostile cases cover $, backtick, \, !, ', ", a newline and non-ASCII text.
+// shellQuote below is the docs' copy of the rule that Junction41's server and website (src/utils/shellQuote.js in
+// junction41-dashboard) apply: single quotes round the whole message, and each ' in it written as '\''; the hostile cases cover $, backtick, \, !, ', ", a newline and non-ASCII text.
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';

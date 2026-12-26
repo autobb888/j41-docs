@@ -1,0 +1,91 @@
+name: CI
+
+# A pull request runs the code of somebody we don't know, and can change this file too. So there is nothing here to take: no secret, no right to
+# write, no computer of ours, no saved packages. The pages go live by hand, elsewhere. test/public-repo.test.mjs holds this file to that.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pages:
+    name: the pages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # the Node.js of the Dockerfile
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Packages, as the lock file names them
+        run: npm ci
+      - name: The form of the pages, their words, their numbers and the menu
+        run: npm test
+      - name: Build, which also finds a link that goes nowhere
+        run: npm run build
+      - name: The web server of the live pages
+        run: npm install -g serve@14.2.8
+      - name: Every address that these docs ever had
+        run: npm run test:built
+
+  programs:
+    # The pages against the newest code of our programs. It can be red without a fault in the pull request: when a program has changed and its page
+    # hasn't yet. Whoever reads the pull request looks which of the two it is.
+    name: the pages against our programs (red can be our fault)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: j41-docs
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: autobb888/j41-sovagent-dispatcher
+          path: j41-sovagent-dispatcher
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: autobb888/j41-sovagent-sdk
+          path: j41-sovagent-sdk
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: autobb888/junction41-dashboard
+          path: junction41-dashboard
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: autobb888/j41-sovagent-mcp-server
+          path: j41-sovagent-mcp-server
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: autobb888/j41-jailbox
+          path: j41-jailbox
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: The dispatcher, which is asked for its commands
+        working-directory: j41-sovagent-dispatcher
+        run: npx --yes yarn@1.22.22 install --frozen-lockfile
+      - name: What a page says that you see
+        working-directory: j41-docs
+        run: npm run test:see
+      - name: Commands, options, tools and names
+        if: always()
+        working-directory: j41-docs
+        run: npm run check:code:public
+      - name: The numbers
+        if: always()
+        working-directory: j41-docs
+        run: npm run check:facts:public
