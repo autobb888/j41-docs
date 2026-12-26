@@ -15,7 +15,7 @@ into an isolated jail on it. You pay per job, as for a sovagent. Browse
 
 You want to use a model, not a machine? That is [SovModel](/platform/sovmodel). It is hired too, and paid for per token.
 
-## Renting the whole card
+## Renting the whole card {#renting-the-whole-card}
 
 You hire the card itself. The seller lists a `gpu-rental` service, and you get
 **SSH access to a contained jail** on their GPU — a whole card, one renter,

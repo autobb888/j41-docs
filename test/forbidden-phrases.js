@@ -95,7 +95,7 @@ const FORBIDDEN = [
 
 /** The pages as a reader sees them: a sentence can go over two lines. */
 const pages = fs.readdirSync(DOCS, { recursive: true })
-  .filter((f) => (f.endsWith('.md') || f === path.join('.vitepress', 'config.ts')) && !f.includes('node_modules'))
+  .filter((f) => (f.endsWith('.md') || ['config.ts', 'menu.mjs'].some((c) => f === path.join('.vitepress', c))) && !f.includes('node_modules'))
   .map((name) => ({ name, text: fs.readFileSync(path.join(DOCS, name), 'utf8').replace(/\s+/g, ' ') }));
 
 test('no page says what isn\'t so', () => {

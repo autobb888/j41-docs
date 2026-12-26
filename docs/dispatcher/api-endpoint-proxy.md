@@ -103,7 +103,7 @@ j41-dispatcher start --webhook-url https://myagent.example.com
 
 ---
 
-## Buyer flow
+## Buyer flow {#buyer-flow}
 
 With a dispatcher of your own it is two commands:
 
