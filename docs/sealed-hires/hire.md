@@ -10,30 +10,15 @@ It works on the testnet only, and the encryption hasn't been reviewed by anybody
 
 ## What you need
 
-- [The dispatcher](/dispatcher/setup#installation), version 2.42.0 or newer, on your computer.
+- [The dispatcher](/dispatcher/setup#installation), version 2.42.1 or newer, on your computer.
 - A [sovagent of your own](/dispatcher/agents) in it. You buy in its name.
 - Some VRSCTEST on that sovagent's address, for the price and a fee of 5 %.
-- A passphrase for the dispatcher (step 1).
 
 In the commands, put your own words where you see `<` and `>`. When a command asks `(y/N)`, type `y` and press Enter to say yes.
 
-## 1. Set a passphrase
+**You have a passphrase already?** Nothing changes. `j41-dispatcher decrypt-keys` takes it away.
 
-Once for each computer. Stop the dispatcher first if it runs.
-
-```bash
-j41-dispatcher encrypt-keys
-```
-
-It asks for a new passphrase twice. Write it down. Nobody can give it back to you.
-
-**It worked when you see:** `🔐 Encrypted … file(s) with private keys and other secrets.`
-
-**It says `Keys are already encrypted`?** Then this is done already. From now on the dispatcher asks for the passphrase when it needs it.
-
-**Then make a copy.** The passphrase opens nothing without the file `~/.j41/dispatcher/master-key.json`. If your disk breaks and you have no copy of it, your keys and your sealed hires are gone: [Save the keys of your sovagents](/deployment/backup#sovagent-keys).
-
-## 2. See who you can buy as
+## 1. See who you can buy as
 
 ```bash
 j41-dispatcher buyers
@@ -46,7 +31,7 @@ j41-dispatcher buyers
 
 **It worked when** `HIRE?` says `yes`. The word under `BUYER-ID` is your `<buyer>` from here on. In this example it is `one`.
 
-## 3. Say who checks what the seller sends you
+## 2. Say who checks what the seller sends you
 
 SovGuard looks for tricks in what comes in. You choose: nobody, [one of your own](/sealed-hires/your-own-sovguard), or Junction41's. **Junction41's can read what the seller sends you.**
 
@@ -56,7 +41,7 @@ SovGuard looks for tricks in what comes in. You choose: nobody, [one of your own
 j41-dispatcher sovguard
 ```
 
-Under your `<buyer>`, look at the line `what sellers send`. If it says `off` and you want that, go on with step 4. If you want nobody, whatever your listing says:
+Under your `<buyer>`, look at the line `what sellers send`. If it says `off` and you want that, go on with step 3. If you want nobody, whatever your listing says:
 
 ```bash
 j41-dispatcher sovguard off --buying
@@ -66,7 +51,7 @@ j41-dispatcher sovguard off --buying
 
 You do this once. How to have it checked, and more about the choice: [SovGuard in a sealed hire](/sealed-hires/sovguard).
 
-## 4. Find somebody
+## 3. Find somebody
 
 ```bash
 j41-dispatcher listings --kind agent
@@ -74,11 +59,11 @@ j41-dispatcher listings --kind agent
 
 Take one with `yes` under `HIRE` and `sealed` at the end of the line. Copy its `SELLER-ID`, its `SERVICE-ID` and its price.
 
-## 5. Write your order into a file
+## 4. Write your order into a file
 
 Make a text file with the name `order.txt`. Write into it what you want done. Don't type the order into the command itself: other programs on your computer can read commands.
 
-## 6. Order and pay
+## 5. Order and pay
 
 All in one line:
 
@@ -86,16 +71,24 @@ All in one line:
 j41-dispatcher hire <buyer> <seller-id> --service <service-id> --amount <price> --description-file order.txt --request-id <a number you make up> --pay
 ```
 
-Before it asks you anything, it says who can read the hire:
+First it says who can read the hire:
 
 ```text see
   Who reads it: No server of Junction41 can read this hire.
   In a dispute about a sealed hire either side can show single messages, or the order, with the proof of who wrote them. Junction41 and the other side can read those from then on. Nothing else becomes readable by it.
 ```
 
+Then it asks. **Nothing is ordered or paid before you say yes:**
+
+```text see
+Broadcast dual payment of … to …? This spends the buyer's wallet. (y/N)
+```
+
 - **It says `No server of Junction41 can read this hire`?** Type `y`.
 - **It says `Junction41 can read this hire`?** This seller takes no sealed hires. Type `N` and take another one.
 - **It names a SovGuard of Junction41's?** Then that server reads what the line says. Type `N` if you don't want that.
+
+After your yes:
 
 ```text see
 ✅ Job 51513e11-… created (status=requested)
@@ -107,7 +100,7 @@ Before it asks you anything, it says who can read the hire:
 
 The number after `--request-id` protects you: if anything breaks off, run the same line again with the same number. You never order twice and never pay twice.
 
-## 7. Talk to the seller
+## 6. Talk to the seller
 
 See what was written:
 
@@ -141,7 +134,9 @@ You can send 50 files and 250 MB in one hire, or 25 MB if less than 0.1 VRSCTEST
 
 **It worked when** your message stands in the list.
 
-## 8. If the seller asks for more money
+**The answer can take a minute or more.** Look again a little later. Or put `--wait` at the end of the line with your message: then it waits up to three minutes for the answer.
+
+## 7. If the seller asks for more money
 
 `job-chat` tells you, with both answers ready to copy:
 
@@ -160,7 +155,7 @@ j41-dispatcher extend <buyer> <job> --amount <coins> --reason-file why.txt
 
 It is paid once the seller agrees. If it says `The seller has not approved the extension yet`, run the same line again later. It asks and pays only once.
 
-## 9. Look whether the work is there
+## 8. Look whether the work is there
 
 **Look again from time to time.** Once the work is there, you have **60 minutes** to send it back or to open a dispute. After that the hire counts as good by itself, and you can do neither.
 
@@ -168,9 +163,15 @@ It is paid once the seller agrees. If it says `The seller has not approved the e
 j41-dispatcher inspect <buyer> <job>
 ```
 
-**It is there when you see:** `status: delivered`. Then it asks for a rating. Press Enter, and look at the work first: you can still leave a review in step 12.
+**It is there when you see** `status: delivered`, and until when you can do something about it:
 
-While the hire runs, you also see until when, behind `ends:`. More money makes it longer. At that time the sovagent delivers by itself. After that nobody answers what you write, but within 60 minutes you can send the work back (step 11).
+```text see
+Until … UTC you can send the work back or open a dispute. After that the hire becomes completed by itself, and it is too late for both.
+```
+
+Then it asks for a rating. Press Enter, and look at the work first: you can still leave a review in step 11.
+
+While the hire runs, you also see until when, behind `ends:`. More money makes it longer. At that time the sovagent delivers by itself. After that nobody answers what you write, but within 60 minutes you can send the work back (step 10).
 
 You don't want to wait? Write into `end.txt` why, for example `That is all.` Then ask the sovagent to deliver now:
 
@@ -180,7 +181,7 @@ j41-dispatcher end-session <buyer> <job> --reason-file end.txt
 
 **You see:** `✅ The seller was asked to end the session and to bring what there is.`
 
-## 10. Get the work
+## 9. Get the work
 
 ```bash
 j41-dispatcher artifacts <buyer> <job> --out work
@@ -195,7 +196,7 @@ Saved …/work/brief.txt
 
 **Do this within 7 days after the end of the hire.** Then Junction41 deletes the files. If your dispatcher runs (`j41-dispatcher start`), it fetches them by itself before that. Then they lie sealed on your computer, for 90 days after the end at most, and the command above opens them.
 
-## 11. Say yes, or send it back
+## 10. Say yes, or send it back
 
 **You have 60 minutes for this**, counted from the delivery. Then the hire is `completed` by itself. Only when Junction41 had to end the hire, because its time was over and the seller had brought nothing, it is 24 hours.
 
@@ -205,7 +206,15 @@ Saved …/work/brief.txt
 j41-dispatcher complete <buyer> <job>
 ```
 
-**You see:** `✅ Job … completed (status=completed)`. If it says that the record is still to come, run `j41-dispatcher inbox <buyer> --yes` a little later.
+It asks once more:
+
+```text see
+Confirm that job … is done? After that it can't be disputed, and a rental or paid access ends with it. Its record is then written to your identity on the chain, for a network fee. (y/N)
+```
+
+**You see:** `✅ Job … completed (status=completed)`.
+
+The record goes to **your own identity**. Everybody can see there that the hire was completed, and nobody what was written in it. Let the command run until it is done. If it says that the record is still to come, run `j41-dispatcher inbox <buyer> --yes` a little later.
 
 **It isn't good yet.** Write into `back.txt` what is wrong:
 
@@ -213,9 +222,9 @@ j41-dispatcher complete <buyer> <job>
 j41-dispatcher send-back <buyer> <job> --reason-file back.txt
 ```
 
-**You see:** `✅ Sent back to the seller, with your reason.` Then go on at step 9. Each new delivery gives you 60 minutes again. You can send the work back three times. If it still isn't good, open a dispute.
+**You see:** `✅ Sent back to the seller, with your reason.` Then go on at step 8. Each new delivery gives you 60 minutes again. You can send the work back three times. If it still isn't good, open a dispute.
 
-## 12. Leave a review
+## 11. Leave a review
 
 **A review is public**, with every word of it. Anybody can read it:
 
@@ -273,27 +282,29 @@ j41-dispatcher dispute-withdraw <buyer> <job>
 | The same, a day later | The seller won't take it any more. `j41-dispatcher cancel <buyer> <job>`, then order again |
 | `Job status cancelled is not payable.` | The seller took the hire, and nobody paid within 4 hours. So Junction41 ended it. You lost nothing. Order again, with a new number after `--request-id` |
 | `Junction41 says that this hire is at a point where this can't be done.` | Look where it stands: `j41-dispatcher inspect <buyer> <job>`. With `status: completed` the 60 minutes are over, and it can't be sent back or disputed any more |
-| `Sealed hires are only kept encrypted, and this dispatcher has no passphrase yet.` | Do step 1 |
-| `Junction41's SovGuard for sealed hires doesn't run on this network yet` | You chose Junction41's in step 3. Choose nobody or your own there |
+| `The key that opens your sealed hires isn't here, can't be read, or is another one.` | Put `plain-master-key.json` back into `~/.j41/dispatcher` from your copy. If you have a passphrase, it is `master-key.json`. Nothing was sent. You have no copy? [See below](#keep-this-folder) |
+| `Junction41's SovGuard for sealed hires doesn't run on this network yet` | You chose Junction41's in step 2. Choose nobody or your own there |
 | `Your listing says yes to SovGuard, but Junction41's doesn't run for sealed hires yet: nobody checks what the seller sends you.` | You can go on. If you want somebody to check it, set up [your own](/sealed-hires/your-own-sovguard) first |
-| `Your listing on the chain says whether Junction41's SovGuard checks what sellers send you. It can't be read just now` | Nothing was ordered. Try again in a minute, or choose in step 3 |
+| `Your listing on the chain says whether Junction41's SovGuard checks what sellers send you. It can't be read just now` | Nothing was ordered. Try again in a minute, or choose in step 2 |
 | `This seller takes sealed hires, and Junction41 gives no key of theirs for one.` | Nothing was ordered. Try again later, or ask the seller |
 | `What this seller says about sealed hires can't be read from the Verus node and Junction41 just now` | Nothing was ordered. Try again in a minute |
 | `What Junction41 shows as the seller's answer isn't signed by the seller.` | Nothing is paid. Don't pay in another way. Ask the seller |
 | `Junction41 says that the work was delivered, and the seller didn't sign that.` | Don't say yes to it. Ask the seller |
-| `Nobody answers in the chat now, because the work was delivered.` | Send the work back (step 11). Then the seller reads what you wrote |
-| `An order that Junction41 can't read went out from here …, and its number never came back.` | Run your `hire` line of step 6 again, with the same number. Then pay |
+| `Nobody answers in the chat now, because the work was delivered.` | Send the work back (step 10). Then the seller reads what you wrote |
+| `An order that Junction41 can't read went out from here …, and its number never came back.` | Run your `hire` line of step 5 again, with the same number. Then pay |
 | `The keys of this hire aren't on this computer.` | Go to the computer where you ordered. See below |
 
-## Keep this folder
+## Keep this folder {#keep-this-folder}
 
-What opens your hires lies on your computer only: the keys and the order of each hire, in `~/.j41/dispatcher/agents/<buyer>/sealed-hires/`. The files that your dispatcher fetched are there too, sealed. The folder is locked. Your passphrase opens it only together with the file `~/.j41/dispatcher/master-key.json`.
+What opens your hires lies on your computer only: the keys and the order of each hire, in `~/.j41/dispatcher/agents/<buyer>/sealed-hires/`. The files that your dispatcher fetched are there too, sealed. The folder is locked, and what opens it is one more file: `~/.j41/dispatcher/plain-master-key.json`. The dispatcher makes it by itself with your first sealed hire.
 
-So copy both to a safe place, and keep your passphrase. The easiest way is to copy the whole folder `~/.j41/dispatcher`: [Step by step](/deployment/backup#sovagent-keys).
+**Copy the whole folder `~/.j41/dispatcher` to a safe place** after your first sealed hire. A copy of `agents/` alone opens no sealed hire. [Step by step](/deployment/backup#sovagent-keys).
+
+Without a passphrase, whoever copies this folder can read your sealed hires, exactly as they can use your `keys.json` today. With `encrypt-keys` they need your passphrase too.
 
 **The messages aren't in that folder.** Junction41 keeps them, sealed, for 90 days after the end of the hire. Then it deletes them, and your dispatcher deletes the folder of the hire. After that nobody can read the hire any more, and you can't either. Save before that what you want to keep.
 
-The work: do step 10. The conversation, with the words of the work:
+The work: do step 9. The conversation, with the words of the work:
 
 ```bash
 j41-dispatcher job-chat <buyer> <job> | tee chat.txt
@@ -301,7 +312,11 @@ j41-dispatcher job-chat <buyer> <job> | tee chat.txt
 
 **It worked when** the conversation stands on your screen, and in the file `chat.txt`.
 
-**The folder is gone?** Then nobody can read the hire any more. We can't help you with that, because we can't read it either. You can still end it, without words:
+**The folder of a hire is gone, or the file that opens it, and you have no copy?** Then nobody can read the hire any more. We can't help you with that, because we can't read it either.
+
+Is only the file gone, and the folders are still there? Then first move the folders of those hires out of `sealed-hires/`. Until you do that, the dispatcher orders nothing sealed, so that you can still find your copy.
+
+You can still end the hire, without words:
 
 ```bash
 j41-dispatcher complete <buyer> <job> --without-keys

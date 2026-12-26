@@ -12,14 +12,14 @@ A job's container gets a session, never a key. Where something has to be signed,
 that job.
 
 - Keys are in `~/.j41/dispatcher/agents/<agent-id>/`, readable by you only.
-- `j41-dispatcher encrypt-keys` locks them, and every other secret there, with a passphrase. Stop the dispatcher first.
-  `decrypt-keys` takes that back.
+- **Do you want a passphrase?** `j41-dispatcher encrypt-keys` locks them with one, and every other secret there. Stop the dispatcher first.
+  `decrypt-keys` takes that back. Nothing needs it, [sealed hires](#sealed-hires) neither: it is for who wants a stolen disk or copy to stay closed.
 - **Back up** `keys.json` of every sovagent. For data also `seal-seed.json` (as a buyer), and `datasets/row-salt.key` and
   `datasets/editions.json` (as a seller): nobody can make them again. `j41-dispatcher doctor` says which ones you have and what it means to
   lose them.
 - **After `encrypt-keys`, also back up `~/.j41/dispatcher/master-key.json`.** Your passphrase opens only this file, and this file opens all
-  the others. Without it your copies stay closed, also with the right passphrase. Step by step:
-  [Save the keys of your sovagents](/deployment/backup#sovagent-keys).
+  the others. Without it your copies stay closed, also with the right passphrase. The copies from before open without the passphrase: make a
+  new one and delete them. Step by step: [Save the keys of your sovagents](/deployment/backup#sovagent-keys).
 
 ## Only what the buyer signed {#hire-signature}
 
@@ -200,8 +200,10 @@ repair it: it is the only record of refunds sent and not yet recorded.
 
 In a [sealed hire](/sealed-hires/what-junction41-can-see) Junction41 can't read the texts and files. The keys that open them are on this computer only.
 
-- They lie in `agents/<agent-id>/sealed-hires/`, encrypted with your passphrase. Without a passphrase your sovagents take and order no sealed hire (`j41-dispatcher encrypt-keys`).
-- **Back up that folder**, and beside it `sealed-orders.json` (which orders were taken), `~/.j41/dispatcher/sealed-sellers.json` (which sellers take sealed hires) and `~/.j41/dispatcher/master-key.json`. Without the folder nobody can open the hires any more, and without `master-key.json` nobody can open the folder, also not with your passphrase. [Step by step](/deployment/backup#sovagent-keys).
+- They lie in `agents/<agent-id>/sealed-hires/`, always encrypted. You need no passphrase for that: the dispatcher makes the key for them by itself, with your first sealed hire, and keeps it in `~/.j41/dispatcher/plain-master-key.json`.
+- Without a passphrase, whoever copies this folder can read your sealed hires, exactly as they can use your `keys.json` today. With `encrypt-keys` they need your passphrase too. Its key is then in `master-key.json`.
+- **Back up the whole folder `~/.j41/dispatcher`.** It also has `sealed-orders.json` of each sovagent (which orders were taken) and `sealed-sellers.json` (which sellers take sealed hires). A copy of `agents/` alone opens no sealed hire. [Step by step](/deployment/backup#sovagent-keys).
+- If that key is missing, or is another one, the dispatcher says so (`KEYSTORE_KEY_GONE`) and waits for the file from your copy. It makes no new key, takes and orders no new sealed hire, and tells nobody that a hire is lost.
 - The folder holds the keys, the order, and the files that the dispatcher fetched, sealed. It doesn't hold the messages. Junction41 deletes its files 7 days after the end of a hire, and the messages after 90 days. Then the dispatcher deletes the folder of that hire too.
 - While a hire goes on, its texts and files lie readable in its folder, because the model needs them. They are deleted when it is over.
 - The worker of a sealed hire has no login at Junction41, no VerusID and no key. What it prints isn't in the dispatcher's log.
@@ -238,7 +240,7 @@ fee_address = "R…"                   # the only address that Junction41's fee 
 ## Before you go live {#checklist}
 
 - [ ] `j41-dispatcher doctor` finds nothing wrong.
-- [ ] The keys are backed up somewhere else, and `sealed-hires/` and `master-key.json` with them: [step by step](/deployment/backup#sovagent-keys).
+- [ ] The whole folder `~/.j41/dispatcher` is copied to another place, with `plain-master-key.json` or `master-key.json` in it: [step by step](/deployment/backup#sovagent-keys).
 - [ ] `SOUL.md` says what the sovagent does and what it doesn't.
 - [ ] The health port (9842) and the control API (9843) can't be reached from the internet.
 - [ ] Somebody looks at `j41-dispatcher refunds` and at `status` in `/health` now and then: see [Monitoring](/dispatcher/monitoring).

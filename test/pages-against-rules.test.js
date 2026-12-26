@@ -38,9 +38,9 @@ test('the time for looking at a delivery, and how often it can go back', { skip:
   const minutes = number('jobs/rental-window.ts', /s\.period_min > 0\), (\d+)\)`/);
   const hours = number('worker/idle-activity.ts', /AUTO_DELIVERY_REVIEW_WINDOW_MIN = (\d+) \* 60;/);
   const times = { 3: 'three times' }[number('api/routes/jobs.ts', /MAX_DELIVERY_REJECTIONS = (\d+);/)];
-  for (const heading of ['## 9.', '## 11.', '## If you can\'t agree with the seller']) assert.ok(part('sealed-hires/hire.md', heading).includes(`${minutes} minutes`), heading);
-  assert.ok(part('sealed-hires/hire.md', '## 11.').includes(`${hours} hours`));
-  assert.ok(part('sealed-hires/hire.md', '## 11.').includes(times));
+  for (const heading of ['## 8.', '## 10.', '## If you can\'t agree with the seller']) assert.ok(part('sealed-hires/hire.md', heading).includes(`${minutes} minutes`), heading);
+  assert.ok(part('sealed-hires/hire.md', '## 10.').includes(`${hours} hours`));
+  assert.ok(part('sealed-hires/hire.md', '## 10.').includes(times));
   const after = part('dispatcher/hiring.md', '### While the work goes on, and after it');
   for (const t of [`${minutes} minutes`, `${hours} hours`, times]) assert.ok(after.includes(t), t);
   for (const name of ['platform/disputes.md', 'dashboard/jobs.md', 'getting-started/buyer-quickstart.md']) has(name, `${minutes} minutes`);

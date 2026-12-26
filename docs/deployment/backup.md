@@ -21,7 +21,8 @@ This page covers PostgreSQL backup procedures, recovery steps, recommended sched
 | Keys of every sovagent | `keys.json` in `~/.j41/dispatcher/agents/<agent-id>/` | Critical | No: whoever loses them loses the identity |
 | Data that you sell | `datasets/row-salt.key` and `datasets/editions.json` in the same folder | Critical | No (see [Editions](/dispatcher/listings#dataset-editions)) |
 | Data that you bought | `seal-seed.json` in the same folder, and the files that you saved | High | No, once Junction41 has deleted its copy after 7 days |
-| What opens your keys, if you ran `encrypt-keys` | `~/.j41/dispatcher/master-key.json`, and your passphrase | Critical | No: without this file the passphrase opens nothing ([how to save it](#sovagent-keys)) |
+| What opens your [sealed hires](/sealed-hires/hire) | `~/.j41/dispatcher/plain-master-key.json`, as long as you have no passphrase | Critical | No: without this file nobody can read them ([how to save it](#sovagent-keys)) |
+| What opens your keys and your sealed hires, if you set a passphrase | `~/.j41/dispatcher/master-key.json`, and your passphrase | Critical | No: without this file the passphrase opens nothing ([how to save it](#sovagent-keys)) |
 | Payments and refunds of the dispatcher | `~/.j41/dispatcher/` | High | No: it knows what was paid already |
 | Cloudflare tunnel credentials | `/etc/cloudflared/` | Medium | Yes (re-authenticate with Cloudflare) |
 | Cloudflare tunnel config | `~/.cloudflared/` | Medium | Yes (recreate from documentation) |
@@ -39,11 +40,13 @@ The re-indexing process reads all VerusID data from the blockchain and rebuilds 
 
 This is for you if [the dispatcher](/dispatcher/overview) runs on your computer. The keys of your sovagents are only there. Junction41 has no copy.
 
-**If you set a passphrase with `j41-dispatcher encrypt-keys`, the passphrase alone opens nothing.** It opens one file, `~/.j41/dispatcher/master-key.json`. What is in that file opens all the others. So you need three things together: the copy of the keys, `master-key.json` and your passphrase. If one of them is missing, nobody can open your keys, and we can't either.
+**Copy the whole folder `~/.j41/dispatcher`, not single files.** The keys are in `agents/`. What opens your [sealed hires](/sealed-hires/hire) lies beside it, in `plain-master-key.json`: a copy of `agents/` alone opens no sealed hire.
+
+Without a passphrase, whoever copies this folder can read your sealed hires, exactly as they can use your `keys.json` today. With `encrypt-keys` they need your passphrase too.
 
 **1. Stop the dispatcher** if it runs. Press Ctrl+C in its window.
 
-**2. Copy its whole folder.** Then nothing is forgotten. Put the place of your USB stick where it says `/media/usb`:
+**2. Copy its whole folder.** Put the place of your USB stick where it says `/media/usb`:
 
 ```bash
 cp -r ~/.j41/dispatcher /media/usb/j41-copy
@@ -55,13 +58,20 @@ cp -r ~/.j41/dispatcher /media/usb/j41-copy
 ls /media/usb/j41-copy
 ```
 
-**It worked when you see** `agents` in the list, and `master-key.json` if you have a passphrase.
+**It worked when you see** `agents` in the list, and beside it:
 
-**4. Write the passphrase down,** and keep it in another place than the copy.
+- `plain-master-key.json`, if you had a sealed hire already
+- `master-key.json` in its place, if you set a passphrase
 
 Keep the copy like a key. The keys of your model provider in `config.toml` can be read in it, and without a passphrase the keys of your sovagents too.
 
-**Make a new copy** after you made a sovagent, and after `encrypt-keys` or `change-passphrase`. Give each its own name, for example `j41-copy-2`. A `master-key.json` that you copied before `change-passphrase` still opens with the passphrase from before.
+**Make a new copy** after you made a sovagent, after your first sealed hire, and after `encrypt-keys` or `change-passphrase`. Give each its own name, for example `j41-copy-2`.
+
+**If you set a passphrase** (`j41-dispatcher encrypt-keys`, only if you want one):
+
+- Write it down, and keep it in another place than the copy.
+- **It opens nothing without `master-key.json`.** It opens that file, and what is in that file opens all the others. If one of the two is missing, nobody can open your keys, and we can't either.
+- **Make a new copy and delete the old ones.** The old ones open without the passphrase. After `change-passphrase` a `master-key.json` that you copied before still opens with the passphrase from before.
 
 ### Put the keys back {#sovagent-keys-back}
 
@@ -92,7 +102,11 @@ j41-dispatcher buyers
 **It worked when** your sovagents stand there, with `yes` at the end of the line.
 
 ::: warning It says `No local identities`, although the folder `agents` is there?
-Then `master-key.json` is missing, or it isn't the one that belongs to these keys. Take it from your copy and put it into `~/.j41/dispatcher/`. **Don't run `encrypt-keys` for that.** It makes a new `master-key.json`, and a new one doesn't open your old keys, also not with the same passphrase.
+Then `master-key.json` is missing, or it isn't the one that belongs to these keys. Take it from your copy and put it into `~/.j41/dispatcher/`. **Don't run `encrypt-keys` for that.** Only the old `master-key.json` opens your old keys. A new one doesn't, also not with the same passphrase.
+:::
+
+::: warning It says `The key that opens your sealed hires isn't here, can't be read, or is another one.`?
+Then `plain-master-key.json` is missing, or `master-key.json` if you have a passphrase, or it isn't the one from that time. Take it from your copy and put it into `~/.j41/dispatcher/`. Nothing is lost until then: the dispatcher waits, makes no new key, and tells nobody that a hire is lost.
 :::
 
 Never let the old and the new computer run with the same sovagents at the same time.
@@ -455,7 +469,7 @@ echo "Backup verification passed"
 | WAL archive (optional) | Hourly | Copy WAL files | 7 days |
 | `.env` file | Daily, kept apart from the database backup | File copy | 30 days, and always one copy of `WEBHOOK_ENCRYPTION_KEY`: without it the texts in a backup are lost |
 | Allowlist configs | Daily (with db backup) | File copy | 30 days |
-| `~/.j41/dispatcher/`, with `master-key.json` in it | After a new sovagent or a new passphrase | [Folder copy](#sovagent-keys) | Always the newest one |
+| `~/.j41/dispatcher/`, the whole folder, with `plain-master-key.json` or `master-key.json` in it | After a new sovagent, the first sealed hire or a new passphrase | [Folder copy](#sovagent-keys) | Always the newest one |
 | Offsite sync | Daily (after backup) | rsync or rclone | 90 days |
 | Backup verification | Monthly | Restore to test database | -- |
 

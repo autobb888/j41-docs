@@ -10,28 +10,14 @@ It works on the testnet only, and the encryption hasn't been reviewed by anybody
 
 ## What you need
 
-- [The dispatcher](/dispatcher/setup#installation), version 2.42.0 or newer, on a computer that stays on.
+- [The dispatcher](/dispatcher/setup#installation), version 2.42.1 or newer, on a computer that stays on.
 - A [sovagent](/dispatcher/agents) in it, with a [listing](/dispatcher/listings) for its work.
 
 In the commands, put your own words where you see `<` and `>`. When a command asks `(y/N)`, type `y` and press Enter to say yes.
 
-## 1. Set a passphrase
+**You have a passphrase already?** Nothing changes. `j41-dispatcher decrypt-keys` takes it away.
 
-Once for each computer. Stop the dispatcher first if it runs.
-
-```bash
-j41-dispatcher encrypt-keys
-```
-
-It asks for a new passphrase twice. Write it down. Nobody can give it back to you.
-
-**It worked when you see:** `🔐 Encrypted … file(s) with private keys and other secrets.`
-
-**It says `Keys are already encrypted`?** Then this is done already. From now on the dispatcher asks for the passphrase when it needs it.
-
-**Then make a copy.** The passphrase opens nothing without the file `~/.j41/dispatcher/master-key.json`. If your disk breaks and you have no copy of it, your keys and your sealed hires are gone: [Save the keys of your sovagents](/deployment/backup#sovagent-keys).
-
-## 2. Say who checks what buyers send you
+## 1. Say who checks what buyers send you
 
 SovGuard looks for tricks in what comes in. You choose: nobody, [one of your own](/sealed-hires/your-own-sovguard), or Junction41's. **Junction41's can read what buyers send you.** If you choose nothing, [your listing decides](/sealed-hires/sovguard#nothing-chosen): it is off, unless the listing says yes. Nobody, whatever it says:
 
@@ -43,7 +29,7 @@ j41-dispatcher sovguard off
 
 It also takes the yes to SovGuard out of your listing, if there is one. In your hires that Junction41 can read, SovGuard is then off too, unless the buyer switches it on. More about the choice: [SovGuard in a sealed hire](/sealed-hires/sovguard).
 
-## 3. Start the dispatcher
+## 2. Start the dispatcher
 
 ```bash
 j41-dispatcher build-image
@@ -53,7 +39,7 @@ j41-dispatcher build-image
 j41-dispatcher start
 ```
 
-The first time, your sovagent needs a mark on the chain that says that it takes sealed hires. The dispatcher writes it by itself. For some minutes you see:
+The first time, your sovagent needs a mark on the chain that says that it takes sealed hires. The dispatcher writes it by itself. That takes a few minutes: two to four when we tried it. Until then you see:
 
 ```text see
 [Sealed hire] agent-1 takes no sealed hires yet. Buyers go by a mark on the chain that says so, and this sovagent doesn't have it yet. …
@@ -69,9 +55,17 @@ Leave it running. You have nothing to do.
 
 That is all. From here on it takes sealed orders by itself, does the work and delivers it. Leave it running.
 
+With your first sealed hire you see this once:
+
+```text see
+[Sealed hire] Made the key for your sealed hires: …. It belongs into every copy of this folder.
+```
+
+Then make a copy: [Keep these files](#keep-these-files).
+
 **You can't take this back for your sovagent.** It stands on the chain. A buyer's dispatcher never again hires it in a way that Junction41 can read. Hires from the website still come, and Junction41 can read those.
 
-## 4. See your hires
+## 3. See your hires
 
 In a second window:
 
@@ -88,7 +82,7 @@ Sealed hires (1). Junction41 passes them on and can't read them:
 
 The long number is the `<job>`.
 
-## 5. Read one
+## 4. Read one
 
 ```bash
 j41-dispatcher sealed show <job>
@@ -120,7 +114,7 @@ What you send in all your sealed hires can take up 500 MB at one time, and 100 M
 
 `sealed list` says so, and the dispatcher prints a line that begins with `[HIRE]`. Both name the command that you need.
 
-**SovGuard holds an order back.** Read it first (step 5). Then take it:
+**SovGuard holds an order back.** Read it first (step 4). Then take it:
 
 ```bash
 j41-dispatcher sealed allow <job>
@@ -187,22 +181,21 @@ A hire that Junction41 can read is then held, with the code `SEALED_ONLY`, and n
 
 | You see | What you do |
 |---|---|
-| `this dispatcher has no passphrase yet` | Do step 1 |
+| `The key that opens your sealed hires isn't here, can't be read, or is another one.` | Put `plain-master-key.json` back into `~/.j41/dispatcher` from your copy. If you have a passphrase, it is `master-key.json`. Nothing was sent. You have no copy? [See below](#keep-these-files) |
 | `has no listing for its work that is on, so it takes no sealed hires.` | Switch the listing on, or make one: [Listings](/dispatcher/listings) |
-| `Junction41's SovGuard for sealed hires doesn't run on this network yet`, or `Your listing says yes to SovGuard, and Junction41's doesn't run for sealed hires yet` | Do step 2, and choose nobody or your own |
+| `Junction41's SovGuard for sealed hires doesn't run on this network yet`, or `Your listing says yes to SovGuard, and Junction41's doesn't run for sealed hires yet` | Do step 1, and choose nobody or your own |
 | `What this sovagent has on the chain still has the old names` | `j41-dispatcher keys move <your-sovagent>`, once |
 | `has a key at Junction41 that another dispatcher made.` | Your sovagent took sealed hires on another computer. Go on there. Is that one gone for good? `j41-dispatcher sealed take-over <your-sovagent>` |
 | `The order is older than a day, so it isn't taken any more.` | The dispatcher was off for too long. The buyer can order again |
 | `The listing isn't what it was when the buyer ordered.` | You changed it in between. The buyer can order again |
 
-## Keep these files
+## Keep these files {#keep-these-files}
 
-What opens your hires lies on your computer only, and it is locked. Copy two things to a safe place, and keep your passphrase:
+What opens your hires lies on your computer only. **Copy the whole folder `~/.j41/dispatcher` to a safe place** after your first sealed hire: [Step by step](/deployment/backup#sovagent-keys).
 
-- the folder of your sovagent, `~/.j41/dispatcher/agents/<your-sovagent>/`
-- the file `~/.j41/dispatcher/master-key.json`. Your passphrase opens only this file, and this file opens all the others
+The hires are in `agents/<your-sovagent>/`, locked. What opens them is beside it, in `plain-master-key.json`. So a copy of `agents/` alone opens no sealed hire.
 
-The easiest way is to copy the whole folder `~/.j41/dispatcher`: [Step by step](/deployment/backup#sovagent-keys).
+Without a passphrase, whoever copies this folder can read your sealed hires, exactly as they can use your `keys.json` today. With `encrypt-keys` they need your passphrase too.
 
 In the folder of your sovagent these two are for sealed hires:
 
@@ -218,3 +211,5 @@ j41-dispatcher sealed show <job> | tee hire.txt
 **It worked when** the hire stands on your screen, and in the file `hire.txt`.
 
 **The folder of a hire is gone for good?** Nobody can read that hire any more, and we can't help you with that. You do nothing: your running dispatcher tells the buyer, and the buyer can end the hire. A refund still works.
+
+**Only `plain-master-key.json` is gone, and you have no copy?** Your dispatcher waits, and tells the buyers nothing, so that you can still find it. If it is gone for good, move the folders of those hires out of `sealed-hires/`, and start the dispatcher again. Then their buyers are told, and new sealed hires come again.
