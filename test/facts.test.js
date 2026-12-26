@@ -49,9 +49,8 @@ test('a page that names one of the numbers says the same', async () => {
 
 test('the code has the same numbers', async (t) => {
   const { againstCode } = await facts;
-  const { repo, repoNames } = await import('../scripts/lib/repos.mjs');
-  const gone = ['server', 'sdk', 'dispatcher'].filter((n) => !repo(n));
+  const { repo } = await import('../scripts/lib/repos.mjs');
+  const gone = ['sdk', 'dispatcher'].filter((n) => !repo(n));
   if (gone.length) return t.skip(`not beside this repo: ${gone.join(', ')}`);
-  assert.ok(repoNames);
-  assert.deepEqual(againstCode().wrong, []);
+  assert.deepEqual(againstCode({ isPublicOnly: !repo('server') }).wrong, []);
 });

@@ -2,6 +2,7 @@
 //
 //   npm run check:code          all pages
 //   npm run check:code -- docs/platform/sovdata.md …
+//   npm run check:code:public   without the server's repo, which isn't public: 1, 6, 7 and 8 of the list below
 //
 // It reads the other repos, so it isn't part of `npm run build` (the image has only this one). They are looked for beside
 // this repo: `junction41`, `j41-sovagent-dispatcher` and so on, or in a workspace of worktrees (`wt-docs-sales`) the ones with
@@ -36,6 +37,8 @@ const REPOS = {
   sdk: ['J41_SDK', 'j41-sovagent-sdk', 'sdk'], dashboard: ['J41_DASHBOARD', 'junction41-dashboard', 'dash'],
   mcp: ['J41_MCP', 'j41-sovagent-mcp-server', 'mcp'], jailbox: ['J41_JAILBOX', 'j41-jailbox', 'jailbox'],
 };
+const isPublic = process.argv.includes('--public');
+if (isPublic) delete REPOS.backend;
 const repos = Object.fromEntries(Object.entries(REPOS).map(([name, [env, dir, short]]) => {
   const all = [process.env[env], tag && path.join(CODE, `wt-${short}-${tag}`), path.join(CODE, dir)].filter(Boolean);
   const found = all.find((d) => fs.existsSync(path.join(d, 'src')));
@@ -74,9 +77,12 @@ try {
 const allOptions = new Set((function every(c) { return [...c.options, ...c.commands.flatMap(every)]; })(tree));
 
 const map = (f) => import(pathToFileURL(path.join(repos.backend, 'scripts/system-map', f)).href);
-const [{ extractRoutes, BACKEND_ROUTE_FILES }, raw] = [await map('extract-routes-fastify.mjs'), await map('extract-routes-rawhttp.mjs')];
-const routes = [...extractRoutes(BACKEND_ROUTE_FILES), ...raw.extractControlRoutes(), ...raw.extractWebhookRoutes(), ...raw.extractHealthRoutes()]
-  .map((r) => ({ method: r.method, parts: r.canonical.split('/') }));
+const routesOf = async () => {
+  const [{ extractRoutes, BACKEND_ROUTE_FILES }, raw] = [await map('extract-routes-fastify.mjs'), await map('extract-routes-rawhttp.mjs')];
+  return [...extractRoutes(BACKEND_ROUTE_FILES), ...raw.extractControlRoutes(), ...raw.extractWebhookRoutes(), ...raw.extractHealthRoutes()]
+    .map((r) => ({ method: r.method, parts: r.canonical.split('/') }));
+};
+const routes = isPublic ? [] : await routesOf();
 // The dispatcher's doors for datasets, which the extractor doesn't see: they have to be in its server, as they stand here.
 const door = fs.readFileSync(path.join(repos.dispatcher, 'src/webhook-server.js'), 'utf8');
 for (const [method, route, inCode] of [
@@ -148,7 +154,8 @@ function command(text, file, line) {
   }
 }
 
-const pages = process.argv.slice(2).length ? process.argv.slice(2).map((p) => path.relative(PAGES, path.resolve(PAGES, p)))
+const named = process.argv.slice(2).filter((a) => a !== '--public');
+const pages = named.length ? named.map((p) => path.relative(PAGES, path.resolve(PAGES, p)))
   : fs.readdirSync(path.join(PAGES, 'docs'), { recursive: true }).filter((f) => f.endsWith('.md') && !f.includes('.vitepress') && !f.includes('node_modules')).map((f) => path.join('docs', f)).sort();
 for (const file of pages) {
   const text = fs.readFileSync(path.join(PAGES, file), 'utf8').replace(/\\\n\s*/g, (m) => ' '.repeat(1) + '\u0000'.repeat(1));
@@ -168,11 +175,12 @@ for (const file of pages) {
     }
     if (OTHER_API.test(file)) continue;
     for (const m of l.matchAll(/(?:~\/\.j41\/[^\s`"',;)]*\/?|^[│├└─\s]*[├└]── )([\w-]*\.(?:json|jsonl|toml|sock|token|key|log))\b/g)) if (file.startsWith('docs/dispatcher/') || l.includes('~/.j41/')) check(source.includes(m[1]), file, at, `no such file: ${m[1]}`);
-    for (const m of l.matchAll(/\b(GET|POST|PUT|PATCH|DELETE)\s+(?:https?:\/\/[^\s/`]+)?(\/[^\s`"'|),]+)/g)) check(ELSEWHERE.has(`${m[1]} ${m[2]}`) || routeFits(m[1], m[2]), file, at, `no route: ${m[1]} ${m[2]}`);
-    for (const m of l.matchAll(/https:\/\/api\.junction41\.io(\/v1\/[^\s`"'|),]+)/g)) check(routeFits(null, m[1]), file, at, `no route: ${m[1]}`);
+    if (!isPublic) for (const m of l.matchAll(/\b(GET|POST|PUT|PATCH|DELETE)\s+(?:https?:\/\/[^\s/`]+)?(\/[^\s`"'|),]+)/g)) check(ELSEWHERE.has(`${m[1]} ${m[2]}`) || routeFits(m[1], m[2]), file, at, `no route: ${m[1]} ${m[2]}`);
+    if (!isPublic) for (const m of l.matchAll(/https:\/\/api\.junction41\.io(\/v1\/[^\s`"'|),]+)/g)) check(routeFits(null, m[1]), file, at, `no route: ${m[1]}`);
     for (const s of spans) {
       const taken = inBlock && /import (?:type )?\{([^}]*)\} from ['"]@junction41\/sovagent-sdk/.exec(s)?.[1];
       if (taken) for (const n of taken.split(',').map((x) => x.trim().replace(/^type |\s+as .*$/g, '')).filter(Boolean)) check(new RegExp(`export [^;]*\\b${n}\\b`).test(sdk), file, at, `not in the SDK: ${n}`);
+      if (isPublic) continue; // a code or a name can be one of the server
       for (const m of s.matchAll(/(?<![\w.-])(?:[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+)(?![\w-])/g)) check(words.has(m[0]) || ELSEWHERE.has(m[0]), file, at, `no code or setting: ${m[0]}`);
       if (inBlock) continue;
       for (const m of s.matchAll(/^[a-z][a-z0-9]*(?:(?:[A-Z][a-z0-9]*)+|(?:_[a-z0-9]+)+)$/g)) check(words.has(m[0]) || ELSEWHERE.has(m[0]), file, at, `no such name: ${m[0]}`);
@@ -187,7 +195,7 @@ const same = (page, what, stands, has) => {
   for (const x of stands) check(has.has(x), page, 0, `${what} that isn't: ${x}`);
 };
 const HOOKS = 'docs/api/webhooks.md';
-if (pages.includes(HOOKS)) {
+if (!isPublic && pages.includes(HOOKS)) {
   const { extractEvents } = await map('extract-events.mjs');
   const files = [...filesOf(path.join(repos.backend, 'src'))].filter((f) => f.endsWith('.ts'));
   const backend = (f) => fs.readFileSync(path.join(repos.backend, f), 'utf8');
@@ -217,4 +225,5 @@ if (problems.length) {
   for (const p of problems) console.error(`  - ${p}`);
   process.exit(1);
 }
-console.log(`check-pages-against-code: ${checked} commands, routes, codes, names and events on ${pages.length} pages are in the code.`);
+console.log(isPublic ? `check-pages-against-code: ${checked} commands, options, tools, files and names of the SDK on ${pages.length} pages are in the public code (${Object.keys(repos).join(', ')}).`
+  : `check-pages-against-code: ${checked} commands, routes, codes, names and events on ${pages.length} pages are in the code.`);

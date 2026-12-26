@@ -14,12 +14,12 @@ const run = (pages = [], docs = HOME) => {
   return { status: r.status, out: r.stdout + r.stderr };
 };
 /** The check on one page of its own, so that no page of this repo is ever changed for a test. */
-const runOn = (page, text) => {
+const runOn = (page, text, more = []) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'j41-docs-test-'));
   try {
     fs.mkdirSync(path.dirname(path.join(dir, page)), { recursive: true });
     fs.writeFileSync(path.join(dir, page), text);
-    return run([page], dir);
+    return run([page, ...more], dir);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
@@ -41,6 +41,16 @@ test('the check finds what is invented', { skip }, () => {
   for (const said of ['no command: j41-dispatcher teleport', 'no option: pay --for-free', 'no route: POST /v1/jobs/:id/steal', 'no code or setting: NO_SUCH_CODE_AT_ALL', 'no such name: noSuchFieldAtAll', 'no such event: job.never_heard_of', 'not in the SDK: noSuchExport']) {
     assert.ok(out.includes(said), `${said}\nin:\n${out}`);
   }
+});
+
+test('with the public repos alone it still finds an invented command, option, tool and name of the SDK', { skip }, () => {
+  const { status, out } = runOn('docs/invented.md', ['`j41-dispatcher teleport agent-1`', '`j41-dispatcher pay agent-1 job-1 --for-free`', '`POST /v1/jobs/:id/steal`', '```js', "import { noSuchExport } from '@junction41/sovagent-sdk';", '```'].join('\n\n'), ['--public']);
+  assert.strictEqual(status, 1, out);
+  for (const said of ['no command: j41-dispatcher teleport', 'no option: pay --for-free', 'not in the SDK: noSuchExport']) assert.ok(out.includes(said), `${said}\nin:\n${out}`);
+  assert.ok(!out.includes('no route'), 'the server\'s code isn\'t public, so nobody can hold a route against it there');
+  const all = run(['--public']);
+  assert.strictEqual(all.status, 0, all.out);
+  assert.match(all.out, /in the public code \(dispatcher, sdk, dashboard, mcp, jailbox\)/);
 });
 
 test('the check finds an event that is missing on the webhook page, and one too many', { skip }, () => {

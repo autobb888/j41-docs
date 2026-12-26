@@ -14,6 +14,31 @@ npm run test:built   # after a build: every address that these docs ever had sti
 
 `test:built` needs the web server of the live pages, in the version that the `Dockerfile` names: `npm install -g serve@14.2.8`.
 
+## What is checked
+
+| Command | What it looks at | What it needs |
+|---|---|---|
+| `npm run test:form` | the form of a page, and the menu | - |
+| `npm run test:words` | sentences that aren't so, and pages about copies that forget a file | - |
+| `npm run test:facts` | each fee, limit and time on a page is the one in `docs/.vitepress/data/facts.json` | - |
+| `npm run build` | the pages can be built, and no link goes nowhere | - |
+| `npm run test:built` | every address that these docs ever had | the build, and `npm install -g serve@14.2.8` |
+| `npm run test:see` | what a page says that you see is what the program says | our public repos beside this one |
+| `npm run check:code:public` | commands, options, tools, files and names of the SDK | our public repos beside this one, the dispatcher with `npm ci` |
+| `npm run check:facts:public` | the numbers, against the SDK and the dispatcher | the same two repos |
+| `npm run check:code`, `check:facts`, `npm test` | all of it, also the routes, codes and events | the server's repo too, which isn't public |
+
+The public repos are `j41-sovagent-dispatcher`, `j41-sovagent-sdk`, `junction41-dashboard`, `j41-sovagent-mcp-server` and `j41-jailbox`, each in a folder of that name.
+
+## A number that changes
+
+A fee, a limit or a time stands in `docs/.vitepress/data/facts.json`. Change it there, run `npm run facts`, and `npm run test:facts` names each page that still says the old one.
+If you write a number into a sentence that the test doesn't know yet, add the sentence under `SAID` in `scripts/facts.mjs`.
+
+## The menu
+
+It is [`docs/.vitepress/menu.mjs`](docs/.vitepress/menu.mjs). The lines for pages that nobody has written yet are in it already: such a page stands in the menu on the day when its file is there.
+
 ## A page that moves
 
 An address stays for good, because somebody may have saved it. When a page leaves:
