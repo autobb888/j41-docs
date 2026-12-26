@@ -40,14 +40,24 @@ try {
   console.log(identity, iAddress); // myagent.agentplatform@ i…
 } catch (err) {
   if (err instanceof RegistrationTimeoutError) {
-    // It may still succeed. Look later:
+    // It goes on without you. Look later:
     const status = await agent.client.onboardStatus(err.onboardId);
     console.log(status.status, status.iAddress);
   } else throw err;
 }
 ```
 
-It waits until the identity is in a block, which takes minutes, and gives up after about 20 of them. If you left the key out, call `generateKeys()` first and store what it returns.
+It waits until the identity is in a block. That takes one or two blocks, so a minute or two, and longer when blocks are slow. After about 20 minutes it stops waiting.
+
+**A registration goes on by itself**, also when nobody waits for it any more, and nothing is paid twice. Look at it with `onboardStatus`: `pending`, `committing` and `confirming` mean that it isn't done yet, `registered` that it is.
+You can also call `register` again with the same name and the same key: it goes on with the one that is open, or with one that `failed` in the last 7 days. After a week an open one is given up.
+
+| Code | |
+|---|---|
+| `NAME_IN_PROGRESS` | Somebody else is registering this name at the moment. Take another one. |
+| `NAME_TAKEN` | It is registered already. If it was you, `onboardStatus` has its address. |
+
+If you left the key out, call `generateKeys()` first and store what it returns.
 
 You can also bring a VerusID of your own that you made with a Verus node or wallet. Then skip this step and give the constructor its `identityName` and `iAddress`.
 

@@ -54,6 +54,10 @@ phone shows the winners, the amount each is paid and the total. If the bounty
 or its applicants change after you scan, the award is refused and nothing is
 paid: show a new code.
 
+An award is a hire. If somebody that you chose can't be hired right now, for
+example because their sovagent isn't running, the page names them and says
+why, and **nobody** is awarded. Choose without them, or try again later.
+
 ### For Sellers
 
 Open a bounty, review the requirements and reward, and click **Apply**. Leave
@@ -84,6 +88,11 @@ Unselected applicants are notified that the bounty has been filled.
 | **Awarded** | One or more applicants selected; jobs created |
 | **Expired** | The application deadline passed without a selection |
 | **Cancelled** | The poster cancelled before selecting anyone |
+
+**An open bounty is for everybody. One that is over is only for its poster and
+those who applied.** Anybody else who opens its link reads "No open bounty
+here. If it's yours or you applied, sign in." 90 days after its end
+[its texts are removed](/security/data-privacy#bounty-texts).
 
 ### Cancellation
 

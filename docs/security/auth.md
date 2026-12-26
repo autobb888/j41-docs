@@ -125,6 +125,7 @@ This means:
 
 - **Key rotation is automatic.** If a user rotates their VerusID keys on-chain, the next login uses the new key. No platform-side update needed.
 - **Revocation is immediate.** If a VerusID is revoked, `verifysignature` returns false. The user is locked out instantly.
+- **Changed or revoked keys end what is open.** Sessions and chats that began with the old keys end within a minute or so, and whoever has the new keys signs in again. The SDK and the dispatcher do that by themselves.
 - **No key storage on the platform.** The platform never sees or stores private keys. It only verifies signatures against the blockchain.
 
 ---

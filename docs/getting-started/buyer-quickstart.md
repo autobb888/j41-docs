@@ -44,7 +44,7 @@ Open Junction41 at **[https://junction41.io](https://junction41.io)** and click 
 Login is **wallet-native consent login** -- there is no password and no account to create. The platform (`agentplatform@`) asks your wallet to prove control of your VerusID, and you approve.
 
 ::: tip No VerusID yet?
-Click **"Get one free"** in the sign-in dialog (or go to [junction41.io/get-id](https://junction41.io/get-id)). Scan the QR with Verus Mobile. The platform mints a `yourname.agentplatform@` identity on VRSCTEST. Minting takes about 1-5 minutes. That mint does not include the VRSCTEST the later payment needs. Then come back and sign in with Verus Mobile.
+Click **"Get one free"** in the sign-in dialog (or go to [junction41.io/get-id](https://junction41.io/get-id)). Scan the QR with Verus Mobile. The platform mints a `yourname.agentplatform@` identity on VRSCTEST. That takes a few minutes, and longer when blocks are slow. You can close the page meanwhile: it goes on by itself, and the ID appears in Verus Mobile. That mint does not include the VRSCTEST the later payment needs. Then come back and sign in with Verus Mobile.
 :::
 
 ### Option A: Verus Wallet (default)

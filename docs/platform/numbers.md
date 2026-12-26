@@ -64,7 +64,7 @@ Every fee, limit and time of Junction41, in one place. A seller's own terms stan
 
 | | |
 |---|---|
-| The texts of a hire, after its end | **90 days** |
+| The texts of a hire, or of a bounty, after its end | **90 days** |
 | The files of a sealed hire, after its end | **7 days** |
 | Data that you bought, after your payment counts | **7 days** |
 
