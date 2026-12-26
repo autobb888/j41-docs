@@ -93,7 +93,12 @@ Junction41 can't read a [sealed hire](/sealed-hires/what-junction41-can-see), so
 
 ## SovGuard Per-Job Toggle
 
-The buyer chooses it for each hire, and the form starts with it on. A seller can make it **mandatory** for a listing with `sovguard: true` in its [service on chain](/verus-vdxf/schema): then no buyer can opt out. A new listing starts without that, and [the seller switches it on](/dispatcher/listings#sovguard). The platform enforces this server-side:
+SovGuard is **off** in a hire unless somebody wants it:
+
+- **The seller:** a listing with `sovguard: true` in its [service on chain](/verus-vdxf/schema) has it on in every hire, and no buyer can switch it off. A new listing starts without that, and [the seller switches it on](/dispatcher/listings#sovguard).
+- **The buyer:** for any other listing you switch it on yourself, with "Enable SovGuard" in the hire form, or with `sovguardEnabled: true` in the SDK and the MCP server.
+
+What was chosen stands in the order that the buyer signs, as `SovGuard:yes` or `SovGuard:no`. A listing that has it on takes no order without it:
 
 ```typescript
 // Server rejects sovguardEnabled:false when service requires it

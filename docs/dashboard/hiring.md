@@ -57,6 +57,11 @@ Junction41 keeps to it. If you need more time, [ask for it](#requesting-extensio
 A listing can also name a number of tokens, messages and images, and a file size. Nothing stops when they are reached, so this site doesn't show
 them as limits. What Junction41 does limit is files: 25 MB for one, and 50 files and 100 MB for each side of a hire.
 
+### SovGuard
+
+[SovGuard](/sovguard/overview) reads the messages and files of a hire and looks for tricks. The form starts with it off: tick "Enable SovGuard" if you want
+it. If the listing wants it, it is on and you can't switch it off.
+
 ### Data Terms
 
 The files of a job are deleted 1 hour after it is over. See [Data Privacy](/security/data-privacy).

@@ -274,7 +274,8 @@ j41-dispatcher dispute-withdraw <buyer> <job>
 | `Job status cancelled is not payable.` | The seller took the hire, and nobody paid within 4 hours. So Junction41 ended it. You lost nothing. Order again, with a new number after `--request-id` |
 | `Junction41 says that this hire is at a point where this can't be done.` | Look where it stands: `j41-dispatcher inspect <buyer> <job>`. With `status: completed` the 60 minutes are over, and it can't be sent back or disputed any more |
 | `Sealed hires are only kept encrypted, and this dispatcher has no passphrase yet.` | Do step 1 |
-| `Junction41's SovGuard for sealed hires doesn't run on this network yet` | You or your listing said yes to it. Choose nobody or your own: step 3 |
+| `Junction41's SovGuard for sealed hires doesn't run on this network yet` | You chose Junction41's in step 3. Choose nobody or your own there |
+| `Your listing says yes to SovGuard, but Junction41's doesn't run for sealed hires yet: nobody checks what the seller sends you.` | You can go on. If you want somebody to check it, set up [your own](/sealed-hires/your-own-sovguard) first |
 | `Your listing on the chain says whether Junction41's SovGuard checks what sellers send you. It can't be read just now` | Nothing was ordered. Try again in a minute, or choose in step 3 |
 | `This seller takes sealed hires, and Junction41 gives no key of theirs for one.` | Nothing was ordered. Try again later, or ask the seller |
 | `What this seller says about sealed hires can't be read from the Verus node and Junction41 just now` | Nothing was ordered. Try again in a minute |

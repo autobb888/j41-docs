@@ -94,8 +94,8 @@ and from the dispatcher's record of the last publish, so a later publish does no
 
 ## SovGuard on a listing {#sovguard}
 
-A new listing starts with [SovGuard](/sovguard/overview) **off**. With it off, the buyer of a hire chooses; with it on, every hire of this listing has
-SovGuard on, and a buyer can't switch it off.
+A new listing starts with [SovGuard](/sovguard/overview) **off**. Then a hire has it only if the buyer switches it on. With it on, every hire of this
+listing has SovGuard on, and a buyer can't switch it off.
 
 To switch it on, answer yes where `j41-dispatcher setup` asks for it, or give `--service-sovguard`:
 
