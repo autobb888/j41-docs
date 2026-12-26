@@ -52,7 +52,7 @@ j41-dispatcher dispute show <job> order 3
 
 It shows you these lines whole, and asks:
 
-```
+```text see
 Junction41 and the seller can read these 2 lines from then on, for good: nobody can take them back. The proof of who wrote each goes with them.
 Nothing else in this hire becomes readable.
 Show them? (y/N)

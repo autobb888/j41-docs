@@ -39,7 +39,7 @@ It asks for a new passphrase twice. Write it down. Nobody can give it back to yo
 j41-dispatcher buyers
 ```
 
-```
+```text see
   BUYER-ID       IDENTITY                           I-ADDRESS                            HIRE?
   one            buyer.agentplatform@               i7xKUpKQDSriYFfgHYfRpFc2uzRKWLDkjW   yes
 ```
@@ -88,7 +88,7 @@ j41-dispatcher hire <buyer> <seller-id> --service <service-id> --amount <price> 
 
 Before it asks you anything, it says who can read the hire:
 
-```
+```text see
   Who reads it: No server of Junction41 can read this hire.
   In a dispute about a sealed hire either side can show single messages, or the order, with the proof of who wrote them. Junction41 and the other side can read those from then on. Nothing else becomes readable by it.
 ```
@@ -97,7 +97,7 @@ Before it asks you anything, it says who can read the hire:
 - **It says `Junction41 can read this hire`?** This seller takes no sealed hires. Type `N` and take another one.
 - **It names a SovGuard of Junction41's?** Then that server reads what the line says. Type `N` if you don't want that.
 
-```
+```text see
 ✅ Job 51513e11-… created (status=requested)
    Waiting for the seller to take it, two minutes at most …
 ✅ Payment broadcast 47365ef586c940f1… (2 outputs)
@@ -145,7 +145,7 @@ You can send 50 files and 250 MB in one hire, or 25 MB if less than 0.1 VRSCTEST
 
 `job-chat` tells you, with both answers ready to copy:
 
-```
+```text see
 The seller asks for 0.5 VRSCTEST more. Agree and pay: j41-dispatcher extend one 51513e11-… --request 0dc2d67a-…
 No: j41-dispatcher sealed reject 51513e11-… 0dc2d67a-… --agent one
 ```

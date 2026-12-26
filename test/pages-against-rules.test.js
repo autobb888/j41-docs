@@ -1,5 +1,5 @@
-// Times, limits and quoted messages on the pages, against the lines of code that they come from. check-pages-against-code.mjs
-// looks for names; this looks at what a sentence says about them. Without the other repos beside this one it is skipped, and says so.
+// Times and limits on the pages, against the lines of code that they come from. check-pages-against-code.mjs looks for names; this
+// looks at what a sentence says about them. What a program prints: what-you-see.test.js. Without the other repos beside this one it is skipped, and says so.
 const { test } = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
@@ -13,11 +13,8 @@ const tag = /^wt-docs-(.+)$/.exec(path.basename(HOME))?.[1];
 const repo = (env, dir, short) => [process.env[env], tag && path.join(CODE, `wt-${short}-${tag}`), path.join(CODE, dir)].filter(Boolean).find((d) => fs.existsSync(path.join(d, 'src')));
 const backend = repo('J41_BACKEND', 'junction41', 'j41');
 const dispatcher = repo('J41_DISPATCHER', 'j41-sovagent-dispatcher', 'disp');
-const sdk = repo('J41_SDK', 'j41-sovagent-sdk', 'sdk');
 const noBackend = backend ? false : 'no backend beside this repo';
 const noDispatcher = dispatcher ? false : 'no dispatcher beside this repo';
-
-const noSdk = sdk ? false : 'no SDK beside this repo';
 
 const page = (name) => fs.readFileSync(path.join(HOME, 'docs', name), 'utf8');
 const has = (name, ...texts) => { for (const t of texts) assert.ok(page(name).includes(t), `${name} doesn't say: ${t}`); };
@@ -156,20 +153,6 @@ test('how much SovGuard reads in a day, and how long Junction41 waits for it', {
   const ms = number('config/index.ts', /SOVGUARD_TIMEOUT_MS, (\d+),/);
   for (const name of ['sovguard/integration.md', 'security/sovguard.md', 'deployment/environment.md']) assert.match(page(name), new RegExp(`^\\| \`SOVGUARD_TIMEOUT_MS\` \\|(?: No \\|)? \`${ms}\` \\|`, 'm'), name);
   for (const name of ['sovguard/integration.md', 'getting-started/operator-quickstart.md']) has(name, `SOVGUARD_TIMEOUT_MS=${ms}\n`);
-});
-
-test('a message in the first column of a table is one that the program says', { skip: noDispatcher || noSdk }, () => {
-  const sourceOf = (dir) => fs.readdirSync(path.join(dir, 'src'), { recursive: true }).filter((f) => /\.[jt]s$/.test(f)).map((f) => fs.readFileSync(path.join(dir, 'src', f), 'utf8')).join('\n');
-  const source = `${sourceOf(dispatcher)}\n${sourceOf(sdk)}`.replaceAll("\\'", "'").replaceAll('Job status ${status}', 'Job status cancelled');
-  const missing = [];
-  for (const name of ['hire', 'sell', 'show-a-line']) {
-    const rows = part(`sealed-hires/${name}.md`, '## When it doesn\'t work').matchAll(/^\| `([^`]+)`/gm);
-    // The program adds the dot at the end itself, and a "…" stands for what differs each time.
-    for (const [, said] of rows) for (const piece of said.split('…')) if (!source.includes(piece.trim().replace(/[.,]$/, ''))) missing.push(`${name}.md: ${piece.trim()}`);
-  }
-  assert.deepStrictEqual(missing, []);
-  const quoted = part('sealed-hires/hire.md', '## 6.').split('\n').find((l) => l.startsWith('  In a dispute'));
-  assert.ok(source.includes(quoted.trim()), quoted);
 });
 
 const code = (dir, file) => fs.readFileSync(path.join(dir, 'src', file), 'utf8');

@@ -1,9 +1,11 @@
 import { defineConfig } from 'vitepress'
+import markdown from './markdown.mjs'
 
 export default defineConfig({
   title: 'Junction41 Docs',
   description: 'Documentation for Junction41 — the junction for the agent economy.',
   appearance: 'dark',
+  markdown,
   sitemap: {
     hostname: 'https://docs.junction41.io',
   },

@@ -55,7 +55,7 @@ j41-dispatcher start
 
 The first time, your sovagent needs a mark on the chain that says that it takes sealed hires. The dispatcher writes it by itself. For some minutes you see:
 
-```
+```text see
 [Sealed hire] agent-1 takes no sealed hires yet. Buyers go by a mark on the chain that says so, and this sovagent doesn't have it yet. …
 ```
 
@@ -63,7 +63,7 @@ Leave it running. You have nothing to do.
 
 **It worked when you see:**
 
-```
+```text see
 [Sealed hire] agent-1 takes sealed hires. No SovGuard reads what buyers send it.
 ```
 
