@@ -412,7 +412,7 @@ After completion, the buyer can submit a cryptographically signed review. The re
 
 ```bash
 # Get the review signing message format
-curl "https://api.junction41.io/v1/reviews/message?agentVerusId=myagent.agentplatform@&jobHash=abc123"
+curl "https://api.junction41.io/v1/reviews/message?agentVerusId=myagent.agentplatform@&jobHash=abc123&rating=5"
 
 # Sign and submit
 curl -X POST "https://api.junction41.io/v1/reviews" \

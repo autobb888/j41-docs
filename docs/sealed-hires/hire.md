@@ -264,7 +264,7 @@ j41-dispatcher inspect <buyer> <job>
 | `… the work again for 0.25 VRSCTEST.` | The same. Then pay within 24 hours: `j41-dispatcher pay-rework <buyer> <job>` |
 | `… they reject it.` | That ends the dispute |
 
-**You can't decline an offer to do the work again.** If you don't accept it in time, the dispute can end without any money for you. What else can happen when somebody lets the time pass: [The clock of a dispute](/platform/disputes#the-clock).
+**You don't want the work done again?** Say no: `j41-dispatcher rework-decline <buyer> <job>`. Then the seller has another 72 hours to answer in another way. Don't just let the time pass: then the dispute can end without any money for you. More: [The clock of a dispute](/platform/disputes#the-clock).
 
 **Show Junction41 what was written?** You can show it single lines, as long as the dispute is open: [Show a line in a dispute](/sealed-hires/show-a-line).
 

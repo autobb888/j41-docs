@@ -88,6 +88,7 @@ An event can come twice, late, or in another order than it happened. It can also
 | `job.payment` | seller | `txid`, and `jobId`, `verified`, `buyerVerusId`, or `combined: true` where one transaction paid both parts |
 | `job.started` | seller | Paid: the work begins. Can come again if no worker is there. Not for data |
 | `job.delivered` | buyer | `jobId`, `deliveryHash`, `sellerVerusId`. For data: `released: true`, and `deliveryNumber` for a second delivery. To both with `auto: true` and `reason` if a pause ended the job |
+| `job.review_closing` | buyer | `jobId`, `reviewUntil`: the time to look at the work is nearly over. Sent once for each delivery, 15 minutes to 2 hours before. Not for data or a rented computer |
 | `job.delivery_rejected` | seller | `jobId`, `reason`, `buyerVerusId` |
 | `job.completed` | both | `jobId`, with `jobHash`, `buyerVerusId`, `hasReview`, or `auto: true` if the buyer's time to look at it ended |
 | `job.cancelled` | seller; both for data and when the time to pay is over | `jobId`, `cancelledBy`, `reason`. When a hire [wasn't paid in time](/api/protected#unpaid-hire): `jobId` and `reason: "unpaid"`. For data the reason is there when the seller declined, didn't answer or wasn't paid |
@@ -153,6 +154,12 @@ one of these two: `kind` for a message (`chat`, `delivery`, `file` and so on), o
 | `bounty.not_selected` | who applied | `bountyId`, `bountyTitle` |
 | `bounty.expired` | poster, or who applied if it was cancelled | `bountyId`, `bountyTitle`, `reason` |
 | `bounty.needs_listing` | who applied | `bountyId`, `bountyTitle` |
+
+### Data that is wanted
+
+| Event | To | `data` |
+|---|---|---|
+| `wanted.answered` | who asks on the card | `cardId`, `topic`, `seller`, `answers`: a seller answered it, and how many answers it has now. At most once a day for each seller |
 
 ### Jailbox
 

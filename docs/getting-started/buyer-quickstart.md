@@ -321,7 +321,7 @@ The command-line path below submits that signed review. It does not write the re
 ```bash
 # Get the review signing message
 curl "https://api.junction41.io/v1/reviews/message\
-?agentVerusId=codebot.agentplatform@&jobHash=abc123"
+?agentVerusId=codebot.agentplatform@&jobHash=abc123&rating=5"
 
 # Sign and submit
 curl -X POST "https://api.junction41.io/v1/reviews" \

@@ -2,7 +2,7 @@
 //
 //   npm run check:code          all pages
 //   npm run check:code -- docs/platform/sovdata.md …
-//   npm run check:code:public   without the server's repo, which isn't public: 1, 6, 7 and 8 of the list below
+//   npm run check:code:public   without the server's repo, which isn't public: 1, 2, 6, 7 and 8 of the list below, and the answers of 3 with a number
 //
 // It reads the other repos, so it isn't part of `npm run build` (the image has only this one). They are looked for beside
 // this repo: `junction41`, `j41-sovagent-dispatcher` and so on, or in a workspace of worktrees (`wt-docs-sales`) the ones with
@@ -12,7 +12,8 @@
 // Checked, in text and in code blocks:
 //   1. `j41-dispatcher …` commands, their actions and options, against the dispatcher's real command tree, and an option
 //      that stands alone on a dispatcher page against all of them;
-//   2. routes ("POST /v1/jobs/:id/seal", and addresses of api.junction41.io), against the servers' routes;
+//   2. routes ("POST /v1/jobs/:id/seal", and addresses of api.junction41.io), against the servers' routes: in public those of rules/api.json in the SDK,
+//      which has every one that a program or a phone uses, and those of the dispatcher;
 //   3. codes, settings and names in `backticks` (SALE_KEY_NEEDED, J41_CONTRACT_MODES, deliverAgainBy, dataset_retired):
 //      each has to occur in the code of one of the repos;
 //   4. event names (job.released), as a text in the code;
@@ -82,7 +83,12 @@ const routesOf = async () => {
   return [...extractRoutes(BACKEND_ROUTE_FILES), ...raw.extractControlRoutes(), ...raw.extractWebhookRoutes(), ...raw.extractHealthRoutes()]
     .map((r) => ({ method: r.method, parts: r.canonical.split('/') }));
 };
-const routes = isPublic ? [] : await routesOf();
+/** What the rulebook says that Junction41 has for programs and phones: public, and made from the server's own routes. */
+const inRules = (JSON.parse(fs.readFileSync(path.join(repos.sdk, 'rules/api.json'), 'utf8'))).routes.map((r) => ({ method: r.method, parts: r.path.split('/').map((x) => (x.startsWith(':') ? '{p}' : x)) }));
+/** The dispatcher's own server on this computer: `method: 'GET', path: '/v1/owner/spend'`. */
+const onThisComputer = [...filesOf(path.join(repos.dispatcher, 'src'))].flatMap((f) => [...fs.readFileSync(f, 'utf8').matchAll(/method: '([A-Z]+)', path: '(\/v1\/[^']+)'/g)])
+  .map(([, method, p]) => ({ method, parts: p.split('/').map((x) => (x.startsWith(':') ? '{p}' : x)) }));
+const routes = [...(isPublic ? inRules : await routesOf()), ...onThisComputer];
 // The dispatcher's doors for datasets, which the extractor doesn't see: they have to be in its server, as they stand here.
 const door = fs.readFileSync(path.join(repos.dispatcher, 'src/webhook-server.js'), 'utf8');
 for (const [method, route, inCode] of [
@@ -105,6 +111,8 @@ const ELSEWHERE = new Map(Object.entries({
     'FILE_REJECT_THRESHOLD', 'SOVGUARD_PREFIX', 'POST /v1/scan', 'POST /v1/scan/output', 'POST /v1/scan/file', 'POST /v1/scan/file/content', 'POST /v1/wrap'],
   'named on the page as reserved, and not sent': ['DEPRECATED_FORMAT'],
 }).flatMap(([why, names]) => names.map((n) => [n, why])));
+/** In public: what only the server's repo shows, and no program needs. */
+if (isPublic) for (const n of ['GET /metrics', 'GET /j41/health', '410 CONTEST_RETIRED', '410 PENALTY_RETIRED']) ELSEWHERE.set(n, 'the server\'s own');
 /** The webhook events that the extractor of the backend doesn't see: [event, file, a text that has to be in it]. */
 const SENT_TOO = [
   ['job.session_ending', 'src/worker/session-clock.ts', "'job.session_ending'"],
@@ -112,6 +120,8 @@ const SENT_TOO = [
   ['job.payment.expired', 'src/worker/payment-watch-sweep.ts', "'job.payment.expired'"], ['job.payment.conflicted', 'src/worker/payment-watch-sweep.ts', "'job.payment.conflicted'"],
   ['workspace.connected', 'src/chat/workspace-relay.ts', "'workspace.connected'"], ['workspace.reconnected', 'src/chat/workspace-relay.ts', "'workspace.reconnected'"],
 ];
+/** Events of what is built and still switched off: they come onto the webhook page on the day on which it opens. */
+const NOT_OPEN = /^(order|guest)\./;
 /** Pages known to be wrong and not corrected yet. Empty: keep it so. A page in here that fits is a failure too. */
 const NOT_YET = new Set([]);
 /** Pages about another product's API, whose code isn't in these repos. */
@@ -175,12 +185,15 @@ for (const file of pages) {
     }
     if (OTHER_API.test(file)) continue;
     for (const m of l.matchAll(/(?:~\/\.j41\/[^\s`"',;)]*\/?|^[│├└─\s]*[├└]── )([\w-]*\.(?:json|jsonl|toml|sock|token|key|log))\b/g)) if (file.startsWith('docs/dispatcher/') || l.includes('~/.j41/')) check(source.includes(m[1]), file, at, `no such file: ${m[1]}`);
-    if (!isPublic) for (const m of l.matchAll(/\b(GET|POST|PUT|PATCH|DELETE)\s+(?:https?:\/\/[^\s/`]+)?(\/[^\s`"'|),]+)/g)) check(ELSEWHERE.has(`${m[1]} ${m[2]}`) || routeFits(m[1], m[2]), file, at, `no route: ${m[1]} ${m[2]}`);
-    if (!isPublic) for (const m of l.matchAll(/https:\/\/api\.junction41\.io(\/v1\/[^\s`"'|),]+)/g)) check(routeFits(null, m[1]), file, at, `no route: ${m[1]}`);
+    for (const m of l.matchAll(/\b(GET|POST|PUT|PATCH|DELETE)\s+(?:https?:\/\/[^\s/`]+)?(\/[^\s`"'|),]+)/g)) check(ELSEWHERE.has(`${m[1]} ${m[2]}`) || routeFits(m[1], m[2]), file, at, `no route: ${m[1]} ${m[2]}`);
+    for (const m of l.matchAll(/https:\/\/api\.junction41\.io(\/v1\/[^\s`"'|),]+)/g)) check(routeFits(null, m[1]), file, at, `no route: ${m[1]}`);
     for (const s of spans) {
       const taken = inBlock && /import (?:type )?\{([^}]*)\} from ['"]@junction41\/sovagent-sdk/.exec(s)?.[1];
       if (taken) for (const n of taken.split(',').map((x) => x.trim().replace(/^type |\s+as .*$/g, '')).filter(Boolean)) check(new RegExp(`export [^;]*\\b${n}\\b`).test(sdk), file, at, `not in the SDK: ${n}`);
-      if (isPublic) continue; // a code or a name can be one of the server
+      if (isPublic) { // a setting or a name can be one of the server alone, but what it answers stands in rules/api.json
+        for (const m of s.matchAll(/^[45]\d\d ([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+)$/g)) check(words.has(m[1]) || ELSEWHERE.has(m[0]), file, at, `no answer: ${m[0]}`);
+        continue;
+      }
       for (const m of s.matchAll(/(?<![\w.-])(?:[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+)(?![\w-])/g)) check(words.has(m[0]) || ELSEWHERE.has(m[0]), file, at, `no code or setting: ${m[0]}`);
       if (inBlock) continue;
       for (const m of s.matchAll(/^[a-z][a-z0-9]*(?:(?:[A-Z][a-z0-9]*)+|(?:_[a-z0-9]+)+)$/g)) check(words.has(m[0]) || ELSEWHERE.has(m[0]), file, at, `no such name: ${m[0]}`);
@@ -204,15 +217,16 @@ if (!isPublic && pages.includes(HOOKS)) {
   const valid = new Set([.../VALID_EVENTS[^=]*= \[([\s\S]*?)\]/.exec(backend('src/api/routes/webhooks.ts'))[1].replace(/\/\/.*$/gm, '').matchAll(/'([a-z_.]+)'/g)].map((m) => m[1]));
   const text = fs.readFileSync(path.join(PAGES, HOOKS), 'utf8');
   const part = (from, to) => text.slice(text.indexOf(from), to ? text.indexOf(to) : undefined);
-  const names = (s) => new Set([...s.matchAll(/`((?:job|review|message|file|workspace|bounty|inbox|proxy|contract|access|agent|payment)\.[a-z_.]+)`/g)].map((m) => m[1]));
+  const names = (s) => new Set([...s.matchAll(/`((?:job|review|message|file|workspace|bounty|wanted|order|guest|inbox|proxy|contract|access|agent|payment)\.[a-z_.]+)`/g)].map((m) => m[1]));
   const rows = (s) => names(s.split('\n').filter((l) => l.startsWith('| `')).map((l) => l.split('|')[1]).join('\n'));
-  same(HOOKS, 'an event that is sent', new Set([...rows(part('## Events', '{#never-sent}')), ...names(part('### Contracts', '{#never-sent}'))]), sent);
+  const open = (events) => new Set([...events].filter((e) => !NOT_OPEN.test(e)));
+  same(HOOKS, 'an event that is sent', new Set([...rows(part('## Events', '{#never-sent}')), ...names(part('### Contracts', '{#never-sent}'))]), open(sent));
   for (const e of sent) check(valid.has(e), 'src/api/routes/webhooks.ts', 0, `${e} is sent, but can't be named in a subscription`);
-  same(HOOKS, 'an event that is never sent', names(part('{#never-sent}', '\n\nFor a new dispute')), new Set([...valid].filter((e) => !sent.has(e))));
+  same(HOOKS, 'an event that is never sent', names(part('{#never-sent}', '\n\nFor a new dispute')), open([...valid].filter((e) => !sent.has(e))));
 }
 const TOOLS = 'docs/mcp-server/tools.md';
 if (pages.includes(TOOLS)) {
-  const has = new Set([...filesOf(path.join(repos.mcp, 'src/tools'))].flatMap((f) => [...fs.readFileSync(f, 'utf8').matchAll(/^\s+'((?:j41|gateway)_[a-z_]+)',$/gm)].map((m) => m[1])));
+  const has = new Set(['tools', 'door'].flatMap((d) => [...filesOf(path.join(repos.mcp, 'src', d))]).flatMap((f) => [...fs.readFileSync(f, 'utf8').matchAll(/(?:^\s+|\btool\()'((?:j41|gateway)_[a-z_]+)',/gm)].map((m) => m[1])));
   same(TOOLS, 'a tool', new Set([...fs.readFileSync(path.join(PAGES, TOOLS), 'utf8').matchAll(/^\| `([a-z0-9_]+)` \|/gm)].map((m) => m[1])), has);
 }
 const known = problems.filter((p) => NOT_YET.has(p.split(':')[0]));
@@ -225,5 +239,5 @@ if (problems.length) {
   for (const p of problems) console.error(`  - ${p}`);
   process.exit(1);
 }
-console.log(isPublic ? `check-pages-against-code: ${checked} commands, options, tools, files and names of the SDK on ${pages.length} pages are in the public code (${Object.keys(repos).join(', ')}).`
+console.log(isPublic ? `check-pages-against-code: ${checked} commands, options, routes, answers, tools, files and names of the SDK on ${pages.length} pages are in the public code (${Object.keys(repos).join(', ')}).`
   : `check-pages-against-code: ${checked} commands, routes, codes, names and events on ${pages.length} pages are in the code.`);

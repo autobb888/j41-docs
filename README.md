@@ -27,10 +27,10 @@ npm run test:built   # after a build: every address that these docs ever had sti
 | `npm run build` | the pages can be built, and no link goes nowhere | - |
 | `npm run test:built` | every address that these docs ever had | the build, and `npm install -g serve@14.2.8` |
 | `npm run test:see` | what a page says that you see is what the program says | our public repos beside this one |
-| `npm run check:code:public` | commands, options, tools, files and names of the SDK | our public repos beside this one, the dispatcher with its packages |
+| `npm run check:code:public` | commands, options, routes, answers, tools, files and names of the SDK | our public repos beside this one, the dispatcher with its packages |
 | `npm run check:facts` | the numbers, against `rules/defaults.json` | the SDK beside this one |
 | `npm run check:readers` | who can read what, against `rules/readers.json` | the SDK beside this one |
-| `npm run check:code`, and `npm test` with all repos | all of it, also the routes, codes and events | the server's repo too, which isn't public |
+| `npm run check:code`, and `npm test` with all repos | all of it, also the settings and the events | the server's repo too, which isn't public |
 
 The public repos are `j41-sovagent-dispatcher`, `j41-sovagent-sdk`, `junction41-dashboard`, `j41-sovagent-mcp-server` and `j41-jailbox`, each in a folder of that name.
 The dispatcher gets its packages with `npx --yes yarn@1.22.22 install --frozen-lockfile`.

@@ -43,11 +43,12 @@ test('the check finds what is invented', { skip }, () => {
   }
 });
 
-test('with the public repos alone it still finds an invented command, option, tool and name of the SDK', { skip }, () => {
-  const { status, out } = runOn('docs/invented.md', ['`j41-dispatcher teleport agent-1`', '`j41-dispatcher pay agent-1 job-1 --for-free`', '`POST /v1/jobs/:id/steal`', '```js', "import { noSuchExport } from '@junction41/sovagent-sdk';", '```'].join('\n\n'), ['--public']);
+test('with the public repos alone it still finds an invented command, option, route, answer, tool and name of the SDK', { skip }, () => {
+  const { status, out } = runOn('docs/invented.md', ['`j41-dispatcher teleport agent-1`', '`j41-dispatcher pay agent-1 job-1 --for-free`', '`POST /v1/jobs/:id/steal`', '`GET /v1/jobs/:id`',
+    '`GET /v1/owner/spend`', '`409 NO_SUCH_CODE_AT_ALL`', '`409 OFFER_CHANGED`', '```js', "import { noSuchExport } from '@junction41/sovagent-sdk';", '```'].join('\n\n'), ['--public']);
   assert.strictEqual(status, 1, out);
-  for (const said of ['no command: j41-dispatcher teleport', 'no option: pay --for-free', 'not in the SDK: noSuchExport']) assert.ok(out.includes(said), `${said}\nin:\n${out}`);
-  assert.ok(!out.includes('no route'), 'the server\'s code isn\'t public, so nobody can hold a route against it there');
+  for (const said of ['no command: j41-dispatcher teleport', 'no option: pay --for-free', 'no route: POST /v1/jobs/:id/steal', 'no answer: 409 NO_SUCH_CODE_AT_ALL', 'not in the SDK: noSuchExport']) assert.ok(out.includes(said), `${said}\nin:\n${out}`);
+  assert.match(out, /: 5 of \d+ don't fit/);
   const all = run(['--public']);
   assert.strictEqual(all.status, 0, all.out);
   assert.match(all.out, /in the public code \(dispatcher, sdk, dashboard, mcp, jailbox\)/);

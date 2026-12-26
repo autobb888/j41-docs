@@ -34,10 +34,11 @@ const part = (name, heading) => {
   return text.slice(at, end < 0 ? undefined : end);
 };
 
-test('the time for looking at a delivery, and how often it can go back', { skip: noBackend }, () => {
-  const minutes = number('jobs/rental-window.ts', /s\.period_min > 0\), (\d+)\)`/);
-  const hours = number('worker/idle-activity.ts', /AUTO_DELIVERY_REVIEW_WINDOW_MIN = (\d+) \* 60;/);
-  const times = { 3: 'three times' }[number('api/routes/jobs.ts', /MAX_DELIVERY_REJECTIONS = (\d+);/)];
+test('the time for looking at a delivery, and how often it can go back', () => {
+  const facts = new Map(JSON.parse(page('.vitepress/data/facts.json')).groups.flatMap((g) => g.facts).map((f) => [f.id, f.value]));
+  const minutes = facts.get('look') * 60;
+  const hours = facts.get('look-long');
+  const times = { 3: 'three times' }[facts.get('send-back')];
   for (const heading of ['## 8.', '## 10.', '## If you can\'t agree with the seller']) assert.ok(part('sealed-hires/hire.md', heading).includes(`${minutes} minutes`), heading);
   assert.ok(part('sealed-hires/hire.md', '## 10.').includes(`${hours} hours`));
   assert.ok(part('sealed-hires/hire.md', '## 10.').includes(times));
@@ -74,11 +75,11 @@ test('the clock of a dispute stands on the page of each side', { skip: noBackend
   for (const name of ['sealed-hires/hire.md', 'sealed-hires/sell.md']) has(name, `${hours} hours`, '/platform/disputes#the-clock');
 });
 
-test('nobody is told that a rework offer can be declined, as long as there is no way to do it', { skip: noBackend }, () => {
-  const routes = fs.readFileSync(path.join(backend, 'src/api/routes/jobs.ts'), 'utf8');
-  assert.ok(!/dispute\/(rework-)?decline/.test(routes), 'there is a way to decline now: say it on platform/disputes.md');
-  assert.doesNotMatch(page('platform/disputes.md'), /accept\s+or\s+decline/);
-  has('platform/disputes.md', 'There is no way to decline');
+test('how a buyer says no to a rework, as long as there is a way to do it', { skip: noBackend || noDispatcher }, () => {
+  assert.match(fs.readFileSync(path.join(backend, 'src/api/routes/jobs.ts'), 'utf8'), /'\/v1\/jobs\/:id\/dispute\/rework-decline'/);
+  assert.match(fs.readFileSync(path.join(dispatcher, 'src/cli.js'), 'utf8'), /\.command\('rework-decline </);
+  has('platform/disputes.md', '`j41-dispatcher rework-decline <buyer> <job>`');
+  hasNot('platform/disputes.md', 'There is no way to decline');
 });
 
 test('what a sealed hire leaves on the computer, and for how long', { skip: noDispatcher }, () => {

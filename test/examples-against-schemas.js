@@ -1,70 +1,44 @@
-// The requests in the docs, held against what the backend's routes take: every `curl` with a body or a query.
-// Reads the route's zod schema (or the type of its body) as text: field names, which ones are needed, and fixed values.
-// It can't check a route whose body is read some other way; how many it did check is tested, so that it can't fall silent.
+// The requests in the docs, held against rules/api.json of the SDK, which says for every address that programs use what it takes: every `curl` with a
+// body or a query. Which fields there are, which ones are needed, their kind, their length and their fixed values. An address that isn't in there (one of
+// the website alone) can't be checked; how many were is tested, so that it can't fall silent.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const HOME = path.join(__dirname, '..');
-const DOCS = path.join(HOME, 'docs');
-const tag = /^wt-docs-(.+)$/.exec(path.basename(HOME))?.[1];
-const BACKEND = [process.env.J41_BACKEND, tag && path.join(HOME, '..', `wt-j41-${tag}`), path.join(HOME, '../junction41')]
-  .find((dir) => dir && fs.existsSync(path.join(dir, 'src/api/routes')));
-const ROUTES = BACKEND && path.join(BACKEND, 'src/api/routes');
-const sources = !BACKEND ? [] : fs.readdirSync(ROUTES).filter((f) => f.endsWith('.ts')).map((f) => fs.readFileSync(path.join(ROUTES, f), 'utf8'));
-const shared = !BACKEND ? '' : fs.readFileSync(path.join(BACKEND, 'src/validation/api-schema.ts'), 'utf8');
+const DOCS = path.join(__dirname, '../docs');
+const repos = import('../scripts/lib/repos.mjs');
 
-/** The text from an opening bracket to the one that closes it. */
-function closed(text, from) {
-  let depth = 0;
-  for (let i = from; i < text.length; i += 1) {
-    if ('({['.includes(text[i])) depth += 1;
-    else if (')}]'.includes(text[i]) && (depth -= 1) === 0) return text.slice(from, i + 1);
+/** What is wrong with a value, by the shape that it should have. */
+function faults(shape, value, name = '') {
+  if (shape.either) return shape.either.map((s) => faults(s, value, name)).sort((a, b) => a.length - b.length)[0];
+  if (value === null && shape.orNull) return [];
+  if (shape.oneOf && !shape.oneOf.map(String).includes(String(value))) return [`${name} can't be ${value}`];
+  if (shape.is !== undefined && String(value) !== String(shape.is)) return [`${name} can't be ${value}`];
+  if (shape.type === 'object') {
+    if (typeof value !== 'object' || Array.isArray(value) || value === null) return [`${name || 'it'} isn't an object`];
+    const fields = shape.fields ?? {};
+    return [
+      ...Object.entries(value).flatMap(([k, v]) => (fields[k] ? faults(fields[k], v, k) : [`${k} isn't taken`])),
+      ...Object.entries(fields).filter(([k, f]) => !f.optional && f.type !== 'anything' && !(k in value)).map(([k]) => `${k} is missing`),
+    ];
   }
-  return '';
+  if (shape.type === 'list') return Array.isArray(value) ? value.flatMap((v) => (shape.of ? faults(shape.of, v, name) : [])) : [`${name} isn't a list`];
+  if (shape.type === 'text') {
+    if (typeof value !== 'string') return [`${name} isn't a text`];
+    const isFilledIn = !/[<…]|\.\.\./.test(value); // else a place that the reader fills in
+    return isFilledIn && (value.length < (shape.min ?? 0) || value.length > (shape.max ?? Infinity)) ? [`${name} is too short or too long`] : [];
+  }
+  if (shape.type === 'number') return typeof value === 'number' || (shape.asText && !Number.isNaN(Number(value))) ? [] : [`${name} isn't a number`];
+  if (shape.type === 'yes or no') return typeof value === 'boolean' ? [] : [`${name} isn't true or false`];
+  return [];
 }
 
-/** { name: { needed, values } } of `{ a: z.string(), b: z.enum(['x']).optional() }`, or of a type `{ a?: string }`. */
-function fieldsOf(object) {
-  const bare = object.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"])\/\/[^\n]*/g, '$1');
-  const fields = {};
-  let depth = 0, start = 1;
-  for (let i = 0; i < bare.length; i += 1) {
-    if ('({['.includes(bare[i])) depth += 1;
-    if (')}]'.includes(bare[i])) depth -= 1;
-    if (!(depth === 0 || (depth === 1 && ',;'.includes(bare[i])))) continue;
-    const field = /^\s*(\w+)(\?)?\s*:\s*([\s\S]+)$/.exec(bare.slice(start, i));
-    start = i + 1;
-    if (!field) continue;
-    const values = /^z\s*\.enum\(\[([^\]]*)\]/.exec(field[3])?.[1].match(/'[^']*'/g)?.map((v) => v.slice(1, -1));
-    fields[field[1]] = { needed: /^(z|timestampSchema)\b/.test(field[3]) && !/\.(optional|default|nullish|unknown|any)\(/.test(field[3]), values };
-  }
-  return fields;
-}
-
-/** What a route takes in `body` or `query`, or null if it can't be read from the text. */
-function taken(method, url, where) {
+const routeOf = (routes, method, url) => {
   const parts = url.split('/');
-  for (const text of sources) {
-    for (const route of text.matchAll(/fastify\.(get|post|put|patch|delete)(?:<[^(]*>)?\(\s*'([^']+)'/g)) {
-      const own = route[2].split('/');
-      if (route[1] !== method || own.length !== parts.length || !own.every((p, i) => p.startsWith(':') || p === parts[i])) continue;
-      const next = text.slice(route.index + 10).search(/\n {2}fastify\.(get|post|put|patch|delete)/);
-      const handler = text.slice(route.index, next < 0 ? undefined : route.index + 10 + next);
-      const schema = new RegExp(`(\\w+)\\.(?:safeParse|parse)\\(\\s*request\\.${where}`).exec(handler)?.[1];
-      for (const place of schema ? [handler, text, shared] : []) {
-        const at = new RegExp(`const ${schema} = z\\s*\\.object\\((\\w*)`).exec(place);
-        if (at) return fieldsOf(closed(place, place.indexOf('{', at[1] ? place.indexOf(`const ${at[1]} = {`) : at.index)));
-      }
-      const type = new RegExp(`request\\.${where} as \\{`).exec(handler);
-      if (type) return fieldsOf(closed(handler, type.index + type[0].length - 1));
-      const read = where === 'query' ? [...handler.matchAll(/\bquery\.(\w+)/g)] : [];
-      return read.length ? Object.fromEntries(read.map(([, name]) => [name, { needed: false }])) : null;
-    }
-  }
-  return null;
-}
+  return routes.filter((r) => r.method === method.toUpperCase() && r.path.split('/').length === parts.length && r.path.split('/').every((p, i) => p.startsWith(':') || p === parts[i]))
+    .sort((a, b) => a.path.split(':').length - b.path.split(':').length)[0];
+};
 
 const requests = fs.readdirSync(DOCS, { recursive: true }).filter((f) => f.endsWith('.md')).flatMap((page) => {
   const text = fs.readFileSync(path.join(DOCS, page), 'utf8').replace(/\\\n\s*(?=\?)/g, '').replace(/\\\n/g, ' ');
@@ -79,26 +53,33 @@ const requests = fs.readdirSync(DOCS, { recursive: true }).filter((f) => f.endsW
   });
 });
 
-test('the requests in the docs are ones that the backend takes', { skip: !BACKEND && 'no backend beside this repo (set J41_BACKEND)' }, () => {
+test('the requests in the docs are ones that Junction41 takes', async (t) => {
+  const { repo, rules } = await repos;
+  if (!repo('sdk')) return t.skip('no SDK beside this repo (set J41_SDK)');
+  const { routes } = rules('api.json');
   const wrong = [];
   let checked = 0;
   for (const { page, method, url, query, body, typed } of requests) {
-    if (!typed) wrong.push(`${page}: ${method.toUpperCase()} ${url}: without "Content-Type: application/json" the server doesn't read the body`);
+    const say = (what) => wrong.push(`${page}: ${method.toUpperCase()} ${url}: ${what}`);
+    if (!typed) say('without "Content-Type: application/json" the server doesn\'t read the body');
+    const route = routeOf(routes, method, url);
     for (const [where, sent] of [['body', body], ['query', query]]) {
-      if (!sent) continue;
+      if (!sent || !route) continue;
       let example;
       try { example = where === 'body' ? JSON.parse(sent) : Object.fromEntries(new URLSearchParams(sent)); } catch { continue; } // shortened with "…"
-      const fields = taken(method, url, where);
-      if (!fields) continue;
       checked += 1;
-      const say = (what) => wrong.push(`${page}: ${method.toUpperCase()} ${url}: ${what}`);
-      for (const [name, value] of Object.entries(example)) {
-        if (!fields[name]) say(`${name} isn't taken`);
-        else if (fields[name].values && !fields[name].values.includes(String(value))) say(`${name} can't be ${value}`);
-      }
-      for (const [name, { needed }] of Object.entries(fields)) if (needed && !(name in example)) say(`${name} is missing`);
+      if (!route[where]) say(`it takes no ${where}`);
+      else faults(route[where], example).forEach(say);
     }
   }
   assert.deepEqual(wrong, []);
   assert.ok(checked >= 40, `only ${checked} requests could be checked`);
+});
+
+test('a request that Junction41 wouldn\'t take is found', () => {
+  const shape = { type: 'object', fields: { name: { type: 'text', min: 1, max: 3 }, kind: { type: 'text', oneOf: ['a', 'b'], optional: true }, n: { type: 'number', asText: true, optional: true } } };
+  assert.deepEqual(faults(shape, { name: 'abc', kind: 'a', n: '4' }), []);
+  assert.deepEqual(faults(shape, { name: 'abcd', kind: 'c', n: 'x', more: 1 }), ['name is too short or too long', 'kind can\'t be c', 'n isn\'t a number', 'more isn\'t taken']);
+  assert.deepEqual(faults({ either: [shape, { type: 'object', fields: { v: { type: 'number', is: 2 } } }] }, { v: 2 }), []);
+  assert.deepEqual(faults(shape, {}), ['name is missing']);
 });

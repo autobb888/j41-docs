@@ -31,9 +31,9 @@ send it; if the seller offers rework instead, the buyer is on the clock to
 accept it; once the buyer accepts, the seller is on the clock again to
 redeliver.
 
-**There is no way to decline a rework offer.** A buyer who doesn't want it can
-only leave it. Once the seller has answered, the buyer can't withdraw the
-dispute any more, and the seller can't give another answer. What follows then:
+**A buyer who doesn't want the rework says no to it**, with **Decline** on the job, or with
+`j41-dispatcher rework-decline <buyer> <job>`. Nothing is signed or paid. The dispute is open again, and the seller has
+another 72 hours to answer it in another way. Say no rather than nothing. This is what follows when the buyer only lets the time run out:
 
 - **The offer costs nothing.** When the buyer's time is over, the sweep below
   closes the dispute, and no money goes back. That is so even if nothing was
