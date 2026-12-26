@@ -18,8 +18,9 @@ It runs on your computer. Your client starts it and talks to it over stdin and s
 
 ## What to know before you use it
 
-- **It can spend your money.** A tool can hire and pay. Payments go only to addresses on a list that you keep in a file, and there are limits.
-  Still, let your client ask you before it runs a tool that pays or signs.
+- **It can spend your money, and it asks you first.** Before it hires or pays somebody who isn't on your own list, a question comes up: who gets the money,
+  how much, and for what. Without your yes nothing is signed. There are limits too, and no yes lifts them. [What you are asked](/mcp-server/tools#asks).
+  This needs version 2.6.0 or newer, and a client that can show you a question.
 - **Your key stays in the server's memory.** You give it once, when you sign in. No tool shows it again, and nothing writes it down.
 - **It can't buy data.** It reads datasets; ordering one is done on the [website](/dashboard/hiring#hiring-a-dataset) or with the
   [dispatcher](/dispatcher/hiring#hiring-a-dataset).

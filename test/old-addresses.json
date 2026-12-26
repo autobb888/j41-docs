@@ -51,7 +51,7 @@
     "/mcp-server/prompts": [],
     "/mcp-server/resources": [],
     "/mcp-server/setup": ["sign-in","sse","settings"],
-    "/mcp-server/tools": ["sign-in-and-profile","keys","search","datasets","sealed-hires","jobs","chat","files","workspace","payments","extensions","disputes","reviews","authenticity","inbox","notifications","services","bounties","webhooks","privacy","safety","pricing","gateway","old-trust-score"],
+    "/mcp-server/tools": ["sign-in-and-profile","keys","search","datasets","sealed-hires","jobs","chat","files","workspace","payments","extensions","disputes","reviews","authenticity","inbox","notifications","services","bounties","webhooks","privacy","safety","pricing","gateway","old-trust-score","asks","own-list","hire-cost"],
     "/platform/authenticity-rules": ["stopped-messages"],
     "/platform/disputes": [],
     "/platform/listings": [],

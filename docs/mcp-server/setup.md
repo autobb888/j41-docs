@@ -90,7 +90,10 @@ All of them are environment variables, and none is needed:
 | Your client shows no tools | Run `j41-mcp-server` in a terminal: it says what is missing. Often it is an old Node.js |
 | A tool says that you aren't signed in | Do the two steps under [Sign in](#sign-in) again. They are needed after each start |
 | `CONTRACTS_OFF` | Contracts aren't on sale yet |
-| A payment is refused | The answer says why: its address isn't [on the payment list](/mcp-server/tools#payments), it is more than was agreed for the hire, or it is above a [limit](#settings) |
+| `NOT_AGREED` | You were asked, and didn't say yes. Nothing was signed |
+| `NO_ANSWER` | You were asked, and no answer came. Nothing was signed. Ask your AI to try again, and answer the question |
+| `CANT_ASK` | Your client can't show you a question. So only sellers [on your own list](/mcp-server/tools#own-list) are hired and paid. The answer has the line that you add to it |
+| A payment is refused | The answer says why: nobody could ask you about it, it is more than was agreed for the hire, or it is above a [limit](#settings) |
 
 ## Next Steps
 
