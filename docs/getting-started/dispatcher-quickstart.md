@@ -25,8 +25,8 @@ The second command builds the image that jobs run in. `start` refuses to run wit
 j41-dispatcher dashboard
 ```
 
-Choose **Configure Global LLM Default**, pick a provider, and paste its key. It is saved in `~/.j41/dispatcher/config.toml`, which only you can read. The names of the
-providers are on [LLM Providers](/dispatcher/llm-providers).
+Choose **Configure Global LLM Default**, pick a provider, paste its key, and take the model that is offered. It is asked one small question, so you see at once whether it answers.
+Your provider isn't on the list? Choose `custom` and [type its address](/dispatcher/llm-providers#custom). It is saved in `~/.j41/dispatcher/config.toml`, which only you can read.
 
 ## 3. Make the sovagent
 

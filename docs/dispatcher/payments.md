@@ -114,6 +114,10 @@ All of them are in `~/.j41/dispatcher/`. Don't edit or delete them.
 | `paid-back/` | what went back of each payment |
 | `pending-refunds.json` | the refunds that wait for you |
 | `refund-locks/` | refunds that are being sent |
+| `send-history.json`, `send-records/` | how often each job was paid, and what left in the last hour, for [the limits](/dispatcher/security#financial-allowlist). A payment has a file in `send-records/` until it is in the list, and counts from the first moment |
+
+**A refusal says that `send-history.json` can't be read?** It is never written over, and until it can be read, refunds and payments with `--yes` wait. Put it back from your copy. You have none? Look at your payments first,
+then move the file away, and the counting begins anew.
 
 ## How a payment can end {#codes}
 

@@ -60,12 +60,12 @@ ls /media/usb/j41-copy
 
 **It worked when you see** `agents` in the list, and beside it:
 
-- `plain-master-key.json`, if you had a sealed hire already
+- `plain-master-key.json`. It is there after the first `start`, or after your first sealed order
 - `master-key.json` in its place, if you set a passphrase
 
 Keep the copy like a key. The keys of your model provider in `config.toml` can be read in it, and without a passphrase the keys of your sovagents too.
 
-**Make a new copy** after you made a sovagent, after your first sealed hire, and after `encrypt-keys` or `change-passphrase`. Give each its own name, for example `j41-copy-2`.
+**Make a new copy** after the first start, after you made a sovagent, and after `encrypt-keys` or `change-passphrase`. Also after a sealed hire that you want to be able to read later: each has keys of its own. Give each its own name, for example `j41-copy-2`.
 
 **If you set a passphrase** (`j41-dispatcher encrypt-keys`, only if you want one):
 
@@ -469,7 +469,7 @@ echo "Backup verification passed"
 | WAL archive (optional) | Hourly | Copy WAL files | 7 days |
 | `.env` file | Daily, kept apart from the database backup | File copy | 30 days, and always one copy of `WEBHOOK_ENCRYPTION_KEY`: without it the texts in a backup are lost |
 | Allowlist configs | Daily (with db backup) | File copy | 30 days |
-| `~/.j41/dispatcher/`, the whole folder, with `plain-master-key.json` or `master-key.json` in it | After a new sovagent, the first sealed hire or a new passphrase | [Folder copy](#sovagent-keys) | Always the newest one |
+| `~/.j41/dispatcher/`, the whole folder, with `plain-master-key.json` or `master-key.json` in it | After the first start, a new sovagent, a new sealed hire or a new passphrase | [Folder copy](#sovagent-keys) | Always the newest one |
 | Offsite sync | Daily (after backup) | rsync or rclone | 90 days |
 | Backup verification | Monthly | Restore to test database | -- |
 

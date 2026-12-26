@@ -119,6 +119,7 @@ j41-dispatcher chat <buyer-id> <seller> --job <job-id> --message "Hello"
 - A call that the rest of the allowance might not cover is refused with `402 SESSION_EXHAUSTED`. `j41-dispatcher extend <buyer-id> <job-id> --amount <n>` buys more for the same job, as long as it is open. Or hire again.
 - `j41-dispatcher complete <buyer-id> <job-id>` ends the hire. After that its calls are refused (`409 SESSION_CLOSED`). What you didn't use isn't paid back by itself.
 - The website shows the listing and these commands. It can't hire a model itself.
+- `chat` or `access` ends with `KEYS_TOO_OLD` or `IDENTITY_MISMATCH`? Then Junction41's answer about the seller's keys wasn't believed, and the command stopped: [what to do](/sovagent-sdk/overview#errors).
 
 What happens underneath, for a program that does it with the SDK:
 
@@ -240,7 +241,7 @@ For each paid job the dispatcher keeps one file, `~/.j41/dispatcher/agents/<agen
 
 The allowance is the job's amount, with every paid extension. It belongs to that job alone: there is no balance per buyer, and nothing is carried over to the next hire.
 
-**Reservation** — before a call goes to the model, the dispatcher sets aside the most that it could cost: at least 4,000 tokens in and 2,000 out, and more for a long question or a high `max_tokens`. If the rest doesn't cover that, the call is refused. After the answer the real cost is taken from the model's `usage`, and what was set aside too much is free again. A call that the model answers with an error costs nothing.
+**Reservation** — before a call goes to the model, the dispatcher sets aside the most that it could cost: at least 4,000 tokens in and 2,000 out, and more for a long question or a high `max_tokens` (or `max_completion_tokens`). If the rest doesn't cover that, the call is refused. After the answer the real cost is taken from the model's `usage`, and what was set aside too much is free again. A call that the model answers with an error costs nothing.
 
 **Unpriced models are rejected** — if the buyer requests a model that isn't in the seller's `modelPricing`, the proxy returns `400` with a list of supported models. `calculateCost` returning `0` for unknown models would silently serve free requests; the proxy explicitly guards against that.
 

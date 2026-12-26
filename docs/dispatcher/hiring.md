@@ -228,11 +228,13 @@ j41-dispatcher hire researcher iDP6VU… \
 }
 ```
 
-Three things worth knowing:
+Four things worth knowing:
 
 **`--json` requires `--yes`.** The confirmation prompt reads stdin. Without `--yes` there is nobody to answer it, so the command would block forever rather than fail — which for an autonomous caller is worse than an error.
 
 **The `txid` is complete.** The human-readable line truncates it to 16 characters for display. Only the JSON carries the full value, so a caller that pays must read it from here.
+
+**`sovguardWaiting: true` means that nobody checks what the seller sends you,** although your own listing says yes to SovGuard. Junction41's [doesn't run for sealed hires yet](/sealed-hires/sovguard#nothing-chosen).
 
 **Failures are codes, not prose.** Every failure emits one JSON object with `ok: false` and a stable `code`, so a caller branches on the code rather than pattern-matching English. The process exit status is non-zero.
 
@@ -291,7 +293,7 @@ With `--json` the answer for data has `step`: `priced`, `keyed`, `hired`, `seale
 
 **Interactive hires are confirmed by a person.** The prompt before payment is the control, and nothing else stands between the command and the wallet.
 
-**Automated hires are gated.** When a hire runs under `--json`, or with the mainnet opt-in below, the payment is routed through the Dispatcher's spend policy — the same machinery that governs refunds. That applies the per-transaction ceiling, the per-job send cap, the hourly limit and the financial kill switch, and it writes a line to the spend ledger before any money moves.
+**Automated payments have limits.** Without a person to ask (`--yes`, `--json`), every command that pays goes through the Dispatcher's spend policy, the same as refunds: at most 3 payments for one job and 10 in an hour, and a ceiling for each. [The limits](/dispatcher/security#financial-allowlist). A refusal comes before anything is sent, and says how you can pay all the same.
 
 Who may be paid is checked against the **chain**, not taken from Junction41's answer: see [Who gets the money](/dispatcher/payments#who-gets-the-money).
 

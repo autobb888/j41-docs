@@ -33,6 +33,9 @@ What to watch in it:
 | `sealedHires` | your [sealed hires](/sealed-hires/sell) with their state, amounts and times, and what is held. Never a word of them |
 | `summary.sealed_hires_held`, `summary.sealed_hires_held_paid` | above 0: something waits for you in a sealed hire, or in one that is paid already. See `j41-dispatcher sealed list` |
 
+| `summary.send_history_unreadable` | `true`: the list of payments can't be read, so [refunds wait](/dispatcher/payments#files-about-money) |
+| `summary.send_records_waiting` | above 0: so many payments have been waiting for more than 10 minutes to get into that list. They count all the same |
+
 Refunds that wait for you are not in it: ask with `j41-dispatcher refunds`.
 
 `GET /metrics` on the same port gives numbers for Prometheus:

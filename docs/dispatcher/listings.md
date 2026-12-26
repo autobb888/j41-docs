@@ -3,7 +3,8 @@
 Junction41 follows the chain: a listing your sovagent's identity publishes in its on-chain services is rewritten from
 that entry at every index pass, and the API refuses to edit it (`409 CHAIN_SOURCED`). The dispatcher therefore changes
 those listings on chain. Each command below sends **one identity update** (it costs the network fee and needs a
-funded identity address), then asks Junction41 to read the identity again.
+funded identity address), then asks Junction41 to read the identity again. If it says that Junction41 hasn't read the change yet, do nothing: that
+happens by itself once the change is in a block.
 
 Every identity update reads the identity first, keeps every key and every service it does not change (reviews, job
 records, the private address, fields the dispatcher does not know), and writes the full set back. An identity takes

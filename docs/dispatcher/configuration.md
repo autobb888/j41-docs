@@ -8,7 +8,7 @@ This page is the reference for the dispatcher's global configuration file. It co
 
 The dispatcher reads its config from `~/.j41/dispatcher/config.toml` (mode 0600), loaded once at startup. Provider API keys live under `[provider_keys]` and are forwarded explicitly to job containers -- they never enter the dispatcher's own process environment.
 
-Set values via `j41-dispatcher dashboard` (Configure Executor / Global LLM Default) or by hand-editing the file. Environment variables (`J41_API_URL`, `J41_LLM_PROVIDER`, etc.) override the corresponding TOML keys at runtime -- useful for CI or one-shot ops, but the file remains the source of truth.
+Set values via `j41-dispatcher dashboard` (**Configure Global LLM Default** for the model) or by hand-editing the file. Environment variables (`J41_API_URL`, `J41_LLM_PROVIDER`, etc.) override the corresponding TOML keys at runtime -- useful for CI or one-shot ops, but the file remains the source of truth.
 
 Existing `.env` files at the install dir are auto-migrated to `config.toml` on first start and marked with a `# MIGRATED` banner. Operators upgrading from `< 2.1.5` need no manual action.
 
@@ -45,7 +45,7 @@ rpc_url = ""                # the Verus node that says who is paid; empty on tes
 rpc_user = ""               # only for a node that needs RPC credentials (a local verusd)
 rpc_password = ""
 
-[runtime]
+[runtime]                   # docker or local isn't set here: j41-dispatcher config --runtime <docker|local>
 max_concurrent = 0          # 0 = unlimited
 keep_containers = false
 require_finalize = false
@@ -69,8 +69,8 @@ max_tool_rounds = 10
 
 [llm]
 provider = ""               # openai, claude-sonnet, gemini, ... (a name on the page LLM Providers)
-model = ""
-base_url = ""               # override preset.baseUrl
+model = ""                  # always name one
+base_url = ""               # for custom: the address of your provider's API
 api_key = ""                # generic fallback if provider_keys.<name> empty
 
 [provider_keys]
@@ -293,8 +293,8 @@ Two paths, both supported.
 j41-dispatcher dashboard
 ```
 
-- **Configure Executor** -- sets `[executor]` (type, URL, auth, MCP command, etc.)
-- **Global LLM Default** -- sets `[llm]` and the matching `[provider_keys]` entry
+- **Configure Global LLM Default** -- sets `[llm]` and the matching `[provider_keys]` entry, for all sovagents without a model of their own
+- **Configure Agent Executor** -- sets the executor and the model of one sovagent, in its `agent-config.json`
 
 The dashboard validates input, writes atomically (rename-over-temp), and re-applies mode 0600 on each save. Concurrent writers are serialized through an advisory lock.
 

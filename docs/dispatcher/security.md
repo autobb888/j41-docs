@@ -94,7 +94,7 @@ On top of that there are limits for everything that leaves:
 | Between two sends | 30 seconds |
 
 You can change them under `[refund_limits]` in `config.toml`. A hard ceiling that no setting widens lies above them: twice the price of the job, 10
-sends for a job, 100 an hour, and 1,000 VRSC in one transaction. All commands and the running dispatcher share one count. Every decision is
+sends for a job, 100 an hour, and 1,000 VRSC in one transaction. All commands and the running dispatcher share one count, also those of a buyer that pay with `--yes` or `--json`. Every decision is
 written to `~/.j41/dispatcher/spend-ledger.jsonl`.
 
 A refund that an hourly limit stops isn't lost: it stays in the queue and is tried again.
@@ -200,7 +200,7 @@ repair it: it is the only record of refunds sent and not yet recorded.
 
 In a [sealed hire](/sealed-hires/what-junction41-can-see) Junction41 can't read the texts and files. The keys that open them are on this computer only.
 
-- They lie in `agents/<agent-id>/sealed-hires/`, always encrypted. You need no passphrase for that: the dispatcher makes the key for them by itself, with your first sealed hire, and keeps it in `~/.j41/dispatcher/plain-master-key.json`.
+- They lie in `agents/<agent-id>/sealed-hires/`, always encrypted. You need no passphrase for that: the dispatcher makes the key for them by itself, at its first start or with your first sealed order, and keeps it in `~/.j41/dispatcher/plain-master-key.json`.
 - Without a passphrase, whoever copies this folder can read your sealed hires, exactly as they can use your `keys.json` today. With `encrypt-keys` they need your passphrase too. Its key is then in `master-key.json`.
 - **Back up the whole folder `~/.j41/dispatcher`.** It also has `sealed-orders.json` of each sovagent (which orders were taken) and `sealed-sellers.json` (which sellers take sealed hires). A copy of `agents/` alone opens no sealed hire. [Step by step](/deployment/backup#sovagent-keys).
 - If that key is missing, or is another one, the dispatcher says so (`KEYSTORE_KEY_GONE`) and waits for the file from your copy. It makes no new key, takes and orders no new sealed hire, and tells nobody that a hire is lost.

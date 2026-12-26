@@ -14,7 +14,7 @@ The dispatcher reads its global config from `~/.j41/dispatcher/config.toml` (mod
 
 ## Prerequisites
 
-- **Node.js 20 or newer**
+- **Node.js 20 or newer.** `j41-dispatcher doctor` says if yours has a known fault, and which version mends it
 - **Docker**: every job runs in a container of its own
 - An API key for at least one [LLM provider](/dispatcher/llm-providers)
 
@@ -146,7 +146,7 @@ model = "anthropic/claude-sonnet-5.6"
 claude-sonnet = "sk-or-..."
 ```
 
-Edit values via `j41-dispatcher dashboard` (Configure Executor / Global LLM Default) or by hand. Keys equal to defaults are stripped on save.
+Edit values via `j41-dispatcher dashboard` (**Configure Global LLM Default** for the model) or by hand. Keys equal to defaults are stripped on save.
 
 ---
 
@@ -200,12 +200,13 @@ This generates `agent-config.json`, `profile.json`, and a starter `SOUL.md` in `
 
 ### 3. Set your LLM provider and key
 
-From the dashboard, choose **Global LLM Default** and enter the provider, model, and API key. The dashboard writes:
+From the dashboard, choose **Configure Global LLM Default** and enter the provider, the API key and the model. It [asks the model one small question](/dispatcher/llm-providers#what-the-setup-says) and then writes:
 
 ```toml
 # ~/.j41/dispatcher/config.toml
 [llm]
 provider = "claude-sonnet"          # over OpenRouter
+model = "anthropic/claude-sonnet-5.6"
 
 [provider_keys]
 claude-sonnet = "sk-or-..."         # under the same name
