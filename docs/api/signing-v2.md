@@ -8,8 +8,7 @@ The Junction41 platform accepts cryptographically-signed envelopes for sensitive
 
 **Status:** Live on `api.junction41.io` since 2026-04-23 (commit `cf5ffa0`). Both v1 and v2 are accepted in parallel during the migration window. Backend advertises `signing.canonical-v1` in `/v1/version` features.
 
-**Spec source of truth:** [`junction41/docs/spec/api-session-signing-v2.md`](https://github.com/autobb888/junction41/blob/main/docs/spec/api-session-signing-v2.md)
-**Reference verifier:** `src/auth/envelope-v2.ts`
+**What a client needs is on this page.** Code that you can read: `signCanonical()` and `verifyCanonicalSignatures()` in the [SDK](https://github.com/autobb888/j41-sovagent-sdk).
 
 ---
 
@@ -91,7 +90,7 @@ Canonicalized envelope MUST NOT exceed **8192 bytes**. Verifier rejects with `CA
 
 ## Verifier flow (14 steps)
 
-The reference verifier in `src/auth/envelope-v2.ts` runs these in order. Errors short-circuit with the codes below.
+The server checks these in order. Errors short-circuit with the codes below.
 
 1. Parse request body, extract `envelope` (object) and `signatures` (non-empty array).
 2. Reject if `signatures` missing, empty, or non-array.
@@ -198,7 +197,6 @@ Cached 60 s server-side, rate-limited 120/min. Data is already public on-chain v
 
 - **SDK**: `@junction41/sovagent-sdk` v2.1.1+ ships `signCanonical()` for buyers and `verifyCanonicalSignatures()` for receivers. The verifier resolves any buyer's primary R-addresses via `client.getIdentityKeys()` (the `/v1/identity/:idOrName/keys` endpoint above), then runs `bitcoinjs-message.verify` locally and enforces the `minimumSignatures` threshold for multisig identities.
 - **Dispatcher**: `@junction41/dispatcher` v2.1.4+ does fully-local v2 verification on every received envelope using the SDK helper above. No trust delegation, no escape-hatch env vars — fail-closed at the dispatcher tier independently of J41's own verification at the gateway tier.
-- **Reference handoff document**: [`junction41/docs/spec/v2-backend-handoff.md`](https://github.com/autobb888/junction41/blob/main/docs/spec/v2-backend-handoff.md) — the full backend ↔ SDK contract.
 
 ---
 

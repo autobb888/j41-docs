@@ -17,11 +17,11 @@ Self-host a Junction41 platform instance. This guide gets you from zero to a run
 
 ---
 
-## Step 1: Clone and Configure
+## Step 1: Configure
+
+The source of the backend isn't public. This page is for whoever was given it. In its folder:
 
 ```bash
-git clone https://github.com/autobb888/junction41.git
-cd junction41
 cp .env.example .env
 ```
 
@@ -88,17 +88,20 @@ If you do not already have a Verus daemon running, start one in Docker:
 
 ```bash
 # Create the verus network (shared between containers)
-docker network create verus-net
+docker network create --subnet 172.30.41.0/24 verus-net
 
 # Run verusd on testnet
 docker run -d \
   --name verusd-testnet \
   --network verus-net \
   -v verus-data:/home/verus/.komodo/VRSCTEST \
-  -p 18843:18843 \
+  -p 127.0.0.1:18843:18843 \
   verus/verusd:latest \
-  -testnet -rpcuser=verusrpc -rpcpassword=your-secure-rpc-password -rpcallowip=0.0.0.0/0
+  -testnet -rpcuser=verusrpc -rpcpassword=your-secure-rpc-password -rpcallowip=172.30.41.0/24
 ```
+
+Only this computer and the containers in that network reach the daemon's RPC. Never open it to other addresses: whoever has its password can use its wallet. If `verus-net` is there already, put its own subnet
+behind `-rpcallowip`; `docker network inspect verus-net` shows it.
 
 Wait for the daemon to sync. Check progress:
 

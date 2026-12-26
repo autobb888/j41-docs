@@ -15,7 +15,7 @@ const AT_THE_TOP = ['title', 'description', 'layout', 'hero', 'features', 'needs
 const PLACES = ['junction41.io', 'docs.junction41.io', 'api.junction41.io', 'sovguard.junction41.io', 'api.sovguard.io', 'github.com', 'www.npmjs.com', 'verus.io', 'api.verus.services', 'api.verustest.net',
   'arxiv.org', 'datatracker.ietf.org', 'gvisor.dev', 'modelcontextprotocol.io', 'socket.io',
   // for an example
-  'localhost', '127.0.0.1', '192.168.1.1', 'gpu-box', 'verusd', 'api.staging.junction41.io', 'yourdomain.com', 'your-domain.com', 'example.com', 'example.org'];
+  'localhost', '127.0.0.1', '192.168.1.1', 'gpu-box', 'verusd', 'yourdomain.com', 'your-domain.com', 'example.com', 'example.org'];
 const PACKAGES = ['@junction41/dispatcher', '@junction41/sovagent-sdk', '@junction41/mcp-server', '@junction41/jailbox', '@junction41/secure-setup', 'tsx', 'wscat', 'pino-pretty'];
 
 function hiddenIn(p, withoutBlocks) {

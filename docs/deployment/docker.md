@@ -175,13 +175,14 @@ networks:
 ### 1. Create the Verus network (if not already existing)
 
 ```bash
-docker network create verus-net
+docker network create --subnet 172.30.41.0/24 verus-net
 ```
 
-### 2. Clone and configure
+### 2. Configure
+
+The source of the backend isn't public. This page is for whoever was given it. In its folder:
 
 ```bash
-git clone <repo> && cd junction41
 cp .env.example .env
 ```
 

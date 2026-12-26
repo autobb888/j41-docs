@@ -273,10 +273,9 @@ sudo journalctl -u j41-dispatcher -f
 
 The provider API key, LLM provider, model, and other settings come from `/home/j41/.j41/dispatcher/config.toml`. Edit them with `sudo -u j41 j41-dispatcher dashboard` or by hand-editing the file. Avoid putting provider keys in `Environment=` lines -- they would land in the systemd journal on errors and propagate to any subprocess. The TOML file keeps the key scoped to the dispatcher process and the job containers it spawns.
 
-If you genuinely need a per-environment override (e.g. a staging API URL), the runtime knobs accept env vars:
+If this service needs a setting of its own, the runtime knobs accept env vars:
 
 ```ini
-Environment=J41_API_URL=https://api.staging.junction41.io
 Environment=J41_LOG_LEVEL=debug
 ```
 
