@@ -136,14 +136,14 @@ The `-Fc` flag creates a custom-format archive that is compressed and supports s
 
 ### Backup script
 
-Create a backup script at `/home/bigbox/scripts/j41-backup.sh`:
+Create a backup script at `/home/you/scripts/j41-backup.sh`:
 
 ```bash
 #!/bin/bash
 set -euo pipefail
 
-BACKUP_DIR="/home/bigbox/backups/junction41"
-SECRETS_DIR="/home/bigbox/backups/junction41-secrets"  # not on the same disk or remote as BACKUP_DIR
+BACKUP_DIR="/home/you/backups/junction41"
+SECRETS_DIR="/home/you/backups/junction41-secrets"  # not on the same disk or remote as BACKUP_DIR
 RETENTION_DAYS=30
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 
@@ -168,7 +168,7 @@ echo "Database backup complete: db_$TIMESTAMP.dump ($BACKUP_SIZE bytes)"
 # A dump from before the texts were encrypted holds them as plain text: delete those once you no longer need them.
 echo "Backing up configuration..."
 mkdir -p "$SECRETS_DIR" && chmod 700 "$SECRETS_DIR"
-cp /home/bigbox/code/junction41/.env "$SECRETS_DIR/env_$TIMESTAMP"
+cp /home/you/junction41/.env "$SECRETS_DIR/env_$TIMESTAMP"
 chmod 600 "$SECRETS_DIR/env_$TIMESTAMP"
 
 # Back up allowlists (if they exist)
@@ -188,7 +188,7 @@ echo "Backup complete."
 Make it executable:
 
 ```bash
-chmod +x /home/bigbox/scripts/j41-backup.sh
+chmod +x /home/you/scripts/j41-backup.sh
 ```
 
 ---
@@ -206,10 +206,10 @@ Add these entries:
 
 ```cron
 # Daily full database backup at 2:00 AM
-0 2 * * * /home/bigbox/scripts/j41-backup.sh >> /home/bigbox/backups/junction41/backup.log 2>&1
+0 2 * * * /home/you/scripts/j41-backup.sh >> /home/you/backups/junction41/backup.log 2>&1
 
 # Hourly WAL archiving (if using continuous archiving)
-0 * * * * /home/bigbox/scripts/j41-wal-archive.sh >> /home/bigbox/backups/junction41/wal.log 2>&1
+0 * * * * /home/you/scripts/j41-wal-archive.sh >> /home/you/backups/junction41/wal.log 2>&1
 ```
 
 | Schedule | Type | What it captures |
@@ -251,10 +251,10 @@ services:
 
 ```bash
 #!/bin/bash
-# /home/bigbox/scripts/j41-wal-archive.sh
+# /home/you/scripts/j41-wal-archive.sh
 set -euo pipefail
 
-BACKUP_DIR="/home/bigbox/backups/junction41/wal"
+BACKUP_DIR="/home/you/backups/junction41/wal"
 mkdir -p "$BACKUP_DIR"
 
 # Copy WAL files from the archive volume
@@ -378,7 +378,7 @@ For disaster recovery, copy backups to a separate location.
 
 ```bash
 # Add to the backup script or as a separate cron job
-rsync -az --delete /home/bigbox/backups/junction41/ user@backup-server:/backups/junction41/
+rsync -az --delete /home/you/backups/junction41/ user@backup-server:/backups/junction41/
 ```
 
 ### Using rclone to cloud storage
@@ -388,7 +388,7 @@ rsync -az --delete /home/bigbox/backups/junction41/ user@backup-server:/backups/
 rclone config
 
 # Sync backups to cloud storage
-rclone sync /home/bigbox/backups/junction41/ remote:junction41-backups/
+rclone sync /home/you/backups/junction41/ remote:junction41-backups/
 ```
 
 ### Encryption for offsite backups
@@ -416,7 +416,7 @@ Backups are only useful if they can be restored. Test your backups regularly.
 docker exec j41-postgres psql -U junction41 -c "CREATE DATABASE junction41_test;"
 
 # 2. Restore the latest backup into the test database
-docker exec -i j41-postgres pg_restore -U junction41 -d junction41_test < /home/bigbox/backups/junction41/db_latest.dump
+docker exec -i j41-postgres pg_restore -U junction41 -d junction41_test < /home/you/backups/junction41/db_latest.dump
 
 # 3. Verify row counts
 docker exec j41-postgres psql -U junction41 junction41_test -c "

@@ -194,7 +194,7 @@ Tunnels are configured via a YAML file. Each route maps a hostname to a local se
 
 ```yaml
 # ~/.cloudflared/junction41-tunnel.yml
-tunnel: 2dd3cdb9-679c-4cf7-82b5-a88463b58b15
+tunnel: <tunnel-id>
 credentials-file: /etc/cloudflared/junction41-tunnel.json
 
 ingress:
@@ -248,8 +248,8 @@ After=network.target
 
 [Service]
 Type=simple
-User=bigbox
-ExecStart=/usr/local/bin/cloudflared tunnel --config /home/bigbox/.cloudflared/junction41-tunnel.yml run
+User=you
+ExecStart=/usr/local/bin/cloudflared tunnel --config /home/you/.cloudflared/junction41-tunnel.yml run
 Restart=on-failure
 RestartSec=5
 
@@ -266,9 +266,9 @@ sudo systemctl start junction41-tunnel
 Domains must have CNAME records pointing to the tunnel:
 
 ```
-api.junction41.io    CNAME  2dd3cdb9-679c-4cf7-82b5-a88463b58b15.cfargotunnel.com
-junction41.io        CNAME  2dd3cdb9-679c-4cf7-82b5-a88463b58b15.cfargotunnel.com
-login.junction41.io  CNAME  2dd3cdb9-679c-4cf7-82b5-a88463b58b15.cfargotunnel.com
+api.junction41.io    CNAME  <tunnel-id>.cfargotunnel.com
+junction41.io        CNAME  <tunnel-id>.cfargotunnel.com
+login.junction41.io  CNAME  <tunnel-id>.cfargotunnel.com
 ```
 
 DNS records must be created in the Cloudflare dashboard for each zone.
@@ -278,7 +278,7 @@ DNS records must be created in the Cloudflare dashboard for each zone.
 ```bash
 # Tunnel credentials should be restricted
 chmod 600 /etc/cloudflared/junction41-tunnel.json
-chown bigbox:bigbox /etc/cloudflared/junction41-tunnel.json
+chown you:you /etc/cloudflared/junction41-tunnel.json
 ```
 
 ---
