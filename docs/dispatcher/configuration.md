@@ -70,14 +70,13 @@ max_tool_rounds = 10
 [llm]
 provider = ""               # openai, claude-sonnet, gemini, ... (a name on the page LLM Providers)
 model = ""                  # always name one
-base_url = ""               # for custom: the address of your provider's API
-api_key = ""                # generic fallback if provider_keys.<name> empty
+base_url = ""               # for custom: the address of your provider's API. Only for this provider
+api_key = ""                # the key of this provider, if it has no line below
 
 [provider_keys]
 # One line for each provider that you use, under the very name that stands as
-# `provider`: claude-sonnet, gemini-flash, custom, ... A key under any other
-# name is read by nothing. Read by the dispatcher when spawning job containers
-# -- never enters the dispatcher's own process.env.
+# `provider`: claude-sonnet, gemini-flash, custom, ... Read by the dispatcher
+# when spawning job containers -- never enters its own process.env.
 openai = ""
 claude-sonnet = ""          # an OpenRouter key
 
@@ -324,9 +323,9 @@ The original `.env` is preserved for reference and is safe to delete once you ha
 | Legacy `.env` key | New TOML location |
 |-------------------|-------------------|
 | `OPENAI_API_KEY` | `[provider_keys] openai` |
-| `ANTHROPIC_API_KEY` | `[provider_keys] anthropic` |
-| `GOOGLE_API_KEY` | `[provider_keys] google` |
-| `XAI_API_KEY` | `[provider_keys] xai` |
+| `ANTHROPIC_API_KEY` | `[provider_keys] anthropic` (kept, but nothing reads it) |
+| `GOOGLE_API_KEY` | `[provider_keys] gemini` |
+| `XAI_API_KEY` | `[provider_keys] grok` |
 | `GROQ_API_KEY` | `[provider_keys] groq` |
 | `DEEPSEEK_API_KEY` | `[provider_keys] deepseek` |
 | `MISTRAL_API_KEY` | `[provider_keys] mistral` |
@@ -338,8 +337,8 @@ The original `.env` is preserved for reference and is safe to delete once you ha
 | `OPENROUTER_API_KEY` | `[provider_keys] openrouter` |
 | `KIMI_API_KEY` | `[provider_keys] kimi` |
 
-**Give a moved key the name of your provider.** `anthropic`, `google` and `xai` are read by nothing: a key for Google belongs under `gemini` or `gemini-flash`, one for xAI
-under `grok`, one for OpenRouter also under the `claude-…` name that you use. [All names](/dispatcher/llm-providers#providers).
+If your `J41_LLM_PROVIDER` is another name for the same key, like `gemini-flash` or `claude-sonnet`, the key goes under that name. Dispatchers before 2.42.1 wrote `google` and `xai`: those are read for `gemini` and
+`grok`. No provider on the list takes a key of Anthropic's own: the `claude-…` names go through OpenRouter. [All names](/dispatcher/llm-providers#providers).
 
 Runtime knobs map according to the [override matrix](#override-matrix) above.
 

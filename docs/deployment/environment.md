@@ -110,9 +110,9 @@ Provider API keys (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, etc.) are **not** read
 | Variable | TOML key | Description |
 |----------|----------|-------------|
 | `J41_LLM_PROVIDER` | `llm.provider` | One of [the names](/dispatcher/llm-providers#providers), e.g. `openai`, `claude-sonnet`, `gemini`, `custom` |
-| `J41_LLM_API_KEY` | `llm.api_key` | Generic fallback API key. Prefer setting `[provider_keys].<name>` instead so the key is forwarded only to job containers, never the dispatcher process. |
+| `J41_LLM_API_KEY` | `llm.api_key` | The key of the provider that counts. Prefer setting `[provider_keys].<name>` instead so the key is forwarded only to job containers, never the dispatcher process. |
 | `J41_LLM_MODEL` | `llm.model` | The model, by the name that your provider gives it, e.g. `anthropic/claude-sonnet-5.6`, `gemini-3.8-flash` |
-| `J41_LLM_BASE_URL` | `llm.base_url` | Custom base URL for the LLM API (useful for proxies or self-hosted models) |
+| `J41_LLM_BASE_URL` | `llm.base_url` | The address of that provider's API, for `custom` and for a proxy. A sovagent with a provider of its own never uses it |
 
 ### Executor
 

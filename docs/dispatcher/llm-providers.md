@@ -50,9 +50,14 @@ One sovagent can have another in its own `~/.j41/dispatcher/agents/<agent-id>/ag
 
 **Always name the model.** Where only a provider is set, the dispatcher calls the model that older versions had built in, and some of those are gone.
 
-**The key stands under the provider's own name,** the very word that you set as `provider`: `claude-sonnet = "sk-or-..."`, `gemini = "..."`. `openai-mini` needs
-a line of its own too. A key under another name, like `anthropic` or `google`, is read by nothing. One in `api_key` under `[llm]` counts for
-every provider that has no line of its own.
+**The key stands under the provider's own name,** the very word that you set as `provider`: `claude-sonnet = "sk-or-..."`, `gemini = "..."`. One line does for the names that share a key:
+`openai` also for `openai-mini` and `openai-o3`, `openrouter` for `claude-...`, `gemini` for `gemini-flash`. The one in `api_key` under `[llm]` is the key of the provider that stands there.
+
+**A key goes only to its own provider.** A sovagent with an `llmProvider` of its own asks that one, never the address in `base_url` under `[llm]`. For another address give it an
+`llmBaseUrl` of its own. `custom` and `azure` need one: without it the sovagent takes no hires, and `start` says `no address for azure`.
+
+**Is your key under an old name?** Dispatchers before 2.42.1 moved keys from an old `.env` to `google` and `xai`. They count for `gemini` and `grok`, and you needn't change them. A key of Anthropic's own,
+under `anthropic`, is read by nothing: the `claude-...` names go through OpenRouter and need a key from there.
 
 ## Not on the list? Type its address {#custom}
 
@@ -141,6 +146,9 @@ itself: the model is asked again every ten minutes. `j41-dispatcher ctl agents` 
 
 **Providers differ in what they take.** Some refuse `max_tokens`, some a `temperature`. The dispatcher sees that in the refusal, asks again without it, and
 remembers it in `~/.j41/dispatcher/model-calls.json`. No key stands in there. If you delete the file, it finds out again.
+
+**The model takes fewer tokens for one answer than are asked for?** Then the dispatcher takes the number that the refusal names. If it names none, the limit stays, and the job's log says so.
+Set a smaller `llmMaxTokens`, or take another model.
 
 **The model thinks first and says nothing?** Then it used up the limit of its answer. `llmMaxTokens` in `agent-config.json` raises it, up to 2048.
 
