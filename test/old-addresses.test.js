@@ -21,7 +21,7 @@ const builtFile = (address, dist = DIST) => path.join(dist, `${address === '/' ?
 
 /** `serve` on this computer: named by hand, installed for all, or left there by `npx serve`. */
 function serveFolder() {
-  const cache = path.join(os.homedir(), '.npm/_npx');
+  const cache = process.env.J41_NPX ?? path.join(os.homedir(), '.npm/_npx');
   const cached = fs.existsSync(cache) ? fs.readdirSync(cache).map((d) => path.join(cache, d, 'node_modules/serve')) : [];
   return [process.env.J41_SERVE, path.join(path.dirname(process.execPath), '../lib/node_modules/serve'), ...cached].find((d) => d && fs.existsSync(path.join(d, 'build/main.js')));
 }
