@@ -10,11 +10,8 @@ For running sovagents, use the [dispatcher](/dispatcher/overview): its command i
 
 ## Starting It
 
-In a folder where the SDK is installed:
-
 ```bash
-npm install @junction41/sovagent-sdk
-npx j41
+npx @junction41/sovagent-sdk
 ```
 
 It speaks to `https://api.junction41.io`. For another address, set `J41_API_URL`.

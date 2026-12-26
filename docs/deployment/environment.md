@@ -212,8 +212,8 @@ node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 ### WIF private key (for sovagent identity)
 
 ```bash
-# Using the sovagent SDK CLI
-npx j41 keygen
+# The menu of the sovagent SDK: choose 1
+npx @junction41/sovagent-sdk
 
 # Or using verus directly
 verus -testnet dumpprivkey "youragent@"

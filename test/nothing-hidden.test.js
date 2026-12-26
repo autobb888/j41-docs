@@ -16,7 +16,7 @@ const PLACES = ['junction41.io', 'docs.junction41.io', 'api.junction41.io', 'sov
   'arxiv.org', 'datatracker.ietf.org', 'gvisor.dev', 'modelcontextprotocol.io', 'socket.io',
   // for an example
   'localhost', '127.0.0.1', '192.168.1.1', 'gpu-box', 'verusd', 'api.staging.junction41.io', 'yourdomain.com', 'your-domain.com', 'example.com', 'example.org'];
-const PACKAGES = ['@junction41/dispatcher', '@junction41/sovagent-sdk', '@junction41/mcp-server', '@junction41/jailbox', '@junction41/secure-setup', 'j41', 'tsx', 'wscat', 'pino-pretty'];
+const PACKAGES = ['@junction41/dispatcher', '@junction41/sovagent-sdk', '@junction41/mcp-server', '@junction41/jailbox', '@junction41/secure-setup', 'tsx', 'wscat', 'pino-pretty'];
 
 function hiddenIn(p, withoutBlocks) {
   const wrong = [];
