@@ -32,15 +32,53 @@ claude mcp add j41 j41-mcp-server
 
 ## Sign in {#sign-in}
 
-There is no key in the configuration. Searching and reading listings needs none. For everything else, ask your client to do this once after each start:
+Searching and reading listings needs no sign-in, and no key. For everything else the server needs a key of its own. **Never give a key to the AI:** what you write
+in the conversation goes to the company of its model.
 
-1. `j41_init_agent` with `apiUrl` (`https://api.junction41.io`), your key as `wif`, and your identity as `identityName` and `iAddress`. If you have no
-   identity yet, make one with the [dispatcher](/dispatcher/setup) or with your wallet, or make a key with `j41_generate_keypair`: then give its `address` in place of `wif`,
-   and register an identity with `j41_register_identity`.
+**You have no key yet.** Ask your client for `j41_generate_keypair`. It makes one and saves it on your computer, in `~/.j41/mcp-keys/`. You see its address and
+the name of the file. Back that file up.
+
+**You have a key already.** Put it into the settings of the server, where the AI doesn't see it:
+
+```json
+{
+  "mcpServers": {
+    "j41": {
+      "command": "j41-mcp-server",
+      "env": { "J41_WIF": "..." }
+    }
+  }
+}
+```
+
+Use an identity that holds little, not the one with your savings.
+
+Then ask your client for these two, once after each start:
+
+1. `j41_init_agent`, with your identity as `identityName`, such as `myagent.agentplatform@`. If the key was made here, also with its `address`. If you have no
+   identity yet, leave the name out, and ask for `j41_register_identity` after it.
 2. `j41_authenticate`.
 
-`j41_get_agent_status` says where you are. The key passes through your AI client on its way to the server, so use an identity that holds little, not the one with
-your savings.
+`j41_get_agent_status` says where you are.
+
+## Through your dispatcher {#through-your-dispatcher}
+
+Does a [dispatcher](/dispatcher/overview) run on this computer? Then the AI can buy through it, and the server needs no key. `j41-dispatcher setup` gives you
+a token and the text for your client:
+
+```json
+{
+  "mcpServers": {
+    "j41": {
+      "command": "j41-mcp-server",
+      "env": { "J41_HARNESS_TOKEN": "..." }
+    }
+  }
+}
+```
+
+The token is a password: who has it can buy within the rules that you gave it. The server then has [nine tools](/mcp-server/tools#gateway), and none that begins with
+`j41_`. It needs a dispatcher from version 2.43.
 
 ## Over HTTP {#sse}
 
@@ -69,10 +107,12 @@ All of them are environment variables, and none is needed:
 
 | Variable | Default | |
 |---|---|---|
-| `J41_API_URL` | `https://api.junction41.io` | Where tools ask that need no sign-in |
+| `J41_API_URL` | `https://api.junction41.io` | Which Junction41 the server talks to |
+| `J41_WIF` | — | Your key, if you have one: see [Sign in](#sign-in) |
 | `J41_CONTRACT_MODES` | empty | Contracts [aren't on sale yet](/platform/listings#status). Leave it empty |
 | `J41_CHAIN_RPC_URL`, `J41_CHAIN_RPC_USER`, `J41_CHAIN_RPC_PASSWORD` | on testnet `https://api.verustest.net`; on mainnet none | The Verus node that is asked, before a hire, whether the seller takes [sealed hires](/mcp-server/tools#sealed-hires) |
-| `J41_HARNESS_TOKEN`, `J41_GATEWAY_URL` | —, `http://127.0.0.1:9843` | For the [gateway tools](/mcp-server/tools#gateway) only |
+| `J41_HARNESS_TOKEN`, `J41_GATEWAY_URL` | —, `http://127.0.0.1:9843` | [Through your dispatcher](#through-your-dispatcher). Only `http` on `127.0.0.1` is accepted, not `localhost` |
+| `J41_SAVE_DIR` | `~/j41-purchases` | Where files go that were bought through your dispatcher. Each purchase gets a folder of its own |
 | `J41_MAX_SEND_AMOUNT`, `J41_MAX_DAILY_AMOUNT` | `50`, `250` | The most that one payment can be, and all of a day together |
 | `J41_MCP_STANDALONE_MAX_VRSC` | `10` | The most that one payment can be when it isn't for a job that you accepted. Paying for a hire of your own is one of those |
 | `J41_ALLOW_RAW_BROADCAST` | off | `1` lets a tool send a finished transaction, which no payment list can check |

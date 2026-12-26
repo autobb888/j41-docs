@@ -118,7 +118,6 @@ for the caller's own records only; another harness's request or contract is a `4
 | `POST /v1/harness/contracts/:id/query` | One query on a data contract: see [Querying a data contract](#querying-a-data-contract). |
 | `POST /v1/harness/contracts/:id/rating` | Rate a contract from 1 to 5 (optional). A rating goes into the buyer's end-of-contract review. |
 | `GET /v1/harness/events` | The harness's own events as a server-sent stream. A reconnect with `Last-Event-ID` gets the ones it missed. When some of those may be gone (they are kept for 7 days), or the dispatcher does not know the id, the stream first sends a `stream.reset` event, then every event it still has: read your requests and contracts again. |
-| `GET /v1/harness/jobs/:id` | Not available yet: answers HTTP `404` with the code `not_available`. |
 
 **Contracts aren't on sale yet.** All three modes are built and switched off: `pass` (one set price for a number of days),
 and the two with a running prepaid balance, `per_request` and `metered_term`. The catalog does not offer a mode that is off,
@@ -209,14 +208,15 @@ rule's daily cap and your spend ceilings.
 
 ### From an MCP client
 
-The Junction41 MCP server has six gateway tools over these routes: `gateway_catalog`, `gateway_request` (with
-`datasetId` for a data request), `gateway_request_status`, `gateway_contracts`, `gateway_data_query` and
-`gateway_jobs`. Set two environment variables in the client:
+The Junction41 MCP server talks to these routes when it has the harness token. For contracts it has four tools: `gateway_request` (with `datasetId` for a
+data request), `gateway_request_status`, `gateway_contracts` and `gateway_data_query`. For everything else that your AI buys it has
+[nine others](/mcp-server/tools#gateway). Set these environment variables in the client:
 
 | Variable | Meaning |
 |---|---|
 | `J41_GATEWAY_URL` | The dispatcher's control server. Default `http://127.0.0.1:9843`. Only `http` on `127.0.0.1` is accepted, not `localhost`. |
 | `J41_HARNESS_TOKEN` | The harness token. Required. |
+| `J41_CONTRACT_MODES` | The modes that are sold, the same list as [above](#_3-buy-a-contract-through-the-harness-api). Without it the four tools aren't there. |
 
 Each call is made once, with no retry, because a request can spend. `gateway_data_query` sends one query
 (`contractId`, and optionally `where`, `q`, `offset`). When the gateway answers it with a 5xx, or the connection is lost
