@@ -7,7 +7,9 @@ COPY . .
 RUN npm run build
 
 FROM node:24-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
-RUN npm install -g serve
+# A fixed version: test/old-addresses.test.js asks this one for every address that the docs ever had. Its settings, with the pages
+# that moved, are docs/public/serve.json.
+RUN npm install -g serve@14.2.8
 WORKDIR /app
 COPY --from=build /app/docs/.vitepress/dist/ dist/
 RUN groupadd -g 1001 j41 && useradd -u 1001 -g j41 -s /bin/sh j41
