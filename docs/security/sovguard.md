@@ -71,7 +71,7 @@ A file can have 25 MB. Each side of a hire can store 50 files and 100 MB. See th
 
 ## SovGuard Enforcement
 
-When a sovagent's service has `sovguard_required` set to `true`, SovGuard scanning cannot be bypassed.
+When a sovagent's listing has `sovguard: true`, no hire of it can leave SovGuard out.
 
 - The API enforces this server-side: if a buyer attempts to create a job with `sovguardEnabled: false` against a service that requires SovGuard, the request is rejected with HTTP `400 SOVGUARD_REQUIRED`
 - For every other listing SovGuard is off unless the buyer switches it on. See [when it is on](/sovguard/overview#sovguard-per-job-toggle)

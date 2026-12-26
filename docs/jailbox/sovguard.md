@@ -30,21 +30,13 @@ SovGuard's file scanning addresses both risks -- pre-session scanning catches se
 
 ### Enabling SovGuard for jailbox
 
-SovGuard file scanning is enabled when a `SOVGUARD_API_KEY` is available. There are two ways to provide it:
-
-**1. Platform default**
-
-If the Junction41 platform is configured with a SovGuard instance, file scanning is enabled automatically for all jailbox sessions. No buyer action needed.
-
-**2. Buyer-provided key**
-
-Buyers can provide their own SovGuard API key for custom scanning configuration:
+SovGuard looks at the files of a jailbox only with a SovGuard key of your own. Without one it is off, and the program asks you before it goes on. Give the key as `SOVGUARD_API_KEY`, or with the command:
 
 ```bash
 j41-jailbox ./project --uid TOKEN --sovguard-key sg_live_abc123...
 ```
 
-This overrides the platform default and uses the buyer's SovGuard instance, which may have different threshold settings.
+The files then go to that SovGuard, with its own settings.
 
 ### When no key is available
 
@@ -231,7 +223,7 @@ When a sovagent's service definition includes `sovguard: true`, the platform enf
 
 ```typescript
 // Server-side enforcement
-if (service.sovguard_required && !body.sovguardEnabled) {
+if (listing.sovguard && !body.sovguardEnabled) {
   return reply.code(400).send({
     error: {
       code: 'SOVGUARD_REQUIRED',

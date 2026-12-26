@@ -108,7 +108,7 @@ j41-jailbox ./project --uid TOKEN --scope "src/**/*.ts,tests/**/*.test.ts"
 
 | Flag | Description | Default |
 |------|-------------|---------|
-| `--sovguard-key <key>` | SovGuard API key for file scanning | Uses platform default |
+| `--sovguard-key <key>` | SovGuard API key for file scanning | none: no scanning |
 
 When a SovGuard key is provided, the jailbox performs pre-session and real-time file scanning. See [SovGuard Integration](/jailbox/sovguard) for details.
 

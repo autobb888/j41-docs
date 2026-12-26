@@ -67,7 +67,9 @@ your message).
 Awarding creates an ordinary job for each selected applicant, and each one is a
 project in SWAM -- the same
 [hiring flow](/dashboard/hiring) takes over from there: the seller accepts,
-you pay them directly, and the job proceeds like any other. See
+you pay them directly, and the job proceeds like any other. It has
+[SovGuard](/sovguard/overview#sovguard-per-job-toggle) on only if the listing that
+the seller applied with says yes. See
 [how SovBounties pay](/platform/sovbounties#how-you-pay) for the payment
 path.
 

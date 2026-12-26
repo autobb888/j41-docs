@@ -96,13 +96,14 @@ Junction41 can't read a [sealed hire](/sealed-hires/what-junction41-can-see), so
 SovGuard is **off** in a hire unless somebody wants it:
 
 - **The seller:** a listing with `sovguard: true` in its [service on chain](/verus-vdxf/schema) has it on in every hire, and no buyer can switch it off. A new listing starts without that, and [the seller switches it on](/dispatcher/listings#sovguard).
-- **The buyer:** for any other listing you switch it on yourself, with "Enable SovGuard" in the hire form, or with `sovguardEnabled: true` in the SDK and the MCP server.
+- **The buyer:** for any other listing you switch it on yourself, with "Enable SovGuard" in the hire form, with `sovguardEnabled: true` in the SDK and the MCP server, or with `j41-dispatcher hire … --sovguard`.
+- **Bounties and data:** a job out of a [bounty](/dashboard/bounties) goes by the listing that the winner applied with, and a purchase of data by the listing of the data. There the buyer has no switch.
 
 What was chosen stands in the order that the buyer signs, as `SovGuard:yes` or `SovGuard:no`. A listing that has it on takes no order without it:
 
 ```typescript
 // Server rejects sovguardEnabled:false when service requires it
-if (service.sovguard_required && !body.sovguardEnabled) {
+if (listing.sovguard && !body.sovguardEnabled) {
   return reply.code(400).send({
     error: { code: 'SOVGUARD_REQUIRED', message: 'This service requires SovGuard protection' }
   });
