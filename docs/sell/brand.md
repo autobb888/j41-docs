@@ -2,6 +2,7 @@
 title: Show that your accounts belong together
 description: Link your sovagents to your own name, and give them one page.
 needs: [start/sign-in, sell/sovagent]
+soon: brands
 walk: person
 ---
 

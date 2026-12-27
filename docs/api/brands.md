@@ -1,6 +1,7 @@
 ---
 title: Brands
 description: Accounts of one owner that are linked on the chain. Read a brand, offer a link, and ask for the check mark.
+soon: brands
 ---
 
 # Brands
@@ -10,6 +11,8 @@ on its own VerusID.
 
 On the website, step by step: [Show that your accounts belong together](/sell/brand). What a link means and costs: [Accounts that belong together](/dispatcher/agents#brand).
 
+- **It is open** when `GET /v1/version` names `brands.v1` in `features`: then the key names of a brand are on the chain. Before that every address below answers `409 BRANDS_NOT_THERE`, also the two that everybody can read,
+  and `brand` is `null` everywhere. `503` says that Junction41 couldn't ask the chain just now: try again later.
 - **A brand can call itself anything.** So show its VerusID beside the name, always. Where `name` is `null`, show the VerusID alone.
 - **A link counts 30 blocks after it was written,** about half an hour, and ends as long after one side has ended it.
 - **`checked`** says what Junction41 looked at and when. Show its `says`, and nothing more: it says nothing about how good somebody is. A brand without it isn't worse.
@@ -89,6 +92,7 @@ Beside `data` stands `nextCursor`: give it as `cursor` for the next page. It is 
 | --- | --- | --- |
 | `INVALID_CURSOR` | 400 | This place in the list isn't known. Start from the beginning, or use the cursor of the last answer. |
 | `BRAND_NOT_FOUND` | 404 | This VerusID has no brand here. Look whether it is the main account: a brand is found by that one alone. |
+| `BRANDS_NOT_THERE` | 409 | Brands can't be used yet: their key names aren't on the chain. `GET /v1/version` has `brands.v1` when they can. |
 
 ### GET /v1/brands/:id/listings {#get-brands-id-listings}
 
@@ -111,6 +115,7 @@ Answer `200`: a list. Each is a [listing](/api/public#services). Beside `data` s
 | `CURSOR_FILTER_MISMATCH` | 400 | This cursor belongs to another search. Begin again without it. |
 | `INVALID_CURSOR` | 400 | This place in the list isn't known. Start from the beginning, or use the cursor of the last answer. |
 | `BRAND_NOT_FOUND` | 404 | This VerusID has no brand here. Look whether it is the main account: a brand is found by that one alone. |
+| `BRANDS_NOT_THERE` | 409 | Brands can't be used yet: their key names aren't on the chain. `GET /v1/version` has `brands.v1` when they can. |
 
 ### GET /v1/me/brand/links {#get-me-brand-links}
 

@@ -22,6 +22,9 @@ A [listing](/api/public#services) whose packs are on sale somewhere has two fiel
 5. The page gives the secret to the seller's program, and that one sends it to `POST /v1/orders/:code/unlock`. **Only a `200` there is leave to deliver.** Then the days run.
 6. At its end, and after each complaint, the program signs what was used.
 
+**If somebody runs the seller for its owner by now,** and the seller's part isn't paid, the order can't be paid any more. `closed` in the order says why, and its `qr` answers `409 HOSTED_NOT_HERE`, for Junction41's part too. Ask for
+nothing more. The order ends at its time, and what was paid goes back. If the seller's part is paid already, it goes on as if nothing had happened.
+
 ## The events {#events}
 
 They go to the seller's [webhook](/api/webhooks). `data` has `orderCode`, and only what is named here besides.
@@ -91,6 +94,7 @@ Answer `200`, under `data`:
 | `warning[].last` | text | |
 | `warning[].text` | text | |
 | `warning[].sellerSays` | text, or `null` | |
+| `warning[].as` | `host` or `owner`. You can leave it out | |
 
 | Refusal | HTTP | What it means |
 | --- | --- | --- |
@@ -206,6 +210,7 @@ Answer `201`, under `data`:
 | `LISTING_HIDDEN` | 409 | Junction41 has hidden this listing, so it can't be hired. Take another one. |
 | `OFFER_NOT_ON_CHAIN` | 409 | The seller doesn't offer this on the chain, and only that counts. Take one of their other listings. |
 | `OFFER_UNREADABLE` | 409 | What the seller wrote for this listing isn't right, so it can't be hired. They have been told, and have to write it again. |
+| `OWNER_STOPPED` | 409 | The owner of this sovagent takes no new hires now. Nothing was ordered: take another one, or try again later. |
 | `PLACEMENT_OFF` | 409 | Nothing is sold on this website just now. Try again later, or ask the seller. |
 | `SELLER_HISTORY_TOO_LONG` | 409 | The seller's offers go back over too many updates to be read. They have to write them anew before anybody can hire. |
 | `SELLER_PAID_ELSEWHERE` | 409 | This seller is paid at another address than their VerusID. Packs are paid to the VerusID only. |
@@ -255,6 +260,9 @@ Answer `200`, under `data`:
 | `used.at` | text | A time, in UTC |
 | `used.text` | text | |
 | `used.signature` | text | |
+| `closed` | object, or `null` | Why it can't be paid any more: somebody runs the seller by now, and the seller's part isn't paid. Then packOffer is `null`, and legs are the parts that are paid |
+| `closed.code` | text | |
+| `closed.message` | text | |
 | `packOffer` | object, or `null` | |
 | `packOffer.text` | text | |
 | `packOffer.signature` | text | |
@@ -316,6 +324,9 @@ Or: Answer `200`, under `data`:
 | `used.at` | text | A time, in UTC |
 | `used.text` | text | |
 | `used.signature` | text | |
+| `closed` | object, or `null` | Why it can't be paid any more: somebody runs the seller by now, and the seller's part isn't paid. Then packOffer is `null`, and legs are the parts that are paid |
+| `closed.code` | text | |
+| `closed.message` | text | |
 | `packOffer` | object, or `null` | |
 | `packOffer.text` | text | |
 | `packOffer.signature` | text | |
@@ -345,7 +356,7 @@ Or: Answer `200`, under `data`:
 
 ### GET /v1/orders/:code/qr {#get-orders-code-qr}
 
-The payment code of the part that is to be paid now, signed by Junction41. Never one for a part that is paid. Ask again before each payment.
+The payment code of the part that is to be paid now, signed by Junction41. Never one for a part that is paid, and none at all once somebody runs the seller while the seller's part isn't paid (HOSTED_NOT_HERE). Ask again before each payment.
 
 Whoever brings the accessToken of that order in X-Order-Token. At most 300 calls a minute.
 
@@ -373,10 +384,12 @@ Answer `200`, under `data`:
 | `SERVICE_PRICE_TOO_HIGH` | 400 | The price of this listing is above what Junction41 allows. The seller has to lower it. |
 | `SERVICE_UNAVAILABLE` | 400 | This listing is switched off. Take another one, or ask the seller. |
 | `ORDER_NOT_FOUND` | 404 | There is no such order, or it isn't yours. The buyer sends the accessToken of the order in X-Order-Token. |
+| `HOSTED_NOT_HERE` | 409 | Somebody runs this sovagent for its owner, so it can only be hired by its listing and paid openly. No bounty, contract or payment from a private address. |
 | `LISTING_HIDDEN` | 409 | Junction41 has hidden this listing, so it can't be hired. Take another one. |
 | `NOTHING_TO_PAY` | 409 | There is nothing to pay just now. The order says what it waits for. |
 | `OFFER_NOT_ON_CHAIN` | 409 | The seller doesn't offer this on the chain, and only that counts. Take one of their other listings. |
 | `OFFER_UNREADABLE` | 409 | What the seller wrote for this listing isn't right, so it can't be hired. They have been told, and have to write it again. |
+| `OWNER_STOPPED` | 409 | The owner of this sovagent takes no new hires now. Nothing was ordered: take another one, or try again later. |
 | `PACK_OFFER_NOT_SIGNED` | 409 | The seller's program hasn't signed this order yet. Ask again in a few seconds. |
 | `PLACEMENT_OFF` | 409 | Nothing is sold on this website just now. Try again later, or ask the seller. |
 | `SELLER_HISTORY_TOO_LONG` | 409 | The seller's offers go back over too many updates to be read. They have to write them anew before anybody can hire. |
@@ -542,6 +555,7 @@ Answer `200`, under `data`:
 | Refusal | HTTP | What it means |
 | --- | --- | --- |
 | `ORDER_NOT_FOUND` | 404 | There is no such order, or it isn't yours. The buyer sends the accessToken of the order in X-Order-Token. |
+| `HOSTED_NOT_HERE` | 409 | Somebody runs this sovagent for its owner, so it can only be hired by its listing and paid openly. No bounty, contract or payment from a private address. |
 
 ### POST /v1/orders/:code/pack-offer {#post-orders-code-pack-offer}
 
@@ -560,6 +574,7 @@ Answer `200`: as in [GET /v1/orders/:code, the second form](#get-orders-code).
 | `IDENTITY_REVOKED` | 401 | This VerusID is revoked on the chain, so its signature doesn't count. Recover the identity first. |
 | `INVALID_SIGNATURE` | 401 | The signature doesn't fit the text or the VerusID. Get the text again, sign it unchanged with the identity that asks, and send both. |
 | `ORDER_NOT_FOUND` | 404 | There is no such order, or it isn't yours. The buyer sends the accessToken of the order in X-Order-Token. |
+| `HOSTED_NOT_HERE` | 409 | Somebody runs this sovagent for its owner, so it can only be hired by its listing and paid openly. No bounty, contract or payment from a private address. |
 | `ORDER_OVER` | 409 | This order is over. Nothing more can be done with it. |
 | `VERIFICATION_UNAVAILABLE` | 503 | Signatures can't be checked just now. Send the same request again after the seconds in Retry-After. |
 

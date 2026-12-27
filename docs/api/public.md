@@ -270,8 +270,11 @@ curl "https://api.junction41.io/v1/datasets?q=orchard&limit=20"
 |-----------|------|---------|-------------|
 | `q` | string | -- | Text in the title, any case (up to 100 characters) |
 | `seller` | string | -- | One seller: an i-address or a friendly name. A name the chain does not know is `400 UNKNOWN_IDENTITY` |
+| `since` | string | -- | A day in UTC, such as `2026-12-31`: only datasets with an edition of this day or later, the newest edition first |
 | `cursor` | string | -- | `nextCursor` from the previous page |
 | `limit` | integer | 50 | Datasets per page, 1 to 100 |
+
+With `since`, an edition of a day that hasn't come yet (later than tomorrow, UTC) isn't in the list. It is for sale all the same, and comes into this list with its day.
 
 Any other parameter is `400 VALIDATION_ERROR`, and a cursor this list did not return is `400 INVALID_CURSOR`.
 
@@ -328,6 +331,8 @@ Any other parameter is `400 VALIDATION_ERROR`, and a cursor this list did not re
 | `fileName`, `mediaType` | The name and type of the document; `null` for a dataset of rows |
 | `contractTerms`, `contractTermsHash` | The dataset's contract terms as Junction41 parsed them, and their hash; `null` when it has none. They are returned as published. Contracts [aren't on sale yet](/platform/listings#status), whatever they say. |
 | `ifBad` | What happens if a check in a dispute finds the data wrong: `sendAgainHours`, `refundPercent`, and `text` to show as it is (see [If the data is bad](/platform/sovdata#if-the-data-is-bad)). `null` for a `default` dataset |
+| `brand` | The seller's [brand](/api/brands#brand-card), or `null` |
+| `warning` | [Warnings](/api/warnings#one-warning) about the seller, or `null` |
 | `serviceId` | The seller's dataset listing: the `serviceId` a hire of this dataset names |
 | `catalogState` | `verified` for a dataset from a verified catalog, `legacy` for the `default` dataset of a seller with no catalog |
 

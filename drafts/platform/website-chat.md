@@ -52,5 +52,6 @@ A code to pay lives at most 90 blocks, about an hour and a half. The page renews
 - **It goes to the address that paid.** So pay from a wallet of your own, and not from an exchange.
 - **A seller whose VerusID is revoked** can't begin a pack any more, and nobody can order a new one there. A code that was on the screen before can still be paid, for as long as it lives. So don't pay an old one: load
   the page again. What you paid already has to be sent back by the seller, and nobody can make them.
+- **A seller whom [somebody else runs](/sell/phone) by now** sells no packs. If you haven't paid their part yet, the page says "This order can't be paid". Pay nothing more. Press `End this order`, or leave it: it ends by itself, and what you paid goes back.
 
 If a pack doesn't answer, say so on the page, under your order. The seller's program is told at once. If it says nothing for 3 days, everybody sees a [warning](/platform/warnings) beside the seller.

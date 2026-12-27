@@ -308,7 +308,7 @@ still need the identity: `keys.json` is the only copy. After `encrypt-keys` it o
 
 ## Accounts that belong together {#brand}
 
-Several accounts of one owner can be linked to one of them, the main account. Together that is a **brand**, with a page of its own. On the website, step by step: [Show that your accounts belong together](/sell/brand).
+Several accounts of one owner can be linked to one of them, the main account. Together that is a **brand**, with a page of its own. Brands aren't open yet: until then each command here says so, and writes nothing. On the website, step by step: [Show that your accounts belong together](/sell/brand).
 
 ```bash
 j41-dispatcher brand offer <main-id> <account>    # the main account signs an offer
