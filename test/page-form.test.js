@@ -72,22 +72,38 @@ test('a word in < > that an earlier page explained can be used', async () => {
   assert.deepEqual(await faults(page, before), []);
 });
 
-test('the last line of a page says who followed it', async () => {
-  const [{ lastLine, topOf }] = await lib();
-  assert.equal(lastLine(topOf(good).top), 'Followed step by step on 8 January 2027 with dispatcher 2.42.1 on Ubuntu 24.04.');
-  assert.equal(lastLine({ walk: 'machine', walked: { on: new Date('2027-01-08'), with: 'dispatcher 2.42.1', where: 'Ubuntu 24.04' } }), 'Followed step by step on 8 January 2027 with dispatcher 2.42.1 on Ubuntu 24.04.');
-  assert.equal(lastLine({ walk: 'person' }), 'Nobody has followed this page step by step yet.');
-  assert.equal(lastLine({ title: 'A page to look things up' }), null);
+test('a page says who followed it', async () => {
+  const [{ whoFollowed, topOf }] = await lib();
+  assert.equal(whoFollowed(topOf(good).top), 'Followed step by step on 8 January 2027 with dispatcher 2.42.1 on Ubuntu 24.04.');
+  assert.equal(whoFollowed({ walk: 'machine', walked: { on: new Date('2027-01-08'), with: 'dispatcher 2.42.1', where: 'Ubuntu 24.04' } }), 'Followed step by step on 8 January 2027 with dispatcher 2.42.1 on Ubuntu 24.04.');
+  assert.equal(whoFollowed({ walk: 'person' }), 'Nobody has followed this page step by step yet.');
+  assert.equal(whoFollowed({ title: 'A page to look things up' }), null);
 });
 
-test('readers see neither a mark nor the lines at the top, and they do see the last line', async () => {
+/** The page as VitePress writes it. */
+async function written(text, file) {
   const { createMarkdownRenderer } = await import('vitepress');
   const { default: config } = await import('../docs/.vitepress/markdown.mjs');
   const md = await createMarkdownRenderer(path.join(__dirname, '../docs'), config);
-  const html = await (md.renderAsync ?? md.render).call(md, good, { path: 'sell/sovagent.md', relativePath: 'sell/sovagent.md' });
+  return (md.renderAsync ?? md.render).call(md, text, { path: file, relativePath: file });
+}
+
+test('readers see neither a mark nor the lines at the top, and below the first sentence they see who followed the page', async () => {
+  const html = await written(good, 'sell/sovagent.md');
   assert.match(html, /class="language-bash/);
-  assert.match(html, /<p>Followed step by step on 8 January 2027 with dispatcher 2\.42\.1 on Ubuntu 24\.04\.<\/p>\s*$/);
+  assert.match(html, /<\/h1>\s*<p>This is for you[^<]*<\/p>\s*<p class="who-followed">Followed step by step on 8 January 2027 with dispatcher 2\.42\.1 on Ubuntu 24\.04\.<\/p>\s*<h2/);
+  assert.equal(html.split('Followed step by step').length, 2, 'once, and not at the end again');
   assert.doesNotMatch(html.replace(/<[^>]*>/g, ''), /run stays|bash run|text see|needs-a-real-key/);
-  const plain = await (md.renderAsync ?? md.render).call(md, '---\ntitle: x\n---\n\n# x\n', { path: 'api/x.md', relativePath: 'api/x.md' });
-  assert.doesNotMatch(plain, /step by step/);
+  assert.doesNotMatch(await written('---\ntitle: x\n---\n\n# x\n\nOne.\n', 'api/x.md'), /step by step/);
+});
+
+test('on a phone each help stands below what one sees, on every page', async () => {
+  const html = await written(good, 'sell/sovagent.md');
+  assert.match(html, /<table[^>]* class="one-below-the-other"/);
+  assert.match(html, /<td data-head="You see">[\s\S]*?<\/td>\s*<td data-head="Do this">/);
+  const three = await written('| You see | What is wrong | What to do |\n|---|---|---|\n| a | b | c |\n', 'dispatcher/x.md');
+  assert.match(three, /<td data-head="You see">a<\/td>\s*<td data-head="What is wrong">b<\/td>\s*<td data-head="What to do">c<\/td>/);
+  assert.doesNotMatch(await written('| Name | Means |\n|---|---|\n| a | b |\n', 'api/x.md'), /one-below-the-other|data-head/);
+  const css = fs.readFileSync(path.join(__dirname, '../docs/.vitepress/theme/style.css'), 'utf8');
+  assert.match(css, /@media \(max-width: 639px\) \{[\s\S]*\.one-below-the-other td \{[^}]*display: block/);
 });

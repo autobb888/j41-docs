@@ -98,7 +98,7 @@ walked: { on: 2027-01-08, with: dispatcher 2.42.1, where: Ubuntu 24.04 }
 wallet: [Scan, Confirm]               # only with walk: person: the words in bold that stand in the wallet, not on our website
 ```
 
-From `walked` the page writes its last line by itself: who followed it, or that nobody has yet.
+From `walked` the page says by itself, below its first sentence, who followed it, or that nobody has yet.
 
 `npm run test:form` says what is missing. `npm run test:see` looks for every word that you say the reader sees in the source of our programs.
 

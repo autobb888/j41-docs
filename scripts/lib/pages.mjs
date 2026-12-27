@@ -68,8 +68,8 @@ export function allPages(dir = DOCS) {
     .map((f) => readPage(f, fs.readFileSync(path.join(dir, f), 'utf8')));
 }
 
-/** The last line of a how-to page: who followed it, step by step. It writes itself from `walked`. Null: a page to look things up. */
-export function lastLine(top) {
+/** Who followed a how-to page, step by step: it stands below the first sentence and comes from `walked`. Null: a page to look things up. */
+export function whoFollowed(top) {
   if (!top?.walk) return null;
   if (!top.walked) return 'Nobody has followed this page step by step yet.';
   const day = new Date(top.walked.on).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });

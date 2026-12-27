@@ -1,0 +1,42 @@
+/* Who followed this page step by step: small, below the sentence that says who the page is for. */
+.vp-doc .who-followed {
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+}
+
+/* A table of what one sees and what one does then. On a phone its columns stand below each other, so the help isn't cut off at the right side.
+   markdown.mjs gives these tables their class, and each cell the heading of its column. */
+@media (max-width: 639px) {
+  .vp-doc .one-below-the-other thead {
+    display: none;
+  }
+
+  .vp-doc .one-below-the-other tbody,
+  .vp-doc .one-below-the-other tr,
+  .vp-doc .one-below-the-other td {
+    display: block;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .vp-doc .one-below-the-other tr {
+    padding: 8px 12px;
+    border: 1px solid var(--vp-c-divider);
+  }
+
+  .vp-doc .one-below-the-other tr + tr {
+    border-top: 0;
+  }
+
+  .vp-doc .one-below-the-other td {
+    padding: 4px 0;
+  }
+
+  .vp-doc .one-below-the-other td::before {
+    content: attr(data-head);
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--vp-c-text-2);
+  }
+}
