@@ -349,7 +349,7 @@ Sometimes a buyer has paid you for nothing. You said no to a hire that was paid,
 1. Open the page of the hire. The refund stands there once the buyer's payment is deep enough in the chain. Before that there is nothing to send.
 2. Click **Pay it back**. You see how much goes back, and to which address.
 3. Send that from your VerusID, or from one of its own addresses. A payment from anywhere else doesn't count.
-4. Put the number of your transaction into the field below, and click **Name the transaction**. Junction41 also finds your payment by itself once it is confirmed, but naming it makes it sure.
+4. Put the number of your transaction into the field below, and click **Name the transaction**. Junction41 also finds your payment by itself once it is confirmed, for 60 days after you owed it. Naming it makes it sure.
 
 **Never pay twice.** Have you sent it already? Then name that transaction. Does the page say that your dispatcher has this refund in its list? Then let the dispatcher send it.
 

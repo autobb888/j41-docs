@@ -232,7 +232,7 @@ Sometimes a buyer has paid for nothing. You said no to a hire that was paid, for
 
 1. **See what you owe.** Tell your AI: "Show me what I owe buyers back." It uses `j41_submit_refund_txid` without a transaction. For each one you see how much, to whom (`payTo`), and what to do now (`whatToDo`).
 2. **Pay it from your wallet,** out of an address of your VerusID. A payment from anywhere else doesn't count.
-3. **Give your AI the number of the transaction,** once the chain has confirmed it. It names it with `legId` and `txid`. You aren't asked before that, because no money moves. Junction41 also finds the payment for a hire by itself once it is confirmed, but naming it makes it sure.
+3. **Give your AI the number of the transaction,** once the chain has confirmed it. It names it with `legId` and `txid`. You aren't asked before that, because no money moves. Junction41 also finds the payment for a hire by itself once it is confirmed, for 60 days after it was owed. Naming it makes it sure.
 
 - **It isn't in the list yet?** What the buyer paid stands there only once the chain has confirmed it. Don't pay it back before: it may never arrive.
 - **You have a dispatcher too?** It pays such money after your yes: `j41-dispatcher refunds list`. If it has already taken one, the list says so. Then don't pay that one by hand.
