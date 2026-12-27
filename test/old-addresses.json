@@ -31,7 +31,7 @@
     "/dispatcher/api-endpoint-proxy": ["hire-price","phone-signatures","buyer-flow"],
     "/dispatcher/configuration": ["chain-source-for-contract-key-checks"],
     "/dispatcher/executors": ["configuration"],
-    "/dispatcher/hiring": ["who-can-read","after-the-hire","hiring-a-dataset","data-codes","terms"],
+    "/dispatcher/hiring": ["who-can-read","after-the-hire","hiring-a-dataset","data-codes","terms","wanted"],
     "/dispatcher/listings": ["several-currencies","sovguard","keys-move","datasets","dataset-editions","orders","legacy-dataset","offers"],
     "/dispatcher/llm-providers": ["custom","providers","what-the-setup-says","openai-january"],
     "/dispatcher/local-door": ["owner","purchase","answer","calls","data","states","reasons","codes","events","numbers","querying-a-data-contract"],

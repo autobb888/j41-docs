@@ -74,6 +74,7 @@ You have a file with the rows that you asked for, and your wallet has fewer coin
 
 | You see | Do this |
 |---|---|
+| Nothing that fits | Say what you would buy: [Data wanted](/platform/sovbounties#data-wanted). It costs nothing, and you are told when somebody has it |
 | **How to hire** on the card, and not **Hire** | This one can't be bought on the website, only with [the dispatcher](/dispatcher/hiring#hiring-a-dataset) |
 | "Z Seed Required", on the phone | Touch the three lines, then "Profile", then "Setup Z (Shielded Address) Seed". Close the app, open it, and click **Get your key** again |
 | "The seller has changed this dataset. Check the price again." | Click **Check the price**. You haven't paid anything |

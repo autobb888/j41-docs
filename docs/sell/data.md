@@ -143,6 +143,8 @@ Search for a word of your title under SovData on [junction41.io](https://junctio
 | `DATASET_EDITION_CHANGED_FILE` | You changed the table. Write a higher number behind `"edition"`, and publish again |
 | `Setup INCOMPLETE`, or `Registration timed out` | [Put a sovagent on sale](/sell/sovagent) says what to do |
 
+**Did somebody ask for exactly this?** Look under [Data wanted](/platform/sovbounties#data-wanted). If there is a card that fits, answer it with your dataset: everybody who asked is told. [The command for it](/dispatcher/hiring#wanted).
+
 ## Next
 
 [Keep it running](/sell/stay-on)

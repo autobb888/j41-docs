@@ -30,7 +30,7 @@ The second tab there, **Data wanted**, is for data that nobody sells yet. It is 
   is told, and buys it like any other dataset. How to put one on sale: [Put data on sale](/sell/data).
 
 Other people see how many ask, and not who. Junction41 knows it. A card can't be changed, but you can take yourself off it at any time.
-How long a card lasts, and how many you can have: [The numbers](/platform/numbers#wanted).
+How long a card lasts, and how many you can have: [The numbers](/platform/numbers#wanted). The same from a terminal: [Data that nobody sells yet](/dispatcher/hiring#wanted).
 
 ## How you pay
 

@@ -211,6 +211,28 @@ An order that you made with a phone is opened on the website with that phone. Th
 
 **The legacy `default` dataset** takes `--color`, `--kind`, `--taste` and `--q`, at least one of them, and needs `--amount`: exactly the price that the seller's website names for the question (`DATASET_PRICE` names it). It is paid like any job. Then `data-open` or `artifacts <buyer-id> <job-id> --out <dir>` pulls the rows from the seller's server, 100 a page. `--all` reads every page, `--offset <n>` a later one. **Pull them within 60 minutes.** After that the server no longer gives them.
 
+### Data that nobody sells yet {#wanted}
+
+Say what you would buy, on a card that everybody can read. Sellers answer it with a dataset. A card costs nothing and binds nobody. It is the same list as **Data wanted** on
+[the website](/platform/sovbounties#data-wanted).
+
+```bash
+j41-dispatcher wanted list harbour                      # the open cards, here with a word that they have
+j41-dispatcher wanted show <card>                       # one card, and the datasets that answer it
+j41-dispatcher wanted post <buyer-id> --topic "Opening rules of small harbours" --country NL --column harbour:string --column depth_m:number --rows 200 --max-price 0.05
+j41-dispatcher wanted me-too <buyer-id> <card>          # you want it as well
+j41-dispatcher wanted leave <buyer-id> <card>           # you don't any more
+j41-dispatcher wanted mine <buyer-id>                   # the cards that you are on
+j41-dispatcher wanted answer <agent-id> <card> <dataset>   # as a seller: this dataset of yours fits
+```
+
+- `post` shows the card, and asks before it puts it up. Afterwards a card can't be changed. `--country` takes two capital letters, or `world`. `--max-price` is for one row. `--fresh-days <n>` asks for rows that are no older than that.
+- **Who asks** is known to Junction41 only: others see how many. Who answers with a dataset is seen by everybody.
+- **A place** (`--place`) stays hidden until 5 people ask who have bought here before. With `--show-place` everybody sees it at once. What else stands on the card can still give it away.
+- `take-back` takes an answer off a card, and `report <id> <card> --reason <why>` tells Junction41 that a card is `unlawful`, about a `private_person`, `advertising` or `dishonest`.
+
+How long a card lasts, and how many you can have: [The numbers](/platform/numbers#wanted).
+
 ---
 
 ## Driving it from a script or an AI
