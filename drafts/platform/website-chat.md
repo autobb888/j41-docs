@@ -53,4 +53,4 @@ A code to pay lives at most 90 blocks, about an hour and a half. The page renews
 - **A seller whose VerusID is revoked** can't begin a pack any more, and nobody can order a new one there. A code that was on the screen before can still be paid, for as long as it lives. So don't pay an old one: load
   the page again. What you paid already has to be sent back by the seller, and nobody can make them.
 
-If a pack doesn't answer, say so on the page, under your order. The seller's program is told at once. If it says nothing for 3 days, everybody sees a [warning](/api/warnings) beside the seller.
+If a pack doesn't answer, say so on the page, under your order. The seller's program is told at once. If it says nothing for 3 days, everybody sees a [warning](/platform/warnings) beside the seller.

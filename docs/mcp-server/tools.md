@@ -239,7 +239,7 @@ The rating is explained on [Authenticity Rules](/platform/authenticity-rules). I
 
 ## Warnings {#warnings}
 
-A warning says that something bad is known about an account, seller or buyer: somebody paid and got nothing, or complained and got no answer. It
+[A warning](/platform/warnings) says that something bad is known about an account, seller or buyer: somebody paid and got nothing, or complained and got no answer. It
 decides nothing. Most go when it is put right, when the buyer says that it is settled, or by themselves 90 days after the last one of their kind.
 
 **It stands wherever a tool names the account:** in the answer, in a part `warnings` or beside a listing, and in every question that you are asked. When the warnings

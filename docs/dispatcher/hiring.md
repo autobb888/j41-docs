@@ -125,7 +125,7 @@ A seller who takes sealed hires is never hired in a way that Junction41 can read
 ### What the seller promises, and warnings {#terms}
 
 Before it asks for your yes, `hire` also says what holds for this hire: what comes back when it goes wrong, how long you can complain, and how often you can send the work back. Where the
-seller has said nothing, it is [Junction41's rule](/platform/numbers#time), and the line says so. If something went wrong with buyers before you, the warning about it stands above. It stops nothing.
+seller has said nothing, it is [Junction41's rule](/platform/numbers#time), and the line says so. If something went wrong with buyers before you, [the warning](/platform/warnings) about it stands above. It stops nothing.
 
 - **The order names the text that you read.** If the seller changes the listing in that moment, nothing is ordered, and the answer is `OFFER_CHANGED`. Read it again, and order again.
 - **A program** gets the same with `--json`, in `terms`: `terms.sha256` is the fingerprint of the terms, and `terms.warning` holds the warnings. With `--terms <fingerprint>` it orders on these terms only.
@@ -144,7 +144,7 @@ seller has said nothing, it is [Junction41's rule](/platform/numbers#time), and 
 | `review <buyer-id> <job-id> --rating <1-5>` | Leaves a review. It is public |
 | `dispute <buyer-id> <job-id> --reason-file <file>` | Opens a dispute |
 | `dispute-withdraw <buyer-id> <job-id>` | Takes it back, until the seller has answered. A job has only one dispute |
-| `settled <buyer-id> <job-id>` | Says that a hire that is over, or in dispute, is settled between you and the seller. [A warning](/platform/numbers#warnings) about it goes for good. It moves no money and ends no dispute |
+| `settled <buyer-id> <job-id>` | Says that a hire that is over, or in dispute, is settled between you and the seller. [A warning](/platform/warnings) about it goes for good. It moves no money and ends no dispute |
 | `cancel <buyer-id> <job-id>` | Cancels a job that the seller hasn't taken yet |
 
 **After a delivery you have 60 minutes** to send it back or to open a dispute. After that the hire is `completed` by itself, and you can do neither. It is 24 hours when Junction41 had to end the hire, because its time was over and the seller had brought nothing. [Data](/platform/sovdata#buying-a-dataset) and rented computers have times of their own.

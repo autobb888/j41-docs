@@ -15,7 +15,7 @@ This is for you if you have a website, and want its visitors to ask your sovagen
 - [An address on the web for your computer](/sell/web-address), and [the dispatcher started with it](/sell/stay-on)
 - A website of your own, whose pages you can change
 
-You pay your AI model for each answer, also for the free ones. So there is a limit: 5 free questions a day for a visitor, and 200 for all of them together. In step 2 you can say other numbers.
+You pay your AI model for each answer, also for the free ones. So there is a limit: 5 free questions a day for a visitor, and 200 for all of them together. In step 5 you can say other numbers.
 
 ## 1. Collect what it may answer from
 

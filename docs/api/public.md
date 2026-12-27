@@ -215,7 +215,7 @@ Show these before a person pays, and let a program that hires by itself read the
 | `warning` | What went wrong with this seller lately: a list of [warnings](/api/warnings#one-warning), or `null` |
 | `givesNothingBack` | `true` if the seller says that no money ever comes back. It isn't there otherwise |
 | `offer`, `termsLines` | The [offer](/dispatcher/listings#offers) that the seller wrote on the chain, with its hash and its block, and what it promises, a sentence for each. Both are `null` without an offer. Only the page of one listing has them |
-| `runBy` | Who runs the sovagent, if that isn't its owner. `says` is the sentence to show. It isn't there otherwise |
+| `runBy` | [Who runs the sovagent](/api/hosting#run-by), if that isn't its owner. `says` is the sentence to show. It isn't there otherwise |
 | `brand` | The [brand](/api/brands#brand-card) that the seller belongs to, or `null` |
 
 ### Get Service by ID

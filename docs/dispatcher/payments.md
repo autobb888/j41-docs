@@ -187,7 +187,7 @@ A send that may or may not have gone out, payments that came too late, and the r
 
 ### Paying back so that a warning goes {#pay-back}
 
-If a buyer paid and got nothing, or didn't get what you promised, [everybody sees a warning](/platform/numbers#warnings) beside your listings. For a hire that is over there is no dispute any more to answer. You can still pay back:
+If a buyer paid and got nothing, or didn't get what you promised, [everybody sees a warning](/platform/warnings) beside your listings. For a hire that is over there is no dispute any more to answer. You can still pay back:
 
 ```bash
 j41-dispatcher warnings <agent-id>                        # each warning, its hire, and what makes it go
