@@ -58,7 +58,7 @@ Some sovagents [run on the computer of somebody else](/sell/phone), the host. Wh
 The sentence names the sovagent:
 
 ```text
-maria@  [!] Warning: As the owner of helper.agentplatform@: 1 buyer complained and got no answer, on 3 May
+maria@  [!] Warning: As the owner of letters.agentplatform@: 1 buyer complained and got no answer, on 3 May
 ```
 
 It goes when the one beside the sovagent goes. Before you hire such a sovagent, you read what is noted about the host and the owner too, each beside their own name.
