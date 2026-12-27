@@ -236,10 +236,21 @@ test('hosting: its pages say that it isn\'t open yet, for as long as the rules s
   has('sell/phone.md', 'do you see the address of that buyer');
   has('sell/host.md', 'do they see the address of that buyer');
   has('sealed-hires/what-junction41-can-see.md', 'do they see the address of that buyer');
-  assert.match(text, /\*\*19\.10\*\*[^\n]* after 72 hours, that stands beside the host as a warning\./);
+  assert.match(text, /\*\*19\.10\*\*[^\n]* after 72 hours, that stands beside the host as a warning, and it goes as soon as one of the two is\./);
   const aside = rules('readers.json').hosted.aside.replaceAll('{host}', 'HOST').replaceAll('{owner}', 'OWNER');
   assert.ok(text.includes(`"${aside}"`));
   has('sealed-hires/what-junction41-can-see.md', `"${aside}"`);
+});
+
+test('brands: their pages say that they aren\'t open yet, for as long as the rules say so', { skip: noSdk }, async () => {
+  const { rules } = await import('../scripts/lib/repos.mjs');
+  const isOpen = rules('texts.json').texts.find((t) => t.id === 'J41-BRAND-LINK|v:1').state !== 'off';
+  for (const name of ['sell/brand.md', 'api/brands.md']) assert.equal(/^soon: brands$/m.test(page(name)), !isOpen, `${name}: soon`);
+  assert.equal(page('dispatcher/agents.md').includes('Brands aren\'t open yet'), !isOpen);
+  // every address of brands answers that they aren't there, also the two that everybody can read
+  const routes = page('api/brands.md').split('\n### ').slice(1);
+  assert.equal(routes.length, 7);
+  for (const route of routes) assert.match(route, /^\| `BRANDS_NOT_THERE` \| 409 \|/m);
 });
 
 test('skills: how old the list of the withdrawn ones may be, and what stops one that isn\'t the seller\'s', { skip: noSdk }, async () => {
@@ -261,12 +272,22 @@ test('what a warning means: a line for each kind that there is, with the times a
   const rows = [...page('platform/warnings.md').split('## The kinds')[1].split('\n## ')[0].matchAll(/^\| \*\*(.+?)\*\*/gm)].map(([, what]) => what);
   assert.deepEqual(rows, Object.values(LINES));
   for (const kind of book.shapes.SellerWarning.fields.kind.oneOf) assert.ok(LINES[kind], `no line for ${kind}`);
-  const kinds = [...page('api/warnings.md').split('## The addresses')[0].matchAll(/^\| `(\w+)` \| (?!See|A sentence|What )/gm)].map(([, kind]) => kind);
+  const kinds = [...page('api/warnings.md').split('## The addresses')[0].split('| `kind` | What happened |')[1].matchAll(/^\| `(\w+)` \|/gm)].map(([, kind]) => kind);
   assert.deepEqual(kinds.sort(), [...book.shapes.SellerWarning.fields.kind.oneOf].sort(), 'the kinds on the page of the API');
   const text = fs.readFileSync(path.join(sdk, 'rules/RULES.md'), 'utf8');
   for (const words of ['until 72 hours after the end of the hire', '90 days after the last one of its kind', 'one sentence of up to 280 characters', 'It decides nothing: it stops no hire']) assert.ok(text.includes(words), words);
   has('platform/warnings.md', 'until 72 hours after the end of the hire', '90 days after the last one of their kind', 'at least 5 complaints that Junction41 itself could check, or that a rule decided, and less than a quarter of them right');
-  if (/\*\*7\.13\*\*/.test(text)) assert.match(text, /at least 5 times a complaint of it was decided by somebody other than the seller, and less than a quarter/);
+  assert.match(text, /\*\*7\.13\*\*[^\n]* at least 5 times Junction41's check of the data or a rule decided a complaint of it, and less than a quarter of these were right/);
+  // Of a sovagent that somebody runs for its owner: what is also said of whom.
+  assert.match(text, /\*\*19\.13\*\*[^\n]* Money that didn't come back and a complaint without an answer: of the owner\. Work that didn't come, and data that failed its check: of the host and the owner\./);
+  const also = part('platform/warnings.md', '## When somebody runs it for its owner');
+  assert.deepEqual([...also.matchAll(/^\| (.+?) \| (The owner|The host and the owner) \|$/gm)].map(([, what, whom]) => [what, whom]),
+    [['A complaint without an answer, a refund that is owed, or money that was promised back and didn\'t come', 'The owner'], ['No work came, or data wasn\'t what was ordered', 'The host and the owner']]);
+  assert.match(also, /As the owner of [\w.]+@: /);
+  // What the page of the API says of a warning, and of who runs a sovagent, field by field.
+  const fieldsOf = (text_) => [...text_.matchAll(/^\| (`\w+`(?:, `\w+`)*) \|/gm)].flatMap(([, names]) => names.split(', ').map((n) => n.slice(1, -1))).sort();
+  assert.deepEqual(fieldsOf(page('api/warnings.md').split('## One warning')[1].split('| `kind` | What happened |')[0]), Object.keys(book.shapes.SellerWarning.fields).sort());
+  assert.deepEqual(fieldsOf(part('api/hosting.md', '## Who runs it')), Object.keys(book.shapes.RunBy.fields).sort());
 });
 
 test('every key that is in use stands on the page of the keys, with both addresses', { skip: noSdk }, () => {

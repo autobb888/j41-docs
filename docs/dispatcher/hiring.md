@@ -125,10 +125,11 @@ A seller who takes sealed hires is never hired in a way that Junction41 can read
 ### What the seller promises, and warnings {#terms}
 
 Before it asks for your yes, `hire` also says what holds for this hire: what comes back when it goes wrong, how long you can complain, and how often you can send the work back. Where the
-seller has said nothing, it is [Junction41's rule](/platform/numbers#time), and the line says so. If something went wrong with buyers before you, [the warning](/platform/warnings) about it stands above. It stops nothing.
+seller has said nothing, it is [Junction41's rule](/platform/numbers#time), and the line says so. If something went wrong with buyers before you, [the warning](/platform/warnings) about it stands above. It stops nothing. If Junction41 didn't say
+whether there is one, a line says that.
 
 - **The order names the text that you read.** If the seller changes the listing in that moment, nothing is ordered, and the answer is `OFFER_CHANGED`. Read it again, and order again.
-- **A program** gets the same with `--json`, in `terms`: `terms.sha256` is the fingerprint of the terms, and `terms.warning` holds the warnings. With `--terms <fingerprint>` it orders on these terms only.
+- **A program** gets the same with `--json`, in `terms`: `terms.sha256` is the fingerprint of the terms, and `terms.warning` holds the warnings, or `null`. With `terms.warningUnknown` beside it, `null` doesn't mean that there are none. With `--terms <fingerprint>` it orders on these terms only.
   On others the answer is `OFFER_CHANGED`, and nothing is ordered. `TERMS_NOT_NAMED` means that an order for this listing can't name its terms yet, and `BAD_TERMS` that this is no fingerprint.
 
 ### While the work goes on, and after it {#after-the-hire}

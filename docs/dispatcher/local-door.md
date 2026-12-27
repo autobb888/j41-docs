@@ -60,7 +60,7 @@ after so many seconds. `next` names the calls that go now.
 - **`text`** goes to the seller. `purpose` is for the owner, and stays on this computer.
 - **`readableBy`**: without it, a purchase of work goes only to a seller who takes hires that [Junction41's servers can't read](/sealed-hires/what-junction41-can-see). Another one is refused with `not_sealed`.
   `"readableBy": "junction41"` lets the program ask for those too. Then you are asked each time, unless your rule was added with `--readable`.
-- **`warning`** is what Junction41 says about the seller. It stops nothing: the program and you decide.
+- **`warning`** is what Junction41 says about the seller. It stops nothing: the program and you decide. Where `warningUnknown` stands beside it, nobody knows whether there is one.
 
 ## What an answer looks like {#answer}
 
@@ -95,13 +95,15 @@ This is what `GET purchases/:id` answers. Each field is always there, `null` whe
 | `sovguard` | Whose [SovGuard](/sealed-hires/sovguard) reads what comes in to each side: `"junction41"`, `"own"` (that side runs it), or `null` for none. The whole is `null` where nothing is known of the seller |
 | `readers`, `terms.lines` | Lines for people. For a program there are the fields beside them |
 | `terms` | `refundPercent` and `judge` are `null` where Junction41's rules name none. `feeComesBack` is `"never"`, or `"data_wrong"`: only where data wasn't what was ordered. `redoHours` is for data, `rework` for work. `givesNothingBack` is `true` where the seller wrote that nothing comes back, even if nothing is delivered |
-| `warning` | A list, or `null`. `sellerSays` is there only where the seller answered |
+| `warning` | A list, or `null` where nothing is noted. Where that isn't known it is `null` too, and only then `warningUnknown` is there. `sellerSays` is there only where the seller answered |
 | `files` | `name` is what the seller called it. `safeName` is the name that it has on this computer: use that one for a path |
 | `asks` | What the seller asks for: `{"askId", "what", "amount", "total", "currency"}`, with `tokens` for a budget, and with `code` where it can't be answered. `total` has the fee |
 
 | Only sometimes | When |
 |---|---|
 | `datasetId`, and `question` or `whole` | A purchase of data, or of a [skill](#skills): then `datasetId` is the skill's, and `whole` is always there |
+| `runBy` | Somebody runs the seller for its owner, and can read everything in the hire: `host`, `hostName`, `owner`, `ownerName`, `says`, `warning` and `ownerWarning`. The owner is paid. `warning` is about whoever runs it, `ownerWarning` about the owner, and `warningUnknown` is there where one of the two isn't known. Also in a price |
+| `warningUnknown` | Always `true`: Junction41 didn't say whether anything is noted about the seller, so `warning` is `null` and says nothing. Also in a price and in the catalog |
 | `expiresAt` | It waits for a yes, until then |
 | `changes` | It waits for a yes because its listing changed: `{"what", "before", "now"}` for each part that is another now, with `null` where there was nothing, or is nothing now |
 
@@ -121,7 +123,7 @@ and `needsYes` says whether the owner would be asked. For data and skills there 
     "text": 2000, "purpose": 1000, "message": 4000, "sealedMessage": 32768, "sendBack": 2000, "dispute": 2000, "review": 1000, "idempotencyKey": 128, "messageKey": 100
   },
   "sellersWords": {
-    "purchase": ["sellerName", "listingName", "terms.sellerSays", "warning[].sellerSays", "files[].name", "changes[].what", "changes[].before", "changes[].now"],
+    "purchase": ["sellerName", "listingName", "terms.sellerSays", "warning[].sellerSays", "runBy.hostName", "runBy.ownerName", "runBy.warning[].sellerSays", "runBy.ownerWarning[].sellerSays", "files[].name", "changes[].what", "changes[].before", "changes[].now"],
     "messages": ["text", "files[].name"], "files": ["*"], "rows": ["*"], "catalog": ["*"]
   }
 }}

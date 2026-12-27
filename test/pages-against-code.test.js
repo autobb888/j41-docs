@@ -75,6 +75,14 @@ test('each page that says which dispatcher is new enough says the same', () => {
   assert.deepEqual([...new Set(said.map(([f]) => f))].sort(), ['dispatcher/local-door.md', 'hire/buyer.md', 'hire/skill.md', 'mcp-server/setup.md', 'sealed-hires/hire.md', 'sealed-hires/sell.md', 'sealed-hires/sovguard.md', 'sell/host.md', 'sell/install-windows.md', 'sell/install.md', 'sell/skill.md', 'sell/terms.md']);
 });
 
+test('what stands where nobody knows whether something is noted', { skip }, async () => {
+  const { repo } = await import('../scripts/lib/repos.mjs');
+  const { NOT_SAID } = require(path.join(repo('dispatcher'), 'src/warning-mark.js'));
+  const page = (name) => fs.readFileSync(path.join(HOME, 'docs', name), 'utf8');
+  assert.ok(page('platform/warnings.md').includes(`\`${NOT_SAID}\``));
+  assert.ok(page('api/warnings.md').includes('`"warningUnknown": true`'));
+});
+
 test('what the page for a host writes into the two files is taken by the dispatcher whole', { skip }, async () => {
   const [{ readPage }, { repo }] = await Promise.all(['pages', 'repos'].map((f) => import(`../scripts/lib/${f}.mjs`)));
   const files = Object.fromEntries(readPage('sell/host.md', fs.readFileSync(path.join(HOME, 'docs/sell/host.md'), 'utf8')).blocks.filter((b) => b.mark === 'save').map((b) => [b.rest[0], b.text]));
