@@ -4,7 +4,8 @@ export const NEEDS = [
   ['the-internet', /^(curl|wget|npm|npx|yarn) /],
   ['a-computer-of-its-own', /^sudo |^systemctl |^loginctl |^crontab /],
   ['docker', /^docker |^j41-dispatcher (build-image|start|stop|restart|update|doctor)\b|Security Setup|→ \[7\] Start/],
-  ['junction41', /^j41-dispatcher (setup|register|finalize|recover|inspect|activate|deactivate|availability|service-price|add-service|remove-service|update-profile|respond-dispute|refunds|earnings|sales|attention|apply-bounty|list-bounties|sales-mode|allowlist|api-setup|data-setup|datasets (publish|retire|unpublish)|hire|warnings|settled)\b/],
+  ['a-dispatcher-that-runs', /^j41-dispatcher (ctl|attention|sales|logs)(?![\w-])/],
+  ['junction41', /^j41-dispatcher (setup|register|finalize|recover|inspect|activate|deactivate|availability|service-price|add-service|remove-service|update-profile|respond-dispute|refunds \w+|earnings|apply-bounty|list-bounties|sales-mode|allowlist|api-setup|data-setup|datasets (publish|retire|unpublish)|hire|warnings|settled)\b|→ \[(5|18)\]/],
 ];
 export const MACHINE_CAN_HAVE = NEEDS.map(([what]) => what);
 

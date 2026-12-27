@@ -7,7 +7,12 @@ const assert = require('node:assert/strict');
 const lib = () => Promise.all(['pages', 'repos', 'said', 'page-form'].map((f) => import(`../scripts/lib/${f}.mjs`)));
 
 /** Words of a program whose source isn't in our repos. */
-const ELSEWHERE = { 'sealed-hires/your-own-sovguard.md': ['Everything works.'] }; // SovGuard's own program
+const ELSEWHERE = {
+  'sealed-hires/your-own-sovguard.md': ['Everything works.'], // SovGuard's own program
+  'sell/install.md': ['CONTAINER ID'], // Docker
+};
+/** What Junction41's server says, and a program only passes on. Its source isn't public, so this is held against it where it lies beside this repo. */
+const FROM_THE_SERVER = ['Daily registration limit reached. Try again tomorrow.'];
 
 /** Everything on a page that a program is said to say: [line of the page or null, text]. */
 function saidOn(p, withoutBlocks) {
@@ -21,7 +26,7 @@ function saidOn(p, withoutBlocks) {
   for (const [, rows] of text.matchAll(/^\| (?:You see|It says) \|.*\n\|[-| ]+\|\n((?:\|.*\n?)+)/gm)) {
     for (const row of rows.split('\n')) for (const m of (row.split(/(?<!\\)\|/)[1] ?? '').matchAll(/`([^`]+)`/g)) said.push(m[1]);
   }
-  return said.filter((x) => x.replace(/[\s…]/g, '')).filter((x) => !(ELSEWHERE[p.file] ?? []).includes(x));
+  return said.filter((x) => x.replace(/[\s…]/g, '')).filter((x) => !(ELSEWHERE[p.file] ?? []).includes(x) && !FROM_THE_SERVER.includes(x));
 }
 const boldOn = (p, withoutBlocks) => [...withoutBlocks(p.text).matchAll(/\*\*([^*]+)\*\*/g)].map((m) => m[1]);
 
@@ -66,4 +71,12 @@ test('every word that a page says you see is one that the program says', async (
   }
   assert.ok(looked > 60, `only ${looked} were found`);
   assert.deepEqual([...new Set(wrong)], []);
+});
+
+test('what a page says that Junction41 answers, it does answer', async (t) => {
+  const [{ allPages }, { repo }, { sayer, sourceOf }] = await lib();
+  for (const said of FROM_THE_SERVER) assert.ok(allPages().some((p) => p.text.includes(said)), `no page has it any more: ${said}`);
+  if (!repo('server')) { t.skip('the server isn\'t beside this repo'); return; }
+  const says = sayer(sourceOf([repo('server')]));
+  assert.deepEqual(FROM_THE_SERVER.filter((said) => !says(said)), []);
 });
