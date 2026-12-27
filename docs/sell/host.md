@@ -138,7 +138,7 @@ Somebody hires it, your computer does the work, and the coins arrive at the owne
 | `You have several VerusIDs here.` | Open `~/.j41/dispatcher/config.toml`. Write `[guests]` on a line of its own, and below it `host = "agent-1"`, with the short name of yours |
 | `There is no VerusID` | Is the owner's name right, with the `@`? If they have none: [Get your free name](/start/name) |
 | `so it couldn't take the sovagent back` | The owner's name is revoked, or run by somebody else. It has to be one that they hold themselves |
-| `This name is reserved.` | Some names are kept free, and all that begin like them: `help`, `bot`, `team`, `mail` and others. Settle another one with the owner |
+| `This name is reserved.` | Some names are kept free. Settle another one with the owner |
 | `stopped:` in the list | Behind it stands why. Is the name taken? Settle another one with the owner, and ask again |
 | `takes no hires:` in the list | Does the dispatcher run? If it does, its entry on the chain isn't what you both signed. Change nothing there by hand, and ask the owner |
 | `takes no hires at the moment.` in the list | The word at its end says why. `SELLER_UNREACHABLE`: start the dispatcher. `AGENT_OFFLINE`: type `j41-dispatcher availability letters on`. With another word, ask the owner first |

@@ -64,6 +64,7 @@ Your wallet has the key to this name, and nobody else has. If you lose the phone
 | You see | Do this |
 |---|---|
 | "That name is already taken — try another" | Add a number, or take another word |
+| "That name isn’t allowed (reserved)" | Some names are kept free. Take another word |
 | `QR expired — generate a new one` | A code lasts ten minutes. Click it, and scan the new one |
 | "This request was created for testnet", on the phone | Your wallet isn't a test wallet. Do step 3 of [Get a wallet](/start/wallet) with a new profile |
 | "Waiting for approval, then on-chain confirmation…" for more than ten minutes | Look in the wallet whether the name is there. If not, open the page again and take the same name |

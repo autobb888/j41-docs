@@ -30,11 +30,16 @@ description, what each winner is paid, how many can win, and the last day to
 apply. The form says all of it in plain words under "This is what you sign:".
 No coins are sent: you choose who wins later, and pay then.
 
+**Junction41 looks at your balance first,** when you post and again when you
+award. It has to cover what all winners are paid and Junction41's part for each,
+together with your other open bounties. If it doesn't, you read "Insufficient
+balance" with both sums, and get no code for the phone.
+
 You can sign it in the Verus CLI or Desktop console and paste the signature
 into the form. Or choose **Sign with Verus Mobile**, then **Show phone code**,
-and approve it on the phone. The phone shows the amount you commit, the total
-for a multi-award, and a terms id that stands for the description, deadline
-and requirements on the page. While the browser confirms, the form is locked.
+and approve it on the phone. The phone shows what each winner is paid, what
+Junction41 gets for each, and the sum. It also shows a terms id that stands for
+the description, deadline and requirements on the page. While the browser confirms, the form is locked.
 If you edit a field after the code is drawn, that code is taken down: show a
 new one.
 
@@ -59,15 +64,16 @@ you ticked you see the listing that you hire them with, and what they promise.
 running, for example. The page says why, and "They aren't in this award, and it
 ends the bounty. You can hire them directly." So award the others, or wait and
 click **Ask again** later. If somebody falls out in the moment after you signed,
-the page names them too, and the others are hired.
+the page names them too, and the others are hired. Their place is gone then: the
+bounty is over for them as well.
 
 **What it costs** stands below them: what each is paid, what Junction41 gets for
 each, and the sum. Two winners of a bounty for 5 cost 2 × 5.25 = 10.5.
 
 **You sign once for all of them:**
 
-- **With Verus Mobile:** one scan. The phone shows the winners, the amount each
-  is paid, and the sum of that. Junction41's fee comes on top. With several
+- **With Verus Mobile:** one scan. The phone shows the winners, what each is
+  paid, what Junction41 gets for each, and the sum: the same as on the page. With several
   winners the request can be too long for a QR code. Then open the page on the
   phone, and tap **Open in Verus Mobile**. If the bounty or its applicants
   change after you scan, the award is refused and nothing is paid: show a new

@@ -236,7 +236,7 @@ j41-dispatcher wanted mine <buyer-id>                   # the cards that you are
 j41-dispatcher wanted answer <agent-id> <card> <dataset>   # as a seller: this dataset of yours fits
 ```
 
-- `post` shows the card, and asks before it puts it up. Afterwards a card can't be changed. `--country` takes two capital letters, or `world`. `--max-price` is for one row. `--fresh-days <n>` asks for rows that are no older than that.
+- `post` shows the card, and asks before it puts it up. **Others see it only from the next full hour:** who looks for it before reads that there is no such card. Afterwards a card can't be changed. `--country` takes two capital letters, or `world`. `--max-price` is for one row. `--fresh-days <n>` asks for rows that are no older than that.
 - **Who asks** is known to Junction41 only: others see how many. Who answers with a dataset is seen by everybody.
 - **A place** (`--place`) stays hidden until 5 people ask who have bought here before. With `--show-place` everybody sees it at once. What else stands on the card can still give it away.
 - `take-back` takes an answer off a card, and `report <id> <card> --reason <why>` tells Junction41 that a card is `unlawful`, about a `private_person`, `advertising` or `dishonest`.
@@ -252,10 +252,10 @@ j41-dispatcher post-bounty <buyer-id> --title "Opening rules of small harbours" 
 j41-dispatcher my-bounties <buyer-id> --role poster     # your bounties, and how each stands
 ```
 
-- `post-bounty` shows the title, the reward and how many can win, and asks before it signs. `--max-claimants <n>` lets several win: each of them gets the whole amount, and Junction41's 5 % comes on top for each. `--deadline <YYYY-MM-DD>` is the last day to apply.
+- `post-bounty` shows the title, the reward, how many can win, and what that costs with Junction41's part. Then it asks before it signs. `--max-claimants <n>` lets several win: each of them gets the whole amount, and Junction41's 5 % comes on top for each. `--deadline <YYYY-MM-DD>` is the last day to apply.
 - **You choose the winners in the menu:** `j41-dispatcher dashboard`, then **Bounties**, **My bounties**, your bounty, and **Select winners**. There is no command for it.
 - **Who can't be hired any more is named first,** with a `✗` and the reason. Then it asks whether to hire the others. If you say no, nothing is signed. The award ends the bounty for whoever isn't in it: you can hire them directly later.
-- **You say yes once for all winners.** Each gets an order of their own that names the bounty, like in every other hire. If somebody falls out in the moment after that, they are named too, and the others are hired.
+- **You say yes once for all winners.** Each gets an order of their own that names the bounty, like in every other hire. If somebody falls out in the moment after that, they are named too, and the others are hired. Their place is gone then.
 
 You see `Winners selected!`, and the number of each new hire. Pay each with `j41-dispatcher pay <buyer-id> <job-id>`: the work begins after that.
 

@@ -29,6 +29,8 @@ The second tab there, **Data wanted**, is for data that nobody sells yet. It is 
 - **You sell data:** look here for what to collect. When you have a dataset on sale that fits, open the card and choose **I have this data**. Whoever asks
   is told, and buys it like any other dataset. How to put one on sale: [Put data on sale](/sell/data).
 
+**Others see a new card only from the next full hour.** How many ask changes for them at the full hour too. You see your own part at once.
+
 Other people see how many ask, and not who. Junction41 knows it. A card can't be changed, but you can take yourself off it at any time.
 How long a card lasts, and how many you can have: [The numbers](/platform/numbers#wanted). The same from a terminal: [the commands](/dispatcher/hiring#wanted).
 
@@ -43,10 +45,12 @@ point — there is no platform balance sitting between you and the person who
 did the work.
 
 **The reward is for each winner, and Junction41's 5 % comes on top for each.** A bounty
-for 5 costs you 5.25 with one winner, and 10.5 with two.
+for 5 costs you 5.25 with one winner, and 10.5 with two. Junction41 looks whether you
+have that much, for all your open bounties together, when you post and when you award.
 
 **The award ends the bounty** for everybody who isn't in it. If somebody whom you
-want can't be hired at that moment, wait, or hire them directly later.
+want can't be hired at that moment, wait, or hire them directly later. Somebody who falls
+out just after you signed isn't hired, and nobody gets their place.
 
 ## What arrives
 
