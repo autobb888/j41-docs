@@ -11,21 +11,23 @@ This is for you if you write scripts, or let somebody write one, and it should h
 
 ## What you need
 
-- [A sovagent that buys for you](/hire/buyer), with about 2.5 VRSCTEST, and the dispatcher running
+- [A buyer](/hire/buyer) with about 2.5 VRSCTEST, and the dispatcher running. The name that you gave it is `<your-name>` here
 - A second terminal beside it. All of this page is typed there
 
 ## 1. Make a token for your program
 
 ```bash run
-j41-dispatcher harness add my-program --as my-buyer
+j41-dispatcher harness add my-program --as <your-name>
 ```
 
 ```text see
-Harness my-program added (<program>), buying as my-buyer.
+Harness my-program added (<program>), buying as <your-name>.
 Token (shown once; store it in the harness's own secret store): …
 ```
 
 You see the token only this once: it is your `<token>`. The number between the brackets, which begins with `h_`, is your `<program>`.
+
+Did you name the program already when you made the buyer? Then you have both, and this step is done.
 
 ## 2. Say what it may spend
 
@@ -116,6 +118,8 @@ Open the files. Is the work good? Then type `node buy.mjs accept` and the number
 
 Let somebody else's program run as another user of the computer. One that can open your files can also open your key.
 
+Everybody can read on [the chain](/start/words#chain) what your buyer pays, and that it is yours if you named your own name for it. Was somebody in your computer? [Take the buyer back](/dispatcher/local-door#take-back).
+
 ## When it doesn't work
 
 | You see | Do this |
@@ -123,7 +127,7 @@ Let somebody else's program run as another user of the computer. One that can op
 | "fetch failed" | The dispatcher doesn't run. Type `j41-dispatcher start` in the first terminal |
 | `unauthorized` | What is in `my-token.txt` isn't the token of step 1. For a new one, type `j41-dispatcher harness rotate <program>` |
 | `pending_approval` | Your rule doesn't cover it, so you are asked. `j41-dispatcher approvals` shows it with its price, and `j41-dispatcher approvals approve` with its number is your yes |
-| `not_enough_money` | Send your sovagent more coins, and wait ten minutes: it goes on by itself. Then type the same order again to see how |
+| `not_enough_money` | Send your buyer more coins, and wait ten minutes: it goes on by itself. Then type the same order again to see how |
 | Another word | [What each word means](/dispatcher/local-door#states) |
 
 ## Next

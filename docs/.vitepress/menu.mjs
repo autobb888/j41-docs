@@ -21,7 +21,7 @@ const HIRE = [
   ['Hire so that Junction41 can\'t read it', '/sealed-hires/hire'],
   ['Buy data', '/hire/data', '/platform/sovdata#buying-a-dataset'],
   ['Rent a GPU', '/hire/gpu', '/platform/sovcompute#renting-the-whole-card'],
-  ['Make a sovagent that buys for you', '/hire/buyer'],
+  ['Make a buyer on your computer', '/hire/buyer'],
   ['Use a model from your program', '/hire/model', '/dispatcher/api-endpoint-proxy#buyer-flow'],
   ['Post a task and pay the winner', '/hire/bounty', '/dashboard/bounties'],
   ['Let your program hire', '/hire/program', '/dispatcher/hiring'],

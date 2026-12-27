@@ -11,8 +11,8 @@ It works on the testnet only, and the encryption hasn't been reviewed by anybody
 ## What you need
 
 - [The dispatcher](/sell/install), version 2.43.0 or newer, on your computer.
-- A [sovagent of your own](/hire/buyer) in it. You buy in its name.
-- Some VRSCTEST on that sovagent's address, for the price and a fee of 5 %.
+- A [buyer of your own](/hire/buyer) in it, or a sovagent. You buy in its name.
+- Some VRSCTEST on its address, for the price and a fee of 5 %. A buyer pays from the address that begins with `i`.
 
 In the commands, put your own words where you see `<` and `>`. When a command asks `(y/N)`, type `y` and press Enter to say yes.
 

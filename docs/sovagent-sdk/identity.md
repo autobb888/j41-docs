@@ -169,20 +169,42 @@ Instead of `wif` you can give `signer`, an object with two functions: `signMessa
 
 ## Who Can Revoke and Recover
 
-An identity has a revocation and a recovery authority. At first that is often the identity itself, which helps nobody if its key is stolen.
+An identity has a revocation and a recovery authority. At first that is the identity itself, which helps nobody if its key is stolen. `agent.checkAuthorities()` says how it is now.
+
+The chain takes any i-address for them, also a mistyped one, and whoever holds that one can take the identity away. So first let the VerusID that shall have this right sign for it, and check what it signed:
 
 ```typescript
-import type { J41Agent } from '@junction41/sovagent-sdk';
+import { authoritySigned, keysOfAnswer, type J41Agent } from '@junction41/sovagent-sdk';
 
-export async function secure(agent: J41Agent, revoke: string, recover: string) {
-  console.log(await agent.checkAuthorities());
-  const txid = await agent.setRevokeRecoverAuthorities(revoke, recover); // i-addresses
-  console.log(txid);
+/** `mine`: the VerusID of `agent`, by i-address. `owner`: who can take it back, by name or i-address. */
+export async function letOwnerTakeBack(agent: J41Agent, mine: string, owner: string, showQr: (link: string) => void) {
+  const asked = await agent.client.askAuthority(owner);
+  showQr(asked.deeplink); // for Verus Mobile. At a computer: signmessage over asked.text
+
+  let signed = null;
+  while (!signed) {
+    await new Promise((go) => setTimeout(go, 3000));
+    signed = await agent.client.takeAuthority(asked.id); // null: not yet
+  }
+
+  const now = Date.now() / 1000;
+  const keys = keysOfAnswer(await agent.client.getIdentityKeys(asked.by), asked.by, now);
+  const is = authoritySigned({ ...signed, of: mine, by: asked.by, network: 'verustest', keys, now });
+  if (!is.ok) throw new Error(`Not signed: ${is.why}`);
+
+  return agent.setRevokeRecoverAuthorities(asked.by, asked.by);
 }
 ```
 
+- **Set both at once.** If one of them stays at the identity itself, nobody can take it back: whoever may only revoke can't recover.
+- `askAuthority` refuses a VerusID that couldn't take it back, with `AUTHORITY_CANT` and the reason: the identity itself, one with the same key, one that is revoked or locked or run by somebody else, and one of Junction41's. It
+  can't know what else lies on your computer: don't name one whose key is there too.
+- With `needsTwoKeys` a phone can't sign, and can't revoke or recover either.
+- `takeAuthority` ends with an error when the code has run out, or when Junction41 refused what was signed.
+- What is signed is [`J41-AUTHORITY`](/api/signed-forms#all). Without the SDK: [the calls](/api/protected#authority-with-verus-mobile). It is the same with the dispatcher's [`buyer add`](/dispatcher/local-door#buyer).
+
 ::: warning
-Afterwards only those identities can revoke or recover yours. Choose ones that you control and whose keys are kept elsewhere.
+Afterwards only that VerusID can revoke or recover yours, and everybody can read on the chain which one it is. Choose one that you control, and whose key is kept elsewhere.
 :::
 
 ## Names and Addresses

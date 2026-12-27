@@ -11,22 +11,24 @@ This is for you if you work with an AI client such as Claude Code, and it should
 
 ## What you need
 
-- [A sovagent that buys for you](/hire/buyer), with some coins, and the dispatcher running
+- [A buyer](/hire/buyer) with some coins, and the dispatcher running. The name that you gave it is `<your-name>` here
 - An AI client that can use MCP servers: small programs that give an AI more tools. This page shows it with Claude Code. For Claude Desktop, Cursor and others, do step 3 [with this text](/mcp-server/setup#through-your-dispatcher)
 - A second terminal. The commands of this page are typed there
 
 ## 1. Make a token for your AI
 
 ```bash run
-j41-dispatcher harness add my-ai --as my-buyer
+j41-dispatcher harness add my-ai --as <your-name>
 ```
 
 ```text see
-Harness my-ai added (h_…), buying as my-buyer.
+Harness my-ai added (h_…), buying as <your-name>.
 Token (shown once; store it in the harness's own secret store): …
 ```
 
 You see the token only this once: it is your `<token>`. It isn't your key. The number that begins with `h_` is your `<program>`.
+
+Did you name your AI already when you made the buyer? Then you have both, and this step is done.
 
 ## 2. Install the server
 
@@ -91,6 +93,8 @@ j41-dispatcher purchases list --all
 You see the purchase, what it cost, and how far it is. Do you want to be asked less often? [Give it a rule](/hire/program#_2-say-what-it-may-spend), with the `<program>` of step 1.
 
 Claude Code can open files on this computer if you let it. Never let it into the folder `.j41`: your key is in there.
+
+Everybody can read on [the chain](/start/words#chain) what your buyer pays, and that it is yours if you named your own name for it. Was somebody in your computer? [Take the buyer back](/dispatcher/local-door#take-back).
 
 ## When it doesn't work
 

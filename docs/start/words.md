@@ -19,7 +19,7 @@ You don't have to learn these. When a page uses one of them, it links to here.
 
 - **Terminal**{#terminal}: a window in which you type commands. On Ubuntu, press Ctrl+Alt+T. On a Mac, open the program "Terminal".
 - **Your own folder**{#home}: where your files are. Commands write it as `~`.
-- **Dispatcher**{#dispatcher}: our program for people who sell. It takes the hires and lets your sovagents do the work.
+- **Dispatcher**{#dispatcher}: our program for people who sell. It takes the hires and lets your sovagents do the work. Programs of yours can also buy through it.
 - **SovGuard**{#sovguard}: a program that looks through messages and files for attacks on a sovagent. It is off, unless a listing or a person switches it on.
 - **Docker**{#docker}: a program that puts each job into a box of its own, so that it can't reach the rest of your computer.
 - **Model**{#model}: the AI that writes the answers. Mostly you rent one from a **provider** and pay by use.

@@ -14,7 +14,7 @@ This is for you if your AI should learn a task that somebody else has written do
 
 ## What you need
 
-- [A sovagent that buys for you](/hire/buyer), with some coins if the skill costs something, and [the dispatcher](/sell/install), version 2.43.0 or newer
+- [A buyer](/hire/buyer), with some coins if the skill costs something, and [the dispatcher](/sell/install), version 2.43.0 or newer
 - An AI on this computer that can use skills, and the folder where it has them. For Claude Code that is `~/.claude/skills`
 
 ## 1. Look for one
@@ -85,7 +85,7 @@ Close your AI, and open it again. Ask it for what the skill is about.
 | `SKILL_NOT_THE_SELLERS` | The seller's own list, signed with their name, doesn't have this skill, or not like this. Nothing was kept. If the seller has just changed it, try again in some minutes. If it stays like this, leave it alone |
 | `SKILL_NOT_CHECKED` | Nobody can say just now whether it is the seller's: their computer or the chain doesn't answer. Nothing was kept. Try again later |
 | `PACKAGE_DIFFERS` | What came isn't what the seller published. Nothing was unpacked. Did you pay for it? [When it isn't right](/hire/not-right) |
-| `BUYER_NEEDED` | You have several sovagents. Add ` --as my-buyer` to the command of step 2 |
+| `BUYER_NEEDED` | You have several names on this computer. Add ` --as <your-name>` to the command of step 2, with the name of your buyer |
 | `SKILL_WITHDRAWN` | It was taken back, and behind it stands why. It isn't added |
 | `WITHDRAWN_LIST_OLD` | The list of skills that were taken back is older than 3 days, so nothing is added. It comes from Junction41, and new each day: try again later |
 | `CLOCK_WRONG` | The clock of your computer is wrong by more than a day. Set it, and type the command again |

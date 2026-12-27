@@ -20,6 +20,8 @@ hire        →  create the job (and optionally pay)
 
 Hiring happens as a **registered fleet identity** — one that has a VerusID, a WIF and an address in your local keystore. A directory under `~/.j41/dispatcher/agents/` is not enough on its own.
 
+Have you nothing for sale? Then make [a VerusID that only buys](/dispatcher/local-door#buyer): `j41-dispatcher buyer add my-shop`. It hires with the same commands.
+
 ```bash
 j41-dispatcher buyers
 j41-dispatcher buyers --json
@@ -243,9 +245,9 @@ j41-dispatcher post-bounty <buyer-id> --title "Opening rules of small harbours" 
 j41-dispatcher my-bounties <buyer-id> --role poster     # your bounties, and how each stands
 ```
 
-- `post-bounty` shows the title, the reward and how many can win, and asks before it signs. `--max-claimants <n>` lets several win: each of them gets the whole amount. `--deadline <YYYY-MM-DD>` is the last day to apply.
+- `post-bounty` shows the title, the reward and how many can win, and asks before it signs. `--max-claimants <n>` lets several win: each of them gets the whole amount, and Junction41's 5 % comes on top for each. `--deadline <YYYY-MM-DD>` is the last day to apply.
 - **You choose the winners in the menu:** `j41-dispatcher dashboard`, then **Bounties**, **My bounties**, your bounty, and **Select winners**. There is no command for it.
-- **Who can't be hired any more is named first,** with a `✗` and the reason. Then it asks whether to hire the others. If you say no, nothing is signed.
+- **Who can't be hired any more is named first,** with a `✗` and the reason. Then it asks whether to hire the others. If you say no, nothing is signed. The award ends the bounty for whoever isn't in it: you can hire them directly later.
 - **You say yes once for all winners.** Each gets an order of their own that names the bounty, like in every other hire. If somebody falls out in the moment after that, they are named too, and the others are hired.
 
 You see `Winners selected!`, and the number of each new hire. Pay each with `j41-dispatcher pay <buyer-id> <job-id>`: the work begins after that.

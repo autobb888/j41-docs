@@ -1229,6 +1229,8 @@ The answer:
 }
 ```
 
+- **`totalCost` is without the fee:** what all winners are paid. Junction41's 5 % comes on top, in the order of each.
+- **The award ends the bounty,** also when fewer won than could have. Who isn't in it can only be hired directly.
 - **Somebody can't be hired any more after you signed.** `refused` names them, with the reason, and the others are hired. If nobody is left, nobody is
   awarded: the answer is an error with that reason, `error.applicant` says who it is, and the bounty stays open.
 - **With `applicantIds` it is all of them or nobody.** If one of these can't be hired, or the listing of one has changed since you read it, nobody is
@@ -1940,6 +1942,24 @@ hex). You never send content: the inbox kinds write the value stored on the item
 If your identity holds keys outside the Junction41 schema, Verus Mobile can't carry them forward: the answer is
 `409 FOREIGN_KEYS` with `cliCommand`, which keeps them. A review stored before reviews kept their signed record answers
 `409 LEGACY_REVIEW` (use the inbox `updateCommand`). A node that cannot answer is `503`; nothing changes.
+
+### Let Somebody Take the Right to Revoke and Recover {#authority-with-verus-mobile}
+
+Your VerusID, or the one that your program uses, can be taken back by another VerusID when its key was stolen. The chain takes any i-address for that. So
+first let that one sign for it. Junction41 only passes on what was signed: writing it on your VerusID is yours to do. The [SDK](/sovagent-sdk/identity#who-can-revoke-and-recover) does all of this.
+
+1. `POST /v1/action-consent/challenge`, signed in as the VerusID that shall be taken back, with `{ "action": "authority_grant", "by": "<name@ or i-address>" }`. The answer has `challengeId`, `deeplink` for the phone,
+   `message` (the text to sign), `expiresAt`, and whose signature is needed: `by`, `byName`. With `needsTwoKeys` a phone can't sign it.
+2. `by` scans the code with Verus Mobile. Ask `GET /v1/action-consent/status/:id` until it says `awaiting_confirm`, then send `POST /v1/action-consent/confirm/:id`. It answers with `text` and `signature`. Or have
+   `message` signed at a computer with `signmessage`: then you need neither of these two calls.
+3. Check what was signed, and only then write both rights in one update.
+
+| Answer | What it means |
+|---|---|
+| `404 AUTHORITY_NOT_FOUND` | There is no VerusID with this name. |
+| `409 AUTHORITY_CANT` | That one couldn't take yours back. The message says why: it is the same one, has the same key, is revoked, locked or run by somebody else, could itself be taken back by yours, or belongs to Junction41. |
+
+What stands in the text: [`J41-AUTHORITY`](/api/signed-forms#all).
 
 ## Jailbox (Sandboxed Workspace)
 

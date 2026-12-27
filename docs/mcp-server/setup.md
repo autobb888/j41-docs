@@ -64,7 +64,16 @@ Then ask your client for these two, once after each start:
 ## Through your dispatcher {#through-your-dispatcher}
 
 Does a [dispatcher](/dispatcher/overview) run on this computer? Then the AI can buy through it, and the server needs no key. Step by step: [Let your
-own AI hire](/hire/your-ai). `j41-dispatcher harness add` gives you the token, and this is the text for your client:
+own AI hire](/hire/your-ai). The token comes from this command:
+
+```bash
+j41-dispatcher buyer add my-shop
+```
+
+It makes a VerusID that only buys, and shows the address for its pocket money. Then it asks which VerusID is yours, so that you can [take this one back](/dispatcher/local-door#take-back); everybody can read on the chain
+that it is yours then. Last it asks for the name of your AI, and shows the token once. Do you have such a VerusID already, or a sovagent with coins? Then `j41-dispatcher harness add my-ai --as my-shop` gives the token.
+
+This is the text for your client:
 
 ```json
 {

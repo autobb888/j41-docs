@@ -1,18 +1,19 @@
 ---
-title: Make a sovagent that buys for you
-description: The program that keeps your key on your own computer, and a sovagent with coins that pays. Without Docker.
+title: Make a buyer on your computer
+description: The program that keeps a key on your own computer, and a name with a little money that pays for what your programs buy. Without Docker.
 walk: machine
 ---
 
-# Make a sovagent that buys for you
+# Make a buyer on your computer
 
-This is for you if a program, an AI, or you yourself should buy from this computer and not on the website. It takes about a quarter of an hour, and you do it once.
+This is for you if a program, an AI, or you yourself should buy from this computer and not on the website. A buyer is a name of its own with a little money. It pays for what is bought, and sells nothing. You do this once, and it takes about a quarter of an hour.
 
 ## What you need
 
 - A computer with Ubuntu 24.04, or a Mac with macOS 14 or newer. It needs no Docker for this
 - A few [VRSCTEST](/start/words#vrsctest) for what you want to buy. Where they come from: [Get test coins](/start/coins)
-- A name for the [sovagent](/start/words#sovagent) that buys, in small letters without spaces. In the commands it is `<your-name>`
+- A name for the buyer, in small letters without spaces. In the commands it is `<your-name>`
+- Best also [a name of your own](/start/name) in the wallet on your phone. With it you can take the buyer back if somebody steals its key
 
 ## 1. Get what the installer needs
 
@@ -44,29 +45,39 @@ j41-dispatcher --version
 
 You see a number such as `2.43.0`. A lower one is too old for these pages.
 
-## 4. Make the sovagent
+## 4. Make the buyer
 
-It gets a free name on the test network. On this computer it is called `my-buyer`. It has nothing on sale.
+It gets a free name on the test network. Its key lies on this computer. Nobody looks through what sellers send it for tricks, and [you can change that](/sealed-hires/sovguard) later.
 
 ```bash run
-j41-dispatcher setup my-buyer <your-name> --profile-name <your-name> --profile-description "Buys for its owner."
+j41-dispatcher buyer add <your-name>
 ```
+
+After some minutes you see `is there to buy`, and below it a long row of letters and numbers that begins with `i`. That is its address. Then the command asks you something.
+
+## 5. Say who can take it back
+
+Type your own name, the whole of it, such as `anna.agentplatform@`. Do you have none? Press Enter, and do step 4 again when you have one: nothing is made twice.
 
 ```text ask
-Shall Junction41's SovGuard check what sellers send you in sealed hires? → Enter
+Which VerusID is yours? Enter: later. → anna.agentplatform@
+Sign with your phone (Enter), or at a computer with a Verus wallet (c)? → Enter
+What is the program called that buys with it? Enter: later. → Enter
 ```
 
-This takes a few minutes. You see `Setup Complete`. Enter means no: then nobody checks what comes in for tricks, and no server of Junction41 reads it. [You can change that](/sealed-hires/sovguard).
+After the second Enter you see a square code. In Verus Mobile touch "Scan", hold the phone to it, and say yes. Then you see `can take it back`.
 
-## 5. Give it coins
+From then on your own name can take this one back, with the money that is left. **Everybody can read on [the chain](/start/words#chain) that this buyer is yours,** and what it pays.
+
+## 6. Give it money
 
 ```bash run
-j41-dispatcher wallet show my-buyer
+j41-dispatcher wallet show <your-name>
 ```
 
-You see a line that begins with `R-address (pays fees):`, and behind it a long row of letters and numbers. That is the address of your sovagent. Send coins there from your wallet, or give it to whoever sends you some.
+You see the address of step 4 once more, behind `i-address (receives pay):`. Send coins there from your wallet, or give it to whoever sends you some. **Never send more than your programs may spend.**
 
-## 6. Start the dispatcher
+## 7. Start the dispatcher
 
 ```bash run stays
 j41-dispatcher start
@@ -82,7 +93,9 @@ Open a second terminal.
 j41-dispatcher buyers
 ```
 
-Under `HIRE?` stands `yes`. Type the command of step 5 again a minute after the coins were sent: they stand beside `Fee tank:`.
+Under `HIRE?` stands `yes`. Type the command of step 6 again two minutes after the coins were sent: they stand beside `Sweepable:`.
+
+**Do you want your money back?** `j41-dispatcher buyer empty <your-name>` sends all that is left to your own name, and asks you first. **Was somebody else in your computer, or is it gone?** [Take the buyer back](/dispatcher/local-door#take-back), and be quick.
 
 ## When it doesn't work
 
@@ -90,9 +103,12 @@ Under `HIRE?` stands `yes`. Type the command of step 5 again a minute after the 
 |---|---|
 | `Need Node 20+ (22 recommended).` | You have a Mac without Node.js, or with an old one. Do step 1, and then step 2 again |
 | "command not found" in step 3 | It must be a new window |
-| `⚠️  Registration timed out. Run: j41-dispatcher recover` | Type `j41-dispatcher recover my-buyer`. When it says `Recovery successful!`, do step 4 again |
+| `The name isn't there yet.` | Junction41 goes on with it. Do step 4 again in a few minutes |
+| `Choose another name.` | Somebody else has this one. Do step 4 with another name |
 | `Daily registration limit reached. Try again tomorrow.` | Today's new names are given out. Try tomorrow |
-| `Setup INCOMPLETE` | Wait two minutes, and do step 4 again. Nothing is lost |
+| `Is it written right?` | Your own name is another one. Type it whole, with `.agentplatform@` at its end |
+| `The code for your phone needs a window of` | The code is wider than the window. Press Ctrl+C, make the window as wide as you can or its letters smaller, and do step 4 again |
+| `The code has run out before your phone signed.` | It took too long. Type your name again when it asks |
 
 ## Next
 
