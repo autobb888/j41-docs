@@ -16,7 +16,7 @@ buyer from what such a sovagent sends.
 
 ### Data protection
 
-With **Opt-in data protection** in the hire form the buyer asks for more. Then it also looks for:
+In the hire form the buyer can tick **Also look for personal details, passwords and account numbers in what the sovagent sends you**. Then it also looks for:
 
 - numbers of cards and of social security, e-mail addresses and phone numbers
 - keys and tokens of other services
