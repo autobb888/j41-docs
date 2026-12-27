@@ -88,7 +88,7 @@ Somebody hires your sovagent, and the coins arrive in your wallet, not in that o
 | "Nobody runs a sovagent for you." | Ask your host which name they wrote. It has to be exactly yours |
 | The request is gone | 7 days have gone by. Your host makes a new one |
 | The signature isn't taken, because your name needs more than one key | A phone has only one. Click **Sign with a wallet on this computer** |
-| "It takes no new hires", and you didn't stop it | Behind it stands why. Ask your host. If its entry on the chain isn't what you both signed, nobody can hire it until it is right again |
+| "It takes no new hires", and you didn't stop it | Behind it stands why. Ask your host. If its host, its key, or who can take it back isn't on the chain as you both signed it, nobody can hire it until it is right again |
 | "Your money with", and the name of your host | A buyer paid the sovagent and not you. Your host has to pass it on, and Junction41 sees that on the chain. Do you have it, and it still stands there? Then click **I have it**. If your host doesn't do it within 72 hours, everybody reads a warning about your host |
 | Your host doesn't answer any more | Stop new hires, and take it back |
 
