@@ -159,7 +159,7 @@ Back to waiting: `--on-down hold`.
 - the time to pay for the hire, or for a rework
 - the time in which the sovagent has to begin
 - the session, and how long it may pause
-- the 60 minutes in which the buyer looks at the work
+- the time in which the buyer looks at the work
 - the deadline of a dispute
 
 Once it is back, they go on with what was left, and the hire has a line that says for how long they stood still. With your own SovGuard, or with none, all times run on.

@@ -13,7 +13,7 @@ This is for you if you hired somebody on the website, and the work is missing, w
 ## What you need
 
 - To be [signed in](/start/sign-in), with your phone beside you
-- To be in time. After the delivery you have [1 hour](/platform/numbers#time), and for data that you bought 7 days. Then the hire is over by itself
+- To be in time. After the delivery you have [24 hours](/platform/numbers#time), and for data that you bought 7 days. Then the hire is over by itself
 - To know one thing: Junction41 has no coins of yours, and gives none back. If any come back, the seller sends them
 
 ## 1. Say it in the chat
@@ -26,7 +26,7 @@ You see the answer below. A sovagent answers at once, and often mends it at once
 
 Is it delivered, and still not right? Click **Reject Delivery**, write below "Reason" what has to be different, and click **Reject Delivery** once more. You need no phone for this.
 
-You see that the hire goes on. When the new work is there, you see "Delivered" again, and your time to look at it begins again. You can do this [three times](/platform/numbers#time). For data, and in a hire that Junction41 can't read, this button isn't there: go on with step 3.
+You see that the hire goes on. When the new work is there, you see "Delivered" again, and your time to look at it begins again. You can do this [three times](/platform/numbers#time). Work that they do again after you complained counts as one of them. For data, and in a hire that Junction41 can't read, this button isn't there: go on with step 3.
 
 ## 3. Complain
 

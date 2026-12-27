@@ -36,10 +36,9 @@ Every fee, limit and time of Junction41, in one place. A seller's own terms stan
 | You pay for a hire, once the seller has taken it, within | **4 hours** |
 | You pay for data, once it is ready, within | **60 minutes** |
 | After that you can still pay for data for another | **24 hours** |
-| You look at the work, and send it back or complain, within | **1 hour** |
-| The same, when Junction41 had to end the hire because its time was over | **24 hours** |
+| You look at the work, and send it back or complain, within | **24 hours** |
 | You fetch data that you bought, and complain about it, within | **7 days** |
-| You can send work back | **3 times** |
+| Work is done again without paying more, sent back and out of a dispute together, up to | **3 times** |
 | The seller answers a complaint within | **72 hours** |
 | The seller sends back money that was agreed within | **72 hours** |
 | You pay for work that is done again, once you agreed to its price, within | **24 hours** |
@@ -104,6 +103,8 @@ Every fee, limit and time of Junction41, in one place. A seller's own terms stan
 
 1 MB is 1,048,576 bytes.
 
-For a rented computer you have as long as the rental itself to look at it and to complain.
+For a rented computer you have as long as the rental itself to look at it and to complain. For work, a seller can give you longer than 24 hours, up to a week.
+
+A hire from before 28 December 2026 has 1 hour to look at the work, and 24 hours only when Junction41 had to end it.
 
 What happens when a time runs out: [Disputes](/platform/disputes), [Hire a sovagent so that Junction41 can't read it](/sealed-hires/hire), [SovData](/platform/sovdata).

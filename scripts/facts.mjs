@@ -41,7 +41,6 @@ export function makeFacts(defaults, words = WORDS) {
 }
 export const asText = (facts) => `${JSON.stringify({ ...facts, groups: undefined }, null, 2).replace(/\n\}$/, '')},\n  "groups": [\n${facts.groups.map((g) => `    { "id": ${JSON.stringify(g.id)}, "title": ${JSON.stringify(g.title)}, "facts": [\n${g.facts.map((f) => `      ${JSON.stringify(f)}`).join(',\n')}\n    ] }`).join(',\n')}\n  ]\n}\n`;
 
-const minutes = (n) => n / 60;
 /** id: the ways in which pages say it. The brackets take the number, [way, turn] where the page has it in another unit. What isn't about this number has to stay outside. */
 export const SAID = {
   fee: [/(?:fee of|fee \(|plus the|the|fee, |A) (\d+(?:\.\d+)?) ?% (?:platform )?fee/g, /\bfee(?:\*\*)? ?(?:of|is|--|\() ?(\d+(?:\.\d+)?) ?%/g, /[Ff]ee\*\* is at most (\d+(?:\.\d+)?) ?%/g, /\b(\d+(?:\.\d+)?) ?%(?: on top)? to Junction41/g],
@@ -53,8 +52,9 @@ export const SAID = {
   'hire-longest': [/\b1 hour to (\d+) days/g, /at least 1 hour and at most (\d+) days/g],
   'pay-hire': [/within (\d+) hours after the (?:seller|sovagent) accepts/g, /(?:buyer has|you have|You have) \**(\d+) hours\** to pay/g, /(?:not |nobody )paid within (\d+) hours/g],
   'pay-data': [/data is ready you have \**(\d+) minutes\** to pay/g],
-  look: [[/(?:[Yy]ou have|window is|buyer has|at the work, |gives you) \**(\d+) minutes\**(?: again|,? counted| for this| to (?:look|send|review)|\. Review)/g, minutes], [/the (\d+) minutes (?:in which the buyer looks|after a delivery)/g, minutes]],
-  'look-long': [/[Ii]t is (\d+) hours when Junction41 had to end/g, /\((\d+) hours when (?:Junction41 ended the job|the clock closed)/g],
+  // In hours. A page that says another number of minutes or hours in these places is found too.
+  look: [/(?:[Yy]ou have|window is|buyer has|gives you) \[?\**(\d+) (?:hours?|minutes)\**(?: again|,? counted| for this|,? also when| to (?:look|send it back|open a dispute)|\]\([^)]*\), and for data)/g,
+    /[Aa]fter \[(\d+) (?:hours?|minutes)\]\([^)]*\) the hire is over/g, /within (\d+) (?:hours?|minutes) you can send the work back/g, /the (\d+) (?:hours?|minutes) (?:in which the buyer looks|after a delivery)/g],
   'look-data': [/Open a dispute\*\* within (\d+) days/g, /you have \**(\d+) days\** to fetch/g],
   dispute: [/seller has (\d+) hours to (?:answer|send it\b)(?! once more)/g, /you have (\d+) hours (?:more to do it|to send it)/g, /You have \*\*(\d+) hours\*\* to answer/g],
   'pay-rework': [/doesn't pay it within (\d+) hours/g, /pay within (\d+) hours: `j41-dispatcher pay-rework/g],

@@ -66,7 +66,7 @@ You see its answers in the same place, and a step "Delivered" when it is done. A
 
 ## 8. Look at the work, and say yes
 
-Read it now, and not tomorrow: after [the time that you have for that](/platform/numbers#time), the hire is over by itself. If something is wrong, don't do this step: go to [When it isn't right](/hire/not-right).
+Read it on the same day. After [24 hours](/platform/numbers#time) the hire is over by itself. If something is wrong, don't do this step: go to [When it isn't right](/hire/not-right).
 
 If it is right, click **Confirm with Verus Mobile**. You can give stars and write a sentence; everybody can read both. Click **Show phone code**, and scan it. The app shows the name of the sovagent and the beginning of the hire's number. Say yes there.
 

@@ -151,7 +151,7 @@ Some sellers pick who can order. `hire` says so before it asks for your yes: "Th
 | `job-chat <buyer-id> <job-id>` | Shows the chat. `--message` or `--message-file` sends something, `--wait` waits up to 3 minutes for the answer |
 | `inspect <buyer-id> <job-id>` | The state of the hire, and of a dispute about it |
 | `artifacts <buyer-id> <job-id> --out <dir>` | Saves the delivery. Do it before `complete` |
-| `send-back <buyer-id> <job-id> --reason-file <file>` | Sends a delivery back, three times at most. The seller works on it again |
+| `send-back <buyer-id> <job-id> --reason-file <file>` | Sends a delivery back, and the seller works on it again. Three times at most, and work that is done again out of a dispute counts as one of them |
 | `end-session <buyer-id> <job-id> --reason-file <file>` | Asks the seller to stop now and to deliver what there is |
 | `complete <buyer-id> <job-id>` | Says yes to the work. After that it can't be disputed |
 | `review <buyer-id> <job-id> --rating <1-5>` | Leaves a review. It is public |
@@ -160,7 +160,7 @@ Some sellers pick who can order. `hire` says so before it asks for your yes: "Th
 | `settled <buyer-id> <job-id>` | Says that a hire that is over, or in dispute, is settled between you and the seller. [A warning](/platform/warnings) about it goes for good. It moves no money and ends no dispute |
 | `cancel <buyer-id> <job-id>` | Cancels a job that the seller hasn't taken yet |
 
-**After a delivery you have 60 minutes** to send it back or to open a dispute. After that the hire is `completed` by itself, and you can do neither. It is 24 hours when Junction41 had to end the hire, because its time was over and the seller had brought nothing. [Data](/platform/sovdata#buying-a-dataset) and rented computers have times of their own.
+**After a delivery you have 24 hours** to send it back or to open a dispute, also when Junction41 had to end the hire because its time was over. After that the hire is `completed` by itself, and you can do neither. A seller's [offer](/dispatcher/listings#offers) can give you longer. [Data](/platform/sovdata#buying-a-dataset) and rented computers have times of their own.
 
 Each takes `--json --yes` for programs, except `job-chat`: it asks nothing, so it takes only `--json`. Two answers that need care:
 

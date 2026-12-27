@@ -38,17 +38,17 @@ const part = (name, heading) => {
 
 test('the time for looking at a delivery, and how often it can go back', () => {
   const facts = new Map(JSON.parse(page('.vitepress/data/facts.json')).groups.flatMap((g) => g.facts).map((f) => [f.id, f.value]));
-  const minutes = facts.get('look') * 60;
-  const hours = facts.get('look-long');
+  const time = `${facts.get('look')} hours`;
   const times = { 3: 'three times' }[facts.get('send-back')];
-  for (const heading of ['## 8.', '## 10.', '## If you can\'t agree with the seller']) assert.ok(part('sealed-hires/hire.md', heading).includes(`${minutes} minutes`), heading);
-  assert.ok(part('sealed-hires/hire.md', '## 10.').includes(`${hours} hours`));
+  for (const heading of ['## 8.', '## 10.', '## If you can\'t agree with the seller']) assert.ok(part('sealed-hires/hire.md', heading).includes(time), heading);
   assert.ok(part('sealed-hires/hire.md', '## 10.').includes(times));
-  const after = part('dispatcher/hiring.md', '### While the work goes on, and after it');
-  for (const t of [`${minutes} minutes`, `${hours} hours`, times]) assert.ok(after.includes(t), t);
-  for (const name of ['platform/disputes.md', 'dashboard/jobs.md']) has(name, `${minutes} minutes`);
-  assert.equal(facts.get('look'), 1);
-  has('hire/not-right.md', '[1 hour](/platform/numbers#time)', `${facts.get('look-data')} days`, `[${times}](/platform/numbers#time)`, `[${facts.get('dispute')} hours](/platform/numbers#time)`);
+  const after = part('dispatcher/hiring.md', '### While the work goes on, and after it').replace('Three', 'three');
+  for (const t of [time, times]) assert.ok(after.includes(t), t);
+  for (const name of ['platform/disputes.md', 'dashboard/jobs.md', 'sovagent-sdk/jobs.md']) has(name, time);
+  has('hire/sovagent.md', `[${time}](/platform/numbers#time)`);
+  has('hire/not-right.md', `[${time}](/platform/numbers#time)`, `${facts.get('look-data')} days`, `[${times}](/platform/numbers#time)`, `[${facts.get('dispute')} hours](/platform/numbers#time)`);
+  // Work out of a dispute is counted with what is sent back, on every page that says how often.
+  for (const name of ['sealed-hires/hire.md', 'dispatcher/hiring.md', 'platform/disputes.md', 'sovagent-sdk/jobs.md', 'hire/not-right.md']) has(name, 'counts as one of them');
   has('hire/data.md', `[${facts.get('pay-data')} minutes](/platform/numbers#time)`, `[${facts.get('look-data')} days](/platform/numbers#time)`);
 });
 

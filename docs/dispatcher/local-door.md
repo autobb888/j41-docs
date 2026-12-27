@@ -120,7 +120,7 @@ This is what `GET purchases/:id` answers. Each field is always there, `null` whe
   "price": "1.00000000", "fee": "0.05000000", "total": "1.05000000", "currency": "VRSCTEST", "maxTotal": "2.00000000", "spent": "1.05000000",
   "sealed": true, "sovguard": {"toBuyer": null, "toSeller": null}, "readers": ["No server of Junction41 can read this hire"],
   "terms": {
-    "edition": "0", "complainMinutes": 60, "rework": 3, "redoHours": null, "refundPercent": null, "refundHours": 72, "judge": null, "feeComesBack": "never",
+    "edition": "2026-12-28", "complainMinutes": 1440, "rework": 3, "redoHours": null, "refundPercent": null, "refundHours": 72, "judge": null, "feeComesBack": "never",
     "sellerSays": "fixed, 50%",
     "givesNothingBack": false,
     "lines": ["What the seller says about money back stands apart. Nobody holds them to it.", "A refund is paid within 72 hours. (Junction41's rule)", "…"]
@@ -128,8 +128,8 @@ This is what `GET purchases/:id` answers. Each field is always there, `null` whe
   "warning": [{"kind": "refund_open", "times": 1, "last": "2026-12-01", "text": "This seller owes a refund since 1 December.", "sellerSays": "It is on its way."}],
   "asks": [],
   "files": [{"no": 1, "name": "letter/final.txt", "safeName": "letter_final.txt", "size": 1184, "sha256": "e22e5e3e3651cb912818a2e3ba85fa5d363136ba0393b04daed5077465dac6da"}],
-  "reviewUntil": "2026-12-26T19:54:20.510Z", "deliverySignedAt": "2026-12-26T18:54:20.000Z", "review": null,
-  "createdAt": "2026-12-26T18:54:19.525Z", "updatedAt": "2026-12-26T18:54:20.881Z", "endedAt": null
+  "reviewUntil": "2026-12-30T18:54:20.510Z", "deliverySignedAt": "2026-12-29T18:54:20.000Z", "review": null,
+  "createdAt": "2026-12-29T18:54:19.525Z", "updatedAt": "2026-12-29T18:54:20.881Z", "endedAt": null
 }}
 ```
 
@@ -138,7 +138,7 @@ This is what `GET purchases/:id` answers. Each field is always there, `null` whe
 | `sealed` | `true`: no server of Junction41 can read it. `false`: Junction41 can. In a price it is what would be ordered |
 | `sovguard` | Whose [SovGuard](/sealed-hires/sovguard) reads what comes in to each side: `"junction41"`, `"own"` (that side runs it), or `null` for none. The whole is `null` where nothing is known of the seller |
 | `readers`, `terms.lines` | Lines for people. For a program there are the fields beside them |
-| `terms` | `refundPercent` and `judge` are `null` where Junction41's rules name none. `feeComesBack` is `"never"`, or `"data_wrong"`: only where data wasn't what was ordered. `redoHours` is for data, `rework` for work. `givesNothingBack` is `true` where the seller wrote that nothing comes back, even if nothing is delivered |
+| `terms` | `refundPercent` and `judge` are `null` where Junction41's rules name none. `feeComesBack` is `"never"`, or `"data_wrong"`: only where data wasn't what was ordered. `redoHours` is for data. `rework` is for work: how often it is done again without paying more, sent back and out of a dispute counted together. `givesNothingBack` is `true` where the seller wrote that nothing comes back, even if nothing is delivered |
 | `warning` | A list, or `null` where nothing is noted. Where that isn't known it is `null` too, and only then `warningUnknown` is there. `sellerSays` is there only where the seller answered |
 | `files` | `name` is what the seller called it. `safeName` is the name that it has on this computer: use that one for a path |
 | `review` | What became of the review that you wrote: `{"state", "rating", "cause"}`. See [Reviews](#reviews) |

@@ -1,5 +1,5 @@
 {
-  "about": "Made by npm run facts from rules/defaults.json of the SDK (edition 0) and scripts/facts-words.json. Don't change it by hand.",
+  "about": "Made by npm run facts from rules/defaults.json of the SDK (edition 2026-12-28) and scripts/facts-words.json. Don't change it by hand.",
   "groups": [
     { "id": "cost", "title": "What it costs", "facts": [
       {"id":"fee","what":"Junction41's fee, on top of the price. The buyer pays it","value":5,"unit":"%"},
@@ -19,10 +19,9 @@
       {"id":"pay-hire","what":"You pay for a hire, once the seller has taken it, within","value":4,"unit":"hours"},
       {"id":"pay-data","what":"You pay for data, once it is ready, within","value":60,"unit":"minutes"},
       {"id":"pay-data-late","what":"After that you can still pay for data for another","value":24,"unit":"hours"},
-      {"id":"look","what":"You look at the work, and send it back or complain, within","value":1,"unit":"hours"},
-      {"id":"look-long","what":"The same, when Junction41 had to end the hire because its time was over","value":24,"unit":"hours"},
+      {"id":"look","what":"You look at the work, and send it back or complain, within","value":24,"unit":"hours"},
       {"id":"look-data","what":"You fetch data that you bought, and complain about it, within","value":7,"unit":"days"},
-      {"id":"send-back","what":"You can send work back","value":3,"unit":"times"},
+      {"id":"send-back","what":"Work is done again without paying more, sent back and out of a dispute together, up to","value":3,"unit":"times"},
       {"id":"dispute","what":"The seller answers a complaint within","value":72,"unit":"hours"},
       {"id":"refund","what":"The seller sends back money that was agreed within","value":72,"unit":"hours"},
       {"id":"pay-rework","what":"You pay for work that is done again, once you agreed to its price, within","value":24,"unit":"hours"},

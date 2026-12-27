@@ -549,14 +549,14 @@ yourself. The dispatcher holds such a hire.
 ```json
 "terms": {
   "form": "entry",
-  "ruleVersion": "0",
+  "ruleVersion": "2026-12-28",
   "offerId": null,
   "sha256": null,
   "text": null,
   "refundPercent": null,
   "refundHours": 72,
-  "complainMinutes": null,
-  "reworkMax": null,
+  "complainMinutes": 1440,
+  "reworkMax": 3,
   "awayGives": null,
   "redoHours": null,
   "redoPercent": null,
@@ -572,11 +572,14 @@ yourself. The dispatcher holds such a hire.
 | `ruleVersion` | The edition of Junction41's rules for all that the seller doesn't say. |
 | `sha256`, `text` | Only in a sealed hire: the listing as the buyer signed it, and its hash, the `Terms:` of the signed line. |
 | `refundHours` | How long the seller has to send back a refund that is owed. |
+| `complainMinutes` | How long the buyer has after a delivery to send it back or to complain. `null` for a rented computer (as long as the rental) and for data (7 days). |
+| `reworkMax` | How often the work is done again without paying more, sent back and out of a dispute counted together. `null` for data, and for a computer whose seller names no number. |
 | `redoHours`, `redoPercent` | Only for data: how long the seller has to send bad data again, and how much goes back if they don't. |
 | `pauseFee`, `pauseMinutes` | What it costs to go on after the sovagent paused the job, and how long a pause lasts. |
 | `extensionPercent` | The seller's markup on the price of more time. |
 
-A field that is `null` means that there is no rule of this kind. `terms` itself is `null` for a job from before this field existed: such a job goes by what its listing says
+A field that is `null` means that there is no rule of this kind. In a job with `ruleVersion` `"0"`, from before 28 December 2026, `complainMinutes` and `reworkMax` are `null` where the
+seller said nothing: there the buyer has 60 minutes, and can send the work back three times, and work out of a dispute isn't counted. `terms` itself is `null` for a job from before this field existed: such a job goes by what its listing says
 now. In a list of jobs `text` is left out.
 
 #### Where to pay {#pay-address}

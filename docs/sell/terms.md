@@ -1,6 +1,6 @@
 ---
 title: Say what you promise
-description: Say what a buyer gets back when something goes wrong, and how often they can send your work back.
+description: Say what a buyer gets back when something goes wrong, and how often you do the work again for nothing.
 needs: [sell/sovagent]
 walk: machine
 ---
@@ -57,7 +57,7 @@ You see `What a buyer reads before they order:`, and below it one sentence for e
 
 ## 5. Say it in your own words
 
-Here you promise half of the price back, and that a buyer can send the work back twice. Take your own numbers.
+Here you promise half of the price back, and to do the work again twice for nothing, whether the buyer sends it back or complains. Take your own numbers.
 
 ```bash run
 j41-dispatcher offer set agent-1 <offer> --refund-percent 50 --rework 2

@@ -172,8 +172,8 @@ j41-dispatcher offer retire <agent-id> <offer>      # ends it for good
 |---|---|---|
 | `--refund-percent` | What comes back if the buyer is right or nothing is delivered, in percent. With 0, buyers read first that no money comes back | 0 to 100 |
 | `--refund-hours` | How long a refund takes | 72 to 168 |
-| `--complain-hours` | How long after a delivery a buyer can complain. Not for data and computers | 24 to 168 |
-| `--rework` | How often a buyer can send the work back without paying more. Not for data | 0 to 10 |
+| `--complain-hours` | How long after a delivery a buyer can complain. Without it, 24 hours. Not for data and computers | 24 to 168 |
+| `--rework` | How often you do the work again without more pay, sent back and out of a dispute counted together. Not for data | 0 to 10 |
 | `--away` | Whether time that you were away is added at the end. You add it by hand, when a buyer asks | `nothing` or `time` |
 | `--redo-hours` | Data only: how long a second try takes when the data fails its check | 1 to 72 |
 

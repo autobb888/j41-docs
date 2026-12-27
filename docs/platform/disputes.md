@@ -13,9 +13,9 @@ late](#promised-work), or [the seller opened it](#sellers-dispute). Opening
 one takes a reason and a signature over it, and, where the job's review window
 is still open, has to happen before that window closes.
 
-**That window is 60 minutes, counted from the delivery.** After it the job is
-completed by itself. It is 24 hours when Junction41 had to end the job because
-its time was over and nothing had been delivered. For
+**That window is 24 hours, counted from the delivery,** also when Junction41 had
+to end the job because its time was over. After it the job is completed by
+itself. A seller's [offer](/dispatcher/listings#offers) can give longer. For
 [bought data](/platform/sovdata#if-the-data-is-bad) it is 7 days, and for a
 rented computer it lasts as long as the rental.
 
@@ -53,7 +53,7 @@ another 72 hours to answer it in another way. Say no rather than nothing. This i
 
 The seller has 72 hours to do the work again, from the buyer's yes, or from the payment if it has a price. If it isn't there by then:
 
-- The buyer can complain again. The broken promise takes away none of the times that they may send work back.
+- The buyer can complain again. A buyer may [send work back three times](/platform/numbers#time), and work that is done again out of a dispute counts as one of them. The broken promise doesn't.
 - The seller has 72 hours to answer that. What they delivered before no longer speaks for them: a seller who says nothing doesn't win by it, and can be [found in default](#outcomes).
 - Everybody sees a [warning](/platform/warnings) about the seller, if the job was paid. It goes when the work is there, or the money came back.
 - The seller can still deliver.

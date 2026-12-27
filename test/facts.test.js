@@ -51,7 +51,10 @@ test('the numbers are those of the rulebook in the SDK', async (t) => {
   const { FACTS, asText, makeFacts } = await facts;
   const { repo, rules } = await import('../scripts/lib/repos.mjs');
   if (!repo('sdk')) return t.skip('no SDK beside this repo');
-  assert.equal(fs.readFileSync(FACTS, 'utf8'), asText(makeFacts(rules('defaults.json'))), 'run: npm run facts');
+  const book = rules('defaults.json');
+  assert.equal(fs.readFileSync(FACTS, 'utf8'), asText(makeFacts(book)), 'run: npm run facts');
+  const { terms, other } = book.editions.find((e) => e.id === book.inForce);
+  assert.ok(terms.complainHours >= other.complainHoursAfterTimeRanOut, 'a hire that Junction41 had to end has a longer time of its own again: the pages say one time for both');
 });
 
 test('a number that the seller can change comes from the edition that is in force, and one that is gone is named', async () => {
