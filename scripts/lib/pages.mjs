@@ -15,6 +15,8 @@ import { fileURLToPath } from 'node:url';
 
 export const HOME = fileURLToPath(new URL('../..', import.meta.url)).replace(/\/$/, '');
 export const DOCS = path.join(HOME, 'docs');
+/** Pages about what isn't open yet and nobody is told of. They stand outside of docs/, so they are in no menu, no search and no built page. */
+export const DRAFTS = path.join(HOME, 'drafts');
 
 const value = (text) => {
   const t = text.replace(/\s#\s.*$/, '').trim();
@@ -67,6 +69,9 @@ export function allPages(dir = DOCS) {
   return fs.readdirSync(dir, { recursive: true }).filter((f) => f.endsWith('.md') && !f.includes('node_modules') && !f.startsWith('.vitepress')).sort()
     .map((f) => readPage(f, fs.readFileSync(path.join(dir, f), 'utf8')));
 }
+
+/** The pages with the drafts beside them: what has to hold for both. A draft has the address that it will have. */
+export const withDrafts = () => [...allPages(), ...allPages(DRAFTS)];
 
 /** Who followed a how-to page, step by step: it stands below the first sentence and comes from `walked`. Null: a page to look things up. */
 export function whoFollowed(top) {

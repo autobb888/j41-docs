@@ -233,7 +233,10 @@ test('what a seller can promise, with the smallest and the largest number of eac
   assert.ok(promises.length >= 7, `${promises.length} promises found`);
   const table = part('dispatcher/listings.md', '## Offers');
   for (const [, flag, how, values] of promises) {
-    if (flag === '--stopped') continue; // about packs, which no page is about yet
+    if (flag === '--stopped' && fs.existsSync(path.join(__dirname, '../drafts/sell/packs.md'))) { // about packs, which are a draft. A line in the table when they open
+      assert.match(fs.readFileSync(path.join(__dirname, '../drafts/sell/packs.md'), 'utf8'), /--stopped unused/);
+      continue;
+    }
     const row = table.split('\n').find((l) => l.startsWith(`| \`${flag}\``));
     assert.ok(row, `no line for ${flag}`);
     const words = how === 'between' ? [values.replace(', ', ' to ')] : values.split(', ').map((v) => v.replaceAll('\'', '`'));

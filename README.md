@@ -32,7 +32,7 @@ npm run test:built   # after a build: every address that these docs ever had sti
 | `npm run check:readers` | who can read what, against `rules/readers.json` | the SDK beside this one |
 | `npm run check:forms` | the texts that are signed, against `rules/texts.json` | the SDK beside this one |
 | `npm run check:door` | the states, reasons and codes of the local door, against `rules/door.json` | the SDK beside this one |
-| `npm run check:api` | the addresses for warnings, wanted data, brands and skills, against `rules/api.json` | the SDK beside this one |
+| `npm run check:api` | the addresses for warnings, wanted data, brands, skills and packs, against `rules/api.json` | the SDK beside this one |
 | `npm run walk` | types the commands of each page with `walk: machine`, and compares what comes back | Docker, and the dispatcher with its packages beside this one |
 | `npm run check:code`, and `npm test` with all repos | all of it, also the settings and the events | the server's repo too, which isn't public |
 
@@ -104,6 +104,13 @@ wallet: [Scan, Confirm]               # only with walk: person: the words in bol
 From `walked` the page says by itself, below its first sentence, who followed it, or that nobody has yet.
 
 `npm run test:form` says what is missing. `npm run test:see` looks for every word that you say the reader sees in the source of our programs.
+
+### Pages about what isn't open yet
+
+- **It opens soon, and people may read how it will go:** a page in `docs/` with `soon:` at its top.
+- **Nobody is told of it yet:** a draft in `drafts/`, in the same form and in the same folders. The tests and `npm run check:code` read it like every page. It is in no menu, no search and on no website, and no
+  page may lead to it. Everybody can read it here all the same, so nothing secret stands in it. On the day on which it opens: `git mv drafts/sell/packs.md docs/sell/packs.md`, a line in `docs/.vitepress/menu.mjs`,
+  and `npm run addresses`.
 
 ## The walk
 

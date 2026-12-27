@@ -15,8 +15,8 @@ const faults = async (text, install = before.replaceAll('<your-name>', '<other>'
 };
 
 test('every page that shows how to do one thing has the form', async () => {
-  const [{ allPages }, { faultsOf }] = await lib();
-  assert.deepEqual(faultsOf(allPages()), []);
+  const [{ withDrafts }, { faultsOf }] = await lib();
+  assert.deepEqual(faultsOf(withDrafts()), []);
 });
 
 test('the good page has no fault', async () => {

@@ -168,7 +168,8 @@ function command(text, file, line) {
 
 const named = process.argv.slice(2).filter((a) => a !== '--public');
 const pages = named.length ? named.map((p) => path.relative(PAGES, path.resolve(PAGES, p)))
-  : fs.readdirSync(path.join(PAGES, 'docs'), { recursive: true }).filter((f) => f.endsWith('.md') && !f.includes('.vitepress') && !f.includes('node_modules')).map((f) => path.join('docs', f)).sort();
+  : ['docs', 'drafts'].filter((dir) => fs.existsSync(path.join(PAGES, dir)))
+    .flatMap((dir) => fs.readdirSync(path.join(PAGES, dir), { recursive: true }).filter((f) => f.endsWith('.md') && !f.includes('.vitepress') && !f.includes('node_modules')).map((f) => path.join(dir, f)).sort());
 for (const file of pages) {
   const text = fs.readFileSync(path.join(PAGES, file), 'utf8').replace(/\\\n\s*/g, (m) => ' '.repeat(1) + '\u0000'.repeat(1));
   let inBlock = false;

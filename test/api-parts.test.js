@@ -20,6 +20,7 @@ const BOOK = {
     { method: 'POST', path: '/v1/wanted', area: 'wanted', who: ['session'], calls: { session: 10, address: 10, seconds: 3600 }, body: O({ topic: T('text', { min: 1, max: 80, note: 'What it is about' }), freshDays: T('number', { orNull: true, optional: true }) }),
       answers: { 201: O({ data: { shape: 'card' } }) }, codes: { 400: ['VALIDATION_ERROR'], 401: ['UNAUTHORIZED'], 404: ['CARD_NOT_FOUND'] } },
     { method: 'GET', path: '/v1/wanted/all', area: 'wanted', who: ['anyone'], calls: { session: 60, address: 30, seconds: 60 }, answers: { 200: O({ data: T('list', { of: { shape: 'Listing' } }) }) } },
+    { method: 'GET', path: '/v1/wanted/two', area: 'wanted', who: ['anyone', 'session'], calls: { session: 60, address: 60, seconds: 60 }, answers: { 200: O({ data: { either: [{ shape: 'card' }, O({ over: T('yes or no') })] } }) } },
     { method: 'GET', path: '/v1/wanted/later', area: 'wanted', off: true, who: ['anyone'], calls: { session: 60, address: 60, seconds: 60 }, answers: { 200: O({}) } },
     { method: 'GET', path: '/v1/brands/:id', area: 'brands', who: ['anyone'], calls: { session: 60, address: 60, seconds: 60 }, answers: { 200: O({}) } },
   ],
@@ -45,6 +46,8 @@ test('an answer that stood there already is named, a shape of another page is a 
   const text = (await parts).made('wanted', BOOK);
   assert.match(text, /`201`: as in \[GET \/v1\/wanted\]\(#get-wanted\)\./);
   assert.match(text, /a list\. Each is a \[listing\]\(\/api\/public#services\)\./);
+  assert.match(text, /`200`: as in \[GET \/v1\/wanted\]\(#get-wanted\)\.\n\nOr: Answer `200`, under `data`:\n\n.*\n.*\n\| `over` \| yes or no \| \|/);
+  assert.match(text, /^Nobody has to be signed in\. Or somebody who is signed in, with/m);
   assert.doesNotMatch(text, /later|\/v1\/brands/);
 });
 

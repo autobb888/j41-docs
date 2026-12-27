@@ -1,5 +1,5 @@
 // The addresses of the API about warnings, wanted data, brands, skills and hosting: the parts of docs/api that say how to call each, made from
-// rules/api.json of the SDK. That file is made from the server's own routes. What isn't open yet (`off`) is left out.
+// rules/api.json of the SDK. That file is made from the server's own routes. What isn't open yet (`off`) stands in drafts only.
 //
 //   npm run api          writes the parts
 //   npm run check:api    says whether they are as the SDK of today has them
@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
-import { DOCS } from './lib/pages.mjs';
+import { DOCS, DRAFTS } from './lib/pages.mjs';
 import { rules } from './lib/repos.mjs';
 
 /** Which addresses stand on which page. */
@@ -16,8 +16,10 @@ export const PAGES = {
   wanted: { page: 'api/wanted.md', has: (r) => r.area === 'wanted' },
   brands: { page: 'api/brands.md', has: (r) => r.area === 'brands' },
   skills: { page: 'api/skills.md', has: (r) => r.area === 'skills' },
+  packs: { page: 'api/packs.md', has: (r) => r.area === 'orders' }, // a draft
 };
-export const fileOf = (part) => path.join(DOCS, PAGES[part].page);
+const isDraft = (part) => fs.existsSync(path.join(DRAFTS, PAGES[part].page));
+export const fileOf = (part) => path.join(isDraft(part) ? DRAFTS : DOCS, PAGES[part].page);
 
 /** Shapes that a page of ours explains already. */
 const ELSEWHERE = {
@@ -71,8 +73,9 @@ function linesOf(fields, shapes, at = '') {
 }
 const FIELDS = ['Field', 'What it is', 'What it says'];
 
-function answerOf(r, status, answer, book, seen) {
-  if (answer.either) return answer.either.map((one, i) => (i ? 'Or: ' : '') + answerOf(r, status, one, book, seen)).join('\n\n');
+function answerOf(r, status, answer, book, seen, which = '') {
+  const either = answer.either ?? answer.fields.data?.either?.map((data) => ({ fields: { ...answer.fields, data } }));
+  if (either) return either.map((one, i) => (i ? 'Or: ' : '') + answerOf(r, status, one, book, seen, i ? ', the second form' : '')).join('\n\n');
   const { data, nextCursor } = answer.fields;
   if (!data) return `Answer \`${status}\`.`;
   const isList = data.type === 'list';
@@ -83,7 +86,7 @@ function answerOf(r, status, answer, book, seen) {
   const whole = one.shape ? book.shapes[one.shape] : one;
   const before = seen.find((s) => isDeepStrictEqual(s.whole, whole));
   if (before) return `${begin}: ${isList ? 'a list, each ' : ''}as in [${before.name}](#${before.mark}).${more}`;
-  seen.push({ whole, name: `${r.method} ${r.path}`, mark: markOf(r) });
+  seen.push({ whole, name: `${r.method} ${r.path}${which}`, mark: markOf(r) });
   return `${begin}, ${isList ? 'a list under `data`. Each has:' : 'under `data`:'}\n\n${table(FIELDS, linesOf(whole.fields, book.shapes))}${more ? `\n\n${more.trim()}` : ''}`;
 }
 
@@ -95,7 +98,7 @@ function often({ session, address, seconds }) {
 /** What a page says of its addresses, one behind the other. */
 export function made(part, book) {
   const seen = [];
-  return book.routes.filter((r) => PAGES[part].has(r) && !r.off).map((r) => {
+  return book.routes.filter((r) => PAGES[part].has(r) && (!r.off || isDraft(part))).map((r) => {
     const refusals = new Map();
     for (const [status, codes] of Object.entries(r.codes ?? {})) for (const c of codes) if (!COMMON.has(c)) refusals.set(c, [...(refusals.get(c) ?? []), status]);
     const answers = Object.entries(r.answers).reduce((all, [status, answer]) => {
@@ -106,7 +109,7 @@ export function made(part, book) {
     return [
       `### ${r.method} ${r.path} {#${markOf(r)}}`,
       marked(r.note),
-      [...r.who.map((w) => book.who[w]), often(r.calls)].join(' '),
+      [...r.who.map((w, i) => (i ? `Or ${book.who[w][0].toLowerCase()}${book.who[w].slice(1)}` : book.who[w])), often(r.calls)].join(' '),
       r.query && `In the address, behind the \`?\`:\n\n${table(FIELDS, linesOf(r.query.fields, book.shapes))}`,
       r.body && `In the body:\n\n${table(FIELDS, linesOf(r.body.fields, book.shapes))}`,
       ...answers.map(({ statuses, answer }) => answerOf(r, statuses.join('` or `'), answer, book, seen)),

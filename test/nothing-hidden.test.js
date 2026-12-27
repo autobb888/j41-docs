@@ -10,7 +10,7 @@ const lib = import('../scripts/lib/pages.mjs');
 
 /** The one page that works something out: its numbers come from data/authenticity-rules-figures.json. */
 const WORKS_SOMETHING_OUT = 'platform/authenticity-rules.md';
-const REMARKS = ['from readers.json of the SDK: npm run readers', 'from texts.json of the SDK: npm run forms', 'from facts.json: npm run facts', ...['states', 'reasons', 'codes', 'events', 'numbers'].map((part) => `${part} from door.json of the SDK: npm run door`), ...['warnings', 'wanted', 'brands', 'skills'].map((part) => `${part} from api.json of the SDK: npm run api`), 'the end of it', 'quoting-example-message: "it\'s $5 for `id`!"'];
+const REMARKS = ['from readers.json of the SDK: npm run readers', 'from texts.json of the SDK: npm run forms', 'from facts.json: npm run facts', ...['states', 'reasons', 'codes', 'events', 'numbers'].map((part) => `${part} from door.json of the SDK: npm run door`), ...['warnings', 'wanted', 'brands', 'skills', 'packs'].map((part) => `${part} from api.json of the SDK: npm run api`), 'the end of it', 'quoting-example-message: "it\'s $5 for `id`!"'];
 const AT_THE_TOP = ['title', 'description', 'layout', 'hero', 'features', 'needs', 'walk', 'soon', 'walked', 'wallet'];
 const PLACES = ['junction41.io', 'docs.junction41.io', 'api.junction41.io', 'sovguard.junction41.io', 'api.sovguard.io', 'github.com', 'www.npmjs.com', 'verus.io', 'api.verus.services', 'api.verustest.net',
   'arxiv.org', 'datatracker.ietf.org', 'gvisor.dev', 'modelcontextprotocol.io', 'socket.io', 'docs.docker.com', 'nodejs.org', 'openrouter.ai', 'dash.cloudflare.com',
@@ -32,7 +32,7 @@ function hiddenIn(p, withoutBlocks) {
   for (const b of p.blocks) if (/-vue\b/.test(b.lang)) wrong.push(`code that is worked out: ${b.lang}`);
   for (const [, name] of (/^---\n([^]*?)\n---\n/.exec(p.text)?.[1] ?? '').matchAll(/^([^\s#][^:]*):/gm)) if (!AT_THE_TOP.includes(name)) wrong.push(`at its top: ${name}`);
   for (const [, place, file] of p.text.matchAll(/(?:https?:)?\/\/([a-zA-Z0-9][\w-]*(?:\.[\w-]+)+|localhost|gpu-box|verusd)(\/[^\s`)>"|]*)?/g)) {
-    if (!PLACES.some((known) => place === known || `${place}${file}` === known || (/^(example|your)/.test(known) && place.endsWith(`.${known}`)))) wrong.push(`a new address: ${place}`);
+    if (!place.endsWith('.example') && !PLACES.some((known) => place === known || `${place}${file}` === known || (/^(example|your)/.test(known) && place.endsWith(`.${known}`)))) wrong.push(`a new address: ${place}`);
   }
   for (const [, words] of p.text.replace(/ --prefix \S+/g, '').matchAll(/\b(?:npm (?:install|i|exec)|npx|yarn (?:global )?add|pnpm (?:add|dlx))((?: +[^\s`|#&;)]+)*)/g)) {
     const [first] = words.trim().split(/ +/).filter((w) => w && !w.startsWith('-'));
@@ -43,8 +43,8 @@ function hiddenIn(p, withoutBlocks) {
 }
 
 test('a page is text that everybody sees, and leads only to places and packages that somebody has looked at', async () => {
-  const { allPages, withoutBlocks } = await lib;
-  assert.deepEqual(allPages().flatMap((p) => hiddenIn(p, withoutBlocks).map((w) => `${p.file}: ${w}`)), []);
+  const { withDrafts, withoutBlocks } = await lib;
+  assert.deepEqual(withDrafts().flatMap((p) => hiddenIn(p, withoutBlocks).map((w) => `${p.file}: ${w}`)), []);
 });
 
 test('the check finds what a page must not have', async () => {

@@ -93,10 +93,10 @@ const FORBIDDEN = [
   },
 ];
 
-/** The pages as a reader sees them: a sentence can go over two lines. */
-const pages = fs.readdirSync(DOCS, { recursive: true })
+/** The pages as a reader sees them, and the drafts: a sentence can go over two lines. */
+const pages = [DOCS, path.join(__dirname, '../drafts')].flatMap((dir) => fs.readdirSync(dir, { recursive: true })
   .filter((f) => (f.endsWith('.md') || ['config.ts', 'menu.mjs'].some((c) => f === path.join('.vitepress', c))) && !f.includes('node_modules'))
-  .map((name) => ({ name, text: fs.readFileSync(path.join(DOCS, name), 'utf8').replace(/\s+/g, ' ') }));
+  .map((name) => ({ name, text: fs.readFileSync(path.join(dir, name), 'utf8').replace(/\s+/g, ' ') })));
 
 test('no page says what isn\'t so', () => {
   assert.ok(pages.length > 80, 'the pages were not found');

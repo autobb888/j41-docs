@@ -13,7 +13,8 @@ const ELSEWHERE = {
   'sell/data-table.md': ['day is out of range for month'], // Python
 };
 /** What Junction41's server says, and a program only passes on. Its source isn't public, so this is held against it where it lies beside this repo. */
-const FROM_THE_SERVER = ['Daily registration limit reached. Try again tomorrow.', 'Bounty is no longer accepting applications', 'is below this listing\'s price'];
+const FROM_THE_SERVER = ['Daily registration limit reached. Try again tomorrow.', 'Bounty is no longer accepting applications', 'is below this listing\'s price',
+  'Ask a question', 'Packs', 'Don\'t pay'];
 
 /** Everything on a page that a program is said to say: [line of the page or null, text]. */
 function saidOn(p, withoutBlocks) {
@@ -63,7 +64,7 @@ test('what a page says that you see is looked for in each place where it can sta
 });
 
 test('every word that a page says you see is one that the program says', async (t) => {
-  const [{ allPages, withoutBlocks }, { repo }, { sayer, sourceOf }, { isHowTo }] = await lib();
+  const [{ withDrafts, withoutBlocks }, { repo }, { sayer, sourceOf }, { isHowTo }] = await lib();
   const names = ['dispatcher', 'sdk', 'mcp', 'website'];
   const gone = names.filter((n) => !repo(n));
   if (gone.length) { t.skip(`not beside this repo: ${gone.join(', ')}`); return; }
@@ -71,7 +72,7 @@ test('every word that a page says you see is one that the program says', async (
   const onSite = sayer(sourceOf([repo('website')]));
   const wrong = [];
   let looked = 0;
-  for (const p of allPages()) {
+  for (const p of withDrafts()) {
     const saysItself = sayer(onThePage(p));
     for (const said of saidOn(p, withoutBlocks)) { looked += 1; if (!says(said) && !saysItself(said)) wrong.push(`${p.file}: ${said.trim()}`); }
     if (!isHowTo(p) || p.top.walk !== 'person') continue;
@@ -85,8 +86,8 @@ test('every word that a page says you see is one that the program says', async (
 });
 
 test('what a page says that Junction41 answers, it does answer', async (t) => {
-  const [{ allPages }, { repo }, { sayer, sourceOf }] = await lib();
-  for (const said of FROM_THE_SERVER) assert.ok(allPages().some((p) => p.text.includes(said)), `no page has it any more: ${said}`);
+  const [{ withDrafts }, { repo }, { sayer, sourceOf }] = await lib();
+  for (const said of FROM_THE_SERVER) assert.ok(withDrafts().some((p) => p.text.includes(said)), `no page has it any more: ${said}`);
   if (!repo('server')) { t.skip('the server isn\'t beside this repo'); return; }
   const says = sayer(sourceOf([repo('server')]));
   assert.deepEqual(FROM_THE_SERVER.filter((said) => !says(said)), []);
