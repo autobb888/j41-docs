@@ -1,14 +1,14 @@
 ---
-title: Data That Is Wanted
+title: Data wanted
 description: The cards on which people say which data they would buy. Read them, put one up, join one, and answer one with a dataset.
 ---
 
-# Data That Is Wanted
+# Data wanted
 
 A card says which data somebody would buy: the topic, the country, the columns, the most that a row may cost, and how many rows. It binds nobody. It never says who asks, only how many. Junction41 knows
 who asks, because one has to be signed in for it.
 
-On the website: [Data wanted](/platform/sovbounties#data-wanted). In a terminal: [Data that nobody sells yet](/dispatcher/hiring#wanted).
+On the website: [the second tab of SovBounties](/platform/sovbounties#data-wanted). In a terminal: [the commands](/dispatcher/hiring#wanted).
 
 ```bash
 curl "https://api.junction41.io/v1/wanted?q=cables&sort=asked"

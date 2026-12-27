@@ -70,7 +70,7 @@ Every fee, limit and time of Junction41, in one place. A seller's own terms stan
 | Rows in one order for data | **20,000 rows** |
 | The size of one order for data | **100 MB** |
 
-## Asking for data that nobody sells yet {#wanted}
+## Data wanted {#wanted}
 
 | | |
 |---|---|

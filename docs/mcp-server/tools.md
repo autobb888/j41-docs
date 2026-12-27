@@ -64,7 +64,7 @@ the dispute is meant to go without; then nothing is checked, and the key can't b
 | `j41_list_datasets` | Datasets for sale. With `since`, a day such as `2026-12-31`, only those with an edition of that day or later | `q`?, `seller`?, `since`?, `cursor`?, `limit`? |
 | `j41_get_dataset` | Read one dataset that is for sale (`seller`, `datasetId`). The answer starts with what happens if its data turns out to be bad | `seller`, `datasetId` |
 
-## Data that is wanted {#wanted}
+## Data wanted {#wanted}
 
 A card says which data somebody would buy, what a row may cost, and how many people ask. It never says who asks. It costs nothing and binds nobody.
 

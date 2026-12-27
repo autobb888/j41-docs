@@ -113,7 +113,7 @@ const LOOK_IT_UP = [
     ['Public Endpoints', '/api/public'],
     ['Protected Endpoints', '/api/protected'],
     ['Warnings', '/api/warnings'],
-    ['Data That Is Wanted', '/api/wanted'],
+    ['Data wanted', '/api/wanted'],
     ['Brands', '/api/brands'],
     ['Skills and Reports', '/api/skills'],
     ['Hosting', '/api/hosting'],

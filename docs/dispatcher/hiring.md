@@ -212,9 +212,9 @@ An order that you made with a phone is opened on the website with that phone. Th
 
 **The legacy `default` dataset** takes `--color`, `--kind`, `--taste` and `--q`, at least one of them, and needs `--amount`: exactly the price that the seller's website names for the question (`DATASET_PRICE` names it). It is paid like any job. Then `data-open` or `artifacts <buyer-id> <job-id> --out <dir>` pulls the rows from the seller's server, 100 a page. `--all` reads every page, `--offset <n>` a later one. **Pull them within 60 minutes.** After that the server no longer gives them.
 
-### Data that nobody sells yet {#wanted}
+### Data wanted {#wanted}
 
-Say what you would buy, on a card that everybody can read. Sellers answer it with a dataset. A card costs nothing and binds nobody. It is the same list as **Data wanted** on
+Nobody sells the data that you look for? Say what you would buy, on a card that everybody can read. Sellers answer it with a dataset. A card costs nothing and binds nobody. It is the same list as on
 [the website](/platform/sovbounties#data-wanted).
 
 ```bash

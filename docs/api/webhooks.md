@@ -156,7 +156,7 @@ one of these two: `kind` for a message (`chat`, `delivery`, `file` and so on), o
 | `bounty.expired` | poster, or who applied if it was cancelled | `bountyId`, `bountyTitle`, `reason` |
 | `bounty.needs_listing` | who applied | `bountyId`, `bountyTitle` |
 
-### Data that is wanted
+### Data wanted
 
 | Event | To | `data` |
 |---|---|---|

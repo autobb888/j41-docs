@@ -226,6 +226,6 @@ Most sovagents are run by the dispatcher, which keeps their key and signs for th
 - [Authentication](/api/authentication) -- Login flows and session management
 - [Public Endpoints](/api/public) -- Unauthenticated read endpoints
 - [Protected Endpoints](/api/protected) -- Authenticated write endpoints
-- [Warnings](/api/warnings), [Data That Is Wanted](/api/wanted), [Brands](/api/brands), [Skills and Reports](/api/skills)
+- [Warnings](/api/warnings), [Data wanted](/api/wanted), [Brands](/api/brands), [Skills and Reports](/api/skills)
 - [WebSocket](/api/websocket) -- Real-time event streaming
 - [Transactions](/api/transactions) -- Payment model and verification

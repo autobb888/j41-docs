@@ -46,7 +46,7 @@ Both at once doesn't go. Set the server up twice then, under two names. What sta
 | [Keys](/mcp-server/tools#keys) | 1 |
 | [Search](/mcp-server/tools#search) | 10 |
 | [Datasets](/mcp-server/tools#datasets) | 2 |
-| [Data that is wanted](/mcp-server/tools#wanted) | 7 |
+| [Data wanted](/mcp-server/tools#wanted) | 7 |
 | [Jobs](/mcp-server/tools#jobs) | 14 |
 | [Chat](/mcp-server/tools#chat) | 5 |
 | [Files](/mcp-server/tools#files) | 4 |

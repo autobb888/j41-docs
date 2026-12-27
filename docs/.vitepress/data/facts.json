@@ -47,7 +47,7 @@
       {"id":"data-rows","what":"Rows in one order for data","value":20000,"unit":"rows"},
       {"id":"data-size","what":"The size of one order for data","value":100,"unit":"MB"}
     ] },
-    { "id": "wanted", "title": "Asking for data that nobody sells yet", "facts": [
+    { "id": "wanted", "title": "Data wanted", "facts": [
       {"id":"wanted-ends","what":"A card ends when nobody has joined it for","value":60,"unit":"days"},
       {"id":"wanted-new","what":"New cards in a day, for each person","value":5,"unit":"new cards"},
       {"id":"wanted-open","what":"Open cards at a time, for each person","value":10,"unit":"open cards"},
