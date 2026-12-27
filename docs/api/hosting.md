@@ -36,7 +36,7 @@ Beside the refusals named here, each can answer with the [common ones](/api/over
 
 ### POST /v1/guests {#post-guests}
 
-Open when `GET /v1/version` has guests.v1 among its features. A host offers to run a sovagent for its owner. The owner has seven days. The same text again answers with the agreement that is there, and a new one for the same name takes its place while nobody has answered.
+Open when `GET /v1/version` has `guests.v1` among its features. A host offers to run a sovagent for its owner. The owner has seven days. The same text again answers with the agreement that is there, and a new one for the same name takes its place while nobody has answered.
 
 Somebody who is signed in, with the session that signing in gave. At most 20 calls a minute.
 
@@ -64,7 +64,7 @@ Answer `200`, under `data`:
 | `text` | text | What both sign: `J41-GUEST` in `texts.json` |
 | `listing` | text, or `null` | The offer that it begins with, in hex |
 | `hostSignature` | text, or `null` | |
-| `ownerSignature` | text, or `null` | With dp1: in front it was made on a phone |
+| `ownerSignature` | text, or `null` | With `dp1:` in front it was made on a phone |
 | `endedBy` | `host`, `owner` or `time`, or `null` | |
 | `createdAt` | text | A time, in UTC |
 | `agreedAt` | text, or `null` | A time, in UTC |
@@ -122,7 +122,7 @@ Answer `200`, a list under `data`. Each has:
 | `text` | text | What both sign: `J41-GUEST` in `texts.json` |
 | `listing` | text, or `null` | The offer that it begins with, in hex |
 | `hostSignature` | text, or `null` | |
-| `ownerSignature` | text, or `null` | With dp1: in front it was made on a phone |
+| `ownerSignature` | text, or `null` | With `dp1:` in front it was made on a phone |
 | `endedBy` | `host`, `owner` or `time`, or `null` | |
 | `createdAt` | text | A time, in UTC |
 | `agreedAt` | text, or `null` | A time, in UTC |

@@ -15,7 +15,7 @@ const BOOK = {
   codes: { CARD_NOT_FOUND: 'There is no such card.', VALIDATION_ERROR: 'Something is wrong.', UNAUTHORIZED: 'Sign in.' },
   shapes: { card: CARD, Listing: O({ price: T('number') }) },
   routes: [
-    { method: 'GET', path: '/v1/wanted', area: 'wanted', who: ['anyone'], calls: { session: 60, address: 60, seconds: 60 }, note: 'The cards.', query: O({ limit: T('number', { min: 1, max: 50, optional: true, default: 20 }) }),
+    { method: 'GET', path: '/v1/wanted', area: 'wanted', who: ['anyone'], calls: { session: 60, address: 60, seconds: 60 }, note: 'The cards. With jobId and guests.v1, signed as dp1: and no more.', query: O({ limit: T('number', { min: 1, max: 50, optional: true, default: 20 }) }),
       answers: { 200: O({ data: T('list', { of: { shape: 'card' } }), nextCursor: T('text', { orNull: true }) }) } },
     { method: 'POST', path: '/v1/wanted', area: 'wanted', who: ['session'], calls: { session: 10, address: 10, seconds: 3600 }, body: O({ topic: T('text', { min: 1, max: 80, note: 'What it is about' }), freshDays: T('number', { orNull: true, optional: true }) }),
       answers: { 201: O({ data: { shape: 'card' } }) }, codes: { 400: ['VALIDATION_ERROR'], 401: ['UNAUTHORIZED'], 404: ['CARD_NOT_FOUND'] } },
@@ -29,7 +29,7 @@ const BOOK = {
 test('each address says who calls it, how often, what goes in, what comes back and what is refused', async () => {
   const text = (await parts).made('wanted', BOOK);
   assert.match(text, /^### GET \/v1\/wanted \{#get-wanted\}$/m);
-  assert.match(text, /^The cards\.\n\nNobody has to be signed in\. At most 60 calls a minute\.$/m);
+  assert.match(text, /^The cards\. With `jobId` and `guests\.v1`, signed as `dp1:` and no more\.\n\nNobody has to be signed in\. At most 60 calls a minute\.$/m);
   assert.match(text, /^\| `limit` \| number, 1 to 50, 20 if you leave it out \| \|$/m);
   assert.match(text, /^\| `columns\[\]\.type` \| `number` or `yes\\\|no` \| \|$/m);
   assert.match(text, /^\| `you` \| object, or `null` \| \|$/m);

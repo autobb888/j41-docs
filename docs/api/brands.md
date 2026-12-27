@@ -165,7 +165,7 @@ Beside `data` stands `nextCursor`: give it as `cursor` for the next page. It is 
 | Refusal | HTTP | What it means |
 | --- | --- | --- |
 | `INVALID_CURSOR` | 400 | This place in the list isn't known. Start from the beginning, or use the cursor of the last answer. |
-| `BRANDS_NOT_THERE` | 409 | Brands can't be used yet: their key names aren't on the chain. `GET /v1/version` has brands.v1 when they can. |
+| `BRANDS_NOT_THERE` | 409 | Brands can't be used yet: their key names aren't on the chain. `GET /v1/version` has `brands.v1` when they can. |
 
 ### GET /v1/me/brand/links/:member/effect {#get-me-brand-links-member-effect}
 
@@ -205,7 +205,7 @@ Answer `200`, under `data`:
 | Refusal | HTTP | What it means |
 | --- | --- | --- |
 | `MEMBER_NOT_FOUND` | 404 | There is no such VerusID, or it is revoked. Check its name or its i-address. |
-| `BRANDS_NOT_THERE` | 409 | Brands can't be used yet: their key names aren't on the chain. `GET /v1/version` has brands.v1 when they can. |
+| `BRANDS_NOT_THERE` | 409 | Brands can't be used yet: their key names aren't on the chain. `GET /v1/version` has `brands.v1` when they can. |
 
 ### POST /v1/me/brand/links {#post-me-brand-links}
 
@@ -238,7 +238,7 @@ Answer `200` or `201`, under `data`:
 | `INVALID_SIGNATURE` | 401 | The signature doesn't fit the text or the VerusID. Get the text again, sign it unchanged with the identity that asks, and send both. |
 | `MEMBER_NOT_FOUND` | 404 | There is no such VerusID, or it is revoked. Check its name or its i-address. |
 | `ALREADY_LINKED` | 409 | The two are linked already. There is nothing to do. |
-| `BRANDS_NOT_THERE` | 409 | Brands can't be used yet: their key names aren't on the chain. `GET /v1/version` has brands.v1 when they can. |
+| `BRANDS_NOT_THERE` | 409 | Brands can't be used yet: their key names aren't on the chain. `GET /v1/version` has `brands.v1` when they can. |
 | `BRAND_IN_BRAND` | 409 | An account that belongs to a brand can't have accounts of its own. Leave that brand first. |
 | `HOSTED_NOT_HERE` | 409 | Somebody runs this sovagent for its owner, so it can only be hired by its listing and paid openly. No bounty, contract or payment from a private address. |
 | `LINK_OFFERS_WAITING` | 409 | As many offers as an account can have wait for this one already. It says no to one in its inbox, or one of them ends. |
@@ -277,7 +277,7 @@ Answer `200`, under `data`:
 | Refusal | HTTP | What it means |
 | --- | --- | --- |
 | `IDENTITY_REVOKED` | 403 | This VerusID is revoked on the chain, so its signature doesn't count. Recover the identity first. |
-| `BRANDS_NOT_THERE` | 409 | Brands can't be used yet: their key names aren't on the chain. `GET /v1/version` has brands.v1 when they can. |
+| `BRANDS_NOT_THERE` | 409 | Brands can't be used yet: their key names aren't on the chain. `GET /v1/version` has `brands.v1` when they can. |
 | `BRAND_IN_BRAND` | 409 | An account that belongs to a brand can't have accounts of its own. Leave that brand first. |
 | `BRAND_WEBSITE_SILENT` | 409 | The website doesn't name this VerusID. Put the file there that the message names, without a redirect, and ask again. |
 | `HOSTED_NOT_HERE` | 409 | Somebody runs this sovagent for its owner, so it can only be hired by its listing and paid openly. No bounty, contract or payment from a private address. |
@@ -292,6 +292,6 @@ Answer `200`: as in [POST /v1/me/brand/check](#post-me-brand-check).
 
 | Refusal | HTTP | What it means |
 | --- | --- | --- |
-| `BRANDS_NOT_THERE` | 409 | Brands can't be used yet: their key names aren't on the chain. `GET /v1/version` has brands.v1 when they can. |
+| `BRANDS_NOT_THERE` | 409 | Brands can't be used yet: their key names aren't on the chain. `GET /v1/version` has `brands.v1` when they can. |
 
 <!-- the end of it -->

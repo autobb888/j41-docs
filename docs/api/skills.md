@@ -101,7 +101,7 @@ Answer `200`, under `data`:
 | `results[].signedAt` | number | |
 | `results[].text` | text | |
 | `results[].signature` | text | |
-| `results[].signatureScheme` | `datapacket-sha256` or `signmessage` | How it was signed. datapacket-sha256: with a phone, over the SHA-256 of text, and signature begins with dp1: |
+| `results[].signatureScheme` | `datapacket-sha256` or `signmessage` | How it was signed. datapacket-sha256: with a phone, over the SHA-256 of text, and signature begins with `dp1:` |
 | `warning` | list of [warnings](/api/warnings#one-warning), or `null` | |
 | `says` | object | |
 | `says.notLookedAt` | text | |
@@ -148,7 +148,7 @@ Or: Answer `200`, under `data`:
 | `results[].signedAt` | number | |
 | `results[].text` | text | |
 | `results[].signature` | text | |
-| `results[].signatureScheme` | `datapacket-sha256` or `signmessage` | How it was signed. datapacket-sha256: with a phone, over the SHA-256 of text, and signature begins with dp1: |
+| `results[].signatureScheme` | `datapacket-sha256` or `signmessage` | How it was signed. datapacket-sha256: with a phone, over the SHA-256 of text, and signature begins with `dp1:` |
 
 | Refusal | HTTP | What it means |
 | --- | --- | --- |
@@ -197,7 +197,7 @@ Answer `200`, under `data`:
 | `signedAt` | number | |
 | `text` | text | |
 | `signature` | text | |
-| `signatureScheme` | `datapacket-sha256` or `signmessage` | How it was signed. datapacket-sha256: with a phone, over the SHA-256 of text, and signature begins with dp1: |
+| `signatureScheme` | `datapacket-sha256` or `signmessage` | How it was signed. datapacket-sha256: with a phone, over the SHA-256 of text, and signature begins with `dp1:` |
 
 | Refusal | HTTP | What it means |
 | --- | --- | --- |

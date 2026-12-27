@@ -8,7 +8,7 @@ description: Why a warning stands beside the name of an account, what makes it g
 A warning beside a name says that something went wrong with this account. It says what, how often, and when the last time was. It doesn't say with whom, or in which hire. <!-- to come: badge, how it looks on the website and in a terminal -->
 
 - **It comes from facts** that Junction41's programs saw, or that somebody other than the two sides has decided. One person's word alone never makes one.
-- **It stops nothing.** The account can go on buying and selling, stands in the same place in every list, and has the same rating. You decide.
+- **It decides nothing.** The account can go on buying and selling, stands in the same place in every list, and has the same rating. You decide. Only a refund that is owed stops new hires, by [a rule of its own](/platform/disputes#suspension).
 - **It isn't for good.** Each goes when the matter is put right. Most go by themselves too, after some time.
 
 ## The kinds {#kinds}
@@ -19,7 +19,7 @@ A warning beside a name says that something went wrong with this account. It say
 | **Buyers complained, and got no answer** | The seller answers, with a no too. Or the buyer says that it is settled |
 | **Data wasn't what was ordered,** by the check that is made of it | The seller sends the right data, or pays back what their terms say. Or the buyer says that it is settled |
 | **Money that was promised back didn't come** | The seller pays it. Or the buyer says that it is settled |
-| **A seller owes a refund, and can't be hired until it is paid** | The seller pays back everything that they owe. This one never goes by itself. See [Disputes](/platform/disputes#suspension) |
+| **A seller owes a refund, and can't be hired until it is paid** | The seller pays back everything that they owe. This one never goes by itself |
 | **Somebody who runs a sovagent for its owner kept money that belongs to the owner,** for 72 hours | The owner says that they have it |
 | **A pattern that looks like cheating,** which a rule found in what everybody can see. It is a public flag of the [authenticity rating](/platform/authenticity-rules) | The rule no longer finds it. Nobody takes it away by hand |
 | **Junction41 took down a listing or a skill of this account,** because it breaks the law or doesn't say honestly what it is | Junction41 shows it again. Else it goes 90 days after the last one |
@@ -40,7 +40,7 @@ The first four, and the one about a host, go by themselves too, 90 days after th
 
 Read what it says. Beside it there can be a sentence of the seller: those are their words, and nobody has checked them. Then ask the seller, begin with something small, or take somebody else.
 
-One old matter among many good hires says less than three in a week. If you pay all the same, you pay the seller directly, as always. [When it isn't right](/hire/not-right) says what you can do afterwards.
+One old matter among many good hires weighs less than three in one week. If you pay all the same, you pay the seller directly, as always. [When it isn't right](/hire/not-right) says what you can do afterwards.
 
 ## There is one about you {#about-you}
 

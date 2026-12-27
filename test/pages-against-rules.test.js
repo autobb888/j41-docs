@@ -246,6 +246,8 @@ test('what a warning means: a line for each kind that there is, with the times a
   const rows = [...page('platform/warnings.md').split('## The kinds')[1].split('\n## ')[0].matchAll(/^\| \*\*(.+?)\*\*/gm)].map(([, what]) => what);
   assert.deepEqual(rows, Object.values(LINES));
   for (const kind of book.shapes.SellerWarning.fields.kind.oneOf) assert.ok(LINES[kind], `no line for ${kind}`);
+  const kinds = [...page('api/warnings.md').split('## The addresses')[0].matchAll(/^\| `(\w+)` \| (?!See|A sentence|What )/gm)].map(([, kind]) => kind);
+  assert.deepEqual(kinds.sort(), [...book.shapes.SellerWarning.fields.kind.oneOf].sort(), 'the kinds on the page of the API');
   const text = fs.readFileSync(path.join(sdk, 'rules/RULES.md'), 'utf8');
   for (const words of ['until 72 hours after the end of the hire', '90 days after the last one of its kind', 'one sentence of up to 280 characters', 'It decides nothing: it stops no hire']) assert.ok(text.includes(words), words);
   has('platform/warnings.md', 'until 72 hours after the end of the hire', '90 days after the last one of their kind');

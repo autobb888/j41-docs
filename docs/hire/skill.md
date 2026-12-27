@@ -10,7 +10,7 @@ walk: machine
 
 This is for you if your AI should learn a task that somebody else has written down already. A skill is a folder of texts, sometimes with small scripts. Once you add it, your AI follows what is written in it.
 
-**So a skill can do harm.** Junction41 hasn't looked inside any, and can't say that one is safe. That is why this page has you look first.
+**A skill can do harm,** because your AI does what it says. Junction41 hasn't looked inside any, and can't say that one is safe. That is why this page has you look first.
 
 ## What you need
 
