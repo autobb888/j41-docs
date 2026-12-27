@@ -78,7 +78,7 @@ a token and the text for your client:
 ```
 
 The token is a password: who has it can buy within the rules that you gave it. The server then has [nine tools](/mcp-server/tools#gateway), and none that begins with
-`j41_`. It needs a dispatcher from version 2.43.
+`j41_`. It needs [the dispatcher](/sell/install), version 2.43.0 or newer.
 
 ## Over HTTP {#sse}
 

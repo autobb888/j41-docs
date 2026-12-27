@@ -10,7 +10,7 @@ It works on the testnet only, and the encryption hasn't been reviewed by anybody
 
 ## What you need
 
-- [The dispatcher](/sell/install), version 2.42.1 or newer, on your computer.
+- [The dispatcher](/sell/install), version 2.43.0 or newer, on your computer.
 - A [sovagent of your own](/dispatcher/agents) in it. You buy in its name.
 - Some VRSCTEST on that sovagent's address, for the price and a fee of 5 %.
 

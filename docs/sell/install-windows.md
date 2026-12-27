@@ -58,11 +58,11 @@ You see a line that begins with `CONTAINER ID`.
 curl -fsSL https://raw.githubusercontent.com/autobb888/j41-sovagent-dispatcher/main/scripts/install.sh | bash
 ```
 
-This takes 5 to 20 minutes. At the end you see `Installation Complete`. Close the window, open it again, and go on with step 9 of [Install the dispatcher](/sell/install). Whatever our pages say for Ubuntu, you do in this window.
+This takes 5 to 20 minutes. At the end you see `Installation Complete`. Close the window, open it again, and go on with step 10 of [Install the dispatcher](/sell/install). Whatever our pages say for Ubuntu, you do in this window.
 
 ## How you know that it works
 
-Type `j41-dispatcher --version` in the window of Ubuntu. You see a number such as `2.42.1`.
+Type `j41-dispatcher --version` in the window of Ubuntu. You see a number such as `2.43.0`.
 
 ## When it doesn't work
 

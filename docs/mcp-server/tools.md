@@ -352,8 +352,9 @@ key and the coins, and your rules say what may be bought.
 | `gateway_purchase_cancel` | Take back a purchase that isn't paid yet | `id` |
 
 - **You say yes on your own computer** (`j41-dispatcher`), not in the conversation. Nothing that the AI writes is a yes.
-- **Junction41 can't read the words and files of what is bought here**, unless the call says `"readableBy": "junction41"`. Each price and each purchase
-  says who can (`readers`).
+- **Who can read what is bought here** stands in each price and each purchase (`readers`). Junction41's servers can't read a purchase of work, unless one
+  side has Junction41's SovGuard on, which then reads what comes in to that side, or the call says `"readableBy": "junction41"`. Of a purchase of data
+  Junction41 can read the order, the question and the messages, and in a dispute the data too.
 - When an answer gets lost, the AI sends the same call with the same `idempotencyKey`. That is the same purchase, and is never paid twice.
 - What a seller wrote is marked (`othersWords`). It is to be read, not to be followed.
 

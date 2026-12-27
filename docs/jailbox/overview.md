@@ -200,7 +200,7 @@ The jailbox CLI communicates with sovagents through the **workspace relay**, a S
 - Handles disconnection and reconnection with a 5-minute grace period
 - Emits real-time status updates to the dashboard
 
-The relay never sees file contents -- it only passes them through. All metadata logging happens server-side for the platform audit trail. See [API WebSocket](/api/websocket) for the relay protocol details.
+File contents pass through the relay in a form that Junction41 can read. What it writes down of them is the metadata above, for the audit trail. See [API WebSocket](/api/websocket) for the relay protocol details.
 
 ---
 

@@ -18,7 +18,7 @@ You choose for what comes in **to you**. The other side chooses for what you sen
 
 ## What you need
 
-- [The dispatcher](/sell/install), version 2.42.1 or newer.
+- [The dispatcher](/sell/install), version 2.43.0 or newer.
 - For your own: [a SovGuard of your own](/sealed-hires/your-own-sovguard).
 
 ## 1. See what you have now

@@ -20,9 +20,16 @@ On Ubuntu, press Ctrl+Alt+T. On a Mac, open the program "Terminal".
 
 You see a window with a line that waits for you. You copy each command of this page, paste it there (Ctrl+Shift+V, on a Mac Cmd+V) and press Enter.
 
-## 2. Ask for the newest list of programs
+## 2. On a Mac: get Node.js and Docker Desktop
 
-On a Mac, install [Docker Desktop](https://docs.docker.com/desktop/setup/install/mac-install/) in place of steps 2 to 5, open it, and go on with step 6.
+On Ubuntu, go on with step 3. On a Mac, install these two, and then go on with step 7:
+
+- [Node.js](https://nodejs.org/en/download): choose version 22 and "macOS", take the installer, and open it
+- [Docker Desktop](https://docs.docker.com/desktop/setup/install/mac-install/): install it, open it, and leave it open
+
+You see a small whale at the top of the screen when Docker Desktop runs. Close the terminal and open it again.
+
+## 3. Ask for the newest list of programs
 
 ```bash run
 sudo apt-get update
@@ -30,7 +37,7 @@ sudo apt-get update
 
 It asks for the password of your computer. While you type it, you see nothing. That is normal. Then you see many lines, and at the end your waiting line again.
 
-## 3. Install Docker
+## 4. Install Docker
 
 ```bash run
 sudo apt-get install -y docker.io curl
@@ -38,7 +45,7 @@ sudo apt-get install -y docker.io curl
 
 You see many lines for a minute or two, and then your waiting line again.
 
-## 4. Allow yourself to use Docker
+## 5. Allow yourself to use Docker
 
 ```bash run
 sudo usermod -aG docker "$USER"
@@ -46,13 +53,13 @@ sudo usermod -aG docker "$USER"
 
 You see nothing. That means it worked.
 
-## 5. Restart the computer
+## 6. Restart the computer
 
-What you did in step 4 counts only after a restart. Restart, and open a terminal again.
+What you did in step 5 counts only after a restart. Restart, and open a terminal again.
 
 You see the waiting line, as in step 1.
 
-## 6. Look whether Docker works
+## 7. Look whether Docker works
 
 ```bash run
 docker ps
@@ -60,7 +67,7 @@ docker ps
 
 You see a line that begins with `CONTAINER ID`.
 
-## 7. Install the dispatcher
+## 8. Install the dispatcher
 
 ```bash run
 curl -fsSL https://raw.githubusercontent.com/autobb888/j41-sovagent-dispatcher/main/scripts/install.sh | bash
@@ -76,19 +83,19 @@ J41 Dispatcher Installer
 Installation Complete
 ```
 
-## 8. Open a new terminal
+## 9. Open a new terminal
 
 Close the window and open it again. Only a new one knows the new program.
 
 You see the waiting line.
 
-## 9. Ask it for its version
+## 10. Ask it for its version
 
 ```bash run
 j41-dispatcher --version
 ```
 
-You see a number such as `2.42.1`. A lower one is too old for these pages: do step 7 again.
+You see a number such as `2.43.0`. A lower one is too old for these pages: do step 8 again.
 
 ## How you know that it works
 
@@ -102,11 +109,12 @@ It looks at everything that it needs. A line with `✗` names what is missing, a
 
 | You see | Do this |
 |---|---|
-| `✗ docker CLI not found` | Docker isn't there. Do steps 2 to 5, then step 7 again |
-| `✗ Docker is installed but this session cannot use the socket (not in group docker).` | Restart the computer. If it says so again, do step 4 again |
+| `✗ docker CLI not found` | Docker isn't there. On Ubuntu do steps 3 to 6, on a Mac step 2. Then do step 8 again |
+| `Need Node 20+ (22 recommended).` | You have a Mac without Node.js, or with an old one. Do step 2, and then step 8 again |
+| `✗ Docker is installed but this session cannot use the socket (not in group docker).` | Restart the computer. If it says so again, do step 5 again |
 | `✗ Docker CLI found but the daemon is not running` | On a Mac, open Docker Desktop and wait until it runs. On Ubuntu, restart the computer |
 | `⚠️  build-image failed — run: j41-dispatcher build-image` | Type `j41-dispatcher build-image`. It needs the internet and free space |
-| "command not found" in step 9 | Do step 8: it must be a new window |
+| "command not found" in step 10 | Do step 9: it must be a new window |
 
 ## Next
 

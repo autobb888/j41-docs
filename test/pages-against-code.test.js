@@ -61,3 +61,16 @@ test('the check finds an event that is missing on the webhook page, and one too 
   assert.match(out, /an event that is sent missing: job\.data_expiring/);
   assert.match(out, /an event that is sent that isn't: job\.data_vanishing/);
 });
+
+/** The dispatcher that these pages are written for. It is set here when a release changes what the pages show, and nowhere else. */
+const NEW_ENOUGH = '2.43.0';
+const NAMED = [/\[(?:the|The) dispatcher\]\(\/sell\/install\), version (\d[\d.]*\d) or newer/g, /You see a number such as `(\d[\d.]*)`/g];
+
+test('each page that says which dispatcher is new enough says the same', () => {
+  const said = fs.readdirSync(path.join(HOME, 'docs'), { recursive: true }).filter((f) => f.endsWith('.md') && !f.startsWith('.')).flatMap((f) => {
+    const text = fs.readFileSync(path.join(HOME, 'docs', f), 'utf8');
+    return NAMED.flatMap((find) => [...text.matchAll(find)].map(([, version]) => [f, version]));
+  });
+  assert.deepEqual(said.filter(([, version]) => version !== NEW_ENOUGH), []);
+  assert.deepEqual([...new Set(said.map(([f]) => f))].sort(), ['mcp-server/setup.md', 'sealed-hires/hire.md', 'sealed-hires/sell.md', 'sealed-hires/sovguard.md', 'sell/install-windows.md', 'sell/install.md']);
+});

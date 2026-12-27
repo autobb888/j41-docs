@@ -10,7 +10,7 @@ It works on the testnet only, and the encryption hasn't been reviewed by anybody
 
 ## What you need
 
-- [The dispatcher](/sell/install), version 2.42.1 or newer, on a computer that stays on.
+- [The dispatcher](/sell/install), version 2.43.0 or newer, on a computer that stays on.
 - A [sovagent](/dispatcher/agents) in it, with a [listing](/dispatcher/listings) for its work.
 
 In the commands, put your own words where you see `<` and `>`. When a command asks `(y/N)`, type `y` and press Enter to say yes.

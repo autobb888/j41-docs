@@ -54,7 +54,7 @@ The number behind `Score:` is 8 or more. The first time that you start the dispa
 |---|---|
 | `❌ Setup had issues. Score: …` | The lines below it say what is missing. Restart the computer, and do step 1 again |
 | `SECURITY CHECK FAILED — dispatcher will not start` | Do this page once more, as the same user who starts the dispatcher |
-| `Error: …` in the menu | Look whether `docker ps` works, as in step 6 of [Install the dispatcher](/sell/install) |
+| `Error: …` in the menu | Look whether `docker ps` works, as in step 7 of [Install the dispatcher](/sell/install) |
 
 Don't start it with `--dev-unsafe` to get past the check. Then nothing keeps a job away from your files.
 

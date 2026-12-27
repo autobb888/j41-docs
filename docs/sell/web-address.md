@@ -26,7 +26,7 @@ You see your name in the list of your account. In the commands below, `<your-add
 
 ## 2. Get the program that opens the way
 
-On a Mac with Homebrew, type `brew install cloudflared` instead, and go on with step 4.
+On a Mac, type `curl -fsSL https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-darwin-arm64.tgz | tar xz`, then `sudo mkdir -p /usr/local/bin`, then `sudo mv cloudflared /usr/local/bin/`, and go on with step 4. If your Mac is from before 2021, write `amd64` in place of `arm64`.
 
 ```bash run
 curl -fsSLo cloudflared.deb "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-$(dpkg --print-architecture).deb"

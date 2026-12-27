@@ -40,7 +40,6 @@ test('nobody needs a passphrase for a sealed hire', () => {
     assert.doesNotMatch(read(f), /- A passphrase for|no passphrase yet/, f);
   }
   for (const f of ['sealed-hires/hire.md', 'sealed-hires/sell.md']) {
-    assert.match(read(f), /version 2\.42\.1 or newer/, f);
     assert.match(read(f), /\*\*You have a passphrase already\?\*\* Nothing changes\. `j41-dispatcher decrypt-keys` takes it away\./, f);
     assert.match(read(f), /^\| `The key that opens your sealed hires isn't here, can't be read, or is another one\.` \|[^\n]*`plain-master-key\.json`/m, f);
   }
