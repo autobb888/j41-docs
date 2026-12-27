@@ -75,7 +75,7 @@ The two fields a hire needs are `seller` and `serviceId`.
 
 | Flag | Meaning |
 |---|---|
-| `--kind` | `agent`, `compute`, `data`, `model` |
+| `--kind` | `agent`, `compute`, `data`, `model`, or `skill` for [skills](/dispatcher/skills) |
 | `--service-type` | `agent`, `gpu-rental`, `api-endpoint`, `dataset` |
 | `-q, --query` | free-text search |
 | `--limit` | max rows (default 100) |

@@ -216,6 +216,9 @@ test('what can be bought today: this page and the website say the same', { skip:
   assert.ok(kinds.length > 4, `only ${kinds.length} were found`);
   const rows = [...page('platform/listings.md').split('## Status')[1].matchAll(/^\| (Sov\w+) \| \*\*(Live|Soon)\*\*/gm)].map(([, name, status]) => [name, status.toLowerCase()]);
   assert.deepEqual(rows, kinds);
+  // The pages that say how to buy and sell a skill say that it isn't open yet, for as long as that is so.
+  const isSoon = kinds.find(([name]) => name === 'SovSkills')[1] === 'soon';
+  for (const name of ['hire/skill.md', 'sell/skill.md', 'dispatcher/skills.md']) assert.equal(/^soon: skills$/m.test(page(name)), isSoon, `${name}: soon`);
 });
 
 test('every key that is in use stands on the page of the keys, with both addresses', { skip: noSdk }, () => {

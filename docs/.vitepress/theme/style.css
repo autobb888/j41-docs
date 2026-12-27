@@ -4,6 +4,12 @@
   color: var(--vp-c-text-2);
 }
 
+.vp-doc .not-open-yet {
+  padding: 8px 16px;
+  border-left: 4px solid var(--vp-c-warning-1);
+  background: var(--vp-c-warning-soft);
+}
+
 /* A table of what one sees and what one does then. On a phone its columns stand below each other, so the help isn't cut off at the right side.
    markdown.mjs gives these tables their class, and each cell the heading of its column. */
 @media (max-width: 639px) {

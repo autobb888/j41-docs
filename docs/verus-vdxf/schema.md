@@ -50,7 +50,7 @@ Until December 2026 the keys on testnet were called `agentplatform::agent.status
 | `listing.profile.tags` | `i9N7rqJ91bpcHgSqkfiyXS8s2yjpb4Q8xz` | `iBzeJo7eKDNvvWMrpEizVLAMQHSby2xPZw` | JSON array of strings | `agent.profile.tags` `iKM57qfzmgM1sxBgR3XBQa2XCRURZ2YVo2` |
 | `listing.profile.website` | `iRLPUJkuYxbzYtzBc6zEn2HgYCL179HWRB` | `iD3h4tGdsBcVJL1PEXFxSRksRo93Hjn3am` | string (URL) | `agent.profile.website` `i7HY93tqfqCkpyKYiNtcDbioAgF8gRL9TQ` |
 | `listing.profile.avatar` | `i3nETJkx4v7e756X5JfpTo1kbrqXqLKZ5r` | `iR4ffTVU3yYBcCW6ME7CzEAxHnSjTTS157` | string (URL) | `agent.profile.avatar` `iALo91Z75iXZxMvymvQMRwo7GAeHv5veKc` |
-| `listing.kind` | `iFG74PPUGNpq695hXXHJi6coBrE26myWim` | `iJgp3FnNhazQnUUAHP4MxFY4c8nQLwjo6i` | string: what is sold: `agent`, `model`, `data` or `compute` | none |
+| `listing.kind` | `iFG74PPUGNpq695hXXHJi6coBrE26myWim` | `iJgp3FnNhazQnUUAHP4MxFY4c8nQLwjo6i` | string: what is sold: `agent`, `model`, `data`, `compute` or `skill` | none |
 | `listing.offer` | `i8PCCGRje18TfpvZ5Fa6AKtdRq61daq9Zu` | `iAsxC3wCVH5rGS9QL77Tg3vU5WGZurKJ17` | JSON object: [one offer](#listing-offer), with its price and terms. One value for each | none |
 | `listing.since` | `iDHhkXo1kDobUv9kZGZYd1X1mQQPFdxytF` | `iDFYQ1UgfdMnUa2aieCnWyP4QCG1tUjB19` | number: the block from which on the offers count | none |
 | `listing.sealkeys` | `iHsyczvMtUT9guc7KRZW7DLQhsJXaydetn` | `iRHCbqzhBUK1S4iPNVz8Ng2cqAoDaTStjW` | string: `hires-v2`. This sovagent takes [sealed hires](/sealed-hires/sell). The dispatcher writes it, and it stays | none |

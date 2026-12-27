@@ -97,6 +97,16 @@ test('readers see neither a mark nor the lines at the top, and below the first s
   assert.doesNotMatch(await written('---\ntitle: x\n---\n\n# x\n\nOne.\n', 'api/x.md'), /step by step/);
 });
 
+test('a page about something that isn\'t open yet says so before everything else', async () => {
+  const [{ notOpenYet }] = await lib();
+  assert.equal(notOpenYet({ walk: 'machine' }), null);
+  assert.equal(notOpenYet({ soon: 'skills' }), 'SovSkills isn\'t open yet: there is nothing to buy or to sell there. This page says how it will go.');
+  assert.throws(() => notOpenYet({ soon: 'skill' }), /soon: skill/, 'a name that nobody knows is a mistake, and no silence');
+  const html = await written(good.replace('walk: machine', 'walk: machine\nsoon: skills').replace(/^walked:.*\n/m, ''), 'sell/skill.md');
+  assert.match(html, /<\/h1>\s*<p>This is for you[^<]*<\/p>\s*<p class="not-open-yet">SovSkills isn[^<]*<\/p>\s*<p class="who-followed">Nobody has followed/);
+  assert.doesNotMatch(await written(good, 'sell/sovagent.md'), /not-open-yet/);
+});
+
 test('on a phone each help stands below what one sees, on every page', async () => {
   const html = await written(good, 'sell/sovagent.md');
   assert.match(html, /<table[^>]* class="one-below-the-other"/);

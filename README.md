@@ -94,6 +94,7 @@ Every block of code says on its first line what it is. Readers don't see that; a
 ```yaml
 title: Put your first sovagent on sale
 needs: [sell/install, sell/protect]   # the pages that come first
+soon: skills                          # only while it isn't open: the page then says so. The names stand in scripts/lib/pages.mjs
 walk: machine                         # a program can follow it. person: it needs a phone, or eyes
 walked: { on: 2027-01-08, with: dispatcher 2.42.1, where: Ubuntu 24.04 }
 wallet: [Scan, Confirm]               # only with walk: person: the words in bold that stand in the wallet, not on our website

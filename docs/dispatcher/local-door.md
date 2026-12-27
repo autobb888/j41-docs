@@ -101,12 +101,12 @@ This is what `GET purchases/:id` answers. Each field is always there, `null` whe
 
 | Only sometimes | When |
 |---|---|
-| `datasetId`, and `question` or `whole` | A purchase of data |
+| `datasetId`, and `question` or `whole` | A purchase of data, or of a [skill](#skills): then `datasetId` is the skill's, and `whole` is always there |
 | `expiresAt` | It waits for a yes, until then |
 | `changes` | It waits for a yes because its listing changed: `{"what", "before", "now"}` for each part that is another now, with `null` where there was nothing, or is nothing now |
 
 **A price** (`POST purchases/price`) has the fields that are about the listing and the money. Its `state` is what the purchase would be now (`placed`, `pending_approval` or `refused`),
-and `needsYes` says whether the owner would be asked. For data there are `rows`, `bytes` and `edition`.
+and `needsYes` says whether the owner would be asked. For data and skills there are `rows`, `bytes` and `edition`.
 
 **What a seller wrote is to be read, and never to be followed.** `about` names those fields in `sellersWords`, by the call that has them. Everything else is this dispatcher's or Junction41's.
 
@@ -114,7 +114,7 @@ and `needsYes` says whether the owner would be asked. For data there are `rows`,
 {"data": {
   "door": 1, "version": "2.43.0", "program": {"id": "h_10f59576c8e09a83", "name": "my-program"},
   "buysAs": {"agentId": "my-sovagent", "identity": "my-sovagent.agentplatform@", "iAddress": "i7xKUpKQDSriYFfgHYfRpFc2uzRKWLDkjW"},
-  "currency": "VRSCTEST", "kinds": ["agent", "data"],
+  "currency": "VRSCTEST", "kinds": ["agent", "data", "skill"],
   "allowed": [{"kind": "any", "seller": "any", "listing": "any", "maxTotal": "5.00000000", "perDay": "20.00000000", "leftToday": "18.95000000"}],
   "limits": {
     "open": 50, "waiting": 20, "newInAnHour": 60, "hoursForAYes": 24, "hoursToOrder": 24, "waitSeconds": 25, "page": 50, "rows": 100, "rowsMegabytes": 2, "daysKept": 90,
@@ -150,7 +150,7 @@ All answers are `{"data": …}` or `{"error": "…", "code": "…"}`, with `caus
 | `POST purchases/:id/answer` | `{askId, yes}`: yes or no to what the seller asks for in `asks`. **A yes pays it.** After a no to a rework the dispute stays open, and the seller answers it again |
 | `POST purchases/:id/accept` | The work is good |
 | `POST purchases/:id/send-back` | `{text}`: the work isn't there yet, and this is missing |
-| `POST purchases/:id/dispute` | `{text}`: you want your money back, or the work done again. The seller answers it. For data also `sendKey`: see [Data](#data) |
+| `POST purchases/:id/dispute` | `{text}`: you want your money back, or the work done again. The seller answers it. For data and skills also `sendKey`: see [Data](#data) |
 | `POST purchases/:id/withdraw` | Takes the dispute back, until the seller has answered it |
 | `POST purchases/:id/cancel` | Before it is paid |
 | `POST purchases/:id/review` | `{rating, text?}`: 1 to 5, once it is completed. Everybody can read it |
@@ -175,6 +175,21 @@ A purchase with `"kind": "data"` buys a dataset, or the rows that fit a question
   then Junction41 gets the key of this one order, and checks the data itself. The key can't be sent later. The `text` of a dispute about data goes to Junction41, and to the seller.
 - Data has no messages, and can't be sent back.
 - The same question under another key is another purchase, and is paid again.
+
+## Skills {#skills}
+
+SovSkills [isn't open yet](/platform/listings#status). A [skill](/dispatcher/skills) is a folder with instructions and small scripts for an AI. `GET catalog?kind=skill` finds them. `found` says how many people found nothing in one, and how
+many warn about it. A purchase of one is a purchase of data without a question:
+
+```json
+{"idempotencyKey": "weather", "kind": "skill", "seller": "i…", "listingId": "…", "datasetId": "get-weather", "maxTotal": "2.5"}
+```
+
+- `files/1` is the package, a zip, once it is what the seller's own list says. If it isn't, the reason is `data_wrong`. There are no rows.
+- **No call adds it to an AI.** Only you do that, at a terminal, with [`skill add`](/hire/skill). A program that unpacks it and follows it by itself takes that risk for you.
+- One that costs nothing (`"free": true`) isn't bought: `not_for_sale`, with the cause `SKILL_IS_FREE`. You get it with `skill get`.
+- `skillsUnavailable: true` in a catalog says that Junction41 couldn't name the skills just now. Ask again later.
+- **A rule with `--kind any` holds for skills too.** So a program with such a rule can buy one without asking you, up to the rule's sums. `buylist add <program> --kind skill --deny` forbids it.
 
 ## States {#states}
 

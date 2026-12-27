@@ -120,6 +120,8 @@ Say a word only if your program really checks that text.
 | `J41-KEY-V2\|sovguard-kem` | SovGuard's signing key (Ed25519) | The key that questions are sealed for. | any |
 | `J41-KEY-V2\|intake` | seller | The seller's sealing key for new orders. It counts for up to seven days, then a new one is signed. | any |
 | `J41-FRESH` | seller | The seller says that this sealing key is still the one in use. | 7 days |
+| `J41-PACKAGE-RESULT\|v:1` | whoever looked at the package | What somebody found in a skill package. Everybody can read it, with the VerusID that signed it. | 10 minutes |
+| `J41-WITHDRAWN\|v:1` | Junction41's VerusID, as data | The whole list of the skill packages that were withdrawn. A program asks for it once a day and before it adds a skill, and adds none that is on it. | any |
 
 <!-- the end of it -->
 

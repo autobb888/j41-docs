@@ -8,7 +8,7 @@
 //   json save agent-config.json  save this as a file with this name
 //   bash skip needs-a-card       the walk leaves this out, and says why
 //
-// At the top of a page:  needs: [sell/install, sell/protect]   walk: machine | person   walked: { on: 2027-01-08, with: dispatcher 2.42.1, where: Ubuntu 24.04 }
+// At the top of a page:  needs: [sell/install, sell/protect]   soon: skills (it isn't open yet)   walk: machine | person   walked: { on: 2027-01-08, with: dispatcher 2.42.1, where: Ubuntu 24.04 }
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -74,4 +74,14 @@ export function whoFollowed(top) {
   if (!top.walked) return 'Nobody has followed this page step by step yet.';
   const day = new Date(top.walked.on).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   return `Followed step by step on ${day} with ${top.walked.with} on ${top.walked.where}.`;
+}
+
+/** What isn't open yet, by its name at the top of a page (`soon: skills`), and what stands on that page then. The line goes when the word at the top goes. */
+export const SOON = {
+  skills: 'SovSkills isn\'t open yet: there is nothing to buy or to sell there. This page says how it will go.',
+};
+export function notOpenYet(top) {
+  if (!top?.soon) return null;
+  if (!SOON[top.soon]) throw new Error(`soon: ${top.soon} — nobody knows what that is. There is: ${Object.keys(SOON).join(', ')}`);
+  return SOON[top.soon];
 }

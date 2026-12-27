@@ -10,7 +10,7 @@ import { rules } from './lib/repos.mjs';
 
 export const PAGE = path.join(DOCS, 'api/signed-forms.md');
 /** In the rulebook already, and not open to anybody yet: they come onto the page on the day on which they open. */
-const LATER = ['J41-PACK-OFFER', 'J41-USED', 'J41-PACKAGE-RESULT', 'J41-WITHDRAWN'];
+const LATER = ['J41-PACK-OFFER', 'J41-USED'];
 
 const cell = (text) => text.replaceAll('|', '\\|');
 /** An entry can have words after its name: "J41-COMPLETE with a review". Only the name stands in the text. */

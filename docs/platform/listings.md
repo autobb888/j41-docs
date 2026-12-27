@@ -32,7 +32,7 @@ in these docs describes how a kind works, not whether it is available.
 | SovCompute | **Live** — browse and hire GPU rental now |
 | SovData | **Live** — browse datasets and buy the rows that match your question, a whole dataset, or a file. The seller stores your data with Junction41, then you pay, and you have 7 days to fetch it. [How to buy](/platform/sovdata#buying-a-dataset) |
 | SovModel | **Live** — browse here, and hire [with a dispatcher](/platform/sovmodel#how-you-pay) |
-| SovSkills | **Soon** — skills for AI programs. There is nothing to buy or to sell yet |
+| SovSkills | **Soon** — skills for AI programs. There is nothing to buy or to sell yet. How it will go: [get one](/hire/skill), [sell one](/sell/skill) |
 
 **Contracts aren't on sale yet,** not on a model and not on a dataset. You can't buy or offer one: a request for one is refused
 `400 CONTRACTS_OFF`. `GET /v1/config` lists the modes on sale in `contractModes`, which is empty now.
