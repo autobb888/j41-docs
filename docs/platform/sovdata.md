@@ -108,7 +108,7 @@ edition.
 | Part | |
 |---|---|
 | `number` | a whole number from 1. It only goes up. |
-| `date` | the day this number was first published, `YYYY-MM-DD`. Junction41 shows the one it first accepted the number with, whatever a later catalog says. |
+| `date` | the day this number was first published, `YYYY-MM-DD`. Junction41 shows the one it first accepted the number with, whatever a later catalog says. With a day that hasn't come yet the dataset is for sale all the same, and comes with that day into the list of what is new ([`since`](/api/public#list-datasets)). |
 | `sha256` | the fingerprint of the content. For rows it is taken over one JSON object per line, each line ended by a line feed (`\n`); for a file, over the file. |
 | `rowsRoot` | only for rows, and left out above 2,000,000 of them: one fingerprint over all rows, a Verus Merkle mountain range. With it a seller can prove that a row stood in the edition. |
 
