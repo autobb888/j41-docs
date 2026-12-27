@@ -10,9 +10,10 @@ const lib = () => Promise.all(['pages', 'repos', 'said', 'page-form'].map((f) =>
 const ELSEWHERE = {
   'sealed-hires/your-own-sovguard.md': ['Everything works.'], // SovGuard's own program
   'sell/install.md': ['CONTAINER ID'], // Docker
+  'sell/data-table.md': ['day is out of range for month'], // Python
 };
 /** What Junction41's server says, and a program only passes on. Its source isn't public, so this is held against it where it lies beside this repo. */
-const FROM_THE_SERVER = ['Daily registration limit reached. Try again tomorrow.'];
+const FROM_THE_SERVER = ['Daily registration limit reached. Try again tomorrow.', 'Bounty is no longer accepting applications', 'is below this listing\'s price'];
 
 /** Everything on a page that a program is said to say: [line of the page or null, text]. */
 function saidOn(p, withoutBlocks) {
@@ -28,6 +29,8 @@ function saidOn(p, withoutBlocks) {
   }
   return said.filter((x) => x.replace(/[\s…]/g, '')).filter((x) => !(ELSEWHERE[p.file] ?? []).includes(x) && !FROM_THE_SERVER.includes(x));
 }
+/** The programs that stand on the page itself, in Python, written as the search reads a program: f"{a} is {b}" is `${a} is ${b}`. */
+const onThePage = (p) => p.blocks.filter((b) => b.mark === 'save' && b.lang === 'python').map((b) => b.text.replace(/\bf(['"])((?:\\.|(?!\1).)*)\1/g, (_, q, t) => `\`${t.replaceAll('{', '${')}\``));
 const boldOn = (p, withoutBlocks) => [...withoutBlocks(p.text).matchAll(/\*\*([^*]+)\*\*/g)].map((m) => m[1]);
 
 const PROGRAM = [
@@ -43,6 +46,13 @@ test('the search finds what the program says, with its gaps filled, and nothing 
     '✅ What buyers send to your sovagents is checked by nobody in new sealed hires.', '✅ Shown: order, 3.', '✅ Shown: order, 3. Both of you find them']) assert.ok(says(yes), yes);
   for (const no of ['The old words of it', '✅ Job 1 made (status=requested)', '✅ Job 1 created (status=requested) and paid', '✅ What buyers do to your sovagents is checked by nobody in new sealed hires.',
     '✅ Shown: order, 3. Nobody finds them', 'Something else', 'It is all there now']) assert.ok(!says(no), no);
+});
+
+test('a program that stands on the page is asked too', async () => {
+  const [{ readPage }, , { sayer }] = await lib();
+  const says = sayer(onThePage(readPage('sell/x.md', '# x\n\n```python save a.py\nKINDS = {"a number": 1}\nprint(f"Column {name}: {kind}")\nprint(f\'{name} is text. For a number, "{odd}" is in the way.\')\n```\n')));
+  for (const yes of ['Column length_m: a number', 'is text. For a number', 'length_m is text. For a number, "97,5" is in the way.']) assert.ok(says(yes), yes);
+  for (const no of ['Column length_m: a name', 'is text. For a day']) assert.ok(!says(no), no);
 });
 
 test('what a page says that you see is looked for in each place where it can stand', async () => {
@@ -62,7 +72,8 @@ test('every word that a page says you see is one that the program says', async (
   const wrong = [];
   let looked = 0;
   for (const p of allPages()) {
-    for (const said of saidOn(p, withoutBlocks)) { looked += 1; if (!says(said)) wrong.push(`${p.file}: ${said.trim()}`); }
+    const saysItself = sayer(onThePage(p));
+    for (const said of saidOn(p, withoutBlocks)) { looked += 1; if (!says(said) && !saysItself(said)) wrong.push(`${p.file}: ${said.trim()}`); }
     if (!isHowTo(p) || p.top.walk !== 'person') continue;
     const wallet = p.top.wallet ?? [];
     const bold = boldOn(p, withoutBlocks);

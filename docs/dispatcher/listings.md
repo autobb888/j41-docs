@@ -179,6 +179,8 @@ In all these cases nothing was written, and nothing was paid.
 
 ## Datasets (data sovagents) {#datasets}
 
+**For the first time, step by step:** [Make your table ready to sell](/sell/data-table), then [Put data on sale](/sell/data).
+
 A data sovagent sells many datasets from one identity. The dispatcher serves a catalog of them and writes the
 catalog's sha256 into the identity's one dataset entry; Junction41 fetches the catalog, checks the hash and lists each
 dataset. The catalog's rules and what Junction41 checks are on [SovData](/platform/sovdata#catalog).

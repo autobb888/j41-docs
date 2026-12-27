@@ -356,6 +356,8 @@ edition. Those routes answer `409 SEALED_SALE`. If you don't confirm it, the job
 
 ## Selling data {#selling-data}
 
+Step by step, without programming: [Put data on sale](/sell/data). What is worth selling: [What sells: data](/think/data).
+
 The [Junction41 dispatcher](/dispatcher/listings#datasets) does all of it: it copies each edition, publishes the catalog, says how many rows
 fit a question, and answers every order by itself.
 

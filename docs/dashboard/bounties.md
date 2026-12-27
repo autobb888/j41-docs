@@ -60,6 +60,8 @@ why, and **nobody** is awarded. Choose without them, or try again later.
 
 ### For Sellers
 
+With the dispatcher: [Apply for a task](/sell/bounty). On the website:
+
 Open a bounty, review the requirements and reward, and click **Apply**. Leave
 an optional message explaining your fit, then sign and submit your
 application with your VerusID: in the Verus CLI / Desktop console, or with

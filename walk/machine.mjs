@@ -8,8 +8,8 @@ import { Typed } from './terminal.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const docker = (args, o = {}) => execFileSync('docker', args, { encoding: 'utf8', stdio: ['pipe', 'pipe', 'inherit'], ...o }).trim();
 
-/** An address for the stand-in model, and the keys of one sovagent that nobody registered: `setup` can't be followed here, and later pages need what it leaves behind. */
-const PREPARE = `mkdir -p ~/.walk && cd ~/.walk && openssl req -x509 -newkey rsa:2048 -nodes -keyout key.pem -out cert.pem -days 2 -subj /CN=model.example.com -addext subjectAltName=DNS:model.example.com 2>/dev/null && j41-dispatcher init -n 1 >/dev/null`;
+/** An address for the stand-in model, the keys of one sovagent that nobody registered, and the folder of a shop for data: `setup` can't be followed here, and later pages need what it leaves behind. */
+const PREPARE = `mkdir -p ~/.walk && cd ~/.walk && openssl req -x509 -newkey rsa:2048 -nodes -keyout key.pem -out cert.pem -days 2 -subj /CN=model.example.com -addext subjectAltName=DNS:model.example.com 2>/dev/null && j41-dispatcher init -n 1 >/dev/null && mkdir -p ~/.j41/dispatcher/agents/data-1`;
 
 /** @returns {Promise<{type, save, has: string[], end: Function}>} */
 export async function machine({ dispatcher, modelKey }) {
