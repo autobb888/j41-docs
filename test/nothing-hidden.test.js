@@ -10,7 +10,7 @@ const lib = import('../scripts/lib/pages.mjs');
 
 /** The one page that works something out: its numbers come from data/authenticity-rules-figures.json. */
 const WORKS_SOMETHING_OUT = 'platform/authenticity-rules.md';
-const REMARKS = ['from readers.json of the SDK: npm run readers', 'from texts.json of the SDK: npm run forms', 'from facts.json: npm run facts', ...['states', 'reasons', 'codes', 'reviews', 'events', 'numbers'].map((part) => `${part} from door.json of the SDK: npm run door`), ...['warnings', 'wanted', 'brands', 'skills', 'hosting', 'packs'].map((part) => `${part} from api.json of the SDK: npm run api`), 'the end of it', 'quoting-example-message: "it\'s $5 for `id`!"'];
+const REMARKS = ['from readers.json of the SDK: npm run readers', 'from texts.json of the SDK: npm run forms', 'from facts.json: npm run facts', ...['states', 'reasons', 'causes', 'codes', 'reviews', 'events', 'numbers'].map((part) => `${part} from door.json of the SDK: npm run door`), ...['warnings', 'wanted', 'brands', 'skills', 'hosting', 'packs'].map((part) => `${part} from api.json of the SDK: npm run api`), 'the end of it', 'quoting-example-message: "it\'s $5 for `id`!"'];
 /** Places for a command or a button that isn't in the programs yet, as "hosting, how the owner says yes". Whoever writes it there takes the line out here too. */
 const TO_COME = [];
 const AT_THE_TOP = ['title', 'description', 'layout', 'hero', 'features', 'needs', 'walk', 'soon', 'walked', 'wallet'];

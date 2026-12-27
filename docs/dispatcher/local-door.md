@@ -313,7 +313,7 @@ yes. Where a seller picks, `terms.lines` say so before the order, and the purcha
 | `price_changed` | Its price, or who can read it, is another than when the owner said yes. |
 | `offer_changed` | The listing says something else than when the program asked for it. No rule decides that, so the owner is asked. `changes` says what. |
 | `owner_silent` | The owner didn't answer within 24 hours. |
-| `seller_declined` | The seller said no. |
+| `seller_declined` | The seller said no. `cause` says why, if they did. |
 | `seller_silent` | The seller didn't answer in time. |
 | `not_ordered` | It couldn't be ordered within 24 hours. `cause` was the last thing in the way. |
 | `expired_unpaid` | It wasn't paid in time. If `spent` isn't 0, the payment came too late, and the seller owes it back. |
@@ -341,6 +341,20 @@ yes. Where a seller picks, `terms.lines` say so before the order, and the purcha
 | `error` | Something else: see `cause`. |
 
 <!-- the end of it -->
+
+Why a seller said no, beside `seller_declined`:
+
+<!-- causes from door.json of the SDK: npm run door -->
+
+| `cause` | What it means |
+| --- | --- |
+| `invite_only` | They pick who can order, and didn't say yes. |
+| `no_time` | They have no time for it now. |
+| `not_mine` | They don't do what was asked for. |
+
+<!-- the end of it -->
+
+With `other`, or a word that isn't here, they said no more than that.
 
 ## Codes of a call {#codes}
 
