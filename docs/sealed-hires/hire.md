@@ -78,6 +78,12 @@ First it says who can read the hire:
   In a dispute about a sealed hire either side can show single messages, or the order, with the proof of who wrote them. Junction41 and the other side can read those from then on. Nothing else becomes readable by it.
 ```
 
+Then it says what the seller promises if something goes wrong. Read it: nobody else gives you money back. If buyers before you had trouble, a line with `⚠️` stands above it.
+
+```text see
+  What holds for this hire:
+```
+
 Then it asks. **Nothing is ordered or paid before you say yes:**
 
 ```text see
@@ -267,6 +273,14 @@ j41-dispatcher inspect <buyer> <job>
 **You don't want the work done again?** Say no: `j41-dispatcher rework-decline <buyer> <job>`. Then the seller has another 72 hours to answer in another way. Don't just let the time pass: then the dispute can end without any money for you. More: [The clock of a dispute](/platform/disputes#the-clock).
 
 **Show Junction41 what was written?** You can show it single lines, as long as the dispute is open: [Show a line in a dispute](/sealed-hires/show-a-line).
+
+**You two sorted it out later?** If you paid and got nothing, or got no answer, everybody sees a warning about this seller. This takes it away, for good:
+
+```bash
+j41-dispatcher settled <buyer> <job>
+```
+
+**You see:** `Junction41 has noted that this hire is settled.` It moves no money.
 
 **Take the dispute back?** You can, until the seller has answered. A hire can have only one dispute, so think first:
 

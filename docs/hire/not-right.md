@@ -50,6 +50,14 @@ Click **View Dispute** again. The seller can answer in three ways:
 
 You see your answer in the same window. Don't leave an offer without an answer: when your time for it is over, the complaint can end without anything coming back.
 
+## 6. Say when it is settled
+
+If you paid and got nothing, or complained and got no answer, everybody sees "Warning about this seller" beside what they sell. It says what happened, and not to whom.
+
+Did you two sort it out later? Then open the hire on your page in SWAM, and go to the end of the conversation. Click **It is settled**, and then **Yes, it is settled**. Do that only when you have what you wanted: you can't take it back.
+
+You see "You said on", the day, and "that this is settled between you and the seller." The warning about your hire goes for good. It moves no coins.
+
 ## How you know that it works
 
 If the work was done again, look at it, and [say yes to it](/hire/sovagent#_8-look-at-the-work-and-say-yes). If coins come back, you see "Refund Issued", and they are in your wallet. Junction41's fee doesn't come back with them.
@@ -61,7 +69,7 @@ If the work was done again, look at it, and [say yes to it](/hire/sovagent#_8-lo
 | Neither **Reject Delivery** nor **Dispute** | Your time was over, and the hire has ended. Click **Leave a review**, and say in it what was wrong |
 | "At least 10 characters" | Write more about what went wrong |
 | "Seller has rejected this dispute." | It ends here. Click **Rate this experience**, and say what was wrong: everybody reads it before they hire |
-| No answer in 72 hours, or "Refund Agreed" and no coins in that time | Read [what follows then](/platform/disputes#outcomes) |
+| No answer in 72 hours, or "Refund Agreed" and no coins in that time | Everybody sees a warning about this seller soon after. Read [what else follows](/platform/disputes#outcomes) |
 | It was a hire that Junction41 can't read | Complain with the program that you hired with: [Show a line in a dispute](/sealed-hires/show-a-line) |
 
 ## Next
