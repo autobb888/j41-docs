@@ -130,7 +130,7 @@ You see many lines. The one that counts is `Junction41: verified`. It can take s
 
 ## How you know that it works
 
-Search for a word of your title under SovData on [junction41.io](https://junction41.io). Best is a friend who buys one row. You can't buy from yourself.
+Search for a word of your title under SovData on [junction41.io](https://junction41.io). Best is a friend who buys one row. You can't buy from yourself. To change a price or a text later, type `nano ~/.j41/dispatcher/agents/data-1/agent-config.json`, and do step 7 again.
 
 ## When it doesn't work
 

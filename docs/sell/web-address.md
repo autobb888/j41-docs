@@ -72,7 +72,7 @@ You see a line that names your address, and says that it will route to this tunn
 
 ## 7. Go to the folder for programs that start by themselves
 
-On a Mac, type `cloudflared tunnel run --url http://localhost:9841 data` instead of steps 7 to 10, and leave the window open.
+On a Mac, type `cloudflared tunnel run --url http://localhost:9841 data` instead of steps 7 to 11, and leave the window open.
 
 ```bash run
 mkdir -p ~/.config/systemd/user && cd ~/.config/systemd/user
@@ -99,7 +99,15 @@ WantedBy=default.target
 
 You see the waiting line again.
 
-## 9. Let it run when nobody is signed in
+## 9. Go back to your own folder
+
+```bash run
+cd ~
+```
+
+You see the waiting line, with `~` in it.
+
+## 10. Let it run when nobody is signed in
 
 ```bash run
 sudo loginctl enable-linger "$USER"
@@ -107,13 +115,13 @@ sudo loginctl enable-linger "$USER"
 
 It asks for the password of your computer. You see nothing else.
 
-## 10. Go back to your own folder, and open the way
+## 11. Open the way, now and with each start of the computer
 
 ```bash run
-cd ~ && systemctl --user enable --now web-address
+systemctl --user enable --now web-address
 ```
 
-You see a line that begins with "Created symlink". From now on the way opens with each start of the computer.
+You see a line that begins with "Created symlink".
 
 ## How you know that it works
 

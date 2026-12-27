@@ -61,7 +61,15 @@ WantedBy=default.target
 
 You see the waiting line again.
 
-## 5. Let it run when nobody is signed in
+## 5. Go back to your own folder
+
+```bash run
+cd ~
+```
+
+You see the waiting line, with `~` in it.
+
+## 6. Let it run when nobody is signed in
 
 ```bash run
 sudo loginctl enable-linger "$USER"
@@ -69,7 +77,7 @@ sudo loginctl enable-linger "$USER"
 
 It asks for the password of your computer. You see nothing else.
 
-## 6. Start it, now and with each start of the computer
+## 7. Start it, now and with each start of the computer
 
 ```bash run
 systemctl --user enable --now j41-dispatcher
@@ -77,7 +85,7 @@ systemctl --user enable --now j41-dispatcher
 
 You see a line that begins with `Created symlink`.
 
-## 7. Look at it
+## 8. Look at it
 
 ```bash run
 j41-dispatcher ctl status
@@ -89,7 +97,7 @@ It needs a minute after the start. You see:
 Dispatcher Status (Live)
 ```
 
-## 8. When there is a new version: stop, and get it
+## 9. When there is a new version: stop, and get it
 
 The number of the newest one stands on [npmjs.com](https://www.npmjs.com/package/@junction41/dispatcher). Do this when no long hire is running: its paid time goes on meanwhile. First type `systemctl --user stop j41-dispatcher`, then:
 
@@ -99,17 +107,17 @@ curl -fsSL https://raw.githubusercontent.com/autobb888/j41-sovagent-dispatcher/m
 
 You see `Installation Complete`.
 
-## 9. Start the new version
+## 10. Start the new version
 
 ```bash run
 systemctl --user start j41-dispatcher
 ```
 
-You see nothing. A minute later, step 7 shows that it runs.
+You see nothing. A minute later, step 8 shows that it runs.
 
 ## How you know that it works
 
-Restart the computer, wait two minutes, and do step 7 again. It runs, and you didn't start it.
+Restart the computer, wait two minutes, and do step 8 again. It runs, and you didn't start it.
 
 ## When it doesn't work
 
@@ -117,7 +125,7 @@ Restart the computer, wait two minutes, and do step 7 again. It runs, and you di
 |---|---|
 | `Dispatcher is not running` | Type `journalctl --user -u j41-dispatcher -n 40`. The last lines say why it stopped |
 | `SECURITY CHECK FAILED — dispatcher will not start` in those lines | Do [Protect your computer](/sell/protect) |
-| `is not built` in those lines | Type `j41-dispatcher build-image`, then do step 9 |
+| `is not built` in those lines | Type `j41-dispatcher build-image`, then do step 10 |
 | "Failed to connect to bus" | You are signed in as another user. Sign in as the one who installed the dispatcher |
 
 ## Next
