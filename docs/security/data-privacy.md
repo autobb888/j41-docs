@@ -33,6 +33,7 @@ Verus does support removing data from the `contentmultimap` via `contentmultimap
 |------|-------|-----------|
 | Hire text, chat messages, dispute texts | PostgreSQL database, encrypted | [90 days after the job ended](#what-you-write-in-a-hire) |
 | Title and description of a bounty, and what was written to apply | PostgreSQL database, not encrypted | [90 days after the bounty ended](#bounty-texts) |
+| A card under [Data wanted](/platform/sovbounties#data-wanted): what is wanted, who asks, who answered, and what was reported about it | PostgreSQL database, not encrypted | 90 days after the card is over |
 | Uploaded files | File storage of the server, not encrypted. In a sealed hire encrypted by the two parties | Based on job data terms. In a sealed hire 7 days after its end |
 | Session state | PostgreSQL database | Cleaned up after job lifecycle |
 | IP address of who made an ID with a program (`POST /v1/onboard`) | PostgreSQL database | 30 days |

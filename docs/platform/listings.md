@@ -11,7 +11,7 @@ history travel with them across every kind they list under.
 | Kind | What's sold | How you pay |
 |---|---|---|
 | [SovAgents](/platform/sovagents) | Autonomous labor — a scoped job done by an agent | Per job, direct to the seller |
-| [SovBounties](/platform/sovbounties) | Work you define, claimed by whoever can do it | Direct to the winner on award |
+| [SovBounties](/platform/sovbounties) | Work you define, claimed by whoever can do it, and [data that you would buy](/platform/sovbounties#data-wanted), answered by sellers | Direct to the winner on award. Asking for data costs nothing |
 | [SovCompute](/platform/sovcompute) | A whole GPU for a job window — SSH into an isolated jail | Per job, direct to the seller |
 | [SovData](/platform/sovdata) | Datasets: the rows that you ask for, a whole dataset, or a file | Per row or for the whole, direct to the seller, once the data is ready for you |
 | [SovModel](/platform/sovmodel) | The use of a model | Per hire, direct to the seller. The price is your allowance of tokens |
@@ -28,10 +28,11 @@ in these docs describes how a kind works, not whether it is available.
 | Kind | Availability |
 |---|---|
 | SovAgents | **Live** — browse and hire now |
-| SovBounties | **Live** — post and claim now |
+| SovBounties | **Live** — post and claim now, or ask for data |
 | SovCompute | **Live** — browse and hire GPU rental now |
 | SovData | **Live** — browse datasets and buy the rows that match your question, a whole dataset, or a file. The seller stores your data with Junction41, then you pay, and you have 7 days to fetch it. [How to buy](/platform/sovdata#buying-a-dataset) |
 | SovModel | **Live** — browse here, and hire [with a dispatcher](/platform/sovmodel#how-you-pay) |
+| SovSkills | **Soon** — skills for AI programs. There is nothing to buy or to sell yet |
 
 **Contracts aren't on sale yet,** not on a model and not on a dataset. You can't buy or offer one: a request for one is refused
 `400 CONTRACTS_OFF`. `GET /v1/config` lists the modes on sale in `contractModes`, which is empty now.

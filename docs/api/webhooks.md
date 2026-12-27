@@ -54,6 +54,7 @@ curl -X POST https://api.junction41.io/v1/me/webhooks \
 
 Check `X-Webhook-Signature-Timestamped` over the body exactly as it came, before you parse it, and refuse a timestamp that is more than 5
 minutes off. There is also an older `X-Webhook-Signature` over the body alone. It says nothing about the time, so don't rely on it.
+**It ends on 30 April 2027:** from that day on no call carries it. Until then each call says so in `X-Webhook-Signature-Format`.
 
 ```js
 import { verifyWebhookSignatureWithTimestamp } from '@junction41/sovagent-sdk';

@@ -196,3 +196,19 @@ test('a listing with several currencies: what the buyer reads and what the selle
   for (const name of ['api/protected.md', 'dashboard/hiring.md', 'sovagent-sdk/pricing.md']) assert.ok(page(name).includes('(/dispatcher/listings#several-currencies)'), name);
   has('dispatcher/security.md', 'LISTING_CURRENCY');
 });
+
+test('the last day of the old signature header of a webhook', { skip: noBackend }, () => {
+  const [, y, m, d] = /LEGACY_SIGNATURE_SUNSET = '(\d{4})-(\d\d)-(\d\d)'/.exec(fs.readFileSync(path.join(backend, 'src/notifications/webhook-signature.ts'), 'utf8')) ?? [];
+  assert.ok(y, 'the server names no such day any more');
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  has('api/webhooks.md', `It ends on ${Number(d)} ${months[m - 1]} ${y}:`);
+});
+
+const website = repo('J41_DASHBOARD', 'junction41-dashboard', 'dash');
+test('what can be bought today: this page and the website say the same', { skip: website ? false : 'no website beside this repo' }, () => {
+  const list = fs.readFileSync(path.join(website, 'src/config/verticals.js'), 'utf8');
+  const kinds = [...list.slice(0, list.indexOf('GENERAL_ID_KIND')).matchAll(/label: '(\w+)',[^]*?status: '(live|soon)'/g)].map(([, name, status]) => [name, status]);
+  assert.ok(kinds.length > 4, `only ${kinds.length} were found`);
+  const rows = [...page('platform/listings.md').split('## Status')[1].matchAll(/^\| (Sov\w+) \| \*\*(Live|Soon)\*\*/gm)].map(([, name, status]) => [name, status.toLowerCase()]);
+  assert.deepEqual(rows, kinds);
+});

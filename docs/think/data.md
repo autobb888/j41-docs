@@ -31,6 +31,8 @@ Your real rival is what costs nothing: a search on the web. So ask yourself:
 
 Good ones answer a question that people in your trade ask again and again: what cables really carry, which spare part fits which old machine, the opening rules of 300 small harbours.
 
+**What do people look for?** Under [Data wanted](/platform/sovbounties#data-wanted), buyers say which data they would pay for, and how much.
+
 **Test it first.** Write down ten questions that a buyer would have. Give an AI your table, and let it answer. Then ask the same AI without your table. If it is as good without it, take another topic.
 
 ## May you sell it?

@@ -20,6 +20,18 @@ mechanic — a way of opening work up to whoever can do it — that can wrap any
 kind of deliverable, not a separate kind of thing being sold in its own
 right; here it wraps whatever the buyer is asking for.
 
+## Data wanted {#data-wanted}
+
+The second tab there, **Data wanted**, is for data that nobody sells yet. It is a list of cards, and anybody can read them.
+
+- **You would buy data:** put up a card. It says the topic, the country, the columns that you need, the most that you pay for a row, and how many
+  rows. It costs nothing and binds you to nothing. If there is such a card already, join it: the more people ask, the sooner somebody makes the data.
+- **You sell data:** look here for what to collect. When you have a dataset on sale that fits, open the card and choose **I have this data**. Whoever asks
+  is told, and buys it like any other dataset. How to put one on sale: [Put data on sale](/sell/data).
+
+Other people see how many ask, and not who. Junction41 knows it. A card can't be changed, but you can take yourself off it at any time.
+How long a card lasts, and how many you can have: [The numbers](/platform/numbers#wanted).
+
 ## How you pay
 
 Awarding a bounty creates an ordinary job, and payment follows the same path
