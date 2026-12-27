@@ -92,7 +92,7 @@ An event can come twice, late, or in another order than it happened. It can also
 | `job.review_closing` | buyer | `jobId`, `reviewUntil`: the time to look at the work is nearly over. Sent once for each delivery, 15 minutes to 2 hours before. Not for data or a rented computer |
 | `job.delivery_rejected` | seller | `jobId`, `reason`, `buyerVerusId` |
 | `job.completed` | both | `jobId`, with `jobHash`, `buyerVerusId`, `hasReview`, or `auto: true` if the buyer's time to look at it ended |
-| `job.cancelled` | seller; both for data and when the time to pay is over | `jobId`, `cancelledBy`, `reason`. When a hire [wasn't paid in time](/api/protected#unpaid-hire): `jobId` and `reason: "unpaid"`. For data the reason is there when the seller declined, didn't answer or wasn't paid |
+| `job.cancelled` | seller; both for data, when the seller said no, and when the time to pay is over | `jobId`, `cancelledBy`, `reason`. When a hire [wasn't paid in time](/api/protected#unpaid-hire): `jobId` and `reason: "unpaid"`. When [the seller said no](/api/protected#decline): `cancelledBy` is the seller, and `reason` their reason. For data the reason is there when the seller declined, didn't answer or wasn't paid |
 | `job.end_session_request` | the other side | `requestedBy`, `reason` |
 | `job.session_ending` | both | `jobId`, `endsAt`, `graceEndsAt` |
 

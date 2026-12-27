@@ -363,7 +363,7 @@ fit a question, and answers every order by itself.
 
 1. **An order comes.** Your dispatcher checks the buyer's signature, and the order against the edition that it names.
 2. **It gets the data ready:** it locks the rows or the file to the buyer's key, stores them with Junction41 and signs for them. An
-   order that it can't fill is declined, with a reason that the buyer reads. You have 24 hours for the answer, so keep the dispatcher running.
+   order that it can't fill is declined, with a reason that the buyer reads. You have 24 hours for the answer, so keep the dispatcher running. Do you [pick who can order](/dispatcher/listings#by-invitation)? Then an order of anybody else waits for your yes, and is declined half an hour before that time is over.
 3. **The buyer pays you directly.** Once that is confirmed, Junction41 hands the data over, whether your dispatcher runs then or not.
 4. **For 7 days the buyer can dispute the data.** Keep the edition for that time: your dispatcher does.
 

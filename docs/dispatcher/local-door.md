@@ -286,7 +286,8 @@ many warn about it. A purchase of one is a purchase of data without a question:
 
 ## Reasons {#reasons}
 
-`cause` beside a reason is a code for a person who looks into it.
+`cause` beside a reason is a code for a person who looks into it. With `seller_declined` it is the seller's own reason, such as `no_time`, or `invite_only`: [they pick who can order](/dispatcher/listings#by-invitation), and didn't say
+yes. Where a seller picks, `terms.lines` say so before the order, and the purchase stays `placed` until their yes.
 
 <!-- reasons from door.json of the SDK: npm run door -->
 

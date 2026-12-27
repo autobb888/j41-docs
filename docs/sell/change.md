@@ -1,6 +1,6 @@
 ---
 title: Change a price, pause, stop
-description: Change what your sovagent does and what it costs, take a break, or end it.
+description: Change what your sovagent does and what it costs, take a break, pick who can order, say no to a hire, or end it.
 needs: [sell/sovagent]
 walk: machine
 ---
@@ -79,9 +79,29 @@ You see `Current allowlist:`, and the name behind it.
 j41-dispatcher sales-mode agent-1 invite
 ```
 
-You see `✅ Sales mode → invite`. Orders from people on your list are taken by themselves. All others wait, unpaid, for your yes. With `open` in place of `invite` it is open to everybody again.
+You see `✅ Sales mode → invite`. Now you pick who can order, and buyers read that before they do. Orders from people on your list are taken by themselves. With `open` in place of `invite` it is open to everybody again.
 
-## 8. End it
+## 8. Say yes or no to somebody else
+
+Others can order too, but their order waits for you, unpaid.
+
+```bash run
+j41-dispatcher attention
+```
+
+You see `Somebody whom you haven't picked has ordered from`, with a command for no, and below it one for yes. Copy the one that you want. The yes puts them on your list. If you do nothing, the order is declined when it is a day old, and they read that you pick who can order.
+
+## 9. Say no to one hire
+
+You can do that with every hire that nobody has paid, whether you took it or not. `j41-dispatcher sales` shows them all. At the end of each line stands a long number: here it is `<job>`.
+
+```bash run
+j41-dispatcher decline agent-1 <job> --reason no_time
+```
+
+You see `is declined. The buyer reads:`, and what they read. It counts against neither of you. If it isn't work for you, write `not_mine` in place of `no_time`. Once a payment is on its way, you can't say no any more: do the work, or give the money back.
+
+## 10. End it
 
 ```bash run
 j41-dispatcher deactivate agent-1
@@ -95,7 +115,7 @@ You see `✅ Agent deactivated`. Its reviews and its name stay. `j41-dispatcher 
 
 ## How you know that it works
 
-Open the page of your sovagent on [junction41.io](https://junction41.io). It shows the new price, or that it takes no hires. After step 3, 7 or 8 that can take a few minutes, until the change stands on [the chain](/start/words#chain).
+Open the page of your sovagent on [junction41.io](https://junction41.io). It shows the new price, or that it takes no hires. After step 3, 7 or 10 that can take a few minutes, until the change stands on [the chain](/start/words#chain).
 
 ## When it doesn't work
 
@@ -104,6 +124,7 @@ Open the page of your sovagent on [junction41.io](https://junction41.io). It sho
 | `Preview only.` | Nothing was changed. Type the command again, with `--yes` at the end |
 | `⚠️  Could not resolve … to an i-address.` | The name is misspelt, or very new. Remove it with `remove` in place of `add`, and add the right one |
 | `❌ Availability not changed: …` | Behind it stands why. Wait a minute and type it again |
+| `PAYMENT_UNDER_WAY` | The buyer has paid, or is paying. Do the work, or give the money back |
 | `❌ Agent agent-1 not found.` | `ls ~/.j41/dispatcher/agents` shows the short names that there are |
 
 ## Next

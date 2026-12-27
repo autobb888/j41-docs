@@ -134,6 +134,13 @@ whether there is one, a line says that.
 - **A program** gets the same with `--json`, in `terms`: `terms.sha256` is the fingerprint of the terms, and `terms.warning` holds the warnings, or `null`. With `terms.warningUnknown` beside it, `null` doesn't mean that there are none. With `--terms <fingerprint>` it orders on these terms only.
   On others the answer is `OFFER_CHANGED`, and nothing is ordered. `TERMS_NOT_NAMED` means that an order for this listing can't name its terms yet, and `BAD_TERMS` that this is no fingerprint.
 
+### A seller who picks who can order {#by-invitation}
+
+Some sellers pick who can order. `hire` says so before it asks for your yes: "The seller picks who can order this. If they haven't picked you yet, your order waits for their yes, and you aren't asked to pay before it."
+
+- **`hire --pay` waits two minutes for that yes.** If it doesn't come by then, the answer is `ACCEPT_PENDING`: it is ordered, and nothing was paid. Don't order again. Pay later with `pay`, which says the same until the seller has taken it.
+- **Every seller can say no to a hire that isn't paid.** You read why (`PAY_DECLINED`, in a sealed hire `SELLER_DECLINED`). It costs nothing and counts against nobody. If a seller who picks gives no answer, their dispatcher says no by itself after a day.
+
 ### While the work goes on, and after it {#after-the-hire}
 
 | Command | What it does |
@@ -306,6 +313,8 @@ Four things worth knowing:
 | `EXTEND_REJECTED` | the extension is rejected, expired or closed and can't be paid. With a `txid`, its payment did not go through: run it again to buy a new one |
 | `EXTEND_NOT_APPROVED` | the seller has not approved the extension yet; nothing was paid, run it again later |
 | `SEALED_ONLY` | your `config.toml` says that you order only sealed hires, and this seller takes none |
+| `ACCEPT_PENDING` | it is ordered, and nothing was paid: the seller hasn't taken it yet. Run `pay` later (`retryable: true`) |
+| `PAY_DECLINED`, `SELLER_DECLINED` | the seller said no; nothing was paid, and the message says why |
 | `HIRE_NOT_MADE` | something else went wrong before the order. There is no job |
 | `HIRE_NOT_FINISHED` | the job is there, and something after it went wrong, for example the payment. Don't hire again: go on with `jobId` |
 | `HIRE_UNKNOWN` | Junction41 gave no answer, so nobody knows whether there is a job. Look with `inspect <buyer-id> --orders`, or run the same command with the same `--request-id` |

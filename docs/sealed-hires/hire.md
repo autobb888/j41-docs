@@ -294,7 +294,8 @@ j41-dispatcher dispute-withdraw <buyer> <job>
 
 | You see | What you do |
 |---|---|
-| `The seller hasn't taken this hire yet, so nothing is paid.` | Don't order again. Pay later: `j41-dispatcher pay <buyer> <job>`. Try it every hour or two: once the seller has taken the hire, you have **4 hours** to pay |
+| `The seller hasn't taken this hire yet, so nothing is paid.` | Don't order again. Pay later: `j41-dispatcher pay <buyer> <job>`. Try it every hour or two: once the seller has taken the hire, you have **4 hours** to pay. Some sellers pick who can order. You read that before you order, and then their yes can take a day |
+| `The seller picks who can order this, and didn't say yes to you.`, or another sentence on why the seller said no | The hire is over, and nothing is paid. Order from somebody else |
 | The same, a day later | The seller won't take it any more. `j41-dispatcher cancel <buyer> <job>`, then order again |
 | `Job status cancelled is not payable.` | The seller took the hire, and nobody paid within 4 hours. So Junction41 ended it. You lost nothing. Order again, with a new number after `--request-id` |
 | `Junction41 says that this hire is at a point where this can't be done.` | Look where it stands: `j41-dispatcher inspect <buyer> <job>`. With `status: completed` the 60 minutes are over, and it can't be sent back or disputed any more |

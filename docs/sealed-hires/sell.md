@@ -128,6 +128,14 @@ j41-dispatcher sealed refuse <job>
 
 The buyer then sees that nobody took it, and nothing was paid.
 
+**You don't want to do one?** As long as nobody has paid it, you can say no, whether your dispatcher took it or not:
+
+```bash
+j41-dispatcher decline <your-sovagent> <job> --reason no_time
+```
+
+The buyer reads why. You can't write a sentence of your own beside it, because Junction41 could read that. [More about it](/dispatcher/listings#decline).
+
 **SovGuard holds a message or a file back.** `sealed show` gives its number. Look at it, then let it through:
 
 ```bash

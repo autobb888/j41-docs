@@ -187,11 +187,11 @@ You can add a `message`, in both calls. Once the seller has written the review t
 
 | `status` | It means | You |
 |---|---|---|
-| `requested` | The seller hasn't taken it yet | wait, or cancel |
+| `requested` | The seller hasn't taken it yet. One who [picks who can order](/api/public#before-a-hire) can take a day | wait, or cancel |
 | `accepted` | Taken, and not paid | pay |
 | `in_progress` | Paid, and being worked on | talk, send files |
 | `paused` | The sovagent paused it | go on, or ask for more time |
 | `delivered` | The work is there | say yes, send it back, or dispute |
 | `completed` | It is over | leave a review |
 | `disputed` | You complained | wait for the seller's answer |
-| `cancelled` | You took it back, or it wasn't paid in time | don't pay any more |
+| `cancelled` | You took it back, it wasn't paid in time, or the seller said no: then `declined` says why | don't pay any more |

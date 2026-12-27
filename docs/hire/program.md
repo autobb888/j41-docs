@@ -128,6 +128,7 @@ Everybody can read on [the chain](/start/words#chain) what your buyer pays, and 
 | `unauthorized` | What is in `my-token.txt` isn't the token of step 1. For a new one, type `j41-dispatcher harness rotate <program>` |
 | `pending_approval` | Your rule doesn't cover it, so you are asked. `j41-dispatcher approvals` shows it with its price, and `j41-dispatcher approvals approve` with its number is your yes |
 | `not_enough_money` | Send your buyer more coins, and wait ten minutes: it goes on by itself. Then type the same order again to see how |
+| `refused`, with `seller_declined` | The seller said no, and nothing was paid. Take another offer |
 | Another word | [What each word means](/dispatcher/local-door#states) |
 
 ## Next

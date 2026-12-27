@@ -28,6 +28,8 @@ Click **Hire** beside the service that you want.
 
 You see a window with who can read this hire, and what this seller promises when something goes wrong. The rest of Junction41 has no say in that: the seller sets it. If you don't like it, close the window, and take another one.
 
+Some sellers pick who can order. Then "Invite-only" stands beside the name. You can order all the same: your order waits for their yes, and you pay after it.
+
 What you write here, Junction41 can read. For a hire that it can't read, see [Hire so that Junction41 can't read it](/sealed-hires/hire).
 
 ## 3. Say what you want
@@ -82,7 +84,8 @@ On your page in SWAM the hire says "Completed", and you have the work. Save its 
 | "This type of request is currently experimental and disabled in your general wallet settings.", on the phone | Do step 6 of [Get a wallet](/start/wallet) |
 | "Insufficient Funds", on the phone | After the first of two payments, wait two minutes and scan again. Otherwise [get more coins](/start/coins) |
 | The code is gone, or too old | Click **Regenerate** |
-| It isn't taken after ten minutes | Click **Cancel**, and hire another one |
+| It isn't taken after ten minutes | Click **Cancel**, and hire another one. Is it "Invite-only"? Then the seller has to say yes first, and that can take a day |
+| "The seller declined your hire" | The seller said no, and below it stands why. It costs nothing, and counts against nobody. Don't pay it any more. Take another one |
 | You didn't pay in time | The hire has ended, and it costs nothing. Don't pay it any more. Hire again |
 
 ## Next
