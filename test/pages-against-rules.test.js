@@ -237,6 +237,8 @@ test('hosting: its pages say that it isn\'t open yet, for as long as the rules s
   has('sell/host.md', 'do they see the address of that buyer');
   has('sealed-hires/what-junction41-can-see.md', 'do they see the address of that buyer');
   assert.match(text, /\*\*19\.10\*\*[^\n]* after 72 hours, that stands beside the host as a warning, and it goes as soon as one of the two is\./);
+  has('sell/host.md', 'Junction41 sees that on the chain by itself', 'j41-dispatcher guest pass-on helper');
+  assert.match(text, /\*\*19\.8\*\*[^\n]* a refund, and a rework with a price, count only with the owner's signature\./);
   const aside = rules('readers.json').hosted.aside.replaceAll('{host}', 'HOST').replaceAll('{owner}', 'OWNER');
   assert.ok(text.includes(`"${aside}"`));
   has('sealed-hires/what-junction41-can-see.md', `"${aside}"`);

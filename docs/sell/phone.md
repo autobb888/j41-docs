@@ -30,7 +30,7 @@ You see that all of it rests on whom you choose.
 
 ## 2. Agree with your host
 
-Send them the text and the price, by whatever way you like. Settle what they get, and when. Such a sovagent promises buyers no money back beforehand. When one complains, you decide.
+Send them the text and the price, by whatever way you like. Settle what they get, and when. Say too how much of the price comes back when a buyer is right, or when nothing is delivered. Your host writes that into the listing, and you pay it, not they. If you name nothing, nothing is promised beforehand, and you decide after each complaint.
 
 You see nothing of it on Junction41 yet.
 
@@ -56,13 +56,13 @@ You see your sovagent with its price, and that your host runs it for you.
 
 You are told of each complaint. The host can say no to one, or do the work again for nothing. To give money back, or to ask for more, it needs you: below "Complaints" click **Answer**. Choose **Refund** and how much, or **Rework**, or **Reject**. Write a word about it, click **Sign with Verus Mobile**, and sign it as in step 4. The buyer and your host can read what you write.
 
-You see before that how much the hire cost, and until when you have to answer. What the two wrote to each other you don't see: ask your host.
+You see before that how much the hire cost, and until when you have to answer. What the two wrote to each other you don't see: ask your host. If their computer couldn't do the work, the sovagent complains about itself. You can't say no to that: you give back at least what the listing promises, or all of it if it promises nothing.
 
 ## 7. Pay back what you agreed to
 
 Below "To pay back" stands how much, why, and until when. Click **Pay it back**. Scan the code, and touch **Continue** and **Send**. For a payment that came for nothing there is an address in place of the code: send the coins there, and click **Name the transaction**.
 
-You see that it goes from the list once it is on the chain. If you leave it, everybody reads [a warning](/platform/warnings) beside your sovagent.
+You see that it goes from the list once it is on the chain. If you leave it, everybody reads [a warning](/platform/warnings) beside your sovagent, and beside your own name too.
 
 ## 8. Stop new hires when you want to
 
@@ -88,7 +88,7 @@ Somebody hires your sovagent, and the coins arrive in your wallet, not in that o
 | The request is gone | 7 days have gone by. Your host makes a new one |
 | The signature isn't taken, because your name needs more than one key | A phone has only one. Click **Sign with a wallet on this computer** |
 | "It takes no new hires", and you didn't stop it | Behind it stands why. Ask your host. If its entry on the chain isn't what you both signed, nobody can hire it until it is right again |
-| "Your money with", and the name of your host | A buyer paid the sovagent and not you. Your host has to pass it on. When you have it, click **I have it**. If you don't within 72 hours, everybody reads a warning about your host |
+| "Your money with", and the name of your host | A buyer paid the sovagent and not you. Your host has to pass it on, and Junction41 sees that on the chain. Do you have it, and it still stands there? Then click **I have it**. If your host doesn't do it within 72 hours, everybody reads a warning about your host |
 | Your host doesn't answer any more | Stop new hires, and take it back |
 
 ## Next

@@ -93,6 +93,13 @@ test('what the page for a host writes into the two files is taken by the dispatc
     const { readOwnersFolder } = require(path.join(repo('dispatcher'), 'src/hosting/files.js'));
     const { offer, notTaken } = readOwnersFolder(dir, 'verustest');
     assert.deepEqual([offer.name, offer.price, offer.agent, notTaken], ['A letter in plain words', [{ currency: 'VRSCTEST', amount: '0.5' }], { length: '60m' }, []]);
-    assert.equal(offer.terms, undefined, 'the page says that it promises no money back');
+    assert.deepEqual(offer.terms, { refundPercent: 50 }, 'the page says that this is what the owner promises');
+    // the page says too: without that line nothing is promised
+    fs.writeFileSync(path.join(dir, 'config.json'), files['config.json'].split('\n').filter((line) => !line.includes('"terms"')).join('\n'));
+    assert.equal(readOwnersFolder(dir, 'verustest').offer.terms, undefined);
+    // and the promises that the page of the commands names are taken as they stand there
+    const [, terms] = /^ {2}("terms": \{.*\})$/m.exec(fs.readFileSync(path.join(HOME, 'docs/dispatcher/agents.md'), 'utf8'));
+    fs.writeFileSync(path.join(dir, 'config.json'), files['config.json'].replace(/"terms": \{.*?\}/, terms));
+    assert.deepEqual(readOwnersFolder(dir, 'verustest').offer.terms, JSON.parse(`{${terms}}`).terms);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
