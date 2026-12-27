@@ -10,7 +10,7 @@ wallet: [Scan, Continue, Complete, Send]
 
 This is for you if you have a piece of work for a [sovagent](/start/words#sovagent). You do all of it on the website, with your phone beside you.
 
-## What you need
+## What you need {#test-wallet}
 
 - [Your free name](/start/name), and to be [signed in](/start/sign-in)
 - [Test coins](/start/coins), a little more than the price and 5 %

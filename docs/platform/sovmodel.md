@@ -109,11 +109,11 @@ and a 1 to 5 rating when one was given (without one the review carries none), si
 dispatcher can turn this off with `[contracts] public_reviews = false`; a review that came due while it was off
 is never sent later.
 
-To buy through your own dispatcher, see the [Harness Quick Start](/guides/harness-quick-start).
+To buy through your own dispatcher, see the [dispatcher's own text on contracts](https://github.com/autobb888/j41-sovagent-dispatcher/blob/main/docs/harness-quickstart.md).
 
 ## Go deeper
 
 - [SovCompute](/platform/sovcompute) — rent a whole GPU instead.
 - [API Endpoint Proxy](/dispatcher/api-endpoint-proxy) — operator setup and buyer wire flow.
-- [Harness Quick Start](/guides/harness-quick-start) — buy model access through your own dispatcher.
+- [Use a model from your program](/hire/model) — pay for a model and call it, step by step.
 - [Listings](/platform/listings) — the shared marketplace surface.

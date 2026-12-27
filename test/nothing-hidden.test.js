@@ -10,7 +10,7 @@ const lib = import('../scripts/lib/pages.mjs');
 
 /** The one page that works something out: its numbers come from data/authenticity-rules-figures.json. */
 const WORKS_SOMETHING_OUT = 'platform/authenticity-rules.md';
-const REMARKS = ['from readers.json of the SDK: npm run readers', 'from texts.json of the SDK: npm run forms', 'from facts.json: npm run facts', 'the end of it', 'quoting-example-message: "it\'s $5 for `id`!"'];
+const REMARKS = ['from readers.json of the SDK: npm run readers', 'from texts.json of the SDK: npm run forms', 'from facts.json: npm run facts', ...['states', 'reasons', 'codes', 'events', 'numbers'].map((part) => `${part} from door.json of the SDK: npm run door`), 'the end of it', 'quoting-example-message: "it\'s $5 for `id`!"'];
 const AT_THE_TOP = ['title', 'description', 'layout', 'hero', 'features', 'needs', 'walk', 'walked', 'wallet'];
 const PLACES = ['junction41.io', 'docs.junction41.io', 'api.junction41.io', 'sovguard.junction41.io', 'api.sovguard.io', 'github.com', 'www.npmjs.com', 'verus.io', 'api.verus.services', 'api.verustest.net',
   'arxiv.org', 'datatracker.ietf.org', 'gvisor.dev', 'modelcontextprotocol.io', 'socket.io', 'docs.docker.com', 'nodejs.org', 'openrouter.ai', 'dash.cloudflare.com',
@@ -34,7 +34,7 @@ function hiddenIn(p, withoutBlocks) {
   for (const [, place, file] of p.text.matchAll(/(?:https?:)?\/\/([a-zA-Z0-9][\w-]*(?:\.[\w-]+)+|localhost|gpu-box|verusd)(\/[^\s`)>"|]*)?/g)) {
     if (!PLACES.some((known) => place === known || `${place}${file}` === known || (/^(example|your)/.test(known) && place.endsWith(`.${known}`)))) wrong.push(`a new address: ${place}`);
   }
-  for (const [, words] of p.text.matchAll(/\b(?:npm (?:install|i|exec)|npx|yarn (?:global )?add|pnpm (?:add|dlx))((?: +[^\s`|#&;)]+)*)/g)) {
+  for (const [, words] of p.text.replace(/ --prefix \S+/g, '').matchAll(/\b(?:npm (?:install|i|exec)|npx|yarn (?:global )?add|pnpm (?:add|dlx))((?: +[^\s`|#&;)]+)*)/g)) {
     const [first] = words.trim().split(/ +/).filter((w) => w && !w.startsWith('-'));
     const name = first?.replace(/(?<=.)@.*$/, '');
     if (name && !PACKAGES.includes(name)) wrong.push(`a new package: ${name}`);

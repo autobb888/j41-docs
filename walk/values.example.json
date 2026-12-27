@@ -2,5 +2,7 @@
   "about": "What the walk types where a page has a name in < >. Copy it, change it, and give it with --values. What is secret never stands in what is written down.",
   "model-address": { "text": "https://model.example.com/v1" },
   "model": { "text": "made-up-model" },
-  "key": { "text": "a-made-up-key-of-the-walk", "secret": true }
+  "key": { "text": "a-made-up-key-of-the-walk", "secret": true },
+  "token": { "text": "a-made-up-token-of-the-walk", "secret": true },
+  "program": { "text": "h_0123456789abcdef" }
 }

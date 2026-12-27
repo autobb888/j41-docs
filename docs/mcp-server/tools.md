@@ -361,7 +361,7 @@ key and the coins, and your rules say what may be bought.
 ### Contracts {#gateway-contracts}
 
 Contracts [aren't on sale yet](/platform/listings#status). These four tools are there only when `J41_CONTRACT_MODES` names what is sold; naming one here alone
-buys nothing. More in the [Harness Quick Start](/guides/harness-quick-start#from-an-mcp-client).
+buys nothing. More in the [dispatcher's own text on contracts](https://github.com/autobb888/j41-sovagent-dispatcher/blob/main/docs/harness-quickstart.md).
 
 | Tool | What it does | Parameters |
 |---|---|---|

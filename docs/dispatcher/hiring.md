@@ -205,6 +205,9 @@ An order that you made with a phone is opened on the website with that phone. Th
 
 ## Driving it from a script or an AI
 
+For a program that shouldn't have your key there is a better way: [the local door](/dispatcher/local-door). It has a token and spends what you allow. [Step by step](/hire/program). What stands below is
+for a script that runs as you.
+
 Every command above takes `--json`. For `hire`, the JSON mode is the contract an automated caller should build against.
 
 ```bash

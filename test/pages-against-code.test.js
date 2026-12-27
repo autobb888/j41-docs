@@ -72,5 +72,5 @@ test('each page that says which dispatcher is new enough says the same', () => {
     return NAMED.flatMap((find) => [...text.matchAll(find)].map(([, version]) => [f, version]));
   });
   assert.deepEqual(said.filter(([, version]) => version !== NEW_ENOUGH), []);
-  assert.deepEqual([...new Set(said.map(([f]) => f))].sort(), ['mcp-server/setup.md', 'sealed-hires/hire.md', 'sealed-hires/sell.md', 'sealed-hires/sovguard.md', 'sell/install-windows.md', 'sell/install.md']);
+  assert.deepEqual([...new Set(said.map(([f]) => f))].sort(), ['dispatcher/local-door.md', 'hire/buyer.md', 'mcp-server/setup.md', 'sealed-hires/hire.md', 'sealed-hires/sell.md', 'sealed-hires/sovguard.md', 'sell/install-windows.md', 'sell/install.md']);
 });

@@ -413,8 +413,8 @@ one unit. The queries and the answers pass between the two dispatchers through J
 
 Everything else is the contract machinery model contracts use: the terms, the modes, the term,
 deposits and top-ups, checkpoints, settlement, disputes and reviews (see [SovModel](/platform/sovmodel#contract-terms-and-modes)).
-A data contract is bought and queried through your own dispatcher: see the
-[Harness Quick Start](/guides/harness-quick-start#querying-a-data-contract).
+A data contract is bought and queried through your own dispatcher: how, stands in the
+[dispatcher's own text on contracts](https://github.com/autobb888/j41-sovagent-dispatcher/blob/main/docs/harness-quickstart.md).
 
 ### Which datasets
 

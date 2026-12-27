@@ -63,8 +63,8 @@ Then ask your client for these two, once after each start:
 
 ## Through your dispatcher {#through-your-dispatcher}
 
-Does a [dispatcher](/dispatcher/overview) run on this computer? Then the AI can buy through it, and the server needs no key. `j41-dispatcher setup` gives you
-a token and the text for your client:
+Does a [dispatcher](/dispatcher/overview) run on this computer? Then the AI can buy through it, and the server needs no key. Step by step: [Let your
+own AI hire](/hire/your-ai). `j41-dispatcher harness add` gives you the token, and this is the text for your client:
 
 ```json
 {

@@ -97,6 +97,10 @@ jobs:
         if: always()
         working-directory: j41-docs
         run: npm run check:forms
+      - name: The words of the local door
+        if: always()
+        working-directory: j41-docs
+        run: npm run check:door
       - name: The commands of the pages, typed on an empty computer
         if: always()
         working-directory: j41-docs
