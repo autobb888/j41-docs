@@ -15,6 +15,7 @@ const TABLES = {
   states: ({ states }) => table(['State', 'What it means', 'Over'], Object.entries(states).map(([name, s]) => [`\`${name}\``, s.what, s.isOver ? 'yes' : ''])),
   reasons: ({ reasons }) => table(['Reason', 'What it means'], Object.entries(reasons).map(([name, what]) => [`\`${name}\``, what])),
   codes: ({ callCodes }) => table(['Code', 'HTTP', 'What it means'], Object.entries(callCodes).map(([name, c]) => [`\`${name}\``, c.status, c.what])),
+  reviews: ({ reviews }) => table(['Review', 'What it means'], Object.entries(reviews).map(([name, r]) => [`\`${name}\``, r.what])),
   events: ({ events }) => table(['Event', 'When it comes'], Object.entries(events).map(([name, what]) => [`\`${name}\``, what])),
   numbers: ({ numbers }) => table(['How much', 'What of'], Object.values(numbers).map((n) => [`${n.value} ${n.unit}`, n.what])),
 };

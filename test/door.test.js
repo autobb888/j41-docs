@@ -15,7 +15,7 @@ const repos = import('../scripts/lib/repos.mjs');
 const BOOK = {
   states: { placed: { isOver: false, what: 'It is being ordered.' }, completed: { isOver: true, what: 'Done.' } },
   reasons: { no_rule: 'No rule | allows it.' }, callCodes: { bad_json: { status: 400, what: 'The body isn\'t JSON.' } },
-  events: { 'purchase.<state>': 'It is in this state now.' }, numbers: { wait: { value: 25, unit: 'seconds', what: 'So long at most.' }, 'rows-size': { value: 1, unit: 'MB', what: 'So much.' } },
+  reviews: { waiting: { isOver: false, what: 'It waits for the owner\'s yes.' } }, events: { 'purchase.<state>': 'It is in this state now.' }, numbers: { wait: { value: 25, unit: 'seconds', what: 'So long at most.' }, 'rows-size': { value: 1, unit: 'MB', what: 'So much.' } },
   site: { codes: { SITE_OFF: { status: 404, what: 'Not on.' } } },
 };
 
@@ -25,6 +25,7 @@ test('each word has its line, and an end says that it is one', async () => {
   assert.match(made('states', BOOK), /^\| `completed` \| Done\. \| yes \|$/m);
   assert.match(made('reasons', BOOK), /^\| `no_rule` \| No rule \\\| allows it\. \|$/m);
   assert.match(made('codes', BOOK), /^\| `bad_json` \| 400 \| The body isn't JSON\. \|$/m);
+  assert.match(made('reviews', BOOK), /^\| `waiting` \| It waits for the owner's yes\. \|$/m);
   assert.match(made('events', BOOK), /^\| `purchase\.<state>` \| It is in this state now\. \|$/m);
   assert.match(made('numbers', BOOK), /^\| 25 seconds \| So long at most\. \|$/m);
 });
@@ -58,6 +59,16 @@ test('its calls and the fields of its answers are those of the dispatcher', asyn
   const own = answersIn(fs.readFileSync(path.join(dispatcher, 'docs/local-door.md'), 'utf8')); // its own test holds them to what the door answers
   assert.equal(own.length, 2);
   assert.deepEqual(answersIn(page), own);
+});
+
+test('a review that a program writes goes out with its owner\'s yes, and every page that names one says so', async (t) => {
+  const { rules, repo } = await repos;
+  if (!repo('sdk')) return t.skip('no SDK beside this repo');
+  const { value, others } = rules('door.json').settings.reviews;
+  assert.deepEqual([value, others], ['ask', ['send']]);
+  const page = (name) => fs.readFileSync(path.join(__dirname, '../docs', name), 'utf8');
+  for (const [name, says] of [['dispatcher/local-door.md', `reviews = "${others[0]}"`], ['dispatcher/local-door.md', 'waits for your owner\'s yes: see [Reviews](#reviews)'],
+    ['mcp-server/tools.md', 'A review waits for your yes in the dispatcher'], ['hire/your-ai.md', 'A review that it writes waits for your yes too']]) assert.ok(page(name).includes(says), `${name}: ${says}`);
 });
 
 test('the program on hire/program.md buys, waits and saves, and asks for the same purchase when it is started again', async (t) => {

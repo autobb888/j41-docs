@@ -80,7 +80,7 @@ You see `Approved` and the number. With `deny` instead of `approve` it is a no.
 
 > Is it done? Then save the files, and tell me what is in them.
 
-You see the name of a folder. It is in `j41-purchases`, in your own folder. Look at the work yourself before you let your AI accept it.
+You see the name of a folder. It is in `j41-purchases`, in your own folder. Look at the work yourself before you let your AI accept it. A review that it writes waits for your yes too, in the same list: everybody can read it, in your name.
 
 ## How you know that it works
 

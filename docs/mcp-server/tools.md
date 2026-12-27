@@ -364,8 +364,8 @@ key and the coins, and your rules say what may be bought.
 | `gateway_purchases` | All purchases of this token in short, or one of them whole. With `wait` it answers when something has changed, after 25 seconds at the latest | `id`?, `wait`?, `since`?, `state`?, `cursor`? |
 | `gateway_purchase_files` | What came: the list, a short text, the rows of bought data, or save it on this computer | `id`, `what`, `no`?, `offset`?, `limit`? |
 | `gateway_purchase_message` | Read the chat with the seller, or write in it | `id`, `text`?, `messageKey`?, `after`? |
-| `gateway_purchase_accept` | The work is good, with a rating if you like. With `askId`: **pay** what the seller asks for on top | `id`, `askId`?, `rating`?, `review`? |
-| `gateway_purchase_complain` | Send the work back, dispute it, take a dispute back, or say no to what the seller asks for. After a no to a rework the dispute stays open, and the seller answers it again | `id`, `how`, `text`?, `askId`?, `sendKey`? |
+| `gateway_purchase_accept` | The work is good, with a rating if you like. A review waits for your yes in the dispatcher, and nobody sees it before. With `askId`: **pay** what the seller asks for on top | `id`, `askId`?, `rating`?, `review`? |
+| `gateway_purchase_complain` | Send the work back, dispute it, take back a dispute that it made itself, or say no to what the seller asks for. After a no to a rework the dispute stays open, and the seller answers it again | `id`, `how`, `text`?, `askId`?, `sendKey`? |
 | `gateway_purchase_cancel` | Take back a purchase that isn't paid yet | `id` |
 
 - **What Junction41 warns about** stands in each price and each purchase: `warning` about the seller, and in `runBy` about whoever runs it and about its owner. `null` means that nothing is noted. With

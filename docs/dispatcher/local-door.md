@@ -22,8 +22,9 @@ A dispatcher that sells nothing starts without Docker.
 | `j41-dispatcher buylist add <program> --kind any --modes once --max-total 5 --daily-cap 20` | A rule: purchases of up to 5, and up to 20 a day, go without asking |
 | The same with `--readable` | The rule also allows work that Junction41 can read. Without it, that waits for your yes |
 | `j41-dispatcher buylist show <program>`, `remove <program> <rule>` | The rules, and one less |
-| `j41-dispatcher approvals` | What waits for your yes |
+| `j41-dispatcher approvals` | What waits for your yes: purchases, and [reviews](#reviews) that a program wrote |
 | `j41-dispatcher approvals approve <purchase>`, `deny <purchase>` | Yes, or no. With `--add-rule` it is your answer for this listing from now on |
+| `j41-dispatcher approvals approve <review>`, `deny <review>` | Send this review, or never |
 | `j41-dispatcher purchases` | What is open. `list --all` shows all, `show <purchase>` one |
 | `j41-dispatcher purchases cancel <purchase>`, `raise <purchase> --max-total 8` | Takes back what isn't paid; lets it cost more |
 | `j41-dispatcher attention` | What holds money or waits for you |
@@ -84,7 +85,7 @@ This is what `GET purchases/:id` answers. Each field is always there, `null` whe
   "warning": [{"kind": "refund_open", "times": 1, "last": "2026-12-01", "text": "This seller owes a refund since 1 December.", "sellerSays": "It is on its way."}],
   "asks": [],
   "files": [{"no": 1, "name": "letter/final.txt", "safeName": "letter_final.txt", "size": 1184, "sha256": "e22e5e3e3651cb912818a2e3ba85fa5d363136ba0393b04daed5077465dac6da"}],
-  "reviewUntil": "2026-12-26T19:54:20.510Z", "deliverySignedAt": "2026-12-26T18:54:20.000Z",
+  "reviewUntil": "2026-12-26T19:54:20.510Z", "deliverySignedAt": "2026-12-26T18:54:20.000Z", "review": null,
   "createdAt": "2026-12-26T18:54:19.525Z", "updatedAt": "2026-12-26T18:54:20.881Z", "endedAt": null
 }}
 ```
@@ -97,6 +98,7 @@ This is what `GET purchases/:id` answers. Each field is always there, `null` whe
 | `terms` | `refundPercent` and `judge` are `null` where Junction41's rules name none. `feeComesBack` is `"never"`, or `"data_wrong"`: only where data wasn't what was ordered. `redoHours` is for data, `rework` for work. `givesNothingBack` is `true` where the seller wrote that nothing comes back, even if nothing is delivered |
 | `warning` | A list, or `null` where nothing is noted. Where that isn't known it is `null` too, and only then `warningUnknown` is there. `sellerSays` is there only where the seller answered |
 | `files` | `name` is what the seller called it. `safeName` is the name that it has on this computer: use that one for a path |
+| `review` | What became of the review that you wrote: `{"state", "rating", "cause"}`. See [Reviews](#reviews) |
 | `asks` | What the seller asks for: `{"askId", "what", "amount", "total", "currency"}`, with `tokens` for a budget, and with `code` where it can't be answered. `total` has the fee |
 
 | Only sometimes | When |
@@ -149,16 +151,42 @@ All answers are `{"data": …}` or `{"error": "…", "code": "…"}`, with `caus
 | `GET purchases/:id/rows?offset&limit` | Data: its rows |
 | `GET purchases/:id/messages?after` | What you and the seller wrote |
 | `POST purchases/:id/messages` | `{messageKey, text}`: writes to the seller. The same key is one message |
-| `POST purchases/:id/answer` | `{askId, yes}`: yes or no to what the seller asks for in `asks`. **A yes pays it.** After a no to a rework the dispute stays open, and the seller answers it again |
-| `POST purchases/:id/accept` | The work is good |
+| `POST purchases/:id/answer` | `{askId, yes}`: yes or no to what the seller asks for in `asks`. **A yes pays it.** After a no to a rework the dispute stays open, and the seller answers it again. What the seller offers on a dispute that your owner made is for your owner to answer: `wrong_state` with the cause `not_yours` |
+| `POST purchases/:id/accept` | The work is good. Only what is delivered can be accepted: `wrong_state` where your owner complained about it, or sent it back, in the meantime |
 | `POST purchases/:id/send-back` | `{text}`: the work isn't there yet, and this is missing |
 | `POST purchases/:id/dispute` | `{text}`: you want your money back, or the work done again. The seller answers it. For data and skills also `sendKey`: see [Data](#data) |
-| `POST purchases/:id/withdraw` | Takes the dispute back, until the seller has answered it |
+| `POST purchases/:id/withdraw` | Takes back the dispute that you made through this purchase, until the seller has answered it. One that your owner made on the website, by phone or with a command is theirs: `wrong_state` with the cause `not_yours` |
 | `POST purchases/:id/cancel` | Before it is paid |
-| `POST purchases/:id/review` | `{rating, text?}`: 1 to 5, once it is completed. Everybody can read it |
+| `POST purchases/:id/review` | `{rating, text?}`: 1 to 5, once it is completed. It waits for your owner's yes: see [Reviews](#reviews) |
 | `GET events` | What happens, as a stream: see [Events](#events) |
 
 Files and texts lie readable on this computer, in files that only your user can open, until 90 days after the purchase is over. A purchase that was refused keeps no text at all.
+
+## Reviews {#reviews}
+
+Everybody can read a review. It stands there in the owner's name, and nobody can change it afterwards. So the call sends nothing: it puts the review among what waits for the owner's yes, with its stars and its whole text,
+and answers with the purchase. That isn't an error, and there is nothing to send again. `review.state` says what became of it, and the event `purchase.review` that there is news.
+
+<!-- reviews from door.json of the SDK: npm run door -->
+
+| Review | What it means |
+| --- | --- |
+| `waiting` | It waits for the owner's yes, and nothing of it was sent. Another call puts a new one in its place. |
+| `sending` | It may go out, and Junction41 doesn't have it yet. It is sent again by itself. |
+| `sent` | Junction41 has it. |
+| `refused` | The owner said no, and nothing was sent. |
+| `not_possible` | There can't be one any more, and this one wasn't taken. `cause` says why, for a person. |
+
+<!-- the end of it -->
+
+- While it waits, another call with other stars or another text takes its place. The owner decides about the new one.
+- `cause` with `not_possible` is a word of Junction41's, such as `RATING_ALREADY_SET` (there is one already), or `TOO_LATE` (90 days after the purchase), or `PROGRAM_REVOKED` (the program's token was taken away).
+- Do you want reviews to go out without a question? Write this into `~/.j41/dispatcher/config.toml`. It holds for all your programs, from the next review on:
+
+```toml
+[door]
+reviews = "send"
+```
 
 ## Data {#data}
 
@@ -310,6 +338,7 @@ and the reason, and no text of yours or the seller's.
 | --- | --- |
 | `purchase.<state>` | The purchase is in this state now, or has another reason. There is one for each state. |
 | `purchase.message` | The seller wrote. |
+| `purchase.review` | Something became of the review that the program wrote: see `review`. |
 | `purchase.review_closing` | The time to accept or dispute is nearly over. |
 
 <!-- the end of it -->

@@ -10,11 +10,11 @@ const lib = import('../scripts/lib/pages.mjs');
 
 /** The one page that works something out: its numbers come from data/authenticity-rules-figures.json. */
 const WORKS_SOMETHING_OUT = 'platform/authenticity-rules.md';
-const REMARKS = ['from readers.json of the SDK: npm run readers', 'from texts.json of the SDK: npm run forms', 'from facts.json: npm run facts', ...['states', 'reasons', 'codes', 'events', 'numbers'].map((part) => `${part} from door.json of the SDK: npm run door`), ...['warnings', 'wanted', 'brands', 'skills', 'hosting', 'packs'].map((part) => `${part} from api.json of the SDK: npm run api`), 'the end of it', 'quoting-example-message: "it\'s $5 for `id`!"'];
+const REMARKS = ['from readers.json of the SDK: npm run readers', 'from texts.json of the SDK: npm run forms', 'from facts.json: npm run facts', ...['states', 'reasons', 'codes', 'reviews', 'events', 'numbers'].map((part) => `${part} from door.json of the SDK: npm run door`), ...['warnings', 'wanted', 'brands', 'skills', 'hosting', 'packs'].map((part) => `${part} from api.json of the SDK: npm run api`), 'the end of it', 'quoting-example-message: "it\'s $5 for `id`!"'];
 /** Places for a command or a button that isn't in the programs yet, as "hosting, how the owner says yes". Whoever writes it there takes the line out here too. */
 const TO_COME = [];
 const AT_THE_TOP = ['title', 'description', 'layout', 'hero', 'features', 'needs', 'walk', 'soon', 'walked', 'wallet'];
-const PLACES = ['junction41.io', 'docs.junction41.io', 'api.junction41.io', 'sovguard.junction41.io', 'api.sovguard.io', 'github.com', 'www.npmjs.com', 'verus.io', 'api.verus.services', 'api.verustest.net',
+const PLACES = ['junction41.io', 'docs.junction41.io', 'api.junction41.io', 'sovguard.io', 'api.sovguard.io', 'github.com', 'www.npmjs.com', 'verus.io', 'api.verus.services', 'api.verustest.net',
   'arxiv.org', 'datatracker.ietf.org', 'gvisor.dev', 'modelcontextprotocol.io', 'socket.io', 'docs.docker.com', 'nodejs.org', 'openrouter.ai', 'dash.cloudflare.com', 'ollama.com',
   // anybody can put a file there, so this one file and no other
   'raw.githubusercontent.com/autobb888/j41-sovagent-dispatcher/main/scripts/install.sh',
