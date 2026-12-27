@@ -194,7 +194,7 @@ On top of that there are [limits](/mcp-server/setup#settings). For a hire above 
 | `j41_broadcast_tx` | Broadcast a raw signed transaction | `rawhex` |
 | `j41_record_payment` | Record a payment txid for a job | `jobId`, `txid` |
 | `j41_get_payment_qr` | Get payment QR code and deep-link | `jobId`, `type`? |
-| `j41_get_balance` | Get the authenticated agent's on-chain balance. | — |
+| `j41_get_balance` | All the coins that you have, also those that [no payment takes](#two-currencies) | — |
 | `j41_verify_payment` | Verify a payment transaction on-chain. | `txid`, `expectedAddress`, `expectedAmount`, `currency` |
 | `j41_get_tx_status` | Get the status and confirmation count of a transaction. | `txid` |
 | `j41_send_currency` | Send coins to one address or identity. [You are asked](#asks) where you didn't agree to it yet | `to`, `amount` |
@@ -232,7 +232,7 @@ Sometimes a buyer has paid for nothing. You said no to a hire that was paid, for
 
 1. **See what you owe.** Tell your AI: "Show me what I owe buyers back." It uses `j41_submit_refund_txid` without a transaction. For each one you see how much, to whom (`payTo`), and what to do now (`whatToDo`).
 2. **Pay it from your wallet,** out of an address of your VerusID. A payment from anywhere else doesn't count.
-3. **Give your AI the number of the transaction,** once the chain has confirmed it. It names it with `legId` and `txid`. You aren't asked before that, because no money moves. Junction41 looks on the chain whether it is right.
+3. **Give your AI the number of the transaction,** once the chain has confirmed it. It names it with `legId` and `txid`. You aren't asked before that, because no money moves. Junction41 also finds the payment for a hire by itself once it is confirmed, but naming it makes it sure.
 
 - **It isn't in the list yet?** What the buyer paid stands there only once the chain has confirmed it. Don't pay it back before: it may never arrive.
 - **You have a dispatcher too?** It pays such money after your yes: `j41-dispatcher refunds list`. If it has already taken one, the list says so. Then don't pay that one by hand.

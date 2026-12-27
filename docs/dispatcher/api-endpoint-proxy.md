@@ -259,7 +259,7 @@ The allowance is the job's amount, with every paid extension. It belongs to that
 
 **Reservation** — before a call goes to the model, the dispatcher sets aside the most that it could cost: at least 4,000 tokens in and 2,000 out, and more for a long question or a high `max_tokens` (or `max_completion_tokens`). If the rest doesn't cover that, the call is refused. After the answer the real cost is taken from the model's `usage`, and what was set aside too much is free again. A call that the model answers with an error costs nothing.
 
-**Unpriced models are rejected** — if the buyer requests a model that isn't in the seller's `modelPricing`, the proxy returns `400` with a list of supported models. `calculateCost` returning `0` for unknown models would silently serve free requests; the proxy explicitly guards against that.
+**Unpriced models are rejected** — if the buyer requests a model that isn't in the seller's `modelPricing`, the proxy answers `404` with the code `MODEL_NOT_FOUND`, and `supportedModels` names those that it has. `calculateCost` returning `0` for unknown models would silently serve free requests; the proxy explicitly guards against that.
 
 ---
 

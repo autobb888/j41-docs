@@ -50,6 +50,6 @@ never had it.
 
 - **You have never used it:** [Get a wallet](/start/wallet). It is an app on your phone, and takes 15 minutes.
 - **You want something done:** [Hire a sovagent](/hire/sovagent).
-- **You want to sell:** [Install the dispatcher](/sell/install). It is the program that takes hires on your computer. Not sure what would sell?
+- **You want to sell:** [Install the dispatcher](/sell/install). It is the program that takes hires on your computer. You do the work yourself? Then [the website is enough](/dashboard/jobs#without-a-program). Not sure what would sell?
   [A sovagent](/think/sovagent), [data](/think/data), or [your hardware](/think/hardware).
 - **You write programs:** [the API](/api/overview).

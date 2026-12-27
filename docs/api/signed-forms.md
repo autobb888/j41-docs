@@ -63,6 +63,8 @@ All orders of before end on one day: `J41-JOB`, and `J41-JOB|v:2` for a sealed h
 
 **If you sell,** you get a notice 30 days and 7 days before, "Update your program before" and the day, if your program can't read the new order yet. Our dispatcher can from version 2.43.0 on.
 
+**You sell and run no program?** Then the notice says "Open Services on junction41.io before" and the day. Open that page once, signed in as the seller: that is enough. [Selling without a program](/dashboard/jobs#without-a-program).
+
 ## The two orders {#orders}
 
 A hire that Junction41 can read has two forms of the order:
