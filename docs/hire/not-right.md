@@ -69,6 +69,7 @@ If the work was done again, look at it, and [say yes to it](/hire/sovagent#_8-lo
 | Neither **Reject Delivery** nor **Dispute** | Your time was over, and the hire has ended. Click **Leave a review**, and say in it what was wrong |
 | "At least 10 characters" | Write more about what went wrong |
 | "Seller has rejected this dispute." | It ends here. Click **Rate this experience**, and say what was wrong: everybody reads it before they hire |
+| They promised to do it again, and 72 hours later nothing is there | Click **Dispute** again. Nothing is lost by that, and everybody sees a warning about this seller until it is there |
 | No answer in 72 hours, or "Refund Agreed" and no coins in that time | Everybody sees a warning about this seller soon after. Read [what else follows](/platform/disputes#outcomes) |
 | It was a hire that Junction41 can't read | Complain with the program that you hired with: [Show a line in a dispute](/sealed-hires/show-a-line) |
 

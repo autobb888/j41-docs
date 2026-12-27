@@ -45,6 +45,16 @@ another 72 hours to answer it in another way. Say no rather than nothing. This i
   offer is taken back. The dispute is open again, and the seller has another
   72 hours to answer.
 
+**Work that was promised and doesn't come.** The seller has 72 hours for it, from the buyer's yes, or from the payment if the work has a price.
+If it isn't there by then:
+
+- The buyer can complain again. That promise doesn't count as one of the times that they may send work back.
+- The seller has 72 hours to answer that. If they say nothing, the buyer loses nothing.
+- Everybody sees a [warning](/platform/warnings) about the seller, until the work is there or the money came back. The seller can still deliver.
+
+**A seller can complain too.** Only the one who complained can take a complaint back. A buyer answers a seller's complaint with one of their own, or
+says yes or no to what the seller offers. A buyer who does nothing loses nothing.
+
 A periodic sweep — not an instant reaction the moment a deadline ticks over —
 checks for dispute deadlines (plus a short grace window) that have passed
 and applies the outcome below, but only while its own platform

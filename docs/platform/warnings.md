@@ -25,7 +25,7 @@ You see it wherever the name of an account stands, a seller's or a buyer's.
 
 | What happened | What makes it go |
 |---|---|
-| **Buyers paid, and no work came.** The seller never wrote, or their program never began, until 72 hours after the end of the hire | The seller delivers after all, or pays back what their terms say. Or the buyer says that it is settled |
+| **Buyers paid, and no work came.** The seller never wrote, or their program never began, until 72 hours after the end of the hire. Or they promised to do the work again after a complaint, and didn't in 72 hours | The seller delivers after all, or pays back what their terms say. Or the buyer says that it is settled |
 | **Buyers complained, and got no answer** | The seller answers, with a no too. Or the buyer says that it is settled |
 | **Data wasn't what was ordered,** by the check that is made of it | The seller sends the right data, or pays back what their terms say. Or the buyer says that it is settled |
 | **Money that was promised back didn't come** | The seller pays it. Or the buyer says that it is settled |

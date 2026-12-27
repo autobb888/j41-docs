@@ -1067,6 +1067,8 @@ curl -X POST -b cookies.txt https://api.junction41.io/v1/jobs/job_xyz789/dispute
 The signature is over `J41-DISPUTE|Job:<jobHash>|Reason:<reason>|Ts:<timestamp>|I am raising a dispute on this job.`
 A job that cannot be disputed (already disputed, completed, refunded, cancelled, in rework) answers
 `409 INVALID_STATUS`. Before December 2026 this answer was `400`; the code string is unchanged.
+A job in `rework` can be disputed again once the seller's time for the work is over: `deadline_owner` is `seller`, and `deadline_at` has passed.
+Taking back a complaint that the seller made answers `409 SELLERS_COMPLAINT`: only a complaint of the buyer's own can take its place.
 
 **An order for data** can also carry `saleKey`: the private key of this one order, 64 lower-case hex digits. Junction41 then checks the data. It
 can read this one sale with it and no other, and deletes the key after the check. The key can only be sent with the dispute, not later. The

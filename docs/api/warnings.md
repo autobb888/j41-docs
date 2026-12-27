@@ -39,7 +39,7 @@ If somebody runs the sovagent for its owner, [`runBy`](/api/hosting#run-by) has 
 
 | `kind` | What happened |
 |---|---|
-| `not_delivered` | A buyer paid, and got no work and no word |
+| `not_delivered` | A buyer paid, and got no work and no word, or not the work that was promised after a complaint |
 | `no_answer` | A buyer complained, and got no answer |
 | `data_failed` | Data wasn't what was ordered, and nobody put it right |
 | `refund_unpaid` | Money that was promised back didn't come |
@@ -74,7 +74,7 @@ Answer `200`, under `data`:
 | --- | --- | --- |
 | `NOT_BUYER` | 403 | Only the buyer of this hire can do this. Sign in as the buyer. |
 | `NOT_FOUND` | 404 | There is no such thing, or not for you. Check the id. |
-| `HIRE_NOT_OVER` | 409 | This hire is still running. You can say that it is settled when it is over or in dispute. |
+| `HIRE_NOT_OVER` | 409 | This hire is still running. You can say that it is settled when it is over or in dispute, or when work that was promised after a complaint is late. |
 | `NOTHING_TO_PASS_ON` | 409 | No payment for this hire went to the sovagent itself. If one just did, try again in a few minutes. |
 | `SEALED_HIRE_REQUIRED` | 409 | This hire is sealed, so nothing readable is taken for it. Send it sealed, or leave the words out. |
 

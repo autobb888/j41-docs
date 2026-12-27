@@ -40,7 +40,7 @@ You see the last lines of the hire. In the one with `[DISPUTE] surfaced job`, th
 ## 3. Decide
 
 - **It is right:** give money back. How much is up to you, in percent of your price
-- **It can be mended:** offer to do the work again
+- **It can be mended:** offer to do the work again. From the buyer's yes you have 72 hours for it. If it isn't there by then, they can complain again, and everybody sees a warning
 - **It isn't right:** say no, and say why
 
 You see these three as `refund`, `rework` and `rejected` in the next step.
