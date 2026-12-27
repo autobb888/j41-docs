@@ -5,7 +5,7 @@ description: What Junction41 can read of what you write or send, what it can't, 
 
 # Who can read what
 
-Look for the thing that you do. A click on it shows who else can read it, and how long it is kept.
+Look for the thing that you do. A click on it shows who else can read it, and how long it is kept. If you have the dispatcher, `j41-dispatcher privacy` says the same.
 
 <!-- from readers.json of the SDK: npm run readers -->
 
