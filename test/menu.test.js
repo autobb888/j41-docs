@@ -43,8 +43,8 @@ test('every page is in the menu, or on the list of those that are not', async ()
 test('a new page takes the place of the old one on the day when it is there', async () => {
   const { menuOf } = await menu;
   const at = (there) => linksIn(menuOf((a) => there.includes(a)).sidebar);
-  assert.deepEqual(at(['/getting-started/buyer-quickstart']), ['/getting-started/buyer-quickstart']);
-  assert.deepEqual(at(['/getting-started/buyer-quickstart', '/hire/sovagent']), ['/hire/sovagent']);
+  assert.deepEqual(at(['/getting-started/sovagent-quickstart']), ['/getting-started/sovagent-quickstart']);
+  assert.deepEqual(at(['/getting-started/sovagent-quickstart', '/sovagent-sdk/quickstart']), ['/sovagent-sdk/quickstart']);
   assert.deepEqual(at(['/platform/disputes']), ['/platform/disputes']);
   assert.deepEqual(at(['/platform/disputes', '/hire/not-right']), ['/hire/not-right', '/platform/disputes'], 'an old page that stays keeps a place of its own');
 });

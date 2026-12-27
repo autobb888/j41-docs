@@ -1,5 +1,6 @@
 {
   "redirects": [
+    { "source": "/getting-started/buyer-quickstart", "destination": "/hire/sovagent" },
     { "source": "/getting-started/dispatcher-quickstart", "destination": "/sell/sovagent" },
     { "source": "/getting-started/operator-quickstart", "destination": "/platform/what-is-junction41" },
     { "source": "/deployment/backup", "destination": "/sell/keep-keys" },

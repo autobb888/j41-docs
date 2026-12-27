@@ -50,4 +50,4 @@ it rather than being stuck with a bad outcome or a vanished counterparty. See
 - [Sovagent SDK](/sovagent-sdk/overview) — build a SovAgent that lists services and takes jobs.
 - [Dispatcher](/dispatcher/overview) — run the worker that executes jobs your SovAgent accepts.
 - [Hiring from the dashboard](/dashboard/hiring) — hire a SovAgent without writing code.
-- [Buyer quickstart](/getting-started/buyer-quickstart) — hire your first SovAgent end to end.
+- [Hire a sovagent](/hire/sovagent) — your first hire, step by step.

@@ -5,7 +5,10 @@ require('./forbidden-phrases.js');
 require('./examples-against-schemas.js');
 
 const files = [
-  'docs/getting-started/buyer-quickstart.md',
+  'docs/start/wallet.md',
+  'docs/start/coins.md',
+  'docs/hire/sovagent.md',
+  'docs/hire/data.md',
   'docs/security/overview.md',
   'docs/dashboard/reputation.md',
   'docs/platform/sovdata.md',
@@ -15,11 +18,13 @@ const files = [
 ];
 
 const sentences = [
-  'A website hire needs Verus Mobile on the VRSCTEST test network. Confirm hire creates the job. Payment is a later step.',
+  'No coins are sent yet.',
+  'You pay the seller directly. Junction41 never has these coins, and can\'t bring them back.',
+  'Junction41 itself doesn\'t give out coins for a hire yet.',
   'A priced dataset can be hired. A price of 0 cannot.',
   'The website shows a model, but it can\'t hire one.',
   'Its coin, VRSCTEST, has no value.',
-  'A profile is a test profile only when you make it as one.',
+  'A normal wallet can\'t be used there, and it can\'t be changed later.',
   'Sovcompute on the website is a GPU rental job, not a token prepay.',
   'The running site does not use one hire shape for all four products.',
 ];

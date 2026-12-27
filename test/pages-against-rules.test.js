@@ -44,7 +44,10 @@ test('the time for looking at a delivery, and how often it can go back', () => {
   assert.ok(part('sealed-hires/hire.md', '## 10.').includes(times));
   const after = part('dispatcher/hiring.md', '### While the work goes on, and after it');
   for (const t of [`${minutes} minutes`, `${hours} hours`, times]) assert.ok(after.includes(t), t);
-  for (const name of ['platform/disputes.md', 'dashboard/jobs.md', 'getting-started/buyer-quickstart.md']) has(name, `${minutes} minutes`);
+  for (const name of ['platform/disputes.md', 'dashboard/jobs.md']) has(name, `${minutes} minutes`);
+  assert.equal(facts.get('look'), 1);
+  has('hire/not-right.md', '[1 hour](/platform/numbers#time)', `${facts.get('look-data')} days`, `[${times}](/platform/numbers#time)`, `[${facts.get('dispute')} hours](/platform/numbers#time)`);
+  has('hire/data.md', `[${facts.get('pay-data')} minutes](/platform/numbers#time)`, `[${facts.get('look-data')} days](/platform/numbers#time)`);
 });
 
 test('the time for paying a hire that the seller took later', { skip: noBackend }, () => {

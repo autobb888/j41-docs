@@ -17,7 +17,7 @@ const START = [
 ];
 
 const HIRE = [
-  ['Hire a sovagent', '/hire/sovagent', '/getting-started/buyer-quickstart'],
+  ['Hire a sovagent', '/hire/sovagent'],
   ['Hire so that Junction41 can\'t read it', '/sealed-hires/hire'],
   ['Buy data', '/hire/data', '/platform/sovdata#buying-a-dataset'],
   ['Rent a GPU', '/hire/gpu', '/platform/sovcompute#renting-the-whole-card'],
