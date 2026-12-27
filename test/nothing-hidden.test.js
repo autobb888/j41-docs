@@ -65,5 +65,17 @@ test('the check finds what a page must not have', async () => {
 test('the settings of the site take nothing in from elsewhere', () => {
   const text = ['config.ts', 'menu.mjs', 'markdown.mjs'].map((f) => fs.readFileSync(path.join(__dirname, '../docs/.vitepress', f), 'utf8')).join('\n');
   assert.doesNotMatch(text, /\bscript\b|fetch\(|child_process|process\.env|https?:\/\/(?!docs\.junction41\.io|junction41\.io|github\.com\/autobb888|www\.npmjs\.com)/);
-  assert.ok(!fs.existsSync(path.join(__dirname, '../docs/.vitepress/theme')), 'a theme of our own is code on every page: then this test has to look at it');
+});
+
+test('our own part of the look is VitePress\' own theme and one file with sizes and spaces, and that file adds no words and fetches nothing', () => {
+  const at = path.join(__dirname, '../docs/.vitepress/theme');
+  assert.deepEqual(fs.readdirSync(at).sort(), ['index.js', 'style.css'], 'a new file here is code on every page: look at it, and then name it here');
+  const code = fs.readFileSync(path.join(at, 'index.js'), 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('//'));
+  assert.deepEqual(code, ['import DefaultTheme from \'vitepress/theme\'', 'import \'./style.css\'', 'export default DefaultTheme']);
+  const look = fs.readFileSync(path.join(at, 'style.css'), 'utf8').replace(/\/\*[^]*?\*\//g, '');
+  assert.doesNotMatch(look, /url\(|@import|https?:|expression|visibility|opacity/);
+  // the headings of a table on a phone: each cell has its own there
+  assert.deepEqual([...look.matchAll(/([^{}]+)\{\s*display:\s*none/g)].map((m) => m[1].trim()), ['.vp-doc .one-below-the-other thead']);
+  assert.equal(look.match(/display:\s*none/g).length, 1);
+  assert.deepEqual([...look.matchAll(/\bcontent:\s*([^;}]+)/g)].map((m) => m[1].trim()), ['attr(data-head)'], 'words belong on the page, where everybody can read them');
 });

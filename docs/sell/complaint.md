@@ -90,7 +90,7 @@ Type `j41-dispatcher attention` again. The complaint isn't there any more.
 | You see | Do this |
 |---|---|
 | `Not looked at: …` | The dispatcher doesn't run. Start it, wait a minute, and do step 1 again |
-| `❌ --refund-percent is required for refund action` | Put `--refund-percent 50` into the command, with your own number |
+| `--refund-percent is required` | Put `--refund-percent 50` into the command, with your own number |
 | `❌ Refusing: this agent's dispute policy allows … rework cycle(s)` | You did it again as often as you promised. Answer with `refund` |
 | `No pending refunds.` | Nothing waits. It was sent already, or your answer was another one |
 
