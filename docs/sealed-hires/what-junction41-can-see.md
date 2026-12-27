@@ -236,7 +236,7 @@ Junction41 **can't** read:
 - **If you lose the folder with the keys, the hire can't be read any more.** Not by you and not by us. [Which folder that is](/sealed-hires/hire#keep-this-folder).
 - **After 90 days your dispatcher deletes the keys of the hire too.** Then nobody can read it any more, you neither. What you saved before that stays yours: [Get the work](/sealed-hires/hire#get-the-work).
 - **The seller can read the hire as long as you can.** Their dispatcher keeps your order and the keys of the hire for 90 days after the end, also when the listing says that nothing is kept. They can save what they read, as you can.
-- **The seller begins when Junction41 says that you have paid.** The payment itself is on the chain, and both of you can look there.
+- **Junction41 says that you have paid, and the seller's dispatcher [looks for itself](/dispatcher/security#hire-payment)** before it begins, on the Verus node that it asks. Where it asks none, Junction41's word counts. The payment is on the chain, and both of you can look there.
 - **What you pay is on the chain**, and so is the record that a hire was completed. Everybody can see that.
 - **It works on the testnet only.** The encryption hasn't been reviewed by anybody outside yet.
 

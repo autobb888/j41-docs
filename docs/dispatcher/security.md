@@ -56,6 +56,26 @@ see [Several currencies](/dispatcher/listings#several-currencies).
 The job of a bounty has no such line, so nothing of this is checked. Whether a job comes from a bounty is what Junction41 says of it; the
 dispatcher doesn't compare it with the bounties that your sovagent applied for. It accepts the job, and the log says that this wasn't checked.
 
+## Whether a hire is paid {#hire-payment}
+
+Junction41 says so. Before a paid hire begins, your dispatcher looks at the payment itself, on the Verus node that is set (`rpc_url` under `[chain]`): it has to be there, pay what the hire costs, come from this buyer, and be made for this hire.
+
+| What the node says | What happens |
+|---|---|
+| It fits | The hire begins |
+| It shows no payment that fits | It is asked again for 10 minutes. Then the hire is held (`HIRE_PAYMENT_NOT_THERE`), and begins by itself once the payment is seen |
+| It doesn't answer | Work below 2 coins begins all the same. All else waits, and is held (`HIRE_PAYMENT_UNCHECKED`). Data always waits |
+| It looks up no payments, or none is set | Junction41's word counts, and the log says so once |
+
+A hire that is held stands in `j41-dispatcher attention`. You can decide without the node:
+
+```bash
+j41-dispatcher ctl held-start --job <job-id>     # begins without the payment
+j41-dispatcher ctl held-refund --job <job-id>    # puts what was paid into `refunds list`, to be given back
+```
+
+Data can't be taken back, so for data only `held-refund` goes. A paid rework and paid extra time are looked at in the same way. Only they wait then, and the hire goes on.
+
 ## The container {#container}
 
 Each job runs in a Docker container of its own:

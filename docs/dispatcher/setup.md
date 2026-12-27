@@ -67,7 +67,21 @@ j41-dispatcher start                        # 4. start
   misjudge each other's locks, and that is how a refund gets paid twice.
 - **Don't skip step 3.** The image says which dispatcher it was built from. `start` refuses an image of another version before anything goes
   online.
-- **Don't go back** to an older version while a payment is open: it doesn't know the notes of the newer one.
+- **Don't go back** to an older version while a payment is open: it doesn't know the notes of the newer one. The way from 2.43.0 back to 2.42.0 is the exception, and stands next.
+
+### From 2.42 to 2.43.0 {#upgrading-243}
+
+The four commands above are all that you do, `build-image` once among them. Two things to know:
+
+- **A hire that runs at the update is looked at once more.** Did its payment arrive, by the Verus node that your dispatcher asks? [What it looks at](/dispatcher/security#hire-payment). If that node doesn't answer, a hire from 2 coins on waits for it.
+  If it shows no payment that fits, the hire is held after 10 minutes. It begins by itself as soon as the payment is seen, and until then it stands in `j41-dispatcher attention`. To let it go on without that:
+
+  ```bash
+  j41-dispatcher ctl held-start --job <job-id>
+  ```
+
+- **You can go back to 2.42.0.** That was tried in both directions, and nothing was delivered or paid twice. Build the image once more after it. Sealed hires that began without a passphrase wait then until the newer version is back.
+  Nothing is lost.
 
 ### From a version before 2.38.0 {#upgrading-238}
 
