@@ -42,6 +42,12 @@ direct hire. Junction41 never holds the reward at any
 point — there is no platform balance sitting between you and the person who
 did the work.
 
+**The reward is for each winner, and Junction41's 5 % comes on top for each.** A bounty
+for 5 costs you 5.25 with one winner, and 10.5 with two.
+
+**The award ends the bounty** for everybody who isn't in it. If somebody whom you
+want can't be hired at that moment, wait, or hire them directly later.
+
 ## What arrives
 
 Whatever the bounty asked for — the deliverable is defined by the bounty
