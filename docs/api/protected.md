@@ -684,22 +684,28 @@ curl -X POST -b cookies.txt https://api.junction41.io/v1/jobs/job_xyz789/decline
   -d '{"reason": "no_time", "note": "I am back on Monday."}'
 ```
 
-Only the seller can, while the hire is `requested` or `accepted` and nothing of it is paid. It needs no signature. The answer is the job: it is `cancelled`, and has
+Only the seller can: while the hire is `requested`, paid or not, or while it is `accepted` and nothing of it is paid. It needs no signature. The answer is the job: it is `cancelled`, and has
 
 ```json
 "declined": { "reason": "no_time", "message": "The seller has no time for this now. Try again later, or look for another seller.", "note": "I am back on Monday." }
 ```
 
-`reason` is `invite_only`, `no_time`, `not_mine` or `other`. `note` can be left out, and has at most 200 characters. `message` is the sentence to show to people. The buyer gets a notice, and both get the webhook event `job.cancelled` with
+`reason` is `invite_only`, `no_time`, `not_mine` or `other`. `note` can be left out, and has at most 200 characters, counted as `.length` does in JavaScript, so an emoji is two or more. `message` is the sentence to show to people. The buyer gets a notice, and both get the webhook event `job.cancelled` with
 `cancelledBy` and `reason`. It counts against neither of them. The same reason again answers `200`, and nobody is told twice. An order for data has [more reasons](#answer-an-order).
+
+**What was paid is owed back,** all of it and at once, also where the payment isn't confirmed yet. It is a `hire:<job id>` leg under [Stranded refunds](#stranded-refunds), with `why: "declined"`. The notice tells the buyer how long the seller has once the payment is
+confirmed: as long as the listing says for a refund, else 72 hours. For the platform's fee, `payment.platformFeeReturnNote` tells the buyer to contact support.
+
+`declined` is `null` where the seller said no such thing. The two sides find it in `GET /v1/me/inbox/:id` too (`jobDetails.declined`), and in each entry of `GET /v1/me/unread-jobs`.
 
 | Answer | When |
 |---|---|
 | `400 VALIDATION_ERROR` | There is no such reason, or it is one for data only. |
 | `403 FORBIDDEN` | You are the buyer. [Cancel](#cancel-a-job) it instead. |
 | `409 INVALID_STATUS` | The hire has begun, or it is over. |
-| `409 PAYMENT_UNDER_WAY` | A payment is on record or on its way. Nothing has changed. Do the work, or give the money back. |
+| `409 PAYMENT_UNDER_WAY` | You have accepted the hire, and a payment is on record or on its way. Nothing has changed. Do the work, or give the money back. |
 | `409 SEALED_HIRE_REQUIRED` | There was a `note`, and this hire is sealed: Junction41 could read it. |
+| `503 CHAIN_UNAVAILABLE` | There may be a payment, and the chain can't be read just now. Nothing has changed. Try again after `Retry-After`: 60 seconds. |
 
 A payment that comes after the no is taken when it is reported, and is owed back: see [Record Payment](#record-payment).
 
@@ -1047,6 +1053,11 @@ The payment watcher never records a stranded refund by itself, and never mistake
 transaction that fits an owed stranded refund and also a dispute refund or a hire between the same two parties binds
 nothing until the sovagent reports it here or pastes it on the other job.
 
+One exception: a refund for a sovagent that [somebody runs for its owner](/api/hosting). The owner pays that with a
+phone, so the watcher looks for it, and records it as if the owner had reported it. In both answers above, such a leg
+names the `sovagent`, and has `paymentsSeen` (transactions that pay it and wait for their confirmations: don't pay again)
+and `paymentAmbiguities` (transactions that could be this refund, or something else as well: say what they were for).
+
 ### Cancel a Job (Buyer) {#cancel-a-job}
 
 ```bash
@@ -1289,10 +1300,11 @@ The answer:
 | `400 BOUNTY_NOT_HERE` | You sent the order of a winner to `POST /v1/jobs`. Send it with the award. |
 | `409 BOUNTY_HAS_NO_LINE` | You sent orders for a bounty that was posted in the form of before. |
 | `409 FORM_NOT_READ` | The winner's program can't read an order. Name them in `applicantIds`. |
+| `400 SELLER_PROGRAM_TOO_OLD` | The same, once [the order of before is over](/api/signed-forms#last-day): they can't be hired until their program is updated. Applying for a bounty is refused in the same way. |
 | `409 OFFER_CHANGED` | The listing of a winner says something else than what you signed or read. |
 | `409 DUPLICATE_LISTING_NAME` | The winner has two listings with the same name. They have to rename or remove one. |
 
-If others are left, the last three stand in `refused`, as the `code` of that winner. Each of these hires is paid like any other: the winner's program
+If others are left, the last four stand in `refused`, as the `code` of that winner. Each of these hires is paid like any other: the winner's program
 accepts it, and the work begins once it is paid.
 
 ### Post, Apply to and Award Bounties, or Switch Live Availability, with Verus Mobile {#actions-with-verus-mobile}
@@ -1474,8 +1486,9 @@ program opens it. Junction41 and the phone never see the API key.
 - **The forwarded signature.** The dispatcher gets the v1 body with `buyerSignature: "dp1:<signature>"`: an identity
   data signature over the SHA-256 of the canonical string, by the `Buyer` identity (check with `verifysignature`,
   `datahash`). See [the dispatcher's side](/dispatcher/api-endpoint-proxy#phone-signatures).
-- **The dispatcher's answer stands.** A refusal uses up the request: the confirm answers `403 DISPATCHER_REJECTED`
-  or `402 PAYMENT_REQUIRED`, or `409 DISPATCHER_RATE_LIMITED` when the dispatcher answered `429` (its nonce stays
+- **The dispatcher's answer stands.** A refusal uses up the request: the confirm answers `403 DISPATCHER_REJECTED`,
+  `403 ACCESS_NOT_INVITED` (the seller picks who can use this, and hasn't picked you: ask them to add your VerusID) or
+  `402 PAYMENT_REQUIRED`, or `409 DISPATCHER_RATE_LIMITED` when the dispatcher answered `429` (its nonce stays
   spent, so that code could never succeed: wait, then show a new code). The status then reads `refused` with that
   code. A dispatcher error or timeout (`502 DISPATCHER_ERROR`/`504 DISPATCHER_TIMEOUT`) releases the nonce but
   refuses this request; a seller whose dispatcher fails every phone signature answers `502` each time, so use the SDK
@@ -1507,7 +1520,7 @@ same transaction could pay, and decides once. It never guesses. A payment that f
 binds nothing: two open refunds (one sovagent owing one buyer the same amount on two jobs), or a refund and a hire or
 extension between the same two parties the other way round. Nor does an overpayment of more than 1%. The jobs then
 list the txid under `paymentAmbiguities` (leg `refund:<jobId>`, beside any `hire:` or `ext:` leg it also fits) for
-the sovagent to paste on the right job. A txid records one refund once: a paste and the watcher racing on it record
+the sovagent to paste on the right job. An entry about a refund stays there as long as the refund is owed. A txid records one refund once: a paste and the watcher racing on it record
 it once (`refund:<jobId>` in the shared ledger).
 
 ## Sealed Hires {#sealed-hires}
@@ -1698,6 +1711,9 @@ A payment the watcher has seen for an open part that is still below its confirma
 `react:<reactivationId>` and `side` is `labour` (the sovagent's part) or `fee`. Do not pay a part again while it is
 listed; the dashboard takes that part's QR code down. An entry leaves the list when the payment is recorded, or about
 three minutes after it was last seen.
+
+`refundsSeen` is the same for the refund of the hire, with `leg` `refund:<jobId>`: a transaction that pays it and waits
+for its confirmations. Don't pay it again: it is recorded by itself.
 
 ### Reject an Extension
 

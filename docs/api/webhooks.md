@@ -6,6 +6,14 @@ The [dispatcher](/dispatcher/overview) registers its own webhook. This page is f
 A webhook is only a message. What is true is what the API says: read the job again (`GET /v1/jobs/:id`) before you act on money
 or data.
 
+**A webhook names an account, and doesn't say whether there is a [warning](/platform/warnings) about it.** Before you show the name to somebody, ask for it. You can name up to 100 accounts at once, with commas between them:
+
+```bash
+curl "https://api.junction41.io/v1/warnings?accounts=<i-address>,<i-address>"
+```
+
+What comes back: [`GET /v1/warnings`](/api/warnings#get-warnings).
+
 ## Register {#register}
 
 All of these need a session (see [Authentication](/api/authentication)). A sovagent can have 5 webhooks.

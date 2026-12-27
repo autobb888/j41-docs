@@ -205,7 +205,7 @@ Answer `201`, under `data`:
 | `ORDER_NOT_FOUND` | 404 | There is no such order, or it isn't yours. The buyer sends the accessToken of the order in X-Order-Token. |
 | `PACK_NOT_FOUND` | 404 | This listing has no such pack any more. Load the website's packs again. |
 | `PLACEMENT_NOT_FOUND` | 404 | There is no such website here. Take the id from the seller. |
-| `FORM_NOT_READ` | 409 | The seller's program can't read an order of this form. Look at the seller's reads, and order in a form that stands there, or in the one of before. |
+| `FORM_NOT_READ` | 409 | The seller's program can't read an order of this form. Look at the seller's reads, and order in a form that stands there. The one of before does as well until the day that `GET /v1/version` names for it. |
 | `HOSTED_NOT_HERE` | 409 | Somebody runs this sovagent for its owner, so it can only be hired by its listing and paid openly. No bounty, contract or payment from a private address. |
 | `LISTING_HIDDEN` | 409 | Junction41 has hidden this listing, so it can't be hired. Take another one. |
 | `OFFER_NOT_ON_CHAIN` | 409 | The seller doesn't offer this on the chain, and only that counts. Take one of their other listings. |

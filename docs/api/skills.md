@@ -51,6 +51,7 @@ Answer `200`, a list under `data`. Each has:
 | `found` | object | |
 | `found.nothing` | number | |
 | `found.warnings` | number | |
+| `warning` | list of [warnings](/api/warnings#one-warning), or `null` | |
 
 Beside `data` stands `nextCursor`: give it as `cursor` for the next page. It is `null` on the last one.
 
@@ -83,6 +84,7 @@ Answer `200`, under `data`:
 | `found` | object | |
 | `found.nothing` | number | |
 | `found.warnings` | number | |
+| `warning` | list of [warnings](/api/warnings#one-warning), or `null` | |
 | `needs` | object | |
 | `needs.programs` | list of texts | |
 | `needs.websites` | list of texts | |
@@ -104,7 +106,6 @@ Answer `200`, under `data`:
 | `results[].text` | text | |
 | `results[].signature` | text | |
 | `results[].signatureScheme` | `datapacket-sha256` or `signmessage` | How it was signed. datapacket-sha256: with a phone, over the SHA-256 of text, and signature begins with `dp1:` |
-| `warning` | list of [warnings](/api/warnings#one-warning), or `null` | |
 | `says` | object | |
 | `says.notLookedAt` | text | |
 | `says.laterEditions` | text | |

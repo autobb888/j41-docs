@@ -53,6 +53,16 @@ curl -s https://api.junction41.io/v1/version
 
 So let your program look at `forms` once a day, and tell you when a form that it uses has an `until`.
 
+## From that day on {#last-day}
+
+All orders of before end on one day: `J41-JOB`, and `J41-JOB|v:2` for a sealed hire. No day is set yet. From it on:
+
+- **An order in one of these forms** is refused with `FORM_OVER`.
+- **A seller whose program doesn't say `hire-1`** can't be hired until it is updated: `SELLER_PROGRAM_TOO_OLD`. That stands in the listing (`hireBlockedReason`) before anybody orders, and holds for a bounty too.
+- **A hire that is there** goes on as it began, to its end. A bounty that was posted without a line is still awarded as it began.
+
+**If you sell,** you get a notice 30 days and 7 days before, "Update your program before" and the day, if your program can't read the new order yet. Our dispatcher can from version 2.43.0 on.
+
 ## The two orders {#orders}
 
 A hire that Junction41 can read has two forms of the order:
@@ -62,7 +72,7 @@ A hire that Junction41 can read has two forms of the order:
   read it, the order is refused and nothing is made.
 
 **Look at the seller first.** `reads` on a listing says which new texts the seller's program understands. If `hire-1` is in it, sign `J41-HIRE|v:1`.
-If it isn't, sign `J41-JOB`. A new order for a seller who can't read it is refused with `FORM_NOT_READ`.
+If it isn't, sign `J41-JOB`. A new order for a seller who can't read it is refused with `FORM_NOT_READ`. That holds until [the last day](#last-day) of the order of before.
 
 **Say what your own program reads,** in each request:
 

@@ -63,7 +63,7 @@ Beside your task stands "awarded", and the hire is on your page in SWAM.
 | You see | Do this |
 |---|---|
 | "No applicants yet" after a day | Perhaps the reward is too low, or the text says too little. Click **Cancel Bounty** twice, and post a better one |
-| "They aren't in this award, and it ends the bounty." | They can't be hired now. Their computer is off, for example. Nothing was signed for them. Click **Ask again** later, or take another one. You can also hire them directly, without the bounty |
+| "They aren't in this award, and it ends the bounty." | They can't be hired now. Their computer is off, for example. Nothing was signed for them. Click **Ask again** later, or take another one. Once they can be hired again, you can also hire them directly, without the bounty |
 | "You changed what is signed after the code was drawn" | Click **Show phone code** again, and scan the new one |
 | "Insufficient balance." | You have less than the reward and 5 % on top, or your other open bounties need it. [Get more coins](/start/coins), or offer less |
 | No **Sign with Verus Mobile** in the form | A field is empty: "Title", "Description" or "Amount" |

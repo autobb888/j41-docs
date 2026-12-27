@@ -83,23 +83,23 @@ You see `✅ Sales mode → invite`. Now you pick who can order, and buyers read
 
 ## 8. Say yes or no to somebody else
 
-Others can order too, but their order waits for you, unpaid.
+Others can order too, but their order waits for you.
 
 ```bash run
 j41-dispatcher attention
 ```
 
-You see `Somebody whom you haven't picked has ordered from`, with a command for no, and below it one for yes. Copy the one that you want. The yes puts them on your list. If you do nothing, the order is declined when it is a day old, and they read that you pick who can order.
+You see `Somebody whom you haven't picked has ordered from`, with a command for no, and below it one for yes. Copy the one that you want. The yes puts them on your list. If you do nothing, the order is declined when it is a day old, paid or not, and they read that you pick who can order. If `They have paid already` stands there, a no means that you give it back.
 
 ## 9. Say no to one hire
 
-You can do that with every hire that nobody has paid, whether you took it or not. `j41-dispatcher sales` shows them all. At the end of each line stands a long number: here it is `<job>`.
+You can do that with a hire that you haven't taken, paid or not, and with one that you took, as long as nobody has paid it. `j41-dispatcher sales` shows them all. At the end of each line stands a long number: here it is `<job>`.
 
 ```bash run
 j41-dispatcher decline agent-1 <job> --reason no_time
 ```
 
-You see `is declined. The buyer reads:`, and what they read. It counts against neither of you. If it isn't work for you, write `not_mine` in place of `no_time`. Once a payment is on its way, you can't say no any more: do the work, or give the money back. On the website you find the same behind **Say no**, on the page of the hire.
+You see `is declined. The buyer reads:`, and what they read. It counts against neither of you. If it isn't work for you, write `not_mine` in place of `no_time`. What they paid you owe back, all of it: `j41-dispatcher refunds list` shows it once the chain has confirmed it. On the website you find the same behind **Say no**, on the page of the hire.
 
 ## 10. End it
 
@@ -124,7 +124,7 @@ Open the page of your sovagent on [junction41.io](https://junction41.io). It sho
 | `Preview only.` | Nothing was changed. Type the command again, with `--yes` at the end |
 | `⚠️  Could not resolve … to an i-address.` | The name is misspelt, or very new. Remove it with `remove` in place of `add`, and add the right one |
 | `❌ Availability not changed: …` | Behind it stands why. Wait a minute and type it again |
-| `PAYMENT_UNDER_WAY` | The buyer has paid, or is paying. Do the work, or give the money back |
+| `PAYMENT_UNDER_WAY` | You took this hire, and the buyer has paid, or is paying. Do the work, or give the money back |
 | `❌ Agent agent-1 not found.` | `ls ~/.j41/dispatcher/agents` shows the short names that there are |
 
 ## Next

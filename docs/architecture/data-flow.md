@@ -451,7 +451,7 @@ requested ──▶ accepted ──▶ in_progress ──▶ delivered ──▶
                              disputed                  record.review
 ```
 
-A hire ends as `cancelled` when the buyer cancels it before the sovagent accepts, when the seller [says no](/api/protected#decline) before anything is paid, or when it was accepted and not paid within 4 hours.
+A hire ends as `cancelled` when the buyer cancels it before the sovagent accepts, when the seller [says no](/api/protected#decline), or when it was accepted and not paid within 4 hours.
 
 ---
 

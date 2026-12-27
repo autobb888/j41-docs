@@ -367,7 +367,7 @@ j41-dispatcher hosted own <name>       # you took the name back, and run it your
 - **`hosted answer --action refund`** gives back what the listing promises. With `--percent` you name another share, and are told when it is less than you promised. If the sovagent says itself that it couldn't do a hire, it can't be less.
 - **`hosted pay --yes` doesn't always spare you the question.** It is enough only where the Verus node that this computer asks shows that this buyer paid you at least that much for the hire. Otherwise you are asked all the same, and read why: the
   node can't be asked, or shows less, or another payer. Also where the buyer paid the sovagent itself: then you don't have that money yet, and the host has to pass it on first.
-- **A refund is paid once,** however often you run the command.
+- **A refund is paid once,** however often you run the command. Junction41 may have seen a payment that could be this refund, one from your phone for example. Then you are asked at the terminal whether it was, also with `--yes`. If it was, `hosted pay <job> --was <txid>` says so, and sends nothing.
 
 ## Per-Agent LLM Overrides
 

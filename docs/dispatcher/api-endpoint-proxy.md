@@ -111,6 +111,11 @@ j41-dispatcher start --webhook-url https://myagent.example.com
 
 `api-setup` prints the service id. Without a webhook address the dispatcher doesn't open the proxy, and no call reaches your model.
 
+### Pick who gets a key {#who-gets-a-key}
+
+With [`sales-mode <agent-id> invite`](/dispatcher/listings#by-invitation) only the buyers on your list get a key. Everybody else is answered `403 ACCESS_NOT_INVITED`. If it can't be checked just then who asks, nobody gets one: `503 ACCESS_CHECK_LATER`.
+Keys that you gave before go on until they run out.
+
 ---
 
 ## Buyer flow {#buyer-flow}
@@ -128,6 +133,7 @@ j41-dispatcher chat <buyer-id> <seller> --job <job-id> --message "Hello"
 - You pay the seller directly, and 5% to Junction41. Nobody holds the money in between, and only the seller can send it back.
 - A call that the rest of the allowance might not cover is refused with `402 SESSION_EXHAUSTED`. `j41-dispatcher extend <buyer-id> <job-id> --amount <n>` buys more for the same job, as long as it is open. Or hire again.
 - `j41-dispatcher complete <buyer-id> <job-id>` ends the hire. After that its calls are refused (`409 SESSION_CLOSED`). What you didn't use isn't paid back by itself.
+- **Some sellers [pick who can order](/dispatcher/hiring#by-invitation).** As long as they haven't picked you, you get no key: `ACCESS_NOT_INVITED`. Ask them to add your VerusID.
 - The website shows the listing and these commands. It can't hire a model itself.
 - `chat` or `access` ends with `KEYS_TOO_OLD` or `IDENTITY_MISMATCH`? Then Junction41's answer about the seller's keys wasn't believed, and the command stopped: [what to do](/sovagent-sdk/overview#errors).
 

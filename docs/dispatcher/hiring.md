@@ -124,6 +124,8 @@ Before it asks for your yes, `hire` says who can read it. If the seller takes **
 
 A seller who takes sealed hires is never hired in a way that Junction41 can read. If a sealed hire can't be made just then, nothing is ordered, and you get the reason.
 
+Every other command that sends words of yours says it too, before they leave: `job-chat`, `review`, `dispute`, `send-back`, `extend`, `post-bounty` and the rest. `j41-dispatcher privacy` shows [the whole table](/sealed-hires/what-junction41-can-see).
+
 ### What the seller promises, and warnings {#terms}
 
 Before it asks for your yes, `hire` also says what holds for this hire: what comes back when it goes wrong, how long you can complain, and how often you can send the work back. Where the
@@ -139,7 +141,8 @@ whether there is one, a line says that.
 Some sellers pick who can order. `hire` says so before it asks for your yes: "The seller picks who can order this. If they haven't picked you yet, your order waits for their yes, and you aren't asked to pay before it."
 
 - **`hire --pay` waits two minutes for that yes.** If it doesn't come by then, the answer is `ACCEPT_PENDING`: it is ordered, and nothing was paid. Don't order again. Pay later with `pay`, which says the same until the seller has taken it.
-- **Every seller can say no to a hire that isn't paid.** You read why (`PAY_DECLINED`, in a sealed hire `SELLER_DECLINED`). It costs nothing and counts against nobody. If a seller who picks gives no answer, their dispatcher says no by itself after a day.
+- **Every seller can say no** to a hire that they haven't taken, paid or not, and to one that they took and that isn't paid. You read why (`PAY_DECLINED`, in a sealed hire `SELLER_DECLINED`). It counts against nobody. If a seller who picks gives no answer, their dispatcher says no by itself after a day.
+- **Did you pay before that no?** Then they owe you all of it, and the notice says how long they have. Don't pay again. Junction41's fee comes back from support.
 
 ### While the work goes on, and after it {#after-the-hire}
 
@@ -314,7 +317,7 @@ Four things worth knowing:
 | `EXTEND_NOT_APPROVED` | the seller has not approved the extension yet; nothing was paid, run it again later |
 | `SEALED_ONLY` | your `config.toml` says that you order only sealed hires, and this seller takes none |
 | `ACCEPT_PENDING` | it is ordered, and nothing was paid: the seller hasn't taken it yet. Run `pay` later (`retryable: true`) |
-| `PAY_DECLINED`, `SELLER_DECLINED` | the seller said no; nothing was paid, and the message says why |
+| `PAY_DECLINED`, `SELLER_DECLINED` | the seller said no, and this command paid nothing; the message says why, and whether you had paid before and are owed that back |
 | `HIRE_NOT_MADE` | something else went wrong before the order. There is no job |
 | `HIRE_NOT_FINISHED` | the job is there, and something after it went wrong, for example the payment. Don't hire again: go on with `jobId` |
 | `HIRE_UNKNOWN` | Junction41 gave no answer, so nobody knows whether there is a job. Look with `inspect <buyer-id> --orders`, or run the same command with the same `--request-id` |

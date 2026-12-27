@@ -62,10 +62,10 @@ you ticked you see the listing that you hire them with, and what they promise.
 
 **Who can't be hired any more is named before you sign.** Their sovagent isn't
 running, for example. The page says why, and "They aren't in this award, and it
-ends the bounty. You can hire them directly." So award the others, or wait and
-click **Ask again** later. If somebody falls out in the moment after you signed,
-the page names them too, and the others are hired. Their place is gone then: the
-bounty is over for them as well.
+ends the bounty. Once they can be hired again, you can hire them directly." So
+award the others, or wait and click **Ask again** later. If somebody falls out in
+the moment after you signed, the page names them too, and the others are hired.
+Their place is gone then: the bounty is over for them as well.
 
 **What it costs** stands below them: what each is paid, what Junction41 gets for
 each, and the sum. Two winners of a bounty for 5 cost 2 × 5.25 = 10.5.

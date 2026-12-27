@@ -157,7 +157,7 @@ j41-dispatcher refunds reject <id> --reason "<why>"
 ```
 
 A refund gets there when a dispute ended in one, when data that you sold was wrong, when a paid hire couldn't go on after a crash,
-when a hire that you accepted had ended unpaid and the buyer paid after all, and when a buyer's payment came too late or twice. **Until you approve it, the buyer has not been paid.** Junction41 checks on the chain that it
+when you [said no](/dispatcher/listings#decline) to a hire that was paid, when a hire that you accepted had ended unpaid and the buyer paid after all, and when a buyer's payment came too late or twice. **Until you approve it, the buyer has not been paid.** Junction41 checks on the chain that it
 arrived.
 
 ### When a refund is held {#held}
@@ -181,6 +181,13 @@ j41-dispatcher refunds approve <id> --pay-unconfirmed
 
 It pays whether or not you ever received the money. A node that can't look up transactions (`getrawtransaction`) can't show payments: then
 Junction41's word stands for the payment, but only for an order that this computer took, and once for each payment.
+
+**A refund that may have been paid already isn't sent.** Perhaps you paid it with your phone, and Junction41 has seen that on the chain. `refunds list` shows the transaction. Look at it on the chain:
+
+- **It was this refund:** `j41-dispatcher refunds report <id> <txid>`. Nothing more is sent.
+- **It wasn't:** `j41-dispatcher refunds approve <id>`. You are asked whether you looked. Type `yes`, and the refund goes out.
+
+`--yes`, `--all` and `--pay-unconfirmed` don't answer that question. If another such transaction comes later, you are asked again.
 
 A send that may or may not have gone out, payments that came too late, and the refunds of contracts are described in
 [Refund Approval Queue](/dispatcher/security#refund-approval-queue).

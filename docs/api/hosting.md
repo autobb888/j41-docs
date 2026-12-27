@@ -162,6 +162,12 @@ Answer `200`, a list under `data`. Each has:
 | `hires.refunds[].paymentAmbiguities[].txid` | text | |
 | `hires.refunds[].paymentAmbiguities[].legs` | list of texts | |
 | `hires.refunds[].paymentAmbiguities[].reason` | `ambiguous` or `extra` | |
+| `hires.refunds[].paymentsSeen` | list | Transactions that pay this refund and wait for their confirmation. They are recorded by themselves, so don't pay again. `leg` is as in legs above |
+| `hires.refunds[].paymentsSeen[].txid` | text | |
+| `hires.refunds[].paymentsSeen[].leg` | text | |
+| `hires.refunds[].paymentsSeen[].side` | text | |
+| `hires.refunds[].paymentsSeen[].confirmations` | number | |
+| `hires.refunds[].paymentsSeen[].required` | number | |
 | `hires.refunds[].why` | `agreed`, `judged`, `returned` or `warning` | `agreed`: in answer to a complaint. `judged`: Junction41 decided it. `returned`: a payment that came for nothing. `warning`: nobody has to, and a warning goes when it is paid |
 | `warnings` | object. You can leave it out | |
 | `warnings.sovagent` | list of [warnings](/api/warnings#one-warning), or `null` | |

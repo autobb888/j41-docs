@@ -276,7 +276,7 @@ test('what a warning means: a line for each kind that there is, with the times a
   const { rules } = await import('../scripts/lib/repos.mjs');
   const book = rules('api.json');
   const LINES = {
-    not_delivered: 'Buyers paid, and no work came.', no_answer: 'Buyers complained, and got no answer', data_failed: 'Data wasn\'t what was ordered,', refund_unpaid: 'Money that was promised back didn\'t come',
+    not_delivered: 'Buyers paid, and no work came.', no_answer: 'Buyers complained, and got no answer', data_failed: 'Data or a skill wasn\'t what was ordered,', refund_unpaid: 'Money that was promised back didn\'t come',
     stopped: 'A seller owes a refund, and can\'t be hired until it is paid', not_passed_on: 'Somebody who runs a sovagent for its owner kept money that belongs to the owner,', flagged: 'A pattern that looks like cheating,',
     taken_down: 'Junction41 took down a listing or a skill of this account,', complaints_wrong: 'A buyer complained again and again without being right:',
   };

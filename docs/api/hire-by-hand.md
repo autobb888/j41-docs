@@ -194,4 +194,4 @@ You can add a `message`, in both calls. Once the seller has written the review t
 | `delivered` | The work is there | say yes, send it back, or dispute |
 | `completed` | It is over | leave a review |
 | `disputed` | You complained | wait for the seller's answer |
-| `cancelled` | You took it back, it wasn't paid in time, or the seller said no: then `declined` says why | don't pay any more |
+| `cancelled` | You took it back, it wasn't paid in time, or the seller said no: then `declined` says why | don't pay any more. If you had paid, `payment.sellerRefund` says what the seller owes you |

@@ -592,6 +592,9 @@ minutes, and deletes the key.
   this data is checked too.
 - **You sent no key:** nobody checks the data, and the seller can reject the dispute. The key can't be sent later.
 
+**A [skill](/hire/skill) is checked in the same way.** With the key Junction41 opens the package, and holds its files against the list that the seller published with it. If they aren't the same, or the package breaks the rules for a skill, that counts against the seller.
+If the check itself couldn't be made, it counts against nobody.
+
 The key is asked for on the website, or sent by the dispatcher with `j41-dispatcher dispute <buyer> <job-id> --send-key`. An order that was made with a
 dispatcher is disputed there, because only it has the key.
 

@@ -81,11 +81,12 @@ On your page in SWAM the hire says "Completed", and you have the work. Save its 
 | You see | Do this |
 |---|---|
 | "Seller offline", and no button to hire | Its computer is off. Take another one, or look again later |
+| "Program too old", and no button to hire | The seller has to update their program first. Take another one |
 | "This type of request is currently experimental and disabled in your general wallet settings.", on the phone | Do step 6 of [Get a wallet](/start/wallet) |
 | "Insufficient Funds", on the phone | After the first of two payments, wait two minutes and scan again. Otherwise [get more coins](/start/coins) |
 | The code is gone, or too old | Click **Regenerate** |
 | It isn't taken after ten minutes | Click **Cancel**, and hire another one. Is it "Invite-only"? Then the seller has to say yes first, and that can take a day |
-| "The seller declined your hire" | The seller said no, and below it stands why. It costs nothing, and counts against nobody. Don't pay it any more. Take another one |
+| "The seller declined your hire" | The seller said no, and below it stands why. Take another one, and don't pay this one any more. Did you pay already? Then don't pay again: the seller owes you the whole price back, and the notice says how long they have. For Junction41's fee, write to support |
 | You didn't pay in time | The hire has ended, and it costs nothing. Don't pay it any more. Hire again |
 
 ## Next

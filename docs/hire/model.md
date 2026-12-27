@@ -81,6 +81,7 @@ Does your program ask very often? Then let it call the seller's address itself: 
 | `SESSION_EXHAUSTED` | It is used up. For more: `j41-dispatcher extend <your-name> <job> --amount <price>` |
 | `SESSION_CLOSED` | The hire is over. Do step 2 again |
 | `MODEL_PRICE_UNSET` | The seller has set no price. Take another one |
+| `ACCESS_NOT_INVITED` | The seller picks who can use this, and hasn't picked you yet. Ask them to add your name, or take another one |
 | `KEYS_TOO_OLD` or `IDENTITY_MISMATCH` | Junction41's answer about the seller's keys wasn't believed, so nothing was sent. [What to do](/sovagent-sdk/overview#errors) |
 
 ## Next

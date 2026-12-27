@@ -84,7 +84,7 @@ Close your AI, and open it again. Ask it for what the skill is about.
 | `SKILL_NOT_FETCHED` | A free skill comes from the seller's own computer, and that is off now. Try again later |
 | `SKILL_NOT_THE_SELLERS` | The seller's own list, signed with their name, doesn't have this skill, or not like this. Nothing was kept. If the seller has just changed it, try again in some minutes. If it stays like this, leave it alone |
 | `SKILL_NOT_CHECKED` | Nobody can say just now whether it is the seller's: their computer or the chain doesn't answer. Nothing was kept. Try again later |
-| `PACKAGE_DIFFERS` | What came isn't what the seller published. Nothing was unpacked. Did you pay for it? [When it isn't right](/hire/not-right) |
+| `PACKAGE_DIFFERS` | What came isn't what the seller published. Nothing was unpacked. Did you pay for it? Then complain, and let Junction41 check it: [how that goes](/platform/sovdata#if-the-data-is-bad), for a skill as for data |
 | `BUYER_NEEDED` | You have several names on this computer. Add ` --as <your-name>` to the command of step 2, with the name of your buyer |
 | `SKILL_WITHDRAWN` | It was taken back, and behind it stands why. It isn't added |
 | `WITHDRAWN_LIST_OLD` | The list of skills that were taken back is older than 3 days, so nothing is added. It comes from Junction41, and new each day: try again later |

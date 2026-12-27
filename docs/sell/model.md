@@ -109,7 +109,7 @@ The buyer pays you directly, and 5 % on top for Junction41. Your computer sees w
 | A buyer gets `Upstream blocked` | Step 7 was typed without `J41_ALLOW_LOCAL_UPSTREAM=1` |
 | `Setup INCOMPLETE`, or `Registration timed out` | [Put a sovagent on sale](/sell/sovagent#when-it-doesn-t-work) says what to do |
 
-Another price later, or a model of a provider: [the page to look things up](/dispatcher/api-endpoint-proxy).
+Another price later, a model of a provider, or [keys only for those whom you pick](/dispatcher/api-endpoint-proxy#who-gets-a-key): [the page to look things up](/dispatcher/api-endpoint-proxy).
 
 ## Next
 

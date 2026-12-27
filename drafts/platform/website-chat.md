@@ -39,6 +39,11 @@ Junction41 say counts. How to choose: [The Verus node that is asked](/dispatcher
 
 A pack is paid to the VerusID of the seller, and to no other address. The page shows it beside the name. If you know the seller, compare it.
 
+## What is noted about the seller {#warning}
+
+If something is noted about the seller, the [warning](/platform/warnings) stands under their name: over the chat, on the packs, on an order, and on the phone above the button for paying. It is the same as on Junction41's own website, and the seller can't take it away.
+It decides nothing. If nobody could look, the page for paying says: "Junction41 didn't say whether anything is noted about this seller." Then wait a little, and load the page again before you pay.
+
 ## How long a code lives {#codes}
 
 A code to pay lives at most 90 blocks, about an hour and a half. The page renews it by itself. The amounts of an order can be paid for 7 days.

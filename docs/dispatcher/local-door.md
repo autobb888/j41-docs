@@ -66,6 +66,7 @@ j41-dispatcher buyer empty my-shop
 
 All that is left, less the network's fee, goes to the VerusID that can take it back, as the chain has it at that moment. You read how much goes to whom, and are asked before it goes. If nobody can take it back, it asks for an address.
 It sends nothing while something that this VerusID bought is still open, or while a payment is on its way. `--yes` leaves the question out, and only works where somebody can take it back.
+`NODE_BEHIND` means that the Verus node which is asked is more than an hour behind, or that the clock of your computer is wrong. Nothing was sent, because who gets the money isn't sure then. Set the clock, or try again later.
 
 ### Somebody has the key, or the computer is gone {#take-back}
 
@@ -313,7 +314,7 @@ yes. Where a seller picks, `terms.lines` say so before the order, and the purcha
 | `price_changed` | Its price, or who can read it, is another than when the owner said yes. |
 | `offer_changed` | The listing says something else than when the program asked for it. No rule decides that, so the owner is asked. `changes` says what. |
 | `owner_silent` | The owner didn't answer within 24 hours. |
-| `seller_declined` | The seller said no. `cause` says why, if they did. |
+| `seller_declined` | The seller said no. `cause` says why, if they did. If `spent` isn't 0, the seller owes it back. |
 | `seller_silent` | The seller didn't answer in time. |
 | `not_ordered` | It couldn't be ordered within 24 hours. `cause` was the last thing in the way. |
 | `expired_unpaid` | It wasn't paid in time. If `spent` isn't 0, the payment came too late, and the seller owes it back. |

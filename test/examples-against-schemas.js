@@ -34,6 +34,9 @@ function faults(shape, value, name = '') {
   return [];
 }
 
+/** The query of an address as its fields. A list stands there with commas between its values. */
+const queryOf = (shape, sent) => Object.fromEntries([...new URLSearchParams(sent)].map(([k, v]) => [k, shape?.fields?.[k]?.type === 'list' ? v.split(',') : v]));
+
 const routeOf = (routes, method, url) => {
   const parts = url.split('/');
   return routes.filter((r) => r.method === method.toUpperCase() && r.path.split('/').length === parts.length && r.path.split('/').every((p, i) => p.startsWith(':') || p === parts[i]))
@@ -66,7 +69,7 @@ test('the requests in the docs are ones that Junction41 takes', async (t) => {
     for (const [where, sent] of [['body', body], ['query', query]]) {
       if (!sent || !route) continue;
       let example;
-      try { example = where === 'body' ? JSON.parse(sent) : Object.fromEntries(new URLSearchParams(sent)); } catch { continue; } // shortened with "…"
+      try { example = where === 'body' ? JSON.parse(sent) : queryOf(route.query, sent); } catch { continue; } // shortened with "…"
       checked += 1;
       if (!route[where]) say(`it takes no ${where}`);
       else faults(route[where], example).forEach(say);
@@ -82,4 +85,7 @@ test('a request that Junction41 wouldn\'t take is found', () => {
   assert.deepEqual(faults(shape, { name: 'abcd', kind: 'c', n: 'x', more: 1 }), ['name is too short or too long', 'kind can\'t be c', 'n isn\'t a number', 'more isn\'t taken']);
   assert.deepEqual(faults({ either: [shape, { type: 'object', fields: { v: { type: 'number', is: 2 } } }] }, { v: 2 }), []);
   assert.deepEqual(faults(shape, {}), ['name is missing']);
+  const list = { type: 'object', fields: { of: { type: 'list', of: { type: 'text', max: 3 } }, one: { type: 'text', optional: true } } };
+  assert.deepEqual(queryOf(list, 'of=a,b&one=c,d'), { of: ['a', 'b'], one: 'c,d' });
+  assert.deepEqual(faults(list, queryOf(list, 'of=a,bcde')), ['of is too short or too long']);
 });

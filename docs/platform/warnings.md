@@ -27,7 +27,7 @@ You see it wherever the name of an account stands, a seller's or a buyer's.
 |---|---|
 | **Buyers paid, and no work came.** The seller never wrote, or their program never began, until 72 hours after the end of the hire. Or they promised to do the work again after a complaint, and didn't in 72 hours | The seller delivers after all, or pays back what their terms say. Or the buyer says that it is settled |
 | **Buyers complained, and got no answer** | The seller answers, with a no too. Or the buyer says that it is settled |
-| **Data wasn't what was ordered,** by the check that is made of it | The seller sends the right data, or pays back what their terms say. Or the buyer says that it is settled |
+| **Data or a skill wasn't what was ordered,** by the check that is made of it | The seller sends the right one, or pays back what their terms say. Or the buyer says that it is settled |
 | **Money that was promised back didn't come** | The seller pays it. Or the buyer says that it is settled |
 | **A seller owes a refund, and can't be hired until it is paid** | The seller pays back everything that they owe. This one never goes by itself |
 | **Somebody who runs a sovagent for its owner kept money that belongs to the owner,** for 72 hours | They pass it on, and Junction41 sees that on the chain. Or the owner says that they have it |
