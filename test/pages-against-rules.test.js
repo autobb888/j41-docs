@@ -13,6 +13,8 @@ const tag = /^wt-docs-(.+)$/.exec(path.basename(HOME))?.[1];
 const repo = (env, dir, short) => [process.env[env], tag && path.join(CODE, `wt-${short}-${tag}`), path.join(CODE, dir)].filter(Boolean).find((d) => fs.existsSync(path.join(d, 'src')));
 const backend = repo('J41_BACKEND', 'junction41', 'j41');
 const dispatcher = repo('J41_DISPATCHER', 'j41-sovagent-dispatcher', 'disp');
+const sdk = repo('J41_SDK', 'j41-sovagent-sdk', 'sdk');
+const noSdk = sdk ? false : 'no SDK beside this repo';
 const noBackend = backend ? false : 'no backend beside this repo';
 const noDispatcher = dispatcher ? false : 'no dispatcher beside this repo';
 
@@ -214,4 +216,24 @@ test('what can be bought today: this page and the website say the same', { skip:
   assert.ok(kinds.length > 4, `only ${kinds.length} were found`);
   const rows = [...page('platform/listings.md').split('## Status')[1].matchAll(/^\| (Sov\w+) \| \*\*(Live|Soon)\*\*/gm)].map(([, name, status]) => [name, status.toLowerCase()]);
   assert.deepEqual(rows, kinds);
+});
+
+test('every key that is in use stands on the page of the keys, with both addresses', { skip: noSdk }, () => {
+  const rows = [...fs.readFileSync(path.join(sdk, 'src/keys/table.ts'), 'utf8').matchAll(/\{ name: '([\w.]+)', values: '\w+', used: true,.* verustest: '(\w+)', verus: '(\w+)' \}/g)];
+  assert.ok(rows.length > 20, `${rows.length} keys found`);
+  for (const [, name, testnet, mainnet] of rows) has('verus-vdxf/schema.md', `| \`${name}\` | \`${testnet}\` | \`${mainnet}\` |`);
+});
+
+test('what a seller can promise, with the smallest and the largest number of each', { skip: noDispatcher }, () => {
+  const code = fs.readFileSync(path.join(dispatcher, 'src/offer-commands.js'), 'utf8');
+  const promises = [...code.matchAll(/flag: '(--[\w-]+)'.*\.\.\.(between|oneOf)\((.*?)\) \}/g)];
+  assert.ok(promises.length >= 7, `${promises.length} promises found`);
+  const table = part('dispatcher/listings.md', '## Offers');
+  for (const [, flag, how, values] of promises) {
+    if (flag === '--stopped') continue; // about packs, which no page is about yet
+    const row = table.split('\n').find((l) => l.startsWith(`| \`${flag}\``));
+    assert.ok(row, `no line for ${flag}`);
+    const words = how === 'between' ? [values.replace(', ', ' to ')] : values.split(', ').map((v) => v.replaceAll('\'', '`'));
+    for (const w of words) assert.ok(row.includes(w), `${flag}: ${w}`);
+  }
 });

@@ -7,7 +7,7 @@ export const NEEDS = [
   ['docker', /^docker |^j41-dispatcher (build-image|start|stop|restart|update|doctor)\b|Security Setup|→ \[7\] Start/],
   ['a-dispatcher-that-runs', /^j41-dispatcher (ctl|attention|sales|logs|approvals|purchases|spend|events)(?![\w-])|^node buy\.mjs /],
   ['an-ai-client', /^claude /],
-  ['junction41', /^j41-dispatcher (setup|wallet|listings|chat|access|complete|register|finalize|recover|inspect|activate|deactivate|availability|service-price|add-service|remove-service|update-profile|respond-dispute|refunds \w+|earnings|apply-bounty|list-bounties|my-bounties|sales-mode|allowlist|api-setup|data-setup|datasets (publish .*--yes|list|retire|unpublish)|hire|warnings|settled)\b|→ \[(5|18)\]/],
+  ['junction41', /^j41-dispatcher (setup|wallet|listings|chat|access|complete|register|finalize|recover|inspect|activate|deactivate|availability|service-price|add-service|remove-service|update-profile|respond-dispute|refunds \w+|earnings|apply-bounty|list-bounties|my-bounties|sales-mode|allowlist|keys|offer|brand|wanted|api-setup|data-setup|datasets (publish .*--yes|list|retire|unpublish)|hire|warnings|settled)\b|→ \[(5|18)\]/],
 ];
 export const MACHINE_CAN_HAVE = NEEDS.map(([what]) => what);
 

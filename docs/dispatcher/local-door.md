@@ -20,6 +20,7 @@ A dispatcher that sells nothing starts without Docker.
 | `j41-dispatcher harness add my-program --as my-buyer` | Gives a program its token, and shows it once. `--as` says who pays, where you have several |
 | `j41-dispatcher harness list`, `rotate <program>`, `revoke <program>` | Who has one; a new token; none any more |
 | `j41-dispatcher buylist add <program> --kind any --modes once --max-total 5 --daily-cap 20` | A rule: purchases of up to 5, and up to 20 a day, go without asking |
+| The same with `--readable` | The rule also allows work that Junction41 can read. Without it, that waits for your yes |
 | `j41-dispatcher buylist show <program>`, `remove <program> <rule>` | The rules, and one less |
 | `j41-dispatcher approvals` | What waits for your yes |
 | `j41-dispatcher approvals approve <purchase>`, `deny <purchase>` | Yes, or no. With `--add-rule` it is your answer for this listing from now on |
@@ -58,7 +59,7 @@ after so many seconds. `next` names the calls that go now.
 - **`maxTotal`** is the most that all of it may cost, with Junction41's fee, more time and a rework. Only the owner can raise it.
 - **`text`** goes to the seller. `purpose` is for the owner, and stays on this computer.
 - **`readableBy`**: without it, a purchase of work goes only to a seller who takes hires that [Junction41's servers can't read](/sealed-hires/what-junction41-can-see). Another one is refused with `not_sealed`.
-  `"readableBy": "junction41"` allows those too.
+  `"readableBy": "junction41"` lets the program ask for those too. Then you are asked each time, unless your rule was added with `--readable`.
 - **`warning`** is what Junction41 says about the seller. It stops nothing: the program and you decide.
 
 ## What an answer looks like {#answer}

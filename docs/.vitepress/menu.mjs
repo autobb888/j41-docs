@@ -48,6 +48,7 @@ const SELL = [
   ['Apply for a task', '/sell/bounty'],
   ['Keep it running', '/sell/stay-on'],
   ['Change a price, pause, stop', '/sell/change', '/dispatcher/listings'],
+  ['Say what you promise', '/sell/terms'],
   ['Answer a complaint', '/sell/complaint', '/dispatcher/payments#refunds'],
   ['SovGuard: ours, yours, or off', '/sealed-hires/sovguard'],
   ['Run your own SovGuard', '/sealed-hires/your-own-sovguard'],
