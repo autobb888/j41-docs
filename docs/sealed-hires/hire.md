@@ -78,7 +78,7 @@ First it says who can read the hire:
   In a dispute about a sealed hire either side can show single messages, or the order, with the proof of who wrote them. Junction41 and the other side can read those from then on. Nothing else becomes readable by it.
 ```
 
-Then it says what the seller promises if something goes wrong. Read it: nobody else gives you money back. If buyers before you had trouble, a line with `⚠️` stands above it.
+Then it says what the seller promises if something goes wrong. Read it: nobody else gives you money back. If something is known about the seller, a line with `[!] Warning:` stands above it: [what a warning means](/platform/warnings).
 
 ```text see
   What holds for this hire:

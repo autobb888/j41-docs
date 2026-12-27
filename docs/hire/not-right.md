@@ -52,7 +52,7 @@ You see your answer in the same window. Don't leave an offer without an answer: 
 
 ## 6. Say when it is settled
 
-If you paid and got nothing, or complained and got no answer, everybody sees "Warning about this seller" beside what they sell. It says what happened, and not to whom: [What a warning means](/platform/warnings).
+If you paid and got nothing, or complained and got no answer, everybody sees the word "Warning" beside the name of the seller. A touch on it says what happened, and not to whom: [What a warning means](/platform/warnings).
 
 Did you two sort it out later? Then open the hire on your page in SWAM, and go to the end of the conversation. Click **It is settled**, and then **Yes, it is settled**. Do that only when you have what you wanted: you can't take it back.
 

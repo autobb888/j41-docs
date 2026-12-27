@@ -228,11 +228,26 @@ test('hosting: its pages say that it isn\'t open yet, for as long as the rules s
   for (const name of ['sell/phone.md', 'sell/host.md', 'api/hosting.md']) assert.equal(/^soon: hosting$/m.test(page(name)), !isHostingOpen(), `${name}: soon`);
   assert.match(text, /\*\*19\.3\*\*[^\n]* The owner has 7 days for it\./);
   has('sell/phone.md', 'you have 7 days for your answer', 'within 72 hours, everybody reads a warning about your host');
-  has('sell/host.md', 'They have 7 days to sign the same text', 'After 72 hours without that');
+  has('sell/host.md', 'They have 7 days to sign the same text', 'Do it within 72 hours.', 'After the end your computer keeps what it had');
+  // the owner learns nothing of a buyer but where to pay back to
+  const [, owners] = /^### GET \/v1\/me\/guests[^]*?(?=^### )/m.exec(page('api/hosting.md'))[0].split('Answer `200`');
+  assert.match(owners, /`hires\.refunds\[\]\.to`/);
+  assert.deepEqual([...owners.matchAll(/^\| `([^`]*(?:buyer|Buyer)[^`]*)`/gm)].map(([, field]) => field), []);
+  has('sell/phone.md', 'do you see the address of that buyer');
+  has('sell/host.md', 'do they see the address of that buyer');
+  has('sealed-hires/what-junction41-can-see.md', 'do they see the address of that buyer');
   assert.match(text, /\*\*19\.10\*\*[^\n]* after 72 hours, that stands beside the host as a warning\./);
   const aside = rules('readers.json').hosted.aside.replaceAll('{host}', 'HOST').replaceAll('{owner}', 'OWNER');
   assert.ok(text.includes(`"${aside}"`));
   has('sealed-hires/what-junction41-can-see.md', `"${aside}"`);
+});
+
+test('skills: how old the list of the withdrawn ones may be, and what stops one that isn\'t the seller\'s', { skip: noSdk }, async () => {
+  const { rules } = await import('../scripts/lib/repos.mjs');
+  const { value, unit } = rules('defaults.json')['skill-list-old'] ?? Object.values(rules('defaults.json')).map((part) => part?.['skill-list-old']).find(Boolean);
+  has('hire/skill.md', `older than ${value} ${unit}`, '`SKILL_NOT_THE_SELLERS`', '`SKILL_NOT_CHECKED`', '`WITHDRAWN_LIST_OLD`', '`CLOCK_WRONG`');
+  has('dispatcher/skills.md', `older than ${value} ${unit}`);
+  has('api/skills.md', `younger than ${value} ${unit}`);
 });
 
 test('what a warning means: a line for each kind that there is, with the times and numbers of the rules', { skip: noSdk }, async () => {
@@ -250,7 +265,7 @@ test('what a warning means: a line for each kind that there is, with the times a
   assert.deepEqual(kinds.sort(), [...book.shapes.SellerWarning.fields.kind.oneOf].sort(), 'the kinds on the page of the API');
   const text = fs.readFileSync(path.join(sdk, 'rules/RULES.md'), 'utf8');
   for (const words of ['until 72 hours after the end of the hire', '90 days after the last one of its kind', 'one sentence of up to 280 characters', 'It decides nothing: it stops no hire']) assert.ok(text.includes(words), words);
-  has('platform/warnings.md', 'until 72 hours after the end of the hire', '90 days after the last one of their kind');
+  has('platform/warnings.md', 'until 72 hours after the end of the hire', '90 days after the last one of their kind', 'at least 5 complaints that Junction41 itself could check, or that a rule decided, and less than a quarter of them right');
   if (/\*\*7\.13\*\*/.test(text)) assert.match(text, /at least 5 times a complaint of it was decided by somebody other than the seller, and less than a quarter/);
 });
 

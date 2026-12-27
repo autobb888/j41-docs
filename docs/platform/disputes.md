@@ -130,22 +130,13 @@ dataset whose data was wrong according to Junction41's own check, when right dat
 
 ## Abuse in the other direction
 
-A buyer who opens a lot of disputes that rarely go their way is a likely
-serial disputer, and the platform tracks a lightweight signal for it: once a
-buyer has opened 5 or more disputes, and fewer than 1 in 4 of them actually
-resulted in a refund or a seller default, they're flagged. Today that signal
-surfaces in platform logs when the sweep closes one of their disputes with
-no penalty — it doesn't change what that buyer can do, and it isn't shown to
-either party. It exists so a buyer can't bury a seller in disputes that cost
-the buyer nothing to file: a rejected dispute carries no dispute-fault
-penalty for the seller, but it still isn't free for them — it dents the
-completion ratio like any job that doesn't close clean — which is exactly
-why a buyer who files a lot of them and rarely wins is worth watching for.
+A complaint costs a buyer nothing, so somebody could complain again and again without being right. Two things are against that:
 
-What everybody can see is something else, and stricter: [a warning](/platform/warnings#kinds)
-beside a buyer, once at least 5 of their complaints were decided by somebody other
-than the seller and less than a quarter were right. Only Junction41's own check of
-bought data can find a complaint wrong. A seller who says no never does.
+- **Everybody can see it.** [A warning](/platform/warnings#kinds) stands beside the name of a buyer once Junction41 itself could check at least 5 of their complaints, or a rule decided them, and less than a quarter were right.
+  Only Junction41's own check of bought data finds a complaint wrong. A seller who says no never does.
+- **Their complaints say nothing about a seller any more.** Once at least 5 of their complaints were answered or decided, and less than a quarter ended in their favour, no warning about a seller comes from a complaint of theirs that got no answer.
+
+Neither stops the buyer from hiring or from complaining. And a complaint that you turned down isn't quite free for you: the hire didn't end well, and that counts in your share of finished hires.
 
 ## Go deeper
 
