@@ -84,6 +84,7 @@ export function whoFollowed(top) {
 /** What isn't open yet, by its name at the top of a page (`soon: skills`), and what stands on that page then. The line goes when the word at the top goes. */
 export const SOON = {
   skills: 'SovSkills isn\'t open yet: there is nothing to buy or to sell there. This page says how it will go.',
+  hosting: 'This isn\'t open yet: nobody runs a sovagent for somebody else on Junction41 so far. This page says how it will go.',
 };
 export function notOpenYet(top) {
   if (!top?.soon) return null;

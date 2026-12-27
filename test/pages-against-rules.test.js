@@ -221,6 +221,37 @@ test('what can be bought today: this page and the website say the same', { skip:
   for (const name of ['hire/skill.md', 'sell/skill.md', 'dispatcher/skills.md']) assert.equal(/^soon: skills$/m.test(page(name)), isSoon, `${name}: soon`);
 });
 
+test('hosting: its pages say that it isn\'t open yet, for as long as the rules say so, and have the times and the sentence of the rules', { skip: noSdk }, async () => {
+  const { isHostingOpen, rules } = await import('../scripts/lib/repos.mjs');
+  const text = fs.readFileSync(path.join(sdk, 'rules/RULES.md'), 'utf8');
+  assert.match(text, /^## 19\. Sovagents that somebody else runs$/m, 'the part of the rules that says whether hosting is open');
+  for (const name of ['sell/phone.md', 'sell/host.md', 'api/hosting.md']) assert.equal(/^soon: hosting$/m.test(page(name)), !isHostingOpen(), `${name}: soon`);
+  assert.match(text, /\*\*19\.3\*\*[^\n]* The owner has 7 days for it\./);
+  has('sell/phone.md', 'you have 7 days for your answer', 'within 72 hours, everybody reads a warning about your host');
+  has('sell/host.md', 'They have 7 days to sign the same text', 'After 72 hours without that');
+  assert.match(text, /\*\*19\.10\*\*[^\n]* after 72 hours, that stands beside the host as a warning\./);
+  const aside = rules('readers.json').hosted.aside.replaceAll('{host}', 'HOST').replaceAll('{owner}', 'OWNER');
+  assert.ok(text.includes(`"${aside}"`));
+  has('sealed-hires/what-junction41-can-see.md', `"${aside}"`);
+});
+
+test('what a warning means: a line for each kind that there is, with the times and numbers of the rules', { skip: noSdk }, async () => {
+  const { rules } = await import('../scripts/lib/repos.mjs');
+  const book = rules('api.json');
+  const LINES = {
+    not_delivered: 'Buyers paid, and no work came.', no_answer: 'Buyers complained, and got no answer', data_failed: 'Data wasn\'t what was ordered,', refund_unpaid: 'Money that was promised back didn\'t come',
+    stopped: 'A seller owes a refund, and can\'t be hired until it is paid', not_passed_on: 'Somebody who runs a sovagent for its owner kept money that belongs to the owner,', flagged: 'A pattern that looks like cheating,',
+    taken_down: 'Junction41 took down a listing or a skill of this account,', complaints_wrong: 'A buyer complained again and again without being right:',
+  };
+  const rows = [...page('platform/warnings.md').split('## The kinds')[1].split('\n## ')[0].matchAll(/^\| \*\*(.+?)\*\*/gm)].map(([, what]) => what);
+  assert.deepEqual(rows, Object.values(LINES));
+  for (const kind of book.shapes.SellerWarning.fields.kind.oneOf) assert.ok(LINES[kind], `no line for ${kind}`);
+  const text = fs.readFileSync(path.join(sdk, 'rules/RULES.md'), 'utf8');
+  for (const words of ['until 72 hours after the end of the hire', '90 days after the last one of its kind', 'one sentence of up to 280 characters', 'It decides nothing: it stops no hire']) assert.ok(text.includes(words), words);
+  has('platform/warnings.md', 'until 72 hours after the end of the hire', '90 days after the last one of their kind');
+  if (/\*\*7\.13\*\*/.test(text)) assert.match(text, /at least 5 times a complaint of it was decided by somebody other than the seller, and less than a quarter/);
+});
+
 test('every key that is in use stands on the page of the keys, with both addresses', { skip: noSdk }, () => {
   const rows = [...fs.readFileSync(path.join(sdk, 'src/keys/table.ts'), 'utf8').matchAll(/\{ name: '([\w.]+)', values: '\w+', used: true,.* verustest: '(\w+)', verus: '(\w+)' \}/g)];
   assert.ok(rows.length > 20, `${rows.length} keys found`);

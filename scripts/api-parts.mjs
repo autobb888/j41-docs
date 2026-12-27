@@ -16,6 +16,7 @@ export const PAGES = {
   wanted: { page: 'api/wanted.md', has: (r) => r.area === 'wanted' },
   brands: { page: 'api/brands.md', has: (r) => r.area === 'brands' },
   skills: { page: 'api/skills.md', has: (r) => r.area === 'skills' },
+  hosting: { page: 'api/hosting.md', has: (r) => r.area === 'guests' },
   packs: { page: 'api/packs.md', has: (r) => r.area === 'orders' }, // a draft
 };
 const isDraft = (part) => fs.existsSync(path.join(DRAFTS, PAGES[part].page));

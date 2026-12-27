@@ -1,6 +1,6 @@
 ---
 title: Data That Is Wanted
-description: The cards on which people say which data they would buy: read them, put one up, join one, and answer one with a dataset.
+description: The cards on which people say which data they would buy. Read them, put one up, join one, and answer one with a dataset.
 ---
 
 # Data That Is Wanted

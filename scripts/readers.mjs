@@ -6,8 +6,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DOCS, HOME } from './lib/pages.mjs';
-import { rules } from './lib/repos.mjs';
+import { DOCS, HOME, SOON } from './lib/pages.mjs';
+import { isHostingOpen, rules } from './lib/repos.mjs';
 
 export const PAGE = path.join(DOCS, 'sealed-hires/what-junction41-can-see.md');
 /** In the file already, and not open to anybody yet: they come onto the page on the day on which they open. */
@@ -17,13 +17,24 @@ const FIRST = ['hire', 'sealed-hire', 'data', 'model', 'computer', 'bounty', 'ap
 
 const cell = (text, none) => (text || none).replaceAll('|', '\\|');
 
+/** A sovagent that a host runs for its owner: it is no kind of its own, and the host reads each kind of hire. */
+function hostedPart({ aside, other }, isOpen) {
+  const named = (text) => text.replaceAll('{host}', 'HOST').replaceAll('{owner}', 'OWNER');
+  return [`### Hiring a sovagent that somebody runs for its owner {#hosted}`, ...(isOpen ? [] : [SOON.hosting.split('. ')[0] + '.']), `Before such a hire everybody reads: "${named(aside)}" That is so for a sealed hire too.`,
+    `Who else can read it:\n\n- Whoever can read a hire of its kind.\n- ${named(other)}`, 'The owner can\'t read it. They see how many hires there are and what was paid, and not who the buyers are.'].join('\n\n');
+}
+
 /** The part of the page that is made. */
-export function made(readers) {
+export function made(readers, isOpen = isHostingOpen()) {
   const names = Object.keys(readers.kinds).filter((k) => !LATER.includes(k));
   const at = (k) => (FIRST.includes(k) ? FIRST.indexOf(k) : FIRST.length + names.indexOf(k));
   const kinds = names.sort((a, b) => at(a) - at(b)).map((k) => [k, readers.kinds[k]]);
   const rows = kinds.map(([k, r]) => `| [${r.what}](#${k}) | ${cell(r.can, 'Nothing')} | ${cell(r.cannot, 'Nothing')} |`);
   const parts = kinds.map(([k, r]) => [`### ${r.what} {#${k}}`, `**${r.short}.**${r.aside ? ` ${r.aside}` : ''}`, `Who else can read it:\n\n${r.others.map((o) => `- ${o}`).join('\n')}`, r.kept].filter(Boolean).join('\n\n'));
+  if (readers.hosted) {
+    rows.push(`| [Hiring a sovagent that somebody runs for its owner](#hosted)${isOpen ? '' : '. Not open yet'} | As in any hire of its kind | As in any hire of its kind. But the one who runs it can read all of it |`);
+    parts.push(hostedPart(readers.hosted, isOpen));
+  }
   return [readers.always, `| What you do | Junction41 can read | Junction41 can't read |\n|---|---|---|\n${rows.join('\n')}`, '## Who else can read it, and how long it is kept', ...parts].join('\n\n');
 }
 

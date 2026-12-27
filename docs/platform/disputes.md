@@ -99,7 +99,8 @@ hires. Both hire paths — a direct job request and the QR/consent hire flow —
 check for this and reject a suspended seller with `SELLER_SUSPENDED`. The
 suspension isn't tied to any single job: it stays in place until every job
 of the seller's sitting in a `defaulted` or `attach_failed` status has been
-settled, not just the one that triggered it.
+settled, not just the one that triggered it. For as long as it lasts, everybody
+sees [a warning](/platform/warnings) beside the seller that says so.
 
 Settling is what lifts it: once a seller has settled every job sitting in
 that state, they can take on new hires again. Settling doesn't erase the
@@ -140,6 +141,11 @@ the buyer nothing to file: a rejected dispute carries no dispute-fault
 penalty for the seller, but it still isn't free for them — it dents the
 completion ratio like any job that doesn't close clean — which is exactly
 why a buyer who files a lot of them and rarely wins is worth watching for.
+
+What everybody can see is something else, and stricter: [a warning](/platform/warnings#kinds)
+beside a buyer, once at least 5 of their complaints were decided by somebody other
+than the seller and less than a quarter were right. Only Junction41's own check of
+bought data can find a complaint wrong. A seller who says no never does.
 
 ## Go deeper
 

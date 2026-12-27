@@ -84,7 +84,7 @@ Answer `200`, under `data`:
 | `closed.code` | text | |
 | `closed.message` | text | |
 | `warning` | list, or `null` | |
-| `warning[].kind` | `not_delivered`, `no_answer`, `data_failed`, `refund_unpaid` or `not_passed_on` | |
+| `warning[].kind` | `stopped`, `not_delivered`, `no_answer`, `data_failed`, `refund_unpaid`, `not_passed_on`, `flagged`, `taken_down` or `complaints_wrong` | |
 | `warning[].times` | number | |
 | `warning[].last` | text | |
 | `warning[].text` | text | |
@@ -110,7 +110,8 @@ Answer `200`, a list under `data`. Each has:
 | `chatOrigin` | text | |
 | `state` | `on` or `off` | |
 | `createdAt` | text | A time, in UTC |
-| `line` | text, or `null` | What the seller puts into their website, as it is. Null: this server has no frame. |
+| `line` | text, or `null` | What the seller puts into their website, as it is. Null: this server has no frame, or the frame has no address of its own yet. |
+| `lineIsOld` | yes or no | The line in the website names an address where the frame isn't any more, so it shows nothing. Put this one there. It ends when a browser has loaded the frame from it. |
 
 ### POST /v1/me/placements {#post-me-placements}
 
@@ -273,6 +274,7 @@ Answer `200`, under `data`:
 | `goesBack[].txid` | text, or `null` | |
 | `goesBack[].paidTxid` | text | |
 | `seller` | text | |
+| `settledAt` | text, or `null` | A time, in UTC |
 | `current` | number, or `null` | The seq of the part that can be paid now |
 | `waitsForSeller` | yes or no | |
 | `sellerIsLate` | yes or no | |
@@ -382,7 +384,7 @@ Answer `200`, under `data`:
 
 ### POST /v1/orders/:code/cancel {#post-orders-code-cancel}
 
-Stops an order that hasn't begun. With nothing paid it ends at once. Else it ends an hour later, and what was paid goes back.
+Stops an order that hasn't begun. With nothing paid it ends at once. Else it ends an hour later, and what was paid goes back. Once something was paid this is done on the order's own page, which the frame opens and which sends X-Own-Page. A frame on a website can't do it.
 
 Whoever brings the accessToken of that order in X-Order-Token. At most 300 calls a minute.
 
@@ -390,12 +392,13 @@ Answer `200`: as in [GET /v1/orders/:code](#get-orders-code).
 
 | Refusal | HTTP | What it means |
 | --- | --- | --- |
+| `OWN_PAGE_NEEDED` | 403 | This is done on the order's own page, which no website can put into a frame. Open it from the frame. |
 | `ORDER_NOT_FOUND` | 404 | There is no such order, or it isn't yours. The buyer sends the accessToken of the order in X-Order-Token. |
 | `ALREADY_STARTED` | 409 | This pack has begun, so its buyer can't stop it here any more. The seller can end it. |
 
 ### POST /v1/orders/:code/refund-address {#post-orders-code-refund-address}
 
-Where money goes back to, when the payment doesn't show who made it (needsAddress).
+Where money goes back to, when the payment doesn't show who made it (needsAddress). Once something was paid this is done on the order's own page, which the frame opens and which sends X-Own-Page. A frame on a website can't do it.
 
 Whoever brings the accessToken of that order in X-Order-Token. At most 300 calls a minute.
 
@@ -410,13 +413,14 @@ Answer `200`: as in [GET /v1/orders/:code](#get-orders-code).
 | Refusal | HTTP | What it means |
 | --- | --- | --- |
 | `BAD_REFUND_ADDRESS` | 400 | This is neither an R-address nor a VerusID that can be paid, or it is one that the order was paid to. Name one of your own. |
+| `OWN_PAGE_NEEDED` | 403 | This is done on the order's own page, which no website can put into a frame. Open it from the frame. |
 | `ORDER_NOT_FOUND` | 404 | There is no such order, or it isn't yours. The buyer sends the accessToken of the order in X-Order-Token. |
 | `PAYER_KNOWN` | 409 | What comes back goes to whoever paid, and that is known. Nothing has to be said. |
 | `REFUND_ON_ITS_WAY` | 409 | The money is being sent already, to the address that was named before. |
 
 ### POST /v1/orders/:code/claim {#post-orders-code-claim}
 
-The seller's program doesn't answer. Once a day, while the pack runs. A signed note of what was used answers it; without one for three days, buyers see a warning about the seller.
+The seller's program doesn't answer. Once a day, while the pack runs. A signed note of what was used answers it; without one for three days, buyers see a warning about the seller. Once something was paid this is done on the order's own page, which the frame opens and which sends X-Own-Page. A frame on a website can't do it.
 
 Whoever brings the accessToken of that order in X-Order-Token. At most 300 calls a minute.
 
@@ -424,13 +428,14 @@ Answer `200`: as in [GET /v1/orders/:code](#get-orders-code).
 
 | Refusal | HTTP | What it means |
 | --- | --- | --- |
+| `OWN_PAGE_NEEDED` | 403 | This is done on the order's own page, which no website can put into a frame. Open it from the frame. |
 | `ORDER_NOT_FOUND` | 404 | There is no such order, or it isn't yours. The buyer sends the accessToken of the order in X-Order-Token. |
 | `ORDER_NOT_RUNNING` | 409 | This pack isn't running: it hasn't begun, or it is over. |
 | `CLAIMED_TODAY` | 429 | The seller was told today. Say it again after the seconds in Retry-After. |
 
 ### POST /v1/orders/:code/settled {#post-orders-code-settled}
 
-It is settled between the two: a warning about this order goes and doesn't come back.
+It is settled between the two: a warning about this order goes and doesn't come back. Once something was paid this is done on the order's own page, which the frame opens and which sends X-Own-Page. A frame on a website can't do it.
 
 Whoever brings the accessToken of that order in X-Order-Token. At most 300 calls a minute.
 
@@ -438,6 +443,7 @@ Answer `200`: as in [GET /v1/orders/:code](#get-orders-code).
 
 | Refusal | HTTP | What it means |
 | --- | --- | --- |
+| `OWN_PAGE_NEEDED` | 403 | This is done on the order's own page, which no website can put into a frame. Open it from the frame. |
 | `ORDER_NOT_FOUND` | 404 | There is no such order, or it isn't yours. The buyer sends the accessToken of the order in X-Order-Token. |
 | `ORDER_NOT_OVER` | 409 | This pack is still running. Say that it is settled when it is over, or after you said that it doesn't answer. |
 

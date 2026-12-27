@@ -101,6 +101,7 @@ Answer `200`, under `data`:
 | `results[].signedAt` | number | |
 | `results[].text` | text | |
 | `results[].signature` | text | |
+| `results[].signatureScheme` | `datapacket-sha256` or `signmessage` | How it was signed. datapacket-sha256: with a phone, over the SHA-256 of text, and signature begins with dp1: |
 | `warning` | list of [warnings](/api/warnings#one-warning), or `null` | |
 | `says` | object | |
 | `says.notLookedAt` | text | |
@@ -147,6 +148,7 @@ Or: Answer `200`, under `data`:
 | `results[].signedAt` | number | |
 | `results[].text` | text | |
 | `results[].signature` | text | |
+| `results[].signatureScheme` | `datapacket-sha256` or `signmessage` | How it was signed. datapacket-sha256: with a phone, over the SHA-256 of text, and signature begins with dp1: |
 
 | Refusal | HTTP | What it means |
 | --- | --- | --- |
@@ -173,7 +175,7 @@ Answer `200`, under `data`:
 
 ### POST /v1/skills/results {#post-skills-results}
 
-`text` is `J41-PACKAGE-RESULT` of `texts.json`, signed by whoever is signed in. One for each VerusID and package: a later one takes its place. Everybody can read it.
+`text` is `J41-PACKAGE-RESULT` of `texts.json`, signed by whoever is signed in. One for each VerusID and package: a later one takes its place. Everybody can read it. By phone: `POST /v1/action-consent/challenge` with `skill_result`.
 
 Somebody who is signed in, with the session that signing in gave. At most 30 calls a minute.
 
@@ -195,6 +197,7 @@ Answer `200`, under `data`:
 | `signedAt` | number | |
 | `text` | text | |
 | `signature` | text | |
+| `signatureScheme` | `datapacket-sha256` or `signmessage` | How it was signed. datapacket-sha256: with a phone, over the SHA-256 of text, and signature begins with dp1: |
 
 | Refusal | HTTP | What it means |
 | --- | --- | --- |
@@ -217,8 +220,8 @@ In the body:
 
 | Field | What it is | What it says |
 | --- | --- | --- |
-| `kind` | `listing`, `skill` or `brand` | |
-| `id` | text, at most 120 characters | Of a listing: its id. Of a skill: `<the seller's i-address>/<its datasetId>`. Of a brand: the i-address of its main account |
+| `kind` | `listing`, `skill`, `brand` or `seller` | |
+| `id` | text, at most 120 characters | Of a listing: its id. Of a skill: `<the seller's i-address>/<its datasetId>`. Of a brand: the i-address of its main account. Of a seller: their i-address |
 | `reason` | `unlawful`, `private_person`, `advertising` or `dishonest` | |
 
 Answer `200`, under `data`:

@@ -20,6 +20,22 @@ test('the tables have each thing that people do, with who else can read it, and 
   assert.doesNotMatch(text, /pack/i);
 });
 
+test('a sovagent that somebody runs for its owner: the sentence before the hire, who reads it, and whether it is open', async () => {
+  const { made } = await readers;
+  const book = { ...BOOK, hosted: { aside: '{host} runs it for {owner}.', other: '{host}, on their computer.' } };
+  const [now, later] = [made(book, true), made(book, false)];
+  for (const text of [now, later]) {
+    assert.match(text, /\n### Hiring a sovagent that somebody runs for its owner \{#hosted\}\n/);
+    assert.match(text, /everybody reads: "HOST runs it for OWNER\."/);
+    assert.match(text, /\n- HOST, on their computer\.\n/);
+    assert.match(text, /The owner can't read it\..*not who the buyers are\./);
+  }
+  assert.match(later, /\]\(#hosted\)\. Not open yet \|/);
+  assert.match(later, /This isn't open yet/);
+  assert.doesNotMatch(now, /open yet/);
+  assert.doesNotMatch(made(BOOK, true), /hosted/);
+});
+
 test('the page says what the rulebook in the SDK says', async (t) => {
   const { repo, rules } = await repos;
   if (!repo('sdk')) return t.skip('no SDK beside this repo');

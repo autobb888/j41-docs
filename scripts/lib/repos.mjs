@@ -17,9 +17,12 @@ export function repo(name) {
 }
 export const repoNames = Object.keys(REPOS);
 
-/** A file of the rulebook, from `rules/` of the SDK: the words and numbers that all programs of Junction41 share. */
-export function rules(file) {
+function ruleFile(file) {
   const dir = repo('sdk');
   if (!dir) throw new Error('no SDK beside this repo: put j41-sovagent-sdk there, or name its folder with J41_SDK');
-  return JSON.parse(fs.readFileSync(path.join(dir, 'rules', file), 'utf8'));
+  return fs.readFileSync(path.join(dir, 'rules', file), 'utf8');
 }
+/** A file of the rulebook, from `rules/` of the SDK: the words and numbers that all programs of Junction41 share. */
+export const rules = (file) => JSON.parse(ruleFile(file));
+/** Does anybody run a sovagent for somebody else yet? The rules say so in words. */
+export const isHostingOpen = () => !ruleFile('RULES.md').includes('No sovagent is run by somebody else yet.');
