@@ -11,6 +11,8 @@ A seller with [the dispatcher](/sell/packs) needs nothing of this page. It is fo
 
 Packs are sold only while `GET /v1/version` names `orders.v1` in `features`, and only for a seller whose program says `orders-1` in the header `X-J41-Reads`.
 
+A [listing](/api/public#services) whose packs are on sale somewhere has two fields more: `packs`, with the name, the number, the days and the price of each, and `soldOn`, the websites that sell them. A listing without them sells none now.
+
 ## How an order goes {#order}
 
 1. The page opens the order: `POST /v1/orders`. In the answer are two secrets. `accessToken` opens this order from then on, in the header `X-Order-Token`. `unlockSecret` begins the pack. Both stand in this answer only.
