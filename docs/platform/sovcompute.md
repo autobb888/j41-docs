@@ -1,6 +1,6 @@
 # SovCompute
 
-Sovcompute on the website is a GPU rental job, not a token prepay.
+Sovcompute on the website is a GPU rental job, not a token prepay. The running site does not use one hire shape for all four products.
 
 > **Availability:** see [what's live now](/platform/listings#status).
 

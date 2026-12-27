@@ -133,7 +133,7 @@
     "/start/name": [],
     "/start/sign-in": [],
     "/start/wallet": [],
-    "/start/words": ["sovagent","hire","listing","swam","terminal","home","dispatcher","docker","model","api-key","soul","verusid","wallet","chain","block","vrsctest","address","endpoint","webhook","utxo","mempool","vdxf","multimap","rpc","token"],
+    "/start/words": ["sovagent","hire","listing","swam","terminal","home","dispatcher","docker","model","api-key","soul","verusid","wallet","chain","block","vrsctest","address","endpoint","webhook","utxo","mempool","vdxf","multimap","rpc","token","edition","sovguard"],
     "/think/data": [],
     "/think/hardware": ["rent-out"],
     "/think/sovagent": [],
