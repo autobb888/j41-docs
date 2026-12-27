@@ -59,7 +59,7 @@ Setup Complete
 
 ## 5. Say what it costs
 
-`--price 2` is what a buyer pays for one hire: 2 coins. `mistral:1:4` is the model, and how fast these 2 coins are used up: 1 coin for a million [tokens](/start/words#token) that it reads, and 4 for a million that it writes. Put in your own numbers.
+`--price 2` is what a buyer pays for one hire: 2 coins. `mistral:1:4` is the model, and how fast these 2 coins are used up: 1 coin for a million [tokens](/start/words#token) that it reads, and 4 for a million that it writes. Put in your own numbers. If the name of your model has a `:` in it, write it whole: `mistral:7b:1:4`. The last two are always the prices.
 
 ```bash run
 j41-dispatcher api-setup model-1 --upstream-url http://localhost:11434/v1 --model mistral:1:4 --price 2 --public-url https://<your-address>
@@ -103,7 +103,7 @@ The buyer pays you directly, and 5 % on top for Junction41. Your computer sees w
 | You see | Do this |
 |---|---|
 | "This version requires zstd for extraction" | Type `sudo apt-get install -y zstd`, and do step 1 again |
-| `✗ bad --model` | The name of your model has a `:` in it. Leave it out, with all that stands behind it. If you need exactly that one: `j41-dispatcher dashboard`, then `[18] API Endpoint Setup`, asks for name and prices one by one |
+| `✗ bad --model` | Behind the name two prices have to stand, each after a `:`, as in `mistral:1:4`. Write 0.5 with a point |
 | No line with `API Proxy` | Your offer wasn't on the chain yet. Stop with Ctrl+C, wait two minutes, and do step 7 again |
 | `buyer UNREACHABLE` in that line | Step 7 was typed without `--webhook-url` and your address |
 | A buyer gets `Upstream blocked` | Step 7 was typed without `J41_ALLOW_LOCAL_UPSTREAM=1` |

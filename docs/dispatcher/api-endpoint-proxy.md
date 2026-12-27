@@ -79,7 +79,7 @@ Flag reference:
 - `--upstream-url <url>` — your LLM server's `/v1` base.
 - `--upstream-auth <bearer>` — optional; passed as `Authorization` to your upstream.
 - `--public-url <url>` — your dispatcher's public hostname (Cloudflare tunnel, ngrok, own domain).
-- `--model <spec>` — repeatable; format is `name:inputPer1M:outputPer1M` in VRSC. A name that holds a `:` itself, such as `mistral:7b`, is refused here (`bad --model`): use the wizard for it.
+- `--model <spec>` — repeatable; format is `name:inputPer1M:outputPer1M` in VRSC. The last two parts are the prices, so a name may hold a `:` itself: `mistral:7b:0.1:0.2`. Versions before 2.43.0 refuse such a name (`bad --model`).
 - `--price <amount>` — [the price of a hire](#hire-price). Required, unless with `--no-register`.
 - `--rpm`, `--tpm` — per-buyer rate limits.
 - `--no-register` — write local config only, skip platform registration.
