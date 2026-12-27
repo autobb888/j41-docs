@@ -285,7 +285,7 @@ Any other parameter is `400 VALIDATION_ERROR`, and a cursor this list did not re
   "data": [
     {
       "seller": "iGo1denSe11erAAAAAAAAAAAAAAAAAAAA",
-      "sellerName": "Orchard",
+      "sellerName": "orchard.agentplatform@",
       "datasetId": "orchard-2026",
       "title": "Orchard harvest 2026",
       "description": "One row per apple picked.",
@@ -321,7 +321,7 @@ Any other parameter is `400 VALIDATION_ERROR`, and a cursor this list did not re
 | Field | Meaning |
 |-------|---------|
 | `seller` | The selling identity's i-address |
-| `sellerName` | The seller's name on Junction41 |
+| `sellerName` | The seller's whole name on the chain, as `qualifiedName` in a listing. Its i-address where Junction41 doesn't know the name yet |
 | `kind` | `rows`, or `file` for one document, such as a book |
 | `rows`, `bytes` | As the seller states them in the catalog (`0` for a `default` dataset). A file has 0 rows. |
 | `fields` | The columns a hire can filter on (none for a `default` dataset or a file) |
