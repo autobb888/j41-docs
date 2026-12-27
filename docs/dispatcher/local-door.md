@@ -65,6 +65,7 @@ j41-dispatcher buyer empty my-shop
 ```
 
 All that is left, less the network's fee, goes to the VerusID that can take it back, as the chain has it at that moment. You read how much goes to whom, and are asked before it goes. If nobody can take it back, it asks for an address.
+Money that lies together with another currency stays there, and it says how much that is: [why](/dispatcher/payments#two-currencies).
 It sends nothing while something that this VerusID bought is still open, or while a payment is on its way. `--yes` leaves the question out, and only works where somebody can take it back.
 `NODE_BEHIND` means that the Verus node which is asked is more than an hour behind, or that the clock of your computer is wrong. Nothing was sent, because who gets the money isn't sure then. Set the clock, or try again later.
 
@@ -287,7 +288,7 @@ many warn about it. A purchase of one is a purchase of data without a question:
 
 ## Reasons {#reasons}
 
-`cause` beside a reason is a code for a person who looks into it. With `seller_declined` it is the seller's own reason, such as `no_time`, or `invite_only`: [they pick who can order](/dispatcher/listings#by-invitation), and didn't say
+`cause` beside a reason is a code for a person who looks into it. Where Junction41 didn't take the order, it is Junction41's own code, such as `SELLER_PROGRAM_TOO_OLD`. With `seller_declined` it is the seller's own reason, such as `no_time`, or `invite_only`: [they pick who can order](/dispatcher/listings#by-invitation), and didn't say
 yes. Where a seller picks, `terms.lines` say so before the order, and the purchase stays `placed` until their yes.
 
 <!-- reasons from door.json of the SDK: npm run door -->

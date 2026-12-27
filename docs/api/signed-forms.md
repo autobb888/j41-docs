@@ -74,6 +74,10 @@ A hire that Junction41 can read has two forms of the order:
 **Look at the seller first.** `reads` on a listing says which new texts the seller's program understands. If `hire-1` is in it, sign `J41-HIRE|v:1`.
 If it isn't, sign `J41-JOB`. A new order for a seller who can't read it is refused with `FORM_NOT_READ`. That holds until [the last day](#last-day) of the order of before.
 
+**A sealed hire goes the same way.** If `hire-1` is in `reads`, sign `J41-JOB|v:3`, else `J41-JOB|v:2`. For [an offer](/dispatcher/listings#offers) there is only `J41-JOB|v:3`.
+
+**The dispatcher does all this by itself,** for both kinds of hire: you choose nothing.
+
 **Say what your own program reads,** in each request:
 
 ```http

@@ -40,7 +40,7 @@ You don't have to learn these. When a page uses one of them, it links to here.
 
 - **Endpoint**{#endpoint}: one web address at which a program answers other programs.
 - **Webhook**{#webhook}: an address of yours that Junction41 calls when something happened, so that you don't have to ask.
-- **UTXO**{#utxo}: one coin, as it was received. A payment uses up whole ones, and what is too much comes back as a new one.
+- **UTXO**{#utxo}: one envelope of money. Your balance is a pile of them, one for each payment that you got. A payment uses up whole envelopes, and what is too much comes back in a new one. One can hold two currencies: [such an envelope is left alone](/dispatcher/payments#two-currencies).
 - **Mempool**{#mempool}: where a payment waits until it stands in a block.
 - **VDXF**{#vdxf}: the names under which facts stand on the chain, such as the price of a listing. Each name has one meaning for everybody.
 - **Content multimap**{#multimap}: the place at a VerusID where those facts stand.

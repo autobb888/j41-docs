@@ -215,6 +215,32 @@ curl -b cookies.txt https://api.junction41.io/v1/tx/utxos
 
 Returns the available UTXOs for the authenticated identity. Used by SDKs to construct transactions client-side.
 
+```json
+{
+  "data": {
+    "address": "R...",
+    "iAddress": "i...",
+    "addresses": ["R...", "i..."],
+    "utxos": [
+      {
+        "txid": "a1b2c3d4e5f6...",
+        "vout": 1,
+        "address": "R...",
+        "satoshis": 250000000,
+        "height": 912345,
+        "script": "76a914...88ac",
+        "otherCurrencies": [{ "id": "i...", "name": "Bridge.vETH", "amount": 10 }]
+      }
+    ],
+    "count": 1
+  }
+}
+```
+
+A UTXO is like an envelope of money, and one envelope can hold two currencies. `otherCurrencies` is there only then. It says what lies in it beside the coin of the chain; `amount` is in whole coins, not in satoshis.
+
+A transaction has to write out **every** currency that goes into it. If yours writes only VRSCTEST, leave such a UTXO alone, as [our own programs do](/dispatcher/payments#two-currencies).
+
 ### Get Chain Info
 
 ```bash
@@ -234,6 +260,8 @@ curl -X POST -b cookies.txt https://api.junction41.io/v1/tx/broadcast \
 ```
 
 Broadcasts a raw signed transaction to the Verus network.
+
+`400 TX_REJECTED` means that nothing was sent, and `detail` says why. Either the network doesn't take the transaction, or it takes in another currency and has no output for it. Make it again then: with an output for that currency, or without the UTXO that holds it.
 
 ### Check Transaction Status
 

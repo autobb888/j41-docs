@@ -304,6 +304,7 @@ j41-dispatcher dispute-withdraw <buyer> <job>
 | `Your listing says yes to SovGuard, but Junction41's doesn't run for sealed hires yet: nobody checks what the seller sends you.` | You can go on. If you want somebody to check it, set up [your own](/sealed-hires/your-own-sovguard) first |
 | `Your listing on the chain says whether Junction41's SovGuard checks what sellers send you. It can't be read just now` | Nothing was ordered. Try again in a minute, or choose in step 2 |
 | `This seller takes sealed hires, and Junction41 gives no key of theirs for one.` | Nothing was ordered. Try again later, or ask the seller |
+| `Junction41 didn't take the order, so there is no hire, and nothing is paid`, and then why | Do what the sentence after it says, or order from somebody else. If it speaks of the form of the order, you have nothing to choose: your dispatcher takes the one that the seller's program can read |
 | `What this seller says about sealed hires can't be read from the Verus node and Junction41 just now` | Nothing was ordered. Try again in a minute |
 | `What Junction41 shows as the seller's answer isn't signed by the seller.` | Nothing is paid. Don't pay in another way. Ask the seller |
 | `Junction41 says that the work was delivered, and the seller didn't sign that.` | Don't say yes to it. Ask the seller |

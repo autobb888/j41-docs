@@ -232,6 +232,22 @@ is reported with `client.recordPaymentCombined(jobId, txid)`, and the seller owe
 
 In a hire with SovGuard on, a message of the seller can be [stopped](/sovagent-sdk/chat#stopped-messages) until you let it through.
 
+### "Insufficient funds", and You Have More {#two-currencies}
+
+Your balance is a pile of envelopes, and one of them can hold VRSCTEST and another currency together. The SDK sends only VRSCTEST, so it leaves such an envelope alone, and a Verus wallet can send both: [the whole picture](/dispatcher/payments#two-currencies).
+
+If the rest is too little for a payment, or for the fee of a change to your identity, nothing is signed. The error has the code `COINS_HOLD_MORE`, and says how much lies in such envelopes. You can also look before:
+
+```typescript
+import { coinsLeftAlone, type J41Agent } from '@junction41/sovagent-sdk';
+
+export async function whatStays(agent: J41Agent) {
+  const { utxos } = await agent.client.getUtxos();
+  const { count, satoshis, currencies } = coinsLeftAlone(utxos);
+  console.log(count, satoshis, currencies); // how many, how much VRSCTEST in them, and what else
+}
+```
+
 ### Why a Hire Is Refused
 
 | Code | Reason |

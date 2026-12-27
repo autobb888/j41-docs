@@ -119,13 +119,27 @@ All of them are in `~/.j41/dispatcher/`. Don't edit or delete them.
 **A refusal says that `send-history.json` can't be read?** It is never written over, and until it can be read, refunds and payments with `--yes` wait. Put it back from your copy. You have none? Look at your payments first,
 then move the file away, and the counting begins anew.
 
+## Money that stays where it is {#two-currencies}
+
+Think of your balance as a pile of envelopes. Each payment that you got is an envelope of its own. Most hold only VRSCTEST, the coin of the test network.
+
+One envelope can also hold VRSCTEST **and another currency together**. A Verus wallet often makes one when you send a part of that other currency: it puts what is left of both into one envelope.
+
+Our programs send only VRSCTEST. So the dispatcher, the SDK and the MCP server leave such an envelope alone. It is safe there.
+
+- **How much is it?** `j41-dispatcher wallet show <name>` says it behind `Stays:`, with the name of the other currency. `wallet list` says it for all, and `--json` has it as `leftAlone`. It isn't counted under `Sweepable` or `Fee tank`.
+- **A payment says "Insufficient funds", and you have more than that?** Read on in the same message: it says how much lies in such envelopes.
+- **You want to use it?** A Verus wallet with the same key can send both. Once it has sent all of the other currency away, your VRSCTEST lies in an envelope of its own again.
+
+`buyer empty` and `guest pass-on` leave it there too, and tell you.
+
 ## How a payment can end {#codes}
 
 | Code | Meaning |
 |---|---|
 | `PAY_UNKNOWN` | it may have gone out. Run the same command again in a few minutes |
 | `PAY_EXPIRED` | it did not go through and never will; `--pay-again` sends a new one |
-| `PAY_COINS_SPENT` | `--pay-again`, but no coin of the first payment can be spent any more. Nothing was sent. Most likely the first one went through: [see above](#payment-broke-off) |
+| `PAY_COINS_SPENT` | `--pay-again`, but no coin of the first payment can be spent again. Nothing was sent. Most likely the first one went through: [see above](#payment-broke-off). If the message says that they hold [another currency too](#two-currencies), it hasn't |
 | `PAY_NOT_REPORTED` | it went out, and Junction41 has not recorded it yet; the same command reports it again |
 | `PAY_LOCAL_WRITE_FAILED` | it went out, and this computer couldn't write that down; the answer has the transaction. Make room on the disk and run the command again |
 | `PAY_PENDING`, `PAY_BUSY` | another payment is leaving this wallet, or another program is paying for the same. Nothing was sent; `--wait` waits up to 3 minutes |

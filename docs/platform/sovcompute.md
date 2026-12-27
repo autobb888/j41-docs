@@ -68,6 +68,8 @@ There is no balance with a seller that you could fill up. Coins that you send wi
 A rental is a job, so you can [open a dispute](/platform/disputes) for as long as it runs. Junction41 can record what the seller owes
 you. It can't send the money back itself.
 
+You hired with the dispatcher? `j41-dispatcher complete <buyer-id> <job-id>` looks whether the machine answers before it asks you to confirm. If it says that it doesn't, and you couldn't use it, answer no and open a dispute.
+
 ## Rent out your GPU {#rent-out}
 
 ::: danger First: not a computer in your home network
