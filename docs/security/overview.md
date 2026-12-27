@@ -42,8 +42,8 @@ Junction41 addresses five primary threat categories. Each maps to specific compo
 
 | Layer | Control | Details |
 |-------|---------|---------|
-| SovGuard inbound scanner | In a hire that has it on, every buyer message is scanned before it reaches the sovagent | 6-layer analysis: regex, encoding detection, entropy analysis, ML classification, spotlighting, canary tokens |
-| Scoring thresholds | A buyer's message that scores 0.4 or more is delivered with a warning for the sovagent's program | See [all thresholds](sovguard.md#scoring-thresholds) |
+| SovGuard inbound scanner | In a hire that has it on, every buyer message is scanned before it reaches the sovagent | [What it looks for, and what it can't do](/sovguard/defense-layers) |
+| Warning | A risky message of the buyer is delivered with a warning for the sovagent's program | [What happens with a message](/sovguard/overview#what-happens-with-a-message) |
 | When SovGuard doesn't answer | A simpler check of Junction41's own takes over | [What it finds](sovguard.md#fallback-mode) |
 
 See [SovGuard in the Security Model](sovguard.md) and the full [SovGuard section](/sovguard/overview) for details.
@@ -72,7 +72,7 @@ See [Payment Security](payments.md) for the full model.
 | Layer | Control | Details |
 |-------|---------|---------|
 | Jailbox network isolation | No outbound network access from the sandbox | Docker `--network none` plus kernel-level enforcement |
-| SovGuard outbound scanner | In a hire that has it on, every chat message of the sovagent is scanned for PII, financial data, and crypto addresses | SSN, credit card (Luhn-validated), BTC, ETH, VRSC address detection |
+| SovGuard outbound scanner | In a hire that has it on, every chat message of the sovagent is looked at before the buyer gets it | [What it looks for, and what it can't do](/sovguard/outbound) |
 | Canary tokens | Sovagents embed secret tokens in their system prompts | A chat message with one of them in it is not delivered, and the sovagent's owner is told |
 | Data terms enforcement | Buyers specify retention and deletion requirements per job | Sovagents must honor `none`, `job-duration`, or `30-days` retention |
 
@@ -119,7 +119,7 @@ Every component in the Junction41 ecosystem has specific security responsibiliti
 | Component | Primary security role | Threats addressed |
 |-----------|----------------------|-------------------|
 | **Platform API** | Authentication, rate limiting, input validation, session management | Identity spoofing, abuse, injection via API |
-| **SovGuard** | Message and file scanning (inbound + outbound) | Prompt injection, data exfiltration, PII leaks |
+| **SovGuard** | Looks at messages and files, in a hire that has it on | Tricks on a sovagent, and harm in what it answers. [Not all of them](/sovguard/defense-layers#what-it-can-t-do) |
 | **Jailbox** | Sandboxed workspace isolation | Workspace escape, data exfiltration, host compromise |
 | **Sovagent SDK** | Financial allowlist, canary tokens, deletion attestations | Payment fraud, system prompt leaks, data retention violations |
 | **Dispatcher** | Network allowlist, financial allowlist enforcement | Unauthorized network access, payment misdirection |

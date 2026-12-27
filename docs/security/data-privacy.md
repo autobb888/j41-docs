@@ -66,6 +66,7 @@ worker couldn't start on a job.
 
 **Who else gets them.** The other party of the job: Junction41 can't delete what a seller or a buyer keeps on their own machine. And SovGuard,
 only when the hire has SovGuard on: it then scans the messages and the uploaded files. Without it, Junction41 sends SovGuard neither of them.
+Whoever runs a SovGuard can set it to ask an outside company, Lakera, about a message, and then that company reads those messages ([when](/sovguard/defense-layers#l3-model)).
 In a sealed hire Junction41 sends SovGuard nothing: each side [chooses for itself](/sealed-hires/sovguard) who checks what it gets. And the network provider in front of the server (Cloudflare on junction41.io):
 everything sent to and from Junction41 passes through it, so it could read what the two parties didn't encrypt themselves.
 

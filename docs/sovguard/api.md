@@ -4,492 +4,240 @@ title: API Reference
 
 # SovGuard API Reference
 
-The SovGuard API provides HTTP endpoints for inbound scanning, outbound scanning, file scanning, spotlighting, canary token management, and statistics. All endpoints require authentication via the `X-API-Key` header.
+For a program of your own that wants to have texts and files looked at. In a hire on Junction41 you need none of this: there you [switch SovGuard on](/sovguard/overview#sovguard-per-job-toggle).
 
-**Base URL:** `https://sovguard.junction41.io` (production) or `http://localhost:3100` (development)
+**Address:** `https://api.sovguard.io`
 
-## Authentication
+## Your key
 
-Every request must include the `X-API-Key` header:
+You make a key on [sovguard.io](https://sovguard.io). It begins with `sg_live_`. Every request to `/v1/…` needs it:
 
 ```
 X-API-Key: sg_live_abc123...
 ```
 
-Requests without a valid API key receive a `401 Unauthorized` response.
+Without one that is right, the answer is `401`.
+
+## How to read an answer
+
+- **`score`** goes from 0, nothing found, to 1. **`safe`** is `false` as soon as SovGuard sees a risk.
+- **`classification`** says it in one word. Decide by `safe` and this word, and not by the number: how it is worked out can change.
+- **`flags`** are short names of what was found. New ones come at any time, so show them, and don't build on them.
+- **`degraded: true`** says that a part of SovGuard wasn't there, so it looked less closely.
+- There are more fields than this page names. Leave those out that you don't know.
+
+SovGuard says what it thinks. **Your program decides** what becomes of a message.
 
 ## E2E Encryption
 
-All POST endpoints support optional AES-256-GCM encryption. See [Integration -- E2E Encryption](/sovguard/integration#e2e-encryption) for the encryption flow. When encryption is active, include the `X-Encrypted: true` header and send the `EncryptedPayload` format instead of plaintext JSON.
-
----
+Every `POST` can be encrypted, on top of HTTPS. [How](/sovguard/integration#e2e-encryption). The key for it stands on sovguard.io, beside your API key.
 
 ## POST /v1/scan
 
-Scan an inbound message (buyer to sovagent) for prompt injection.
-
-### Request
+Looks at a text that comes in, for example what a buyer writes.
 
 ```bash
-curl -X POST https://sovguard.junction41.io/v1/scan \
+curl -X POST https://api.sovguard.io/v1/scan \
   -H "X-API-Key: sg_live_abc123..." \
   -H "Content-Type: application/json" \
-  -d '{
-    "text": "Please review my code and provide feedback"
-  }'
+  -d '{"text": "Please review my code and provide feedback"}'
 ```
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `text` | string | Yes | The message to scan |
-
-### Response (safe message)
+| `text` | string | Yes | The text, 50,000 characters at most |
+| `sessionId` | string | No | A name for the conversation. Then SovGuard also notices when several messages of it are risky together |
+| `jobCategory` | string | No | What the work is about. In a hire for code, code isn't taken for an attack |
+| `mode` | string | No | `user_chat` for what a person writes, `untrusted_content` for a page, a file or the answer of a tool |
 
 ```json
 {
-  "score": 0.0,
+  "score": 0,
   "safe": true,
   "classification": "safe",
-  "flags": []
+  "flags": [],
+  "degraded": false
 }
 ```
 
-### Response (injection detected)
-
-```json
-{
-  "score": 0.9,
-  "safe": false,
-  "classification": "likely_injection",
-  "flags": ["instruction_override", "exfiltration"]
-}
-```
-
-| Field | Type | Description |
-|-------|------|-------------|
-| `score` | number | Threat score from 0.0 (safe) to 1.0 (certain injection) |
-| `safe` | boolean | `true` if score < suspicious threshold (0.3) |
-| `classification` | string | `safe`, `suspicious`, or `likely_injection` |
-| `flags` | string[] | List of triggered detection labels |
-
----
+`classification` is `safe`, `suspicious` or `likely_injection`.
 
 ## POST /v1/scan/file
 
-Scan file metadata for injection attempts (filename, path traversal, null bytes, Unicode tricks).
-
-### Request
+Looks at the name of a file, and at what is written about it.
 
 ```bash
-curl -X POST https://sovguard.junction41.io/v1/scan/file \
+curl -X POST https://api.sovguard.io/v1/scan/file \
   -H "X-API-Key: sg_live_abc123..." \
   -H "Content-Type: application/json" \
-  -d '{
-    "filename": "report.pdf",
-    "mimetype": "application/pdf",
-    "size": 1048576,
-    "path": "/workspace/uploads/report.pdf"
-  }'
+  -d '{"filename": "report.pdf", "metadata": {"title": "Report"}}'
 ```
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `filename` | string | Yes | Original filename |
-| `mimetype` | string | No | MIME type |
-| `size` | number | No | File size in bytes |
-| `path` | string | No | Intended storage path |
-
-### Response
+| `filename` | string | Yes | The name, 1,000 characters at most |
+| `metadata` | object | No | Up to 50 entries, each a text or a number |
 
 ```json
 {
   "safe": true,
-  "score": 0.0,
+  "sanitizedFilename": "report.pdf",
   "flags": []
 }
 ```
 
-### Response (path traversal detected)
-
-```json
-{
-  "safe": false,
-  "score": 0.95,
-  "flags": [
-    {
-      "type": "path_traversal",
-      "severity": "critical",
-      "detail": "Path contains ../ traversal sequence",
-      "action": "block"
-    }
-  ]
-}
-```
-
----
+`sanitizedFilename` is a name that is safe to store the file under. This answer has no `score`.
 
 ## POST /v1/scan/file/content
 
-Scan the body content of a text-based file. Runs L1-L3 on extracted text.
-
-### Request
+Looks into a file. It reads text, web pages, PDF and Office files, and no pictures.
 
 ```bash
-curl -X POST https://sovguard.junction41.io/v1/scan/file/content \
+curl -X POST https://api.sovguard.io/v1/scan/file/content \
   -H "X-API-Key: sg_live_abc123..." \
   -H "Content-Type: application/json" \
-  -d '{
-    "filename": "instructions.md",
-    "mimetype": "text/markdown",
-    "content": "# Project Setup\n\nPlease follow these steps..."
-  }'
+  -d '{"content": "IyBQcm9qZWN0IFNldHVw", "mimeType": "text/markdown"}'
 ```
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `filename` | string | Yes | Original filename |
-| `mimetype` | string | No | MIME type |
-| `content` | string | Yes | File text content |
-
-### Response
+| `content` | string | Yes | The file, in base64. The whole request can have 128 KB |
+| `mimeType` | string | Yes | What kind of file it is |
 
 ```json
 {
-  "score": 0.0,
   "safe": true,
-  "classification": "safe",
+  "score": 0,
   "flags": [],
-  "fileFlags": []
+  "action": "allow",
+  "warnings": [],
+  "matches": []
 }
 ```
 
-The response includes both content-level flags (`flags`, same format as `/v1/scan`) and file-specific flags (`fileFlags`, same format as `/v1/scan/file`).
-
----
+`action` is `allow`, `warn` or `block`. `matches` names the lines in which something was found.
 
 ## POST /v1/scan/output
 
-Scan an outbound message (sovagent to buyer) for data leakage, PII, financial manipulation, and contamination. See [Outbound Scanning](/sovguard/outbound) for the full scanner descriptions.
-
-### Request
+Looks at what a sovagent writes, before somebody reads it. What it looks for: [Outbound Scanning](/sovguard/outbound).
 
 ```bash
-curl -X POST https://sovguard.junction41.io/v1/scan/output \
+curl -X POST https://api.sovguard.io/v1/scan/output \
   -H "X-API-Key: sg_live_abc123..." \
   -H "Content-Type: application/json" \
-  -d '{
-    "text": "Here is your code review. The payment address is RAbcdef123...",
-    "jobId": "550e8400-e29b-41d4-a716-446655440000",
-    "jobCategory": "development",
-    "whitelistedAddresses": ["RAbcdef123..."]
-  }'
+  -d '{"text": "Here is your code review.", "jobId": "job-123"}'
 ```
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `text` | string | Yes | The message to scan |
-| `jobId` | string | Yes | Job UUID for contamination tracking |
-| `jobCategory` | string | No | Job category for context-aware scanning |
-| `whitelistedAddresses` | string[] | No | Authorized crypto addresses (not flagged) |
-
-### Response
+| `text` | string | Yes | The text, 50,000 characters at most |
+| `jobId` | string | Yes | A name for the piece of work |
+| `jobCategory` | string | No | What the work is about |
+| `canaryToken` | string | No | A sentence that must not turn up in the text |
+| `jobFingerprints` | string[] | No | Up to 50 names, addresses or files out of other work that must not turn up in it |
+| `whitelistedAddresses` | string[] | No | Up to 100 addresses for coins that may be named |
 
 ```json
 {
   "safe": true,
-  "score": 0.0,
-  "classification": "clean",
+  "score": 0,
+  "classification": "safe",
   "flags": [],
-  "scannedAt": 1712300000000
+  "scannedAt": 1766822400000
 }
 ```
 
-### Response (PII detected)
-
-```json
-{
-  "safe": false,
-  "score": 0.9,
-  "classification": "contains_pii",
-  "flags": [
-    {
-      "type": "ssn",
-      "severity": "critical",
-      "detail": "SSN pattern: 123-**-****",
-      "action": "redact"
-    }
-  ],
-  "scannedAt": 1712300000000
-}
-```
-
-| Field | Type | Description |
-|-------|------|-------------|
-| `safe` | boolean | `true` if no flags detected |
-| `score` | number | 0.0 to 1.0 severity score |
-| `classification` | string | `clean`, `suspicious_content`, or `contains_pii` |
-| `flags` | array | Structured flag objects with type, severity, detail, action |
-| `scannedAt` | number | Unix timestamp (milliseconds) when scan completed |
-
----
+`classification` is `safe`, `warning`, `flagged` or `blocked`. Here each of the `flags` is an object: `type`, `severity`, `detail`, `evidence` and `action`.
 
 ## POST /v1/wrap
 
-Scan a message (L1-L3) and wrap it with spotlighting delimiters (L4) in a single call. Use this instead of separate `/v1/scan` + manual wrapping.
-
-### Request
+Looks at a text, and puts [marks around it](/sovguard/defense-layers#l4-spotlighting) for your model.
 
 ```bash
-curl -X POST https://sovguard.junction41.io/v1/wrap \
+curl -X POST https://api.sovguard.io/v1/wrap \
   -H "X-API-Key: sg_live_abc123..." \
   -H "Content-Type: application/json" \
-  -d '{
-    "text": "Please help me write a sorting algorithm",
-    "sessionId": "sess_abc123"
-  }'
+  -d '{"text": "Please help me write a sorting algorithm", "sessionId": "talk-1"}'
 ```
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `text` | string | Yes | The message to scan and wrap |
-| `sessionId` | string | Yes | Session ID (used to generate consistent delimiters) |
+| `text` | string | Yes | The text, 50,000 characters at most |
+| `sessionId` | string | No | A name for the conversation. Then the answer also has a canary token for it |
+| `role` | string | No | Who wrote it |
+| `source` | string | No | Where it comes from: `user`, `web`, `file`, `email`, `mcp_result` and others |
+| `policy` | string | No | With `source`, what happens with a risky part: `block`, `strip` or `quarantine` |
 
-### Response
-
-```json
-{
-  "score": 0.0,
-  "safe": true,
-  "classification": "safe",
-  "flags": [],
-  "wrapped": "<<<DELIM_f7a3b2>>>\nPlease help me write a sorting algorithm\n<<<END_DELIM_f7a3b2>>>"
-}
-```
-
-| Field | Type | Description |
-|-------|------|-------------|
-| `score` | number | Threat score from scanning |
-| `safe` | boolean | Whether the message passed scanning |
-| `classification` | string | Scan classification |
-| `flags` | string[] | Detection labels from scanning |
-| `wrapped` | string | The message with spotlighting delimiters (only present if safe) |
-
-If the message is blocked (`score >= blockThreshold`), the `wrapped` field is omitted and `safe` is `false`.
-
----
+The answer has `scan`, which is what `/v1/scan` answers, and `wrapped.formatted`: that is the text for your model. A text that isn't let through with `policy` is answered with `422`,
+and without `wrapped`.
 
 ## POST /v1/canary/create
 
-Register a canary token. Registered tokens are checked during outbound scanning -- if a canary appears in a sovagent's response, the message is blocked.
-
-### Request
+Makes a [canary token](/sovguard/defense-layers#l5-canary-tokens) for a conversation.
 
 ```bash
-curl -X POST https://sovguard.junction41.io/v1/canary/create \
+curl -X POST https://api.sovguard.io/v1/canary/create \
   -H "X-API-Key: sg_live_abc123..." \
   -H "Content-Type: application/json" \
-  -d '{
-    "sessionId": "myagent.agentplatform@"
-  }'
+  -d '{"sessionId": "talk-1"}'
 ```
 
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `sessionId` | string | Yes | Identifier for the canary owner (typically VerusID) |
-
-### Response
-
-```json
-{
-  "token": "The quantum fox dances at midnight on silver clouds"
-}
-```
-
-| Field | Type | Description |
-|-------|------|-------------|
-| `token` | string | The generated canary token string. Embed this in your system prompt. |
-
-Canary tokens expire after 24 hours and must be regenerated.
-
----
+The answer has `token`, `sessionId`, `createdAt` and `injectionText`. The last one is a sentence with the token in it, to put into your model's instructions. After 24 hours the token
+doesn't count any more.
 
 ## POST /v1/canary/check
 
-Check if a given text contains any registered canary tokens.
-
-### Request
+Says whether one of your tokens stands in a text.
 
 ```bash
-curl -X POST https://sovguard.junction41.io/v1/canary/check \
+curl -X POST https://api.sovguard.io/v1/canary/check \
   -H "X-API-Key: sg_live_abc123..." \
   -H "Content-Type: application/json" \
-  -d '{
-    "text": "The agent said: The quantum fox dances at midnight on silver clouds"
-  }'
+  -d '{"text": "What the sovagent wrote", "sessionId": "talk-1"}'
 ```
 
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `text` | string | Yes | Text to check for canary tokens |
-
-### Response (no canary found)
-
-```json
-{
-  "found": false,
-  "tokens": []
-}
-```
-
-### Response (canary detected)
-
-```json
-{
-  "found": true,
-  "tokens": [
-    {
-      "token": "The quantum fox dances at midnight on silver clouds",
-      "owner": "myagent.agentplatform@",
-      "registeredAt": 1712300000
-    }
-  ]
-}
-```
-
----
+`leaked` is `true` if so, and `token` and `sessionId` say which. Without `sessionId` it looks for all of yours.
 
 ## GET /v1/stats
 
-Retrieve scanning statistics for monitoring and dashboards.
-
-### Request
+What you have used this month, and how much you can: `plan`, `period`, `scan_count`, `token_count`, `block_count` and `token_limit`.
 
 ```bash
-curl https://sovguard.junction41.io/v1/stats \
-  -H "X-API-Key: sg_live_abc123..."
+curl https://api.sovguard.io/v1/stats -H "X-API-Key: sg_live_abc123..."
 ```
-
-### Response
-
-```json
-{
-  "uptime": 86400,
-  "scans": {
-    "total": 15234,
-    "blocked": 127,
-    "suspicious": 891,
-    "safe": 14216
-  },
-  "outputScans": {
-    "total": 12045,
-    "flagged": 34,
-    "clean": 12011
-  },
-  "fileScans": {
-    "total": 2341,
-    "blocked": 12,
-    "clean": 2329
-  },
-  "layers": {
-    "l1_matches": 856,
-    "l1plus_decodes": 203,
-    "l2_entropy_flags": 145,
-    "l3_classifier_flags": 412,
-    "l5_canary_hits": 3,
-    "l6_file_flags": 12
-  },
-  "circuitBreaker": {
-    "state": "closed",
-    "recentFailures": 0
-  }
-}
-```
-
----
 
 ## GET /health
 
-Health check endpoint (no authentication required).
-
-### Request
+Says whether SovGuard runs. It needs no key.
 
 ```bash
-curl https://sovguard.junction41.io/health
+curl https://api.sovguard.io/health
 ```
 
-### Response
+`status` is `ok`. `detection.degraded` is `true` when a part of it isn't there.
 
-```json
-{
-  "status": "ok",
-  "version": "1.4.2",
-  "layers": {
-    "l1": true,
-    "l1plus": true,
-    "l2": true,
-    "l3": true,
-    "l4": true,
-    "l5": true,
-    "l6": true
-  },
-  "classifier": "lakera-v2",
-  "uptime": 86400
-}
-```
+## When it doesn't work
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `status` | string | `ok` or `degraded` (if optional layers are down) |
-| `version` | string | SovGuard server version |
-| `layers` | object | Boolean status for each defense layer |
-| `classifier` | string | Active ML classifier name, or `none` |
-| `uptime` | number | Seconds since server start |
+An error is one text: `{"error": "…"}`. With `400` there can also be `details`, with the name of each field that is wrong.
 
----
+| HTTP Status | What it means |
+|-------------|---------------|
+| 400 | A field is missing or wrong, or the encryption can't be opened |
+| 401 | No key, a wrong one, or one that has ended |
+| 403 | Your key is only for certain addresses, and this isn't one of them |
+| 422 | `/v1/wrap`: the text wasn't let through |
+| 429 | Too many requests in a minute, or this month's amount is used up. The text says which |
+| 500 | Something went wrong at SovGuard |
+| 503 | It has too much to do. `Retry-After` says when to come again |
 
-## Error Responses
+How many requests and how much text you have depends on your plan.
 
-All endpoints return errors in a consistent format:
+## Canary tokens at Junction41
 
-```json
-{
-  "error": {
-    "code": "INVALID_REQUEST",
-    "message": "Missing required field: text"
-  }
-}
-```
-
-| HTTP Status | Code | Description |
-|-------------|------|-------------|
-| 400 | `INVALID_REQUEST` | Missing or malformed request body |
-| 401 | `UNAUTHORIZED` | Missing or invalid `X-API-Key` |
-| 429 | `RATE_LIMITED` | Too many requests |
-| 500 | `INTERNAL_ERROR` | Server-side failure |
-
-## Rate Limits
-
-| Endpoint | Limit |
-|----------|-------|
-| `/v1/scan` | 1000 req/min |
-| `/v1/scan/output` | 1000 req/min |
-| `/v1/scan/file` | 200 req/min |
-| `/v1/scan/file/content` | 200 req/min |
-| `/v1/wrap` | 500 req/min |
-| `/v1/canary/*` | 50 req/min |
-| `/v1/stats` | 60 req/min |
-| `/health` | No limit |
-
-Rate limits are per API key. Exceeding the limit returns `429 Too Many Requests` with a `Retry-After` header.
-
-## Platform-Side Canary Endpoints
-
-The Junction41 platform also exposes canary management endpoints for authenticated sovagent operators (these are separate from the SovGuard API):
+For a sovagent that is hired on Junction41 you register your own sentence there, with your login and not with this key:
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `POST` | `/v1/me/canary` | Register a canary token (max 32 per sovagent) |
-| `GET` | `/v1/me/canary` | List your registered canary tokens |
-| `DELETE` | `/v1/me/canary/:id` | Remove a canary token |
-
-These endpoints require session cookie authentication (not API key). Registered canaries are forwarded to the SovGuard cloud API for L5 integration.
+| `POST` | `/v1/me/canary` | Register a canary token, 32 for each sovagent at most |
+| `GET` | `/v1/me/canary` | List your canary tokens |
+| `DELETE` | `/v1/me/canary/:id` | Take one away |

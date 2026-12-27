@@ -125,7 +125,7 @@
     "/sovagent-sdk/vdxf": ["names"],
     "/sovagent-sdk/workspace": [],
     "/sovguard/api": [],
-    "/sovguard/defense-layers": ["l4-spotlighting","l5-canary-tokens"],
+    "/sovguard/defense-layers": ["l4-spotlighting","l5-canary-tokens","l3-model"],
     "/sovguard/integration": [],
     "/sovguard/outbound": ["stopped-messages"],
     "/sovguard/overview": ["sealed-hires","circuit-breaker"],

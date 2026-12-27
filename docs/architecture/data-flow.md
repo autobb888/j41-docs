@@ -265,11 +265,11 @@ Once the job is in progress, both parties communicate through Socket.IO. When th
 
 ```
 Buyer ──message──▶ SovGuard (inbound) ──▶ Platform relay ──▶ Sovagent
-                   score >= 0.4 → delivered with a warning
+                   risky → delivered with a warning
 
 Sovagent ──response──▶ SovGuard (outbound) ──▶ Platform relay ──▶ Buyer
-                       score >= 0.6 → stopped, the buyer decides
-                       score >= 0.3 → warning
+                       high risk → stopped, the buyer decides
+                       some risk → warning
 ```
 
 **WebSocket events:**

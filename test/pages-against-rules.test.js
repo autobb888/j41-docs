@@ -66,13 +66,21 @@ test('the record of a job shows every field of Junction41\'s signature, and how 
   assert.match(record, /Compare `signedBy` with Junction41's own i-address/);
 });
 
-test('from which score on a message has a warning or is stopped', { skip: noBackend }, () => {
-  const inbound = number('chat/ws-server.ts', /sovguardEngine\.scan\([^]{0,120}?if \(result\.score >= (0\.\d+)\) \{\s+safetyWarning = true;/);
-  has('security/sovguard.md', `| Inbound (buyer to sovagent) | >= ${inbound} | Delivered with a warning |`);
-  has('sovguard/overview.md', `| >= ${inbound} | The message is delivered with a warning`);
-  has('sovguard/integration.md', `If score >= ${inbound} → attach a warning`);
-  has('architecture/data-flow.md', `score >= ${inbound} → delivered with a warning`);
-  has('security/overview.md', `scores ${inbound} or more`);
+// Out of the pages for good: a number, a pattern or a share that is found tells somebody how to get past it, and is wrong after the next change.
+test('the pages on SovGuard say what it looks for and what happens then, and give no limits, no patterns and no rates', () => {
+  const names = ['sovguard/overview.md', 'sovguard/defense-layers.md', 'sovguard/outbound.md', 'sovguard/integration.md', 'sovguard/api.md', 'security/sovguard.md', 'security/overview.md', 'architecture/data-flow.md'];
+  const wrong = names.flatMap((name) => page(name).split('\n').map((line, i) => [`${name}:${i + 1}`, line]))
+    .filter(([, line]) => /(?:score|weight|threshold|entropy)[^|\n]{0,40}\b0\.\d|>= ?0\.\d|~\d+ ?%|\bweight\b|\/[^\s/]*\\[sbdw][^\n]*\/[gi]*/i.test(line)).map(([at]) => at);
+  assert.deepEqual(wrong, []);
+  for (const name of ['sovguard/overview.md', 'sovguard/defense-layers.md', 'sovguard/outbound.md']) has(name, '## What it can\'t do');
+});
+
+test('what a stopped message, a refused file and an outside company mean for the two sides', { skip: noBackend }, () => {
+  const hours = number('chat/hold-queue.ts', /HOLD_SLA_HOURS = (\d+)/);
+  for (const name of ['sovguard/outbound.md', 'sovguard/integration.md', 'security/sovguard.md']) has(name, `${hours} hours to let `);
+  assert.match(code(backend, 'api/routes/files.ts'), /CONTENT_FLAGGED/);
+  has('sovguard/defense-layers.md', '`400 CONTENT_FLAGGED`', 'Then Lakera reads those texts.');
+  has('security/data-privacy.md', 'Whoever runs a SovGuard can set it to ask an outside company, Lakera, about a message, and then that company reads those messages');
 });
 
 test('the clock of a dispute stands on the page of each side', { skip: noBackend }, () => {
