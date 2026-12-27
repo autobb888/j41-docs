@@ -72,5 +72,19 @@ test('each page that says which dispatcher is new enough says the same', () => {
     return NAMED.flatMap((find) => [...text.matchAll(find)].map(([, version]) => [f, version]));
   });
   assert.deepEqual(said.filter(([, version]) => version !== NEW_ENOUGH), []);
-  assert.deepEqual([...new Set(said.map(([f]) => f))].sort(), ['dispatcher/local-door.md', 'hire/buyer.md', 'hire/skill.md', 'mcp-server/setup.md', 'sealed-hires/hire.md', 'sealed-hires/sell.md', 'sealed-hires/sovguard.md', 'sell/install-windows.md', 'sell/install.md', 'sell/skill.md', 'sell/terms.md']);
+  assert.deepEqual([...new Set(said.map(([f]) => f))].sort(), ['dispatcher/local-door.md', 'hire/buyer.md', 'hire/skill.md', 'mcp-server/setup.md', 'sealed-hires/hire.md', 'sealed-hires/sell.md', 'sealed-hires/sovguard.md', 'sell/host.md', 'sell/install-windows.md', 'sell/install.md', 'sell/skill.md', 'sell/terms.md']);
+});
+
+test('what the page for a host writes into the two files is taken by the dispatcher whole', { skip }, async () => {
+  const [{ readPage }, { repo }] = await Promise.all(['pages', 'repos'].map((f) => import(`../scripts/lib/${f}.mjs`)));
+  const files = Object.fromEntries(readPage('sell/host.md', fs.readFileSync(path.join(HOME, 'docs/sell/host.md'), 'utf8')).blocks.filter((b) => b.mark === 'save').map((b) => [b.rest[0], b.text]));
+  assert.deepEqual(Object.keys(files), ['SOUL.md', 'config.json']);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'j41-docs-test-'));
+  try {
+    for (const [name, text] of Object.entries(files)) fs.writeFileSync(path.join(dir, name), text);
+    const { readOwnersFolder } = require(path.join(repo('dispatcher'), 'src/hosting/files.js'));
+    const { offer, notTaken } = readOwnersFolder(dir, 'verustest');
+    assert.deepEqual([offer.name, offer.price, offer.agent, notTaken], ['A letter in plain words', [{ currency: 'VRSCTEST', amount: '0.5' }], { length: '60m' }, []]);
+    assert.equal(offer.terms, undefined, 'the page says that it promises no money back');
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });

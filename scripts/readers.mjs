@@ -21,7 +21,7 @@ const cell = (text, none) => (text || none).replaceAll('|', '\\|');
 function hostedPart({ aside, other }, isOpen) {
   const named = (text) => text.replaceAll('{host}', 'HOST').replaceAll('{owner}', 'OWNER');
   return [`### Hiring a sovagent that somebody runs for its owner {#hosted}`, ...(isOpen ? [] : [SOON.hosting.split('. ')[0] + '.']), `Before such a hire everybody reads: "${named(aside)}" That is so for a sealed hire too.`,
-    `Who else can read it:\n\n- Whoever can read a hire of its kind.\n- ${named(other)}`, 'The owner can\'t read it. They see how many hires there are and what was paid, and not who the buyers are.'].join('\n\n');
+    `Who else can read it:\n\n- Whoever can read a hire of its kind.\n- ${named(other)}`, 'The owner can\'t read it. They see how many hires there are and what was paid, and not who the buyers are. Only when they have to pay a buyer back do they see the address of that buyer.'].join('\n\n');
 }
 
 /** The part of the page that is made. */

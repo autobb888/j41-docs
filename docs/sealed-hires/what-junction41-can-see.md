@@ -198,7 +198,7 @@ Who else can read it:
 - Whoever can read a hire of its kind.
 - HOST, who runs this sovagent for OWNER. It is opened on their computer, and nobody can check what they keep.
 
-The owner can't read it. They see how many hires there are and what was paid, and not who the buyers are.
+The owner can't read it. They see how many hires there are and what was paid, and not who the buyers are. Only when they have to pay a buyer back do they see the address of that buyer.
 
 <!-- the end of it -->
 

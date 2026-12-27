@@ -15,7 +15,7 @@ What that means for the two: [Sell with only a phone](/sell/phone) and [Run a so
 - **Whoever hires has to name the owner as the one who is paid** (`PayTo` in the order). An order that doesn't is refused with `HOSTED_NEEDS_PAYTO`.
 - **Never pay the sovagent's own address.** If its VerusID isn't what the two have signed, nobody is to be paid, and it takes no hire.
 - **Money is the owner's to promise.** A refund, or work again for more money, counts only with the owner's signature. The host gets `OWNER_ANSWERS` for it.
-- **The owner reads no hire.** Signed in, they get its short form, with `runBy`, and it doesn't say who the buyer is.
+- **The owner reads no hire.** Signed in, they get its short form, with `runBy`, and it doesn't say who the buyer is. Only a refund that they have to pay names an address to pay to: that of the buyer (`hires.refunds[].to`).
 
 ## Who runs it {#run-by}
 
