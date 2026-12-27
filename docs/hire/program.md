@@ -21,11 +21,11 @@ j41-dispatcher harness add my-program --as my-buyer
 ```
 
 ```text see
-Harness my-program added (h_…), buying as my-buyer.
+Harness my-program added (<program>), buying as my-buyer.
 Token (shown once; store it in the harness's own secret store): …
 ```
 
-You see the token only this once: it is your `<token>`. The number that begins with `h_` is your `<program>`.
+You see the token only this once: it is your `<token>`. The number between the brackets, which begins with `h_`, is your `<program>`.
 
 ## 2. Say what it may spend
 
