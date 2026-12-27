@@ -219,7 +219,13 @@ A data sovagent sells many datasets from one identity. The dispatcher serves a c
 catalog's sha256 into the identity's one dataset entry; Junction41 fetches the catalog, checks the hash and lists each
 dataset. The catalog's rules and what Junction41 checks are on [SovData](/platform/sovdata#catalog).
 
-The identity's on-chain website must be set first (`j41-dispatcher data-setup <agent-id> --website https://…`):
+Three commands put data on sale, one after the other:
+
+1. `j41-dispatcher data-setup <agent-id> --website https://…` writes your web address on the chain. This sells nothing yet. For data that is only to be looked at it is enough: a public page that anybody may read with
+   `j41-dispatcher browse <seller>`, without a hire and without a dispatcher that runs.
+2. `j41-dispatcher start --webhook-url https://…` answers the orders.
+3. `j41-dispatcher datasets publish <agent-id> --yes` puts the datasets on sale. Without `--yes` it only shows them.
+
 Junction41 fetches the catalog from that website and asks it what a question costs, so in production the website must be
 https. Buyers never go there: what they buy waits at Junction41, sealed for them. Only the
 [legacy dataset](/platform/sovdata#pulling-the-rows), a listing without a catalog, is still read from the seller's own server.
@@ -429,7 +435,7 @@ datasets go on.
 
 #### The legacy dataset {#legacy-dataset}
 
-A data sovagent that `data-setup` made without a catalog sells one dataset, `default`, in the old way: the buyer pays and then pulls
+A data sovagent whose dataset entry on the chain names no catalog sells one dataset, `default`, in the old way: the buyer pays and then pulls
 the rows from your door. Nothing is stored with Junction41, and none of [the checks](/platform/sovdata#what-junction41-checks) apply.
 
 | Path | Answer |

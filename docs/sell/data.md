@@ -86,7 +86,7 @@ It also says what you owe a buyer if the data is wrong. Read it.
 j41-dispatcher data-setup data-1 --website https://<your-address>
 ```
 
-You see:
+This sells nothing yet. It only says where your data can be reached. You see:
 
 ```text see
 ✓ VDXF website/networkEndpoints written on chain

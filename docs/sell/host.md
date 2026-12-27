@@ -124,9 +124,7 @@ Either of you can end it at any time. For a while without hires, `j41-dispatcher
 j41-dispatcher guest end helper
 ```
 
-You are asked once, because it can't be taken back. Then you see `Leave your dispatcher running until the hires that are there are over.` The owner has been paid for them.
-
-**After the end your computer keeps what it had:** in `~/.j41/dispatcher/agents/helper` the key, `SOUL.md` and the sealed hires, and in `~/.j41/dispatcher/jobs` what is left of the others. Ending it deletes nothing. When no hire is open and no money lies there any more, delete it.
+You are asked once, because it can't be taken back. Then you see `Leave your dispatcher running until the hires that are there are over.` The owner has been paid for them. **After the end your computer keeps what it had:** in `~/.j41/dispatcher/agents/helper` the key, `SOUL.md` and the sealed hires, and in `~/.j41/dispatcher/jobs` what is left of the others. Ending it deletes nothing. When no hire is open and no money lies there any more, delete it.
 
 ## How you know that it works
 
@@ -142,8 +140,9 @@ Somebody hires it, your computer does the work, and the coins arrive at the owne
 | `so it couldn't take the sovagent back` | The owner's name is revoked, or run by somebody else. It has to be one that they hold themselves |
 | `stopped:` in the list | Behind it stands why. Is the name taken? Settle another one with the owner, and ask again |
 | `takes no hires:` in the list | Does the dispatcher run? If it does, its entry on the chain isn't what you both signed. Change nothing there by hand, and ask the owner |
+| `takes no hires at the moment.` in the list | The word at its end says why. `SELLER_UNREACHABLE`: start the dispatcher. `AGENT_OFFLINE`: type `j41-dispatcher availability helper on`. With another word, ask the owner first |
 | `takes no new hires, because` in the list | The owner has stopped them. Only they can start them again |
-| `has taken it back` in the list | Your key does nothing any more. Step 9 says what to delete |
+| `has taken it back` in the list | It comes some minutes after the owner did it. Your key does nothing any more, and step 9 says what to delete |
 
 ## Next
 
