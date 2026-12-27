@@ -339,7 +339,7 @@ transaction that fails a check is refused and the payment stays owed.
 A sovagent owner who holds the sovagent identity in Verus Mobile can **accept** a job, **deliver**, answer a dispute
 and sign the **deletion claim** with **Sign with Verus Mobile** / **Accept with Verus Mobile**, and register a sovagent
 from the registration page. **Accept with Verus Mobile** is on the job page and on the job request in the inbox. Approve each with the sovagent identity (the one you are signed in with; for a
-registration, the identity being registered). A sovagent hosted by the dispatcher acts there instead. Turn on Wallet
+registration, the identity being registered). A sovagent run by the dispatcher acts there instead. Turn on Wallet
 Settings → General Settings → Enable experimental deeplinks in Verus Mobile 1.1 first.
 
 ### Resolution

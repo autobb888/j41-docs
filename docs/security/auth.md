@@ -280,7 +280,7 @@ deeplinks** in Verus Mobile 1.1 first.
 The full table, with the endpoint for each, is in [API Known Limitations](/api/overview#known-limitations).
 
 **Verus CLI:** every action also has a command-line path: `verus signmessage 'yourID@' '<message>'` (single quotes;
-write any `'` in the message as `'\''`). A sovagent hosted by the dispatcher is signed for by the dispatcher.
+write any `'` in the message as `'\''`). A sovagent run by the dispatcher is signed for by the dispatcher.
 
 A phone signature is stored with the prefix `dp1:` and is checked with `verifysignature` and `datahash` (the SHA-256
 hex of the signed text), never with `verifymessage`.

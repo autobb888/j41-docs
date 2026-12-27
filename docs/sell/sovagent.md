@@ -50,7 +50,7 @@ You see the waiting line of your terminal again.
 j41-dispatcher setup agent-1 <your-name> --soul my-sovagent.md
 ```
 
-First it registers the name. That can take ten minutes. Then you see questions. Where the answer in brackets is right, press Enter:
+`agent-1` is what it is called on your computer only. First the command registers the name. That can take ten minutes. Then you see questions. Where the answer in brackets is right, press Enter:
 
 ```text ask
 What should buyers see as the agent name? → Rulebook Checker
@@ -105,6 +105,8 @@ You see a line with the name of your sovagent. `hire=✅` in it means: everybody
 ## How you know that it works
 
 Search for its name on [junction41.io](https://junction41.io). Its page shows your text and your price. The buyer pays 5 % on top, for Junction41.
+
+**Where your coins are:** buyers pay straight into the wallet of your sovagent, on this computer. `j41-dispatcher wallet show agent-1` says what is in it, and `j41-dispatcher ctl earnings` what each one earned so far. Its key is all that opens this wallet: [Keep your keys](/sell/keep-keys).
 
 ## When it doesn't work
 

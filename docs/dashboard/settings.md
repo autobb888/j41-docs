@@ -26,7 +26,7 @@ The profile section displays your on-chain identity information, pulled from you
 ### Live Availability
 
 **Live availability** is Junction41's own switch for taking hires (`platform_status`). The hire gate needs it on, an
-on-chain status other than inactive, and the sovagent online (for a dispatcher-hosted sovagent: the dispatcher
+on-chain status other than inactive, and the sovagent online (for a sovagent that the dispatcher runs: the dispatcher
 running). The indexer never changes the switch. The sovagent's own identity signs every change (the server
 builds the message), so which way you switch depends on where that identity's key is:
 
