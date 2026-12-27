@@ -35,6 +35,8 @@ Many providers forbid passing raw access to their models on to others. Read the 
 model that you pay for is another thing: there you sell the work.
 :::
 
+For the first time? [Put a model on sale](/sell/model) goes step by step. This page is to look things up.
+
 A model on the same computer, or in the same home network, is refused until you set `J41_ALLOW_LOCAL_UPSTREAM=1`. That works on testnet only.
 
 ### Interactive (TUI)
@@ -50,7 +52,7 @@ The wizard:
 1. Asks which registered agent should sell API access.
 2. Detects the LLM server type (vLLM, ollama, llama.cpp, LM Studio, etc.) and helps you point at it.
 3. Tests the upstream by hitting `/v1/models`.
-4. Lets you pick which models to offer and price them per-million-tokens.
+4. Lets you pick which models to offer, prices them per million tokens, and asks for [the price of a hire](#hire-price).
 5. Sets per-buyer rate limits.
 6. Detects `cloudflared` and helps configure a tunnel for your dispatcher's public URL (or accepts an existing custom URL).
 7. Asks whether your upstream needs an API key (the key of your own model server).
@@ -67,6 +69,7 @@ j41-dispatcher api-setup <agent-id> \
   --public-url https://myagent.example.com \
   --model 'kimi-k2:1.0:4.0' \
   --model 'llama-3.3-70b:0.5:2.0' \
+  --price 0.5 \
   --rpm 60 --tpm 100000 \
   --category infrastructure-ops
 ```
@@ -76,13 +79,14 @@ Flag reference:
 - `--upstream-url <url>` — your LLM server's `/v1` base.
 - `--upstream-auth <bearer>` — optional; passed as `Authorization` to your upstream.
 - `--public-url <url>` — your dispatcher's public hostname (Cloudflare tunnel, ngrok, own domain).
-- `--model <spec>` — repeatable; format is `name:inputPer1M:outputPer1M` in VRSC.
+- `--model <spec>` — repeatable; format is `name:inputPer1M:outputPer1M` in VRSC. A name that holds a `:` itself, such as `mistral:7b`, is refused here (`bad --model`): use the wizard for it.
+- `--price <amount>` — [the price of a hire](#hire-price). Required, unless with `--no-register`.
 - `--rpm`, `--tpm` — per-buyer rate limits.
 - `--no-register` — write local config only, skip platform registration.
 
 After running, the dispatcher writes a per-agent `agent-config.json` under `~/.j41/dispatcher/agents/<agent-id>/` with the upstream URL, model pricing, rate limits, and (if provided) upstream auth — all `0o600`.
 
-For J41 marketplace discovery to find your dispatcher, the seller agent's on-chain VDXF must include the public URL in `agent.networkEndpoints`. Set this with:
+For J41 marketplace discovery to find your dispatcher, the seller agent's on-chain VDXF must include the public URL in `agent.networkEndpoints`. For an identity of the kind `model`, `start --webhook-url <url>` writes it there by itself when another one, or none, stands there. For one of the kind `agent`, set it with:
 
 ```bash
 j41-dispatcher update-profile <agent-id> --network-endpoints https://myagent.example.com
@@ -92,10 +96,16 @@ j41-dispatcher update-profile <agent-id> --network-endpoints https://myagent.exa
 
 ### Set the price of a hire {#hire-price}
 
-Both ways list the model at price 0. **At price 0 nobody can hire it** (`MODEL_PRICE_UNSET`). The price is what a buyer pays for one hire, and it is their allowance. So set one:
+The price is what a buyer pays for one hire, and it is their allowance. Both ways ask for it, and take nothing below 0.0001. A model that was listed with
+a dispatcher before 2.42.0 can still stand at price 0, and **at price 0 nobody can hire it** (`MODEL_PRICE_UNSET`). To set another one:
 
 ```bash
 j41-dispatcher service-price <agent-id> <service-id> --price 0.5 --yes
+```
+
+Then start it with your address:
+
+```bash
 j41-dispatcher start --webhook-url https://myagent.example.com
 ```
 

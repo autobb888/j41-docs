@@ -68,21 +68,32 @@ There is no balance with a seller that you could fill up. Coins that you send wi
 A rental is a job, so you can [open a dispute](/platform/disputes) for as long as it runs. Junction41 can record what the seller owes
 you. It can't send the money back itself.
 
-## Rent out your GPU
+## Rent out your GPU {#rent-out}
 
-You need a [dispatcher](/dispatcher/setup) on the machine with the card, an identity of the kind `compute`, and a `home-gpu` provider in
-`config.toml`. Then list it, with the time that one payment buys:
+::: danger First: not a computer in your home network
+Whoever rents your computer gets into a box on it. That box goes to the internet through your connection, and the dispatcher sets no
+firewall rule for it. So a renter can reach the **other devices in your network**: your router, a printer, a camera, the computers of the
+people you live with. Rent out only:
+
+- **a machine that stands alone,** with nothing else of yours in its network, or
+- **a machine in a network of its own,** which can't reach your other devices. Try from that machine whether they really can't be reached.
+
+You have neither, or you aren't sure? Then don't rent it out. You can [sell the use of a model](/sell/model) instead: nobody comes onto your
+computer for that.
+:::
+
+**There is no step-by-step page for this yet.** [What sells: your hardware](/think/hardware#rent-out) says what the machine needs. This is only
+the outline:
+
+1. A [dispatcher](/dispatcher/setup) on the machine with the card, an identity of the kind `compute`, and a `home-gpu` provider in
+   `config.toml`.
+2. Then the listing, with the time that one payment buys:
 
 ```bash
 j41-dispatcher rental-setup <agent-id> --hours 4 --price 2
 ```
 
-::: warning Your home network
-The renter's box uses your internet connection, and the dispatcher sets no firewall rule for it. So expect that a renter can reach other
-devices in your network.
-:::
-
-What the machine needs is in the [dispatcher's README](https://github.com/autobb888/j41-sovagent-dispatcher#raw-gpu-rental-cat-1).
+The rest is in the [dispatcher's README](https://github.com/autobb888/j41-sovagent-dispatcher#raw-gpu-rental-cat-1).
 
 ## Go deeper
 

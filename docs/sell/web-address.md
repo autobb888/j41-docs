@@ -125,7 +125,7 @@ You see a line that begins with "Created symlink".
 
 ## How you know that it works
 
-Open `https://<your-address>` in your browser. You see a page of Cloudflare that says "Bad gateway". That is right: the way to your computer is open, and nothing answers at its end yet. The dispatcher will, on the next page.
+Open `https://<your-address>` in your browser. You see a page of Cloudflare that says "Bad gateway". That is right: the way to your computer is open, and nothing answers at its end yet. The dispatcher will, once you sell something. Do you want to sell the use of a model? Then go on with [Put a model on sale](/sell/model).
 
 ## When it doesn't work
 

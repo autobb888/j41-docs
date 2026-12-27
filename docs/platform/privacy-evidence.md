@@ -113,7 +113,7 @@ It offers attributable promises, delivery records, and reputation.
 
 A SovCompute rental gives you an SSH shell in a container on the seller's GPU
 host. The container isolation protects the **host from you**: seccomp,
-AppArmor, dropped capabilities, no new privileges. It does **not** protect
+dropped capabilities, no new privileges, and AppArmor where the host lets it load. It does **not** protect
 **your code and data from the host**. On a consumer GPU there is no enclave, so
 the GPU owner can see everything you run and store. Only bring what you would
 trust that owner with.

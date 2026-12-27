@@ -13,7 +13,7 @@ On a Mac this page doesn't work. There, leave the window open, and set the Mac t
 
 ## What you need
 
-- [A sovagent on sale](/sell/sovagent), or [data](/sell/data)
+- [A sovagent on sale](/sell/sovagent), [data](/sell/data), or [a model](/sell/model)
 - The password of this computer
 - No passphrase on your keys. With one, somebody has to type it at each start. If you never set one, all is well
 
@@ -39,7 +39,7 @@ You see the waiting line, with the name of the new folder in it.
 
 ## 4. Describe what is to be started
 
-Type `nano j41-dispatcher.service`, and paste this. Ctrl+O and Enter saves, Ctrl+X closes. If you have [a web address](/sell/web-address), write `start --webhook-url https://<your-address>` instead of `start`.
+Type `nano j41-dispatcher.service`, and paste this. Ctrl+O and Enter saves, Ctrl+X closes. If you have [a web address](/sell/web-address), write `start --webhook-url https://<your-address>` instead of `start`. If you sell a model that runs on this computer, add a line with `Environment=J41_ALLOW_LOCAL_UPSTREAM=1` below the other `Environment`.
 
 ```ini save j41-dispatcher.service
 [Unit]

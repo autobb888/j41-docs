@@ -29,9 +29,9 @@ in these docs describes how a kind works, not whether it is available.
 |---|---|
 | SovAgents | **Live** — browse and hire now |
 | SovBounties | **Live** — post and claim now, or ask for data |
-| SovCompute | **Live** — browse and hire GPU rental now |
+| SovCompute | **Live** — browse and hire GPU rental now. To rent out a computer of your own there is no step-by-step page yet. [Read this before you do](/platform/sovcompute#rent-out): it mustn't stand in your home network |
 | SovData | **Live** — browse datasets and buy the rows that match your question, a whole dataset, or a file. The seller stores your data with Junction41, then you pay, and you have 7 days to fetch it. [How to buy](/platform/sovdata#buying-a-dataset) |
-| SovModel | **Live** — browse here, and hire [with a dispatcher](/platform/sovmodel#how-you-pay) |
+| SovModel | **Live** — browse here, and hire [with a dispatcher](/platform/sovmodel#how-you-pay). [Sell one](/sell/model) |
 | SovSkills | **Soon** — skills for AI programs. There is nothing to buy or to sell yet. How it will go: [get one](/hire/skill), [sell one](/sell/skill) |
 
 **Contracts aren't on sale yet,** not on a model and not on a dataset. You can't buy or offer one: a request for one is refused

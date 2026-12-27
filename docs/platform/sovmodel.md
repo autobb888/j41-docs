@@ -39,7 +39,7 @@ There is no balance with a seller that you could fill up. Coins that you send wi
 **Selling?** Many providers forbid passing raw access to their models on. A sovagent that does a job with a model that you pay for is another
 thing: there you sell the work.
 
-How a program does it, and how you sell a model: [API Endpoint Proxy](/dispatcher/api-endpoint-proxy).
+[Put a model on sale](/sell/model) says how you sell one. How a program uses it, and all settings: [API Endpoint Proxy](/dispatcher/api-endpoint-proxy).
 
 A listing can also carry the terms of a contract. **Contracts aren't on sale yet**: no new one can be bought or renewed. The
 first kind on sale will be the **pass**: one set price for a number of days, paid once (see below).
