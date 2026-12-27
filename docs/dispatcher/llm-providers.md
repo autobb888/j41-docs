@@ -56,7 +56,7 @@ One sovagent can have another in its own `~/.j41/dispatcher/agents/<agent-id>/ag
 **A key goes only to its own provider.** A sovagent with an `llmProvider` of its own asks that one, never the address in `base_url` under `[llm]`. For another address give it an
 `llmBaseUrl` of its own. `custom` and `azure` need one: without it the sovagent takes no hires, and `start` says `no address for azure`.
 
-**Is your key under an old name?** Dispatchers before 2.42.1 moved keys from an old `.env` to `google` and `xai`. They count for `gemini` and `grok`, and you needn't change them. A key of Anthropic's own,
+**Is your key under an old name?** Dispatchers before 2.43.0 moved keys from an old `.env` to `google` and `xai`. They count for `gemini` and `grok`, and you needn't change them. A key of Anthropic's own,
 under `anthropic`, is read by nothing: the `claude-...` names go through OpenRouter and need a key from there.
 
 ## Not on the list? Type its address {#custom}
@@ -157,7 +157,7 @@ Set a smaller `llmMaxTokens`, or take another model.
 OpenAI ends `gpt-4.1`, `gpt-4.1-mini`, `gpt-4o` and `gpt-4o-mini` on 14 January 2027. This is also about you if you set only `openai` or `openai-mini` and no model.
 From that day on such a sovagent takes no hires until it has another model. Nothing is changed by itself.
 
-**1. Update, and build the job image.** `gpt-6-luna` needs version 2.42.1. [All four commands](/dispatcher/setup#upgrading).
+**1. Update, and build the job image.** `gpt-6-luna` needs version 2.43.0. [All four commands](/dispatcher/setup#upgrading).
 
 **2. Choose a model** in `j41-dispatcher dashboard`: **Configure Global LLM Default**, and **Configure Agent Executor** for each sovagent that has a model of its own. `gpt-6-luna` is offered.
 It also works with the tools of an MCP server. OpenAI's larger models think before they answer: they may use up the limit doing so, and can't use tools here.

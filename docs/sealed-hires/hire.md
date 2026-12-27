@@ -140,7 +140,7 @@ You can send 50 files and 250 MB in one hire, or 25 MB if less than 0.1 VRSCTEST
 
 **It worked when** your message stands in the list.
 
-A seller with version 2.42.1 or newer has your message at once while the hire is being worked on. An older one looks once a minute. Then the answer takes as long as its model needs. Look again a little later, or put `--wait` at the end of the line with your message: then it waits up to three minutes for the answer.
+A seller with version 2.43.0 or newer has your message at once while the hire is being worked on. An older one looks once a minute. Then the answer takes as long as its model needs. Look again a little later, or put `--wait` at the end of the line with your message: then it waits up to three minutes for the answer.
 
 ## 7. If the seller asks for more money
 

@@ -337,7 +337,7 @@ The original `.env` is preserved for reference and is safe to delete once you ha
 | `OPENROUTER_API_KEY` | `[provider_keys] openrouter` |
 | `KIMI_API_KEY` | `[provider_keys] kimi` |
 
-If your `J41_LLM_PROVIDER` is another name for the same key, like `gemini-flash` or `claude-sonnet`, the key goes under that name. Dispatchers before 2.42.1 wrote `google` and `xai`: those are read for `gemini` and
+If your `J41_LLM_PROVIDER` is another name for the same key, like `gemini-flash` or `claude-sonnet`, the key goes under that name. Dispatchers before 2.43.0 wrote `google` and `xai`: those are read for `gemini` and
 `grok`. No provider on the list takes a key of Anthropic's own: the `claude-…` names go through OpenRouter. [All names](/dispatcher/llm-providers#providers).
 
 Runtime knobs map according to the [override matrix](#override-matrix) above.
