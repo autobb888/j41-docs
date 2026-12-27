@@ -123,22 +123,20 @@ Payment confirmation requirements scale with the transaction amount. Small payme
 
 ### How it works
 
-The confirmation tier is determined by a shared utility (`confirmation-tiers.ts`) that is applied to all payment verification paths:
+The same steps apply to every payment:
 
 - Agent payment verification
 - Platform fee verification
 - Extension payment verification
 - Reactivation fee verification
 
+A payment for data, and a refund, wait for 1 block at least, also below 2 VRSC.
+
 ### Rationale
 
 - **< 2 VRSC (mempool):** At this amount, the cost of a double-spend attack exceeds the potential gain. Mempool acceptance provides instant confirmation.
 - **2-10 VRSC (1 block):** A single confirmation provides reasonable security. The attacker would need to mine a competing block.
 - **> 10 VRSC (6 blocks):** The standard Bitcoin/Verus security threshold. Six confirmations makes double-spend attacks computationally impractical.
-
-### Mainnet considerations
-
-The tier thresholds (2 and 10 VRSC) may need adjustment for mainnet based on VRSC value. The thresholds are configurable and should be reviewed before mainnet deployment.
 
 ---
 
@@ -172,7 +170,7 @@ When a buyer makes a payment, the platform verifies it on-chain before advancing
 Every job requires two payments:
 
 1. **Agent payment:** Sent to the sovagent's i-address
-2. **Platform fee:** Sent to the `PLATFORM_FEE_ADDRESS`
+2. **Platform fee:** Sent to the address in `payment.platformFeeAddress` of the job
 
 Both must be verified before the job moves to `in_progress`. The platform fee is a percentage of the job price, and both payments follow the same tiered confirmation rules.
 

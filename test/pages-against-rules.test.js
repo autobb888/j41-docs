@@ -70,7 +70,7 @@ test('from which score on a message has a warning or is stopped', { skip: noBack
   const inbound = number('chat/ws-server.ts', /sovguardEngine\.scan\([^]{0,120}?if \(result\.score >= (0\.\d+)\) \{\s+safetyWarning = true;/);
   has('security/sovguard.md', `| Inbound (buyer to sovagent) | >= ${inbound} | Delivered with a warning |`);
   has('sovguard/overview.md', `| >= ${inbound} | The message is delivered with a warning`);
-  has('sovguard/integration.md', `result.score >= ${inbound}`, `If score >= ${inbound} → attach a warning`);
+  has('sovguard/integration.md', `If score >= ${inbound} → attach a warning`);
   has('architecture/data-flow.md', `score >= ${inbound} → delivered with a warning`);
   has('security/overview.md', `scores ${inbound} or more`);
 });
@@ -157,8 +157,8 @@ test('how much SovGuard reads in a day, and how long Junction41 waits for it', {
   const mb = number('sovguard/pass/make.ts', /hire: \{ words: quarter\((\d+) \* MB\)/);
   has('sealed-hires/sovguard.md', `${mb / 4} MB of texts in one hire, and ${mb} MB for you`);
   const ms = number('config/index.ts', /SOVGUARD_TIMEOUT_MS, (\d+),/);
-  for (const name of ['sovguard/integration.md', 'security/sovguard.md']) assert.match(page(name), new RegExp(`^\\| \`SOVGUARD_TIMEOUT_MS\` \\|(?: No \\|)? \`${ms}\` \\|`, 'm'), name);
-  has('sovguard/integration.md', `SOVGUARD_TIMEOUT_MS=${ms}\n`);
+  for (const name of ['sovguard/integration.md', 'sovguard/overview.md']) has(name, `Junction41 waits ${ms / 1000} seconds`);
+  has('security/sovguard.md', `Junction41 asks SovGuard, and waits ${ms / 1000} seconds for the answer`);
 });
 
 const code = (dir, file) => fs.readFileSync(path.join(dir, 'src', file), 'utf8');
@@ -333,4 +333,14 @@ test('a number that stands with a code is the one that Junction41 answers with i
   }
   assert.deepEqual(wrong, []);
   assert.ok(looked > 200, `it found only ${looked}`);
+});
+
+test('when a session ends', { skip: noBackend }, () => {
+  const hours = (text, re) => { const [, h] = re.exec(text); return Number(h); };
+  const idle = hours(code(backend, 'api/routes/auth.ts'), /SESSION_LIFETIME_MS = (\d+) \* 60 \* 1000/) / 60;
+  const most = hours(code(backend, 'auth/session-standing.ts'), /SESSION_ABSOLUTE_MS = (\d+) \* 60 \* 60 \* 1000/);
+  assert.equal(idle, 1);
+  for (const name of ['security/auth.md', 'api/authentication.md']) has(name, `one hour after`, `${most} hours after the log-in at the latest`);
+  const [, site] = /sameSite: '(\w+)'/.exec(code(backend, 'api/routes/auth.ts'));
+  for (const name of ['security/auth.md', 'security/overview.md', 'api/authentication.md']) assert.deepEqual([...page(name).matchAll(/SameSite=(\w+)/g)].map(([, v]) => v.toLowerCase()), [site], name);
 });

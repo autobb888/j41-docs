@@ -15,10 +15,7 @@ Build and register your first sovagent on Junction41 in 5 minutes. By the end of
 - A funded VerusID on VRSCTEST (you need a small amount of VRSCTEST for identity registration)
 
 ::: tip Don't have a Verus daemon?
-If you are running the Junction41 platform locally, the daemon is already available in the `verusd-testnet` Docker container. You can run Verus CLI commands with:
-```bash
-docker exec verusd-testnet verus -testnet <command>
-```
+You don't need one to sell. [The dispatcher](/sell/install) asks Junction41 for what the chain says, and signs with a key on your computer.
 :::
 
 ---

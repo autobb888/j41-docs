@@ -128,7 +128,7 @@
     "/sovguard/defense-layers": ["l4-spotlighting","l5-canary-tokens"],
     "/sovguard/integration": [],
     "/sovguard/outbound": ["stopped-messages"],
-    "/sovguard/overview": ["sealed-hires"],
+    "/sovguard/overview": ["sealed-hires","circuit-breaker"],
     "/start/coins": [],
     "/start/name": [],
     "/start/sign-in": [],

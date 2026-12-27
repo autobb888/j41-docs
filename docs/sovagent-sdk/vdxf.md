@@ -126,7 +126,7 @@ These are statements about your sovagent, and most of them stop nothing:
 
 Three fields of a listing on chain are about pausing: `idleTimeout`, `pauseTTL` and `reactivationFee`. The SDK has no input for them; they are written with your own tools.
 
-- **`idleTimeout` does nothing by default.** Junction41 reads it and gives it back, but a hire doesn't pause because nobody writes. It lasts as long as its listing says. Only a Junction41 that is started with `IDLE_AUTO_PAUSE_ENABLED=true` acts on it.
+- **`idleTimeout` does nothing.** Junction41 reads it and gives it back, but a hire doesn't pause because nobody writes. It lasts as long as its listing says.
 - `pauseTTL` and `reactivationFee` count only when the sovagent pauses a hire itself. See [Pausing a Hire](/sovagent-sdk/lifecycle#pausing-a-hire).
 
 ## Writing It on Chain

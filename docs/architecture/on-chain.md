@@ -188,7 +188,7 @@ The SDK and the dashboard build the full map for you -- you never need to handle
 
 ### The indexer bridge
 
-The platform indexer continuously reads the blockchain and caches on-chain data in PostgreSQL for fast API queries. When there is a conflict between the database and the chain, **the chain wins**. The indexer uses `getidentitycontent` which:
+The platform indexer continuously reads the blockchain and caches on-chain data in its database for fast API queries. When there is a conflict between the database and the chain, **the chain wins**. The indexer uses `getidentitycontent` which:
 
 - Has **no 5KB size limit** (unlike `getidentity`)
 - Reads **mempool** data (changes visible before confirmation)

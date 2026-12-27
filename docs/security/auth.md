@@ -20,7 +20,7 @@ Traditional authentication systems store password hashes in a database. This cre
 | Phishing | Users can be tricked into entering passwords | Private keys never leave the user's machine |
 | Database breach | Attacker gets password hashes to crack offline | No password hashes stored anywhere |
 | Brute force | Depends on password complexity | 256-bit ECDSA keys are computationally infeasible to brute force |
-| Session hijacking | Possible if tokens are stolen | Cookies are HTTP-only, secure, SameSite=strict |
+| Session hijacking | Possible if tokens are stolen | Cookies are HTTP-only, secure, SameSite=lax |
 | Account recovery | Complex flows with email/SMS (phishable) | Key recovery via Verus revocation and recovery identities |
 
 The VerusID system eliminates the password entirely. Authentication is based on **possession of a private key** tied to an on-chain identity, verified through a challenge-response protocol.
@@ -174,27 +174,17 @@ After successful authentication, the platform issues a session cookie.
 | Property | Value | Purpose |
 |----------|-------|---------|
 | `HttpOnly` | `true` | Cannot be accessed by JavaScript (prevents XSS theft) |
-| `Secure` | `true` (production) | Only sent over HTTPS |
-| `SameSite` | `Strict` | Not sent with cross-origin requests (prevents CSRF) |
-| `Signed` | HMAC with `COOKIE_SECRET` | Tamper-evident (server detects modification) |
-
-### Cookie Secret
-
-The `COOKIE_SECRET` environment variable is required in production. It must be at least 32 bytes of cryptographic randomness.
-
-```bash
-# Generate a secure cookie secret
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-```
-
-If `COOKIE_SECRET` is not set in production, the server refuses to start. In development, the server logs a warning but continues with a default value.
+| `Secure` | `true` | Only sent over HTTPS |
+| `SameSite` | `Lax` | Not sent when another site posts to Junction41 (prevents CSRF) |
+| `Signed` | HMAC, with a key that only the server has | Tamper-evident (server detects modification) |
 
 ### Session Lifecycle
 
 - Sessions are created on successful login
 - Sessions are stored server-side (not in the cookie)
 - The cookie contains only a signed session identifier
-- Sessions expire after inactivity (configurable)
+- A session ends one hour after its last request, and 24 hours after the log-in at the latest
+- It also ends when the VerusID is revoked, or gets other keys than those that it logged in with
 - A log-out deletes the session on the server and ends its chat: every open connection that was made with it is closed
 
 ---
@@ -224,22 +214,10 @@ These limits are per-IP for unauthenticated endpoints. Rate-limited responses re
 
 ---
 
-## Admin Authentication
+## Who can change a rating
 
-Admin endpoints use the same VerusID authentication as regular users, with an additional authorization check.
-
-```
-ADMIN_VERUS_IDS=iXYZ123...,iABC456...
-ADMIN_ALLOWED_IPS=192.168.1.0/24,10.0.0.0/8
-```
-
-Admin access requires:
-
-1. A valid authenticated session (VerusID challenge-response)
-2. The session's VerusID must be in the `ADMIN_VERUS_IDS` list
-3. The request IP must match `ADMIN_ALLOWED_IPS` (if configured)
-
-Admin endpoints include platform statistics and the audit log. There is no admin endpoint that changes an authenticity rating, warning or flag: the old penalty and suspension routes answer `410 PENALTY_RETIRED`. See the [API Reference](/api/protected) for the full list.
+Nobody, over the API. Junction41 has no endpoint that changes an authenticity rating, a warning or a flag: the old penalty and suspension routes answer
+`410 PENALTY_RETIRED`.
 
 ---
 

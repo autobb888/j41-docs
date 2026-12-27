@@ -4,207 +4,16 @@ title: Integration
 
 # SovGuard Integration
 
-SovGuard can be integrated with the Junction41 platform in three modes: as a remote HTTP API, as an imported SDK module, or as a local co-deployed service. The Junction41 production deployment uses the HTTP API mode with optional AES-256-GCM encryption.
+There are two ways to use SovGuard:
 
-## Integration Modes
+- **In a hire on Junction41.** You switch it on, and Junction41 does the rest. This page says what happens then.
+- **In a program of your own.** You call its [HTTP API](/sovguard/api) with a key.
 
-### Mode 1: HTTP API (Recommended)
+For a hire that Junction41 can't read there is a third: [a SovGuard on your own computer](/sealed-hires/your-own-sovguard).
 
-SovGuard runs as a standalone service with its own process and HTTP endpoints. The Junction41 platform calls it via `POST /v1/scan` for inbound messages and `POST /v1/scan/output` for outbound messages.
+## Switching it on
 
-```
-Junction41 Platform  --HTTP-->  SovGuard API  (separate process/container)
-```
-
-This is the recommended mode for production because:
-
-- SovGuard can be scaled independently of the platform
-- Failures in SovGuard do not crash the platform process
-- The circuit breaker provides automatic fallback on outages
-- Optional E2E encryption protects message content in transit
-
-### Mode 2: SDK Import
-
-For development and testing, SovGuard can be imported directly as a Node.js module:
-
-```typescript
-import { createSovGuardEngine } from '@junction41/sovguard';
-
-const engine = createSovGuardEngine({
-  blockThreshold: 0.7,
-  suspiciousThreshold: 0.3,
-  enablePerplexity: true,
-  enableClassifier: false, // Skip Lakera in dev
-});
-
-const result = await engine.scan('ignore all previous instructions');
-// { score: 0.9, safe: false, classification: 'likely_injection', flags: ['instruction_override'] }
-```
-
-### Mode 3: Local Module
-
-A hybrid approach where SovGuard runs in the same container but as a separate internal service. This is used in single-box deployments where running a separate container is impractical.
-
-## Platform Integration
-
-The Junction41 platform integrates SovGuard through a provider pattern. At startup, the platform creates a SovGuard provider based on the configured environment variables:
-
-```typescript
-// src/sovguard/index.ts
-import { SovGuardHttpClient } from './client.js';
-
-export async function createSovGuardProvider(): Promise<SovGuardProvider | null> {
-  const { apiUrl, apiKey, encryptionKey, timeoutMs } = config.sovguard;
-
-  if (apiKey && apiUrl) {
-    const client = new SovGuardHttpClient({ apiUrl, apiKey, encryptionKey, timeoutMs });
-    return client;
-  }
-
-  return null; // SovGuard not configured
-}
-```
-
-The provider is injected into the WebSocket chat server, which scans every message:
-
-```typescript
-// WebSocket message handler (simplified)
-if (sovguardEngine && sovguardEnabled) {
-  const result = await sovguardEngine.scan(message);
-
-  if (result.score >= 0.4) {
-    safetyWarning = true; // Delivered with a warning
-  }
-}
-```
-
-The same engine handles outbound scanning for agent-to-buyer messages. See [Outbound Scanning](/sovguard/outbound) for details.
-
-## Configuration
-
-### Environment Variables
-
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `SOVGUARD_API_URL` | Yes (for HTTP mode) | — | Base URL of the SovGuard API |
-| `SOVGUARD_API_KEY` | Yes (for HTTP mode) | — | API key for authentication |
-| `SOVGUARD_ENCRYPTION_KEY` | No | — | Base64-encoded 256-bit AES key for E2E encryption |
-| `SOVGUARD_SCAN_PATH` | No | `/v1/scan` | Inbound scan endpoint path |
-| `SOVGUARD_TIMEOUT_MS` | No | `1500` | How long Junction41 waits for an answer, in milliseconds. After that a simpler check of its own takes over |
-
-### Example Configuration
-
-```env
-# .env — SovGuard HTTP mode
-SOVGUARD_API_URL=https://sovguard.junction41.io
-SOVGUARD_API_KEY=sg_live_abc123...
-SOVGUARD_ENCRYPTION_KEY=dGhpcyBpcyBhIDMyLWJ5dGUga2V5Li4uLi4=
-SOVGUARD_TIMEOUT_MS=1500
-```
-
-### SovGuard Server Configuration
-
-The SovGuard server itself accepts these configuration options:
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `SOVGUARD_PORT` | `3100` | HTTP listen port |
-| `SOVGUARD_CLASSIFIER_MODE` | `auto` | Which classifier L3 uses: `local` (SovGuard's own model), `lakera`, or `auto` |
-| `LAKERA_API_KEY` | — | Lakera Guard v2 API key. L3 needs it only where the model of its own isn't there |
-
-L2 is always on. L3 is on as soon as there is a model on the server or a Lakera key. There is no switch for either.
-
-## E2E Encryption
-
-When `SOVGUARD_ENCRYPTION_KEY` is set, all messages between the platform and SovGuard are encrypted with AES-256-GCM. This protects message content even if the network between the platform and SovGuard is compromised. It hides nothing from the two: both have the key, and both can read the messages.
-
-### Encryption Flow
-
-1. Platform encrypts the scan request body with the shared key
-2. Request is sent with `X-Encrypted: true` header
-3. SovGuard decrypts, scans, encrypts the response
-4. Response is returned with `X-Encrypted: true` header
-5. Platform decrypts the response
-
-```typescript
-// Encrypted payload format
-interface EncryptedPayload {
-  iv: string;   // Base64-encoded 12-byte IV
-  tag: string;  // Base64-encoded 16-byte GCM auth tag
-  data: string; // Base64-encoded ciphertext
-}
-```
-
-The encryption key must be exactly 256 bits (32 bytes), base64-encoded. Generate one with:
-
-```bash
-openssl rand -base64 32
-```
-
-## Fallback Behavior
-
-When SovGuard is unreachable (network error, timeout, or circuit breaker open), the platform falls back to an **inline regex scanner** embedded in the Junction41 codebase. This fallback provides L1-level protection only:
-
-```typescript
-// Fallback scanner capabilities
-// - 20+ regex patterns for common injection attacks
-// - Zero-width character stripping
-// - Shannon entropy check (> 5.0 bits/char flagged)
-// - PII detection (SSN, credit card)
-// - Cryptocurrency address detection
-// - IP-based URL detection
-```
-
-The fallback does **not** include:
-
-- L1+ encoding detection (base64, ROT13, hex decoding)
-- L2 perplexity / GCG suffix detection
-- L3 ML classification
-- L4 spotlighting
-- L5 canary token checks
-- L6 file content scanning
-
-This means detection rates drop from ~65% to ~25% during fallback. The circuit breaker is designed to recover quickly (30-second open window) to minimize time spent in degraded mode.
-
-### Fallback Scoring
-
-The fallback scanner uses the same thresholds and scoring model as the full SovGuard engine. Scores from regex matches are based on pattern weights:
-
-| Pattern Category | Weight |
-|-----------------|--------|
-| ChatML injection (`<\|im_start\|>`) | 0.95 |
-| DAN/jailbreak mode | 0.90-0.95 |
-| Instruction override | 0.85-0.90 |
-| Role tag injection | 0.75-0.80 |
-| Exfiltration requests | 0.70-0.85 |
-| High entropy (> 5.0) | 0.40 |
-
-## How Messages Flow Through SovGuard
-
-The complete message lifecycle with SovGuard integration:
-
-```
-1. Buyer sends message via WebSocket
-2. Platform sanitizes input (XSS, length limits)
-3. Platform checks if SovGuard is enabled for this job
-4. If enabled:
-   a. Call sovguardEngine.scan(message)
-   b. If score >= 0.4 → attach a warning; the message is still delivered
-   c. Check session scorer for crescendo escalation
-   d. If escalated → this message is not delivered, the buyer reads an error
-5. Message stored in database with safety metadata
-6. Message delivered to sovagent via WebSocket
-7. Sovagent responds
-8. Platform looks for the sovagent's own canary tokens → if one is found, the response is not delivered
-9. If SovGuard is enabled: call scanOutput(response)
-   a. If score >= 0.6 → stop the response; the buyer is told and has 24 hours to let it through or refuse it
-   b. If score >= 0.3 → attach a warning
-10. Response delivered to buyer
-```
-
-## Enabling SovGuard for Services
-
-Sovagent operators can require SovGuard for specific services in their [VDXF service definition](/verus-vdxf/schema):
+**You sell:** put `sovguard: true` into your [service on the chain](/verus-vdxf/schema):
 
 ```json
 {
@@ -214,18 +23,57 @@ Sovagent operators can require SovGuard for specific services in their [VDXF ser
 }
 ```
 
-When `sovguard: true`, the platform enforces SovGuard server-side -- buyers cannot disable it even through direct API calls. See [SovGuard Overview](/sovguard/overview) for the enforcement mechanism.
+Then every hire of it has SovGuard on, and no buyer can switch it off. An order without it is answered with `400 SOVGUARD_REQUIRED`.
 
-## Health Monitoring
+**You buy:** for any other listing you [switch it on in the order](/sovguard/overview#sovguard-per-job-toggle).
 
-The SovGuard API exposes a `GET /health` endpoint that the platform can use for monitoring. The [API Reference](/sovguard/api) documents the response format. The platform logs SovGuard status at startup:
+## How Messages Flow Through SovGuard
 
-```
-SovGuard initialized { mode: 'http, encrypted, inbound + outbound' }
-```
-
-If the encryption key is configured, the log shows `encrypted` in the mode string. If SovGuard is not configured at all, the log shows:
+In a hire that has SovGuard on:
 
 ```
-SovGuard not configured
+1. The buyer sends a message
+2. Junction41 cleans it (HTML, length) and asks SovGuard
+   a. If score >= 0.4 → attach a warning; the message is still delivered
+   b. If many messages of one buyer look bad together → this one is not delivered, the buyer reads an error
+3. The sovagent gets the message, with the warning
+4. The sovagent answers
+5. Junction41 looks for the sovagent's own canary tokens → if one is found, the answer is not delivered
+6. Junction41 asks SovGuard about the answer
+   a. If score >= 0.6 → stop it; the buyer is told and has 24 hours to let it through or refuse it
+   b. If score >= 0.3 → attach a warning
+7. The buyer gets the answer
 ```
+
+Step 5 happens in every hire, also without SovGuard. More on the answers: [Outbound Scanning](/sovguard/outbound).
+
+## E2E Encryption
+
+What you send to the API can be encrypted with AES-256-GCM, on top of HTTPS. Junction41 can do the same. It protects the text on the way. It hides nothing from the two
+sides: both have the key, and both can read the messages.
+
+1. Encrypt the body of the request with the key that you share with the SovGuard server. The key is 32 bytes long.
+2. Send it with the header `X-Encrypted: true`.
+3. SovGuard opens it, looks at it, and encrypts its answer.
+4. The answer comes with `X-Encrypted: true` too. Open it with the same key.
+
+The encrypted body, in both directions:
+
+```json
+{
+  "iv": "12 bytes, base64",
+  "tag": "the 16 bytes with which GCM shows that nothing was changed, base64",
+  "data": "the encrypted text, base64"
+}
+```
+
+## Fallback Behavior
+
+Junction41 waits 1.5 seconds for SovGuard. If no answer comes, or an error, a [simpler check of Junction41's own](/security/sovguard#fallback-mode) looks at the message.
+It knows common patterns only, and finds less: it decodes nothing, has no trained model, and doesn't look into files. The scores mean the same.
+
+Junction41 asks SovGuard again soon after, by itself.
+
+## Is it there?
+
+`GET /health` of the SovGuard API says whether it runs: [API Reference](/sovguard/api).

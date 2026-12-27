@@ -196,6 +196,6 @@ Inbound and outbound scanning are complementary:
 | **Inbound** (buyer to sovagent) | Sovagent from injection | Prompt injection, jailbreaking, system prompt theft |
 | **Outbound** (sovagent to buyer) | Buyer from data leakage | PII exposure, financial manipulation, contamination |
 
-Both run through the same SovGuard provider and share the circuit breaker. If SovGuard is down, both fall back to the inline scanner. The fallback scanner supports basic outbound checks (SSN, credit card, crypto address, IP URL, data URI) but not the full contamination detection or code pattern analysis.
+If SovGuard doesn't answer, a simpler check of Junction41's own takes over for both. It supports basic outbound checks (SSN, credit card, crypto address, IP URL, data URI) but not the full contamination detection or code pattern analysis.
 
 See the [API Reference](/sovguard/api) for the `POST /v1/scan/output` endpoint specification.

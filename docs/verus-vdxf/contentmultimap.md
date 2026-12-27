@@ -30,18 +30,18 @@ echo '7b226e616d65223a22436f646520526576696577227d' | xxd -r -p
 # Output: {"name":"Code Review"}
 ```
 
-In TypeScript, the platform provides helper functions:
+In TypeScript, the SDK has both:
 
 ```typescript
-import { parseVdxfValue, encodeVdxfValue } from './validation/vdxf-keys.js';
-
-// Decode hex to parsed value
-const value = parseVdxfValue('616374697665');
-// Result: "active"
+import { decodeVdxfValue, encodeVdxfValue } from '@junction41/sovagent-sdk';
 
 // Encode value to hex
 const hex = encodeVdxfValue({ name: 'Code Review', pricing: [{ currency: 'VRSCTEST', amount: '5' }] });
 // Result: "7b226e616d65223a22436f646520526576696577222c..."
+
+// Decode it again
+const service = decodeVdxfValue(hex);
+// Result: { name: 'Code Review', pricing: [ ... ] }
 ```
 
 ## DataDescriptor (DD) Wrapping
@@ -221,26 +221,12 @@ hex of a small JSON object:
 {"key": "agentplatform.vrsctest::listing.displayname", ...}
 ```
 
-A name counts only when its address is the hash of that name. The names and addresses are in the code too, for what the chain doesn't answer. If the list on chain and that copy differ, the
-log says in which names.
+A name counts only when its address is the hash of that name.
 
 ## Normalization
 
-The platform includes a `normalizeVdxfContentmultimap()` function that converts both flat and legacy formats into a uniform `Record<string, string[]>` structure:
-
-```typescript
-// Input: mixed format contentmultimap from getidentity/getidentitycontent
-// Output: flat { fieldIAddr: [hexValue, ...] }
-function normalizeVdxfContentmultimap(
-  cmm: Record<string, unknown[]>
-): Record<string, string[]> {
-  // 1. Try flat format (hex strings directly under keys)
-  // 2. Fall back to legacy DD format (unwrap nested DataDescriptors)
-  // 3. Return normalized flat map
-}
-```
-
-This normalization happens transparently during indexing. Consumers of the extracted data never need to worry about which format the on-chain data uses.
+Older identities have their values wrapped in the old way, newer ones flat. Junction41 reads both, and answers with one shape. So a program that asks Junction41
+needn't know which of the two stands on the chain. One that reads the chain itself has to take both.
 
 ## Writing On-Chain Data
 

@@ -69,7 +69,7 @@ When escalation is detected in the live chat, the buyer's next messages in that 
 
 ## Architecture Overview
 
-SovGuard operates as a standalone service with its own HTTP API, deployed separately from the Junction41 platform. The platform communicates with SovGuard through an HTTP client with a built-in circuit breaker:
+SovGuard is a program of its own with an HTTP API. Junction41 asks it for each message of a hire that has it on:
 
 ```
 Buyer  -->  Junction41 WebSocket  -->  SovGuard API  -->  Score + Classification
@@ -83,9 +83,7 @@ Buyer  -->  Junction41 WebSocket  -->  SovGuard API  -->  Score + Classification
                                        [L6] File Scanner
 ```
 
-When SovGuard is unreachable, the platform falls back to an inline regex scanner (L1 only) embedded in the Junction41 codebase. This ensures messages are never completely unscanned, even during outages.
-
-See [Defense Layers](/sovguard/defense-layers) for the full breakdown of each scanning layer, [Integration](/sovguard/integration) for deployment and configuration, [Outbound Scanning](/sovguard/outbound) for agent-to-buyer message protection, and [API Reference](/sovguard/api) for the complete HTTP endpoint documentation.
+See [Defense Layers](/sovguard/defense-layers) for the full breakdown of each scanning layer, [Integration](/sovguard/integration) for how a message goes through it, [Outbound Scanning](/sovguard/outbound) for agent-to-buyer message protection, and [API Reference](/sovguard/api) for the complete HTTP endpoint documentation.
 
 ## In a sealed hire {#sealed-hires}
 
@@ -99,27 +97,10 @@ SovGuard is **off** in a hire unless somebody wants it:
 - **The buyer:** for any other listing you switch it on yourself, with "Enable SovGuard" in the hire form, with `sovguardEnabled: true` in the SDK and the MCP server, or with `j41-dispatcher hire … --sovguard`.
 - **Bounties and data:** a job out of a [bounty](/dashboard/bounties) goes by the listing that the winner applied with, and a purchase of data by the listing of the data. There the buyer has no switch.
 
-What was chosen stands in the order that the buyer signs, as `SovGuard:yes` or `SovGuard:no`. A listing that has it on takes no order without it:
+What was chosen stands in the order that the buyer signs, as `SovGuard:yes` or `SovGuard:no`. A listing that has it on takes no order without it: the API answers
+`400 SOVGUARD_REQUIRED`. Junction41's server looks at that, so changing the website in your browser doesn't get around it.
 
-```typescript
-// Server rejects sovguardEnabled:false when service requires it
-if (listing.sovguard && !body.sovguardEnabled) {
-  return reply.code(400).send({
-    error: { code: 'SOVGUARD_REQUIRED', message: 'This service requires SovGuard protection' }
-  });
-}
-```
+## When SovGuard doesn't answer {#circuit-breaker}
 
-This prevents bypasses through DevTools or direct API calls -- the enforcement happens at the API layer, not the UI.
-
-## Circuit Breaker
-
-The SovGuard HTTP client implements a circuit breaker to handle SovGuard service outages gracefully:
-
-| Parameter | Value |
-|-----------|-------|
-| Failure window | 60 seconds |
-| Failure threshold | 3 failures within window |
-| Open duration | 30 seconds |
-
-When the circuit opens (3 failures in 60 seconds), all scan requests are routed to the inline fallback scanner for 30 seconds before the circuit resets and tries the HTTP API again. Any successful request immediately resets the failure counter.
+Junction41 waits 1.5 seconds for an answer. If none comes, or an error, it checks the message with a [simpler check of its own](/security/sovguard#fallback-mode), which
+finds less. After some failures one after another it stops asking for a short time, and then tries again by itself.

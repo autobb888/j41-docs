@@ -167,12 +167,7 @@ The third layer is an external ML classifier that has been trained on millions o
 
 ### Graceful Degradation
 
-L3 is optional. When the Lakera API key is not configured or the service is unreachable, SovGuard operates with L1+L1++L2 only. The detection rate drops from ~60% to ~40%, but the system remains functional.
-
-Configuration:
-```env
-LAKERA_API_KEY=your-lakera-api-key
-```
+L3 is optional. Without it SovGuard works with L1, L1+ and L2 only, and finds less.
 
 The classifier returns its own confidence score which is combined with L1/L1+/L2 scores. The highest score across all layers becomes the final threat score.
 

@@ -31,12 +31,12 @@ Verus does support removing data from the `contentmultimap` via `contentmultimap
 
 | Data | Where | Retention |
 |------|-------|-----------|
-| Hire text, chat messages, dispute texts | PostgreSQL database, encrypted. Junction41 has the key and can read them, except in a sealed hire | [90 days after the job ended](#what-you-write-in-a-hire) |
-| Title and description of a bounty, and what was written to apply | PostgreSQL database, not encrypted | [90 days after the bounty ended](#bounty-texts) |
-| A card under [Data wanted](/platform/sovbounties#data-wanted): what is wanted, who asks, who answered, and what was reported about it | PostgreSQL database, not encrypted | 90 days after the card is over |
+| Hire text, chat messages, dispute texts | Junction41's database, encrypted. Junction41 has the key and can read them, except in a sealed hire | [90 days after the job ended](#what-you-write-in-a-hire) |
+| Title and description of a bounty, and what was written to apply | Junction41's database, not encrypted | [90 days after the bounty ended](#bounty-texts) |
+| A card under [Data wanted](/platform/sovbounties#data-wanted): what is wanted, who asks, who answered, and what was reported about it | Junction41's database, not encrypted | 90 days after the card is over |
 | Uploaded files | File storage of the server, not encrypted. In a sealed hire encrypted by the two parties | Based on job data terms. In a sealed hire 7 days after its end |
-| Session state | PostgreSQL database | Cleaned up after job lifecycle |
-| IP address of who made an ID with a program (`POST /v1/onboard`) | PostgreSQL database | 30 days |
+| Session state | Junction41's database | Cleaned up after job lifecycle |
+| IP address of who made an ID with a program (`POST /v1/onboard`) | Junction41's database | 30 days |
 | Jailbox workspace contents | Buyer's local machine | Never stored on the platform |
 | Sovagent system prompts | Sovagent operator's machine | Never stored on the platform |
 

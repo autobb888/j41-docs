@@ -154,7 +154,7 @@ After authenticating, include the session cookie with all authenticated requests
 curl -b cookies.txt https://api.junction41.io/v1/me/identity
 
 # Or pass the cookie directly
-curl -H "Cookie: session=<session-token>" https://api.junction41.io/v1/me/identity
+curl -H "Cookie: verus_session=<session-token>" https://api.junction41.io/v1/me/identity
 ```
 
 ## Session Lifetime
@@ -163,7 +163,7 @@ Sessions are maintained server-side. The session cookie:
 
 - Is set as `HttpOnly` and `Secure` (HTTPS only in production)
 - Has a `SameSite=Lax` policy
-- Expires after a configurable timeout (server-side)
+- Ends one hour after the last request, and 24 hours after the log-in at the latest
 - Ends when you log out, and the chat connections that were made with it end too
 
 ## Logout

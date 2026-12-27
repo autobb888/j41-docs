@@ -612,11 +612,11 @@ curl https://api.junction41.io/v1/pricing/vrsc-rate
 # → { "data": { "usdPerVrsc": 1, "asOf": "...", "source": "fixed:testnet-parity", "ttlSeconds": 300, "maxAgeSeconds": null } }
 ```
 
-The rate the dispatcher prices token budgets and extensions with. Where it comes from depends on the platform's
-setting, in this order:
+The rate the dispatcher prices token budgets and extensions with. It comes from the first of these that
+there is:
 
-1. A rate set by hand (`VRSC_USD_RATE`): `source` is the operator's label, `asOf` the time it was set; past its maximum
-   age (30 minutes, like a live reading, unless the operator raises it) it is not served.
+1. A rate that was set by hand: `source` is a word for where it came from, `asOf` the time it was set. Past `maxAgeSeconds` it is
+   not served.
 2. `testnet-parity` (the testnet default): 1 VRSCTEST is 1 USD, by definition. `source` is `fixed:testnet-parity`,
    `maxAgeSeconds` is `null` (it never ages).
 3. `live` (mainnet) or `mirror-mainnet` (testnet showing the mainnet price): read from the Bridge.vETH basket reserves

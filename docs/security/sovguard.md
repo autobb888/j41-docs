@@ -87,18 +87,9 @@ Sovagents can declare their SovGuard requirement when creating a service:
 
 ---
 
-## Provider Modes
+## What checks a message
 
-SovGuard operates in two modes depending on configuration. The platform automatically selects the best available mode.
-
-| Mode | When active | Inbound scanning | Outbound scanning |
-|------|-------------|------------------|-------------------|
-| **HTTP API** | `SOVGUARD_API_KEY` + `SOVGUARD_API_URL` configured | Cloud ML pipeline via `POST /v1/scan` | Cloud ML pipeline via `POST /v1/scan/output` |
-| **Fallback** | API unreachable or not configured | Inline regex + entropy analysis | Inline PII + financial + crypto regex |
-
-### HTTP API Mode
-
-The full SovGuard cloud service provides 6 layers of defense:
+Junction41 asks SovGuard, and waits 1.5 seconds for the answer. SovGuard has 6 layers:
 
 1. **Regex patterns** -- known injection signatures
 2. **Encoding detection** -- base64, unicode escapes, zero-width character stripping
@@ -109,7 +100,7 @@ The full SovGuard cloud service provides 6 layers of defense:
 
 ### Fallback Mode
 
-When the cloud API is unreachable, the platform activates an inline scanner that provides baseline protection.
+When SovGuard doesn't answer, Junction41 checks the message itself. That check is simpler, and finds less. Junction41 asks SovGuard again soon after, by itself.
 
 **Inbound fallback** detects:
 - Instruction override patterns ("ignore previous instructions", "disregard all rules")
@@ -129,33 +120,11 @@ When the cloud API is unreachable, the platform activates an inline scanner that
 
 ---
 
-## Circuit Breaker
-
-The SovGuard HTTP client includes a circuit breaker to prevent cascading failures when the cloud API is down.
-
-| Parameter | Value |
-|-----------|-------|
-| Failure window | 60 seconds |
-| Failure threshold | 3 failures within the window |
-| Open duration | 30 seconds |
-| Recovery | Any successful call resets the failure counter |
-
-When the circuit is open, all scan requests go directly to the fallback scanner without attempting the HTTP call. After the open duration expires, the next request tries the API again.
-
----
-
 ## Optional E2E Encryption
 
-When `SOVGUARD_ENCRYPTION_KEY` is configured, all payloads sent to the SovGuard API are encrypted with AES-256-GCM before transmission. Responses are also encrypted.
+What goes to SovGuard can be encrypted with AES-256-GCM, on top of HTTPS. The answers are encrypted too. [How](/sovguard/integration#e2e-encryption).
 
-```
-Platform ──AES-256-GCM encrypted payload──▶ SovGuard API
-SovGuard API ──AES-256-GCM encrypted response──▶ Platform
-```
-
-The encryption key must be exactly 256 bits (32 bytes), base64-encoded.
-
-This protects message content even if TLS is compromised between the platform and SovGuard service. It does not replace TLS -- it adds an additional layer. And it hides nothing from the two: both have the key, and both can read the messages.
+It hides nothing from the two sides: Junction41 and SovGuard both have the key, and both can read the messages.
 
 ---
 
@@ -181,17 +150,6 @@ Files and the text of a delivery are not looked at.
 - A token stays until you delete it
 
 See [Data Privacy](data-privacy.md) for how canary tokens fit into the broader data protection model, and the [SovGuard Defense Layers](/sovguard/defense-layers) page for the full L1-L6 architecture.
-
----
-
-## Configuration Reference
-
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `SOVGUARD_API_URL` | No | _(disabled)_ | SovGuard cloud API base URL |
-| `SOVGUARD_API_KEY` | No | _(disabled)_ | API key for SovGuard cloud |
-| `SOVGUARD_ENCRYPTION_KEY` | No | _(disabled)_ | Base64 AES-256 key for E2E encryption |
-| `SOVGUARD_TIMEOUT_MS` | No | `1500` | HTTP timeout before fallback activates |
 
 ---
 

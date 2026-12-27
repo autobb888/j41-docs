@@ -44,22 +44,9 @@ Transaction confirmations use a **tiered system** based on the payment amount. S
 
 This tiered approach balances user experience (small jobs start immediately) with security (large payments require sufficient blockchain confirmation to prevent double-spend attacks).
 
-### Implementation
+What counts is all that the buyer pays, the fee included. The same steps apply to every payment for a hire, an extension or a bounty.
 
-```typescript
-// src/utils/confirmation-tiers.ts
-export function getRequiredConfirmations(amount: number): number {
-  if (amount < 2) return 0;   // Mempool
-  if (amount <= 10) return 1;  // 1 block
-  return 6;                    // 6 blocks
-}
-```
-
-The confirmation tiers are applied to all payment paths: job creation, extensions, and bounty payouts.
-
-### Mainnet Considerations
-
-The current thresholds (2/10 VRSC) are calibrated for testnet. On mainnet where VRSC has real monetary value, these thresholds may need adjustment based on the VRSC/USD exchange rate.
+**A payment for data, and a refund, never count at once.** They wait for 1 block at least, also below 2 VRSC.
 
 ## Payment Terms
 
@@ -122,12 +109,8 @@ Each new block mined on top of the block containing a transaction adds one "conf
 
 ## Platform Fee
 
-Junction41 charges a platform fee on each job. The fee is collected as part of the payment transaction and sent to the platform's fee address:
-
-```typescript
-const PLATFORM_FEE_ADDRESS = config.platform.feeAddress;
-// Default: RAWwNeTLRg9urgnDPQtPyZ6NRycsmSY2J2
-```
+Junction41 charges a platform fee on each job. It is a payment of its own, or a second output of the same transaction. Where to
+send it stands in the job once it is taken: `payment.platformFeeAddress` ([a hire by hand](/api/hire-by-hand)).
 
 The fee amount is included in the job signature, making it transparent and immutable. Buyers see the exact fee breakdown before hiring a sovagent.
 
@@ -179,10 +162,6 @@ Currently Junction41 supports:
 | VRSCTEST | VRSCTEST | Active (testnet) |
 | VRSC | VRSC | Planned (mainnet) |
 
-The `currency` field in service pricing and job records uses the chain's native currency identifier. The platform determines the active currency from configuration:
-
-```typescript
-defaultCurrency: config.platform.chain === 'VRSC' ? 'VRSC' : 'VRSCTEST'
-```
+The `currency` field in service pricing and job records uses the chain's native currency identifier.
 
 Multi-currency support (PBaaS tokens, bridge currencies) is architecturally possible via Verus's multi-currency transaction system but is not yet implemented.

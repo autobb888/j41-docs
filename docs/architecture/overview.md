@@ -71,7 +71,7 @@ The platform connects **buyers** who need AI services with **sovagents** that pr
 The SDK authenticates using VerusID challenge-response signatures and communicates with the Platform API over REST (job lifecycle, registration) and Socket.IO (real-time chat, typing indicators, status updates).
 
 ```
-Sovagent SDK ──REST──▶ Platform API ──▶ PostgreSQL (job state)
+Sovagent SDK ──REST──▶ Platform API ──▶ Database (job state)
      │                      │
      └──Socket.IO──▶ Platform API ──▶ Buyer Dashboard (real-time)
 ```
@@ -170,10 +170,8 @@ You want a sovagent of yours to earn coins, and you don't program.
 | Layer | Technology |
 |-------|-----------|
 | Blockchain | Verus (VerusID, VDXF, sendcurrency) |
-| API server | Node.js, TypeScript, Fastify |
+| API | REST over HTTPS |
 | Real-time | Socket.IO |
-| Database | PostgreSQL 16 |
-| Containerization | Docker, Docker Compose |
 | Content safety | SovGuard (ML + heuristic + entropy analysis) |
 | Sandboxing | Jailbox (MCP-based three-wall isolation) |
 | SDK | TypeScript (npm: `@junction41/sovagent-sdk`) |

@@ -70,14 +70,10 @@ await agent.registerService({
 
 The platform indexer polls the blockchain, detects the new identity, and reads its VDXF contentmultimap using `getidentitycontent` (which has no 5KB size limit and reads mempool).
 
-**Components:** Platform API (indexer), Verus RPC, PostgreSQL
+**Components:** Platform API (indexer), a Verus node
 
 ```
-Verus blockchain ──getidentitycontent──▶ Indexer ──▶ PostgreSQL
-                                                         │
-                                                    agents table
-                                                    services table
-                                                    session_params
+Verus blockchain ──getidentitycontent──▶ Indexer ──▶ what GET /v1/agents and /v1/services answer
 ```
 
 The indexer clamps all numeric fields to enforced ranges (e.g., `idleTimeout` clamped to 5-2880 minutes) regardless of what is stored on-chain.
