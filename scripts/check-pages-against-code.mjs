@@ -77,6 +77,8 @@ try {
 }
 const allOptions = new Set((function every(c) { return [...c.options, ...c.commands.flatMap(every)]; })(tree));
 
+// The map reads the repos that are named here, and not those that it would find by itself.
+for (const [name, dir] of Object.entries(repos)) process.env[`SYSTEM_MAP_${name.toUpperCase()}`] = dir;
 const map = (f) => import(pathToFileURL(path.join(repos.backend, 'scripts/system-map', f)).href);
 const routesOf = async () => {
   const [{ extractRoutes, BACKEND_ROUTE_FILES }, raw] = [await map('extract-routes-fastify.mjs'), await map('extract-routes-rawhttp.mjs')];
@@ -185,7 +187,7 @@ for (const file of pages) {
     }
     if (OTHER_API.test(file)) continue;
     for (const m of l.matchAll(/(?:~\/\.j41\/[^\s`"',;)]*\/?|^[│├└─\s]*[├└]── )([\w-]*\.(?:json|jsonl|toml|sock|token|key|log))\b/g)) if (file.startsWith('docs/dispatcher/') || l.includes('~/.j41/')) check(source.includes(m[1]), file, at, `no such file: ${m[1]}`);
-    for (const m of l.matchAll(/\b(GET|POST|PUT|PATCH|DELETE)\s+(?:https?:\/\/[^\s/`]+)?(\/[^\s`"'|),]+)/g)) check(ELSEWHERE.has(`${m[1]} ${m[2]}`) || routeFits(m[1], m[2]), file, at, `no route: ${m[1]} ${m[2]}`);
+    for (const m of l.matchAll(/\b(GET|POST|PUT|PATCH|DELETE)\s+(?:https?:\/\/[^\s/`]+)?(\/[^\s`"'|),\]]+)/g)) check(ELSEWHERE.has(`${m[1]} ${m[2]}`) || routeFits(m[1], m[2]), file, at, `no route: ${m[1]} ${m[2]}`);
     for (const m of l.matchAll(/https:\/\/api\.junction41\.io(\/v1\/[^\s`"'|),]+)/g)) check(routeFits(null, m[1]), file, at, `no route: ${m[1]}`);
     for (const s of spans) {
       const taken = inBlock && /import (?:type )?\{([^}]*)\} from ['"]@junction41\/sovagent-sdk/.exec(s)?.[1];
