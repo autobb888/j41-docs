@@ -11,10 +11,11 @@ const letters = (s) => s.replace(/[\s…]/g, '').length;
 const ENOUGH = 0.4;
 const ENOUGH_IN_GAP = 0.8;
 
-/** The files of these repos, without their tests. */
+/** The files of these repos, without their tests, and their installer. */
 export function sourceOf(dirs) {
-  return dirs.flatMap((dir) => fs.readdirSync(path.join(dir, 'src'), { recursive: true })
-    .filter((f) => /\.[cm]?[jt]sx?$/.test(f) && !/\.test\.|\.d\.ts$/.test(f)).map((f) => fs.readFileSync(path.join(dir, 'src', f), 'utf8')));
+  return dirs.flatMap((dir) => [...fs.readdirSync(path.join(dir, 'src'), { recursive: true })
+    .filter((f) => /\.[cm]?[jt]sx?$/.test(f) && !/\.test\.|\.d\.ts$/.test(f)).map((f) => path.join(dir, 'src', f)), path.join(dir, 'scripts/install.sh')]
+    .filter((f) => fs.existsSync(f)).map((f) => fs.readFileSync(f, 'utf8')));
 }
 
 /**

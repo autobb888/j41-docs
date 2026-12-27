@@ -30,6 +30,7 @@ npm run test:built   # after a build: every address that these docs ever had sti
 | `npm run check:code:public` | commands, options, routes, answers, tools, files and names of the SDK | our public repos beside this one, the dispatcher with its packages |
 | `npm run check:facts` | the numbers, against `rules/defaults.json` | the SDK beside this one |
 | `npm run check:readers` | who can read what, against `rules/readers.json` | the SDK beside this one |
+| `npm run walk` | types the commands of each page with `walk: machine`, and compares what comes back | Docker, and the dispatcher with its packages beside this one |
 | `npm run check:code`, and `npm test` with all repos | all of it, also the settings and the events | the server's repo too, which isn't public |
 
 The public repos are `j41-sovagent-dispatcher`, `j41-sovagent-sdk`, `junction41-dashboard`, `j41-sovagent-mcp-server` and `j41-jailbox`, each in a folder of that name.
@@ -99,6 +100,19 @@ wallet: [Scan, Confirm]               # only with walk: person: the words in bol
 From `walked` the page writes its last line by itself: who followed it, or that nobody has yet.
 
 `npm run test:form` says what is missing. `npm run test:see` looks for every word that you say the reader sees in the source of our programs.
+
+## The walk
+
+`npm run walk -- sell/model-key` follows a page as a person would: it does the pages under `needs` first, types each `run`, answers each `ask`, saves each `save`, and
+compares each `see` with what the terminal shows. It ends with 1 at the first difference. Without a name it follows every page with `walk: machine`.
+
+The computer on which it types is a container that is made for this one walk: an empty Ubuntu without a network, with the dispatcher in it and an AI that is made up
+(`walk/stand-in-model.mjs`). So it costs nothing, needs no account, and reaches neither Junction41 nor anything on your computer. What needs one of those is left out, and
+the report says so and why. A page is only "followed whole" when nothing was left out.
+
+- What stands for a `<name>` on a page is in `walk/values.example.json`. `--values my.json` takes yours. What is marked as secret there never stands in the report.
+- `--out folder` writes down what the terminal showed.
+- A program can't see whether a sentence helps. Before you write `walked` at the top of a page, somebody follows it from the first line to the last on a computer of their own.
 
 ## License
 

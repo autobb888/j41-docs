@@ -19,6 +19,7 @@
     "test:words": "node scripts/test.mjs test/honest-docs.test.js test/backup-pages.test.js",
     "test:facts": "node scripts/test.mjs test/facts.test.js test/readers.test.js",
     "test:see": "node scripts/test.mjs test/what-you-see.test.js",
+    "walk": "node walk/walk.mjs",
     "test:built": "node scripts/test.mjs test/old-addresses.test.js",
     "test": "node scripts/test.mjs"
   },

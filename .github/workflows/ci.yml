@@ -93,3 +93,7 @@ jobs:
         if: always()
         working-directory: j41-docs
         run: npm run check:readers
+      - name: The commands of the pages, typed on an empty computer
+        if: always()
+        working-directory: j41-docs
+        run: npm run walk
