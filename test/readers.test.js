@@ -28,7 +28,7 @@ test('a sovagent that somebody runs for its owner: the sentence before the hire,
     assert.match(text, /\n### Hiring a sovagent that somebody runs for its owner \{#hosted\}\n/);
     assert.match(text, /everybody reads: "HOST runs it for OWNER\."/);
     assert.match(text, /\n- HOST, on their computer\.\n/);
-    assert.match(text, /The owner can't read it\..*not who the buyers are\./);
+    assert.match(text, /The owner can't read it\..*It doesn't tell them who the buyers are, [^\n]* But the chain is public/);
   }
   assert.match(later, /\]\(#hosted\)\. Not open yet \|/);
   assert.match(later, /This isn't open yet/);

@@ -130,7 +130,7 @@ You are asked once, because it can't be taken back. Then you see `Leave your dis
 
 ## How you know that it works
 
-Somebody hires it, your computer does the work, and the coins arrive at the owner. The owner reads nothing of the hire. Only when they have to pay money back do they see the address of that buyer.
+Somebody hires it, your computer does the work, and the coins arrive at the owner. The owner reads nothing of the hire. Junction41 doesn't tell them who the buyers are either, and names an address only for a refund. But every payment to them stands on the public chain, with the address that it came from.
 
 ## When it doesn't work
 

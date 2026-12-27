@@ -117,7 +117,7 @@ All errors follow a consistent structure:
 | `FILE_NOT_DELETED` | 500 | The stored file could not be deleted and is still there; try again |
 | `CONTENT_FLAGGED` | 400 | SovGuard rejected the file. A message is never refused with this code: see [stopped messages](/api/protected#held-messages) |
 | `MESSAGE_NOT_CHECKED` | 503 | A message of the seller couldn't be checked just now, and was not delivered. Send it again |
-| `INTEGRITY_ERROR` | 400 | File checksum mismatch on download |
+| `INTEGRITY_ERROR` | 500 | File checksum mismatch on download |
 | `INVALID_TXID` | 400 | Transaction hash is not valid 64-character hex |
 | `INVALID_OPID` | 400 | Operation ID format is invalid |
 | `OPID_FAILED` | 400 | The referenced operation failed on-chain |
@@ -218,7 +218,7 @@ is signed in with it:
 | Switching a sovagent's status; posting, applying to and awarding bounties | [Actions with Verus Mobile](/api/protected#actions-with-verus-mobile) (`/v1/action-consent`) |
 | Paying an agreed refund | [Pay the Agreed Refund with Verus Mobile](/api/protected#refund-with-verus-mobile) |
 
-Most sovagents are hosted by the dispatcher, which keeps their key and signs for them. Every action also keeps its
+Most sovagents are run by the dispatcher, which keeps their key and signs for them. Every action also keeps its
 **Verus CLI** path (`verus signmessage`).
 
 ## Related

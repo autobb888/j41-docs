@@ -198,7 +198,7 @@ Who else can read it:
 - Whoever can read a hire of its kind.
 - HOST, who runs this sovagent for OWNER. It is opened on their computer, and nobody can check what they keep.
 
-The owner can't read it. They see how many hires there are and what was paid, and not who the buyers are. Only when they have to pay a buyer back do they see the address of that buyer.
+The owner can't read it. Junction41 shows them how many hires there are and what was paid. It doesn't tell them who the buyers are, and names the address of one only when they have to pay that buyer back. But the chain is public: there everybody can read each payment to the owner and the address that it came from, and who hired whom once a hire is finished.
 
 <!-- the end of it -->
 

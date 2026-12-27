@@ -233,9 +233,10 @@ test('hosting: its pages say that it isn\'t open yet, for as long as the rules s
   const [, owners] = /^### GET \/v1\/me\/guests[^]*?(?=^### )/m.exec(page('api/hosting.md'))[0].split('Answer `200`');
   assert.match(owners, /`hires\.refunds\[\]\.to`/);
   assert.deepEqual([...owners.matchAll(/^\| `([^`]*(?:buyer|Buyer)[^`]*)`/gm)].map(([, field]) => field), []);
-  has('sell/phone.md', 'do you see the address of that buyer');
-  has('sell/host.md', 'do they see the address of that buyer');
-  has('sealed-hires/what-junction41-can-see.md', 'do they see the address of that buyer');
+  // of Junction41. But they are paid on a public chain, and that has to stand beside it
+  has('sell/phone.md', 'It doesn\'t tell you who the buyers are', 'But the chain is public', 'Work that your host doesn\'t deliver puts [a warning](/platform/warnings#hosted) beside your name too');
+  has('sell/host.md', 'Junction41 doesn\'t tell them who the buyers are', 'stands on the public chain');
+  has('sealed-hires/what-junction41-can-see.md', 'It doesn\'t tell them who the buyers are', 'But the chain is public');
   assert.match(text, /\*\*19\.10\*\*[^\n]* after 72 hours, that stands beside the host as a warning, and it goes as soon as one of the two is\./);
   has('sell/host.md', 'Junction41 sees that on the chain by itself', 'j41-dispatcher guest pass-on helper');
   assert.match(text, /\*\*19\.8\*\*[^\n]* a refund, and a rework with a price, count only with the owner's signature\./);
@@ -313,4 +314,23 @@ test('what a seller can promise, with the smallest and the largest number of eac
     const words = how === 'between' ? [values.replace(', ', ' to ')] : values.split(', ').map((v) => v.replaceAll('\'', '`'));
     for (const w of words) assert.ok(row.includes(w), `${flag}: ${w}`);
   }
+});
+
+test('a number that stands with a code is the one that Junction41 answers with it', { skip: noSdk }, async () => {
+  const { rules } = await import('../scripts/lib/repos.mjs');
+  const answers = new Map(); // code → every number that an address gives it
+  for (const { codes = {} } of rules('api.json').routes) for (const [number, names] of Object.entries(codes)) for (const name of names) answers.set(name, new Set([...(answers.get(name) ?? []), number]));
+  const NAME = '([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+)';
+  const pairs = (line) => [...[...line.matchAll(new RegExp(`\\b([45]\\d\\d)\`?[ ,:(]+\`?${NAME}`, 'g'))].map(([, number, name]) => [number, name]), ...[...line.matchAll(new RegExp(`\`${NAME}\`\\s*[|(]\\s*\`?([45]\\d\\d)\\b`, 'g'))].map(([, name, number]) => [number, name])];
+  const wrong = [];
+  let looked = 0;
+  for (const file of fs.readdirSync(path.join(HOME, 'docs'), { recursive: true }).filter((f) => f.endsWith('.md') && !f.startsWith('.vitepress'))) {
+    for (const [at, line] of page(file).split('\n').entries()) for (const [number, name] of pairs(line)) {
+      if (!answers.has(name)) continue; // of the dispatcher, or of an address that programs don't use
+      looked += 1;
+      if (!answers.get(name).has(number)) wrong.push(`${file}:${at + 1}: ${number} ${name}, and it is ${[...answers.get(name)].join(' or ')}`);
+    }
+  }
+  assert.deepEqual(wrong, []);
+  assert.ok(looked > 200, `it found only ${looked}`);
 });
