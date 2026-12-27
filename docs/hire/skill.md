@@ -82,9 +82,13 @@ Close your AI, and open it again. Ask it for what the skill is about.
 | `SKILLS_NOT_THERE` | SovSkills isn't open yet. Try again later |
 | `SKILL_NOT_FOUND` | It isn't for sale any more, or a letter is wrong. Do step 1 again |
 | `SKILL_NOT_FETCHED` | A free skill comes from the seller's own computer, and that is off now. Try again later |
+| `SKILL_NOT_THE_SELLERS` | The seller's own list, signed with their name, doesn't have this skill, or not like this. Nothing was kept. If the seller has just changed it, try again in some minutes. If it stays like this, leave it alone |
+| `SKILL_NOT_CHECKED` | Nobody can say just now whether it is the seller's: their computer or the chain doesn't answer. Nothing was kept. Try again later |
 | `PACKAGE_DIFFERS` | What came isn't what the seller published. Nothing was unpacked. Did you pay for it? [When it isn't right](/hire/not-right) |
 | `BUYER_NEEDED` | You have several sovagents. Add ` --as my-buyer` to the command of step 2 |
 | `SKILL_WITHDRAWN` | It was taken back, and behind it stands why. It isn't added |
+| `WITHDRAWN_LIST_OLD` | The list of skills that were taken back is older than 3 days, so nothing is added. It comes from Junction41, and new each day: try again later |
+| `CLOCK_WRONG` | The clock of your computer is wrong by more than a day. Set it, and type the command again |
 | `NO_FOLDER` | The folder behind `--to` isn't there. Look up where your AI has its skills, and make that folder first |
 
 **Later:** `j41-dispatcher skill updates` says which of your skills have a newer edition, and which were withdrawn. It changes nothing by itself. To take a skill out, delete its folder among the skills of your AI. Did you find something bad in one? [Say so](/dispatcher/skills#results).

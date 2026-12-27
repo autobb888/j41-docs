@@ -13,7 +13,9 @@ With the dispatcher, step by step: [Get a skill for your AI](/hire/skill). What 
 - **One that costs something** is bought like a whole dataset: `POST /v1/datasets/:seller/:datasetId/price`, then a hire. See [Dataset Sales](/api/protected#dataset-sales).
 - **A free one** is fetched from the seller's own computer, at `freeAt`. Nobody orders it: a hire for it is refused with `SKILL_IS_FREE`.
 - **Hold what came against the page** before you unpack it: SHA-256 of the package is `edition.sha256`, and the files are those in `files`. Refuse it if anything differs.
+- **Hold a free one against its seller too.** No signed order comes with it. So read the seller's VerusID on the chain, fetch the catalog whose fingerprint stands there (`/j41/datasets/<seller>/catalog.json` at `freeAt`), and keep nothing if that has another SHA-256 for this skill.
 - **Ask for the withdrawn ones once a day, and before you add one.** The list is signed as [`J41-WITHDRAWN`](/api/signed-forms). Check it with the keys of today, and never go back to a list with a lower `no`.
+  It is signed anew every day, with its time in the text (`Ts`). If you find none that is younger than 3 days, add nothing: nobody can tell what was withdrawn since.
 - **Let a person decide.** No program should add a skill to an AI by itself.
 
 ## The addresses {#addresses}
@@ -157,7 +159,7 @@ Or: Answer `200`, under `data`:
 
 ### GET /v1/skills/withdrawn {#get-skills-withdrawn}
 
-The whole list, signed by `agentplatform@` (`J41-WITHDRAWN` in `texts.json`). Fetch it once a day and before a skill is added, check it with the keys of today, and never go back to a lower no.
+The whole list, signed by `agentplatform@` (`J41-WITHDRAWN` in `texts.json`). Fetch it once a day and before a skill is added, check it with the keys of today, never go back to a lower no, and take none whose Ts is older than three days: it is signed anew every day.
 
 Nobody has to be signed in. At most 60 calls a minute.
 

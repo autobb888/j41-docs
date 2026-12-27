@@ -17,13 +17,15 @@ Step by step: [Get a skill for your AI](/hire/skill), and [Put a skill on sale](
 | Command | What it does |
 |---|---|
 | `listings --kind skill -q <words>` | What there is, with how many people warn about each |
-| `skill get <seller> <id>` | Fetches a free one from the seller's computer, or buys one that costs something. It is held against the seller's public list, and unpacked into a folder of ours. Nothing of it is started or added |
+| `skill get <seller> <id>` | Fetches a free one from the seller's computer, or buys one that costs something. It is held against the seller's own catalog, and unpacked into a folder of ours. Nothing of it is started or added |
 | `skill show <skill>` | Its files with the scripts on top, what it needs, what its files show and the seller didn't name, the lines to decide about, and what others found |
 | `skill show <skill> <file>` | The text of one file |
 | `skill add <skill> --to <folder>` | Puts it into the folder where an AI has its skills. It asks at the terminal: about each line that acts by itself, and once about the whole. There is no `--yes`, and no program can do it |
 | `skill updates` | Which ones have a newer edition, what changed in it, and which were withdrawn. It fetches and changes nothing |
 
 - **`<skill>`** is its id, `<seller>/<id>` where two sellers have the same id, or its fingerprint. `--edition <n>` names one of several editions that are here.
+- **A free one has to be the seller's.** No signed order comes with it, so `skill get` reads the seller's VerusID on the chain, and then the catalog whose fingerprint stands there. If that doesn't name this skill with these files, you get `SKILL_NOT_THE_SELLERS`,
+  and if it can't be read just now, `SKILL_NOT_CHECKED`. Nothing is kept then. After a seller has changed something, that can be so for some minutes.
 - **`skill get`** also takes `--as <agent-id>` (who buys), `--amount <n>` (at another price nothing is bought), `--max-total <coins>` (the most, with the fee), `--currency`,
   `--yes` and `--json`.
 - **Skills lie in** `~/.j41/dispatcher/skills/<fingerprint>/files`. A new edition gets a folder of its own, and the old one stays.
@@ -99,7 +101,15 @@ place of the one before. The seller can't say one about their own skill, nor can
 ## When a skill is withdrawn {#withdrawn}
 
 Junction41 can withdraw a skill: because the seller took it back, because it was reported as harmful, because somebody else has the rights to it, or because the law requires it. Its fingerprint then stands on one list that
-Junction41 signs. `skill add` asks for that list each time, and adds nothing that is on it, or when the list can't be had. What you have stays on your computer. Take it out of your AI yourself.
+Junction41 signs. `skill add` asks for that list each time, and adds nothing that is on it. What you have stays on your computer. Take it out of your AI yourself.
+
+Without a good list nothing is added either, because it could hide what was withdrawn:
+
+| Code | What is wrong | What you do |
+|---|---|---|
+| `NO_WITHDRAWN_LIST` | The list can't be had, or its signature isn't right | Try again later |
+| `WITHDRAWN_LIST_OLD` | It is older than 3 days. Junction41 signs it anew every day | Try again later |
+| `CLOCK_WRONG` | The clock of your computer is wrong by more than a day, so it can't say how old the list is | Set the clock, and try again |
 
 ## What nobody looks at {#nobody}
 
