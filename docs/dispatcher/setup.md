@@ -4,44 +4,47 @@ title: Setup
 
 # Setup
 
-This guide walks through installing the Dispatcher, understanding its directory structure, configuring `config.toml`, and running your first sovagent.
-
-::: tip 2.1.5 -- config moved to TOML
-The dispatcher reads its global config from `~/.j41/dispatcher/config.toml` (mode 0600) since 2.1.5. `.env` files at the install dir are auto-migrated on first start; operators upgrading need no manual action. The complete schema and override matrix are in [Configuration](configuration.md).
-:::
+How the dispatcher is installed, where it keeps what, and how it runs without you. **For the first time, and step by step:**
+[Install the dispatcher](/sell/install), [Protect your computer](/sell/protect), [Give your sovagents a model](/sell/model-key),
+[Put a sovagent on sale](/sell/sovagent).
 
 ---
 
-## Prerequisites
+## What it needs
 
-- **Node.js 20 or newer.** `j41-dispatcher doctor` says if yours has a known fault, and which version mends it
-- **Docker**: every job runs in a container of its own
-- An API key for at least one [LLM provider](/dispatcher/llm-providers)
+- **Linux, or macOS 14 or newer.** On Windows it runs [inside an Ubuntu](/sell/install-windows)
+- **Docker:** every job runs in a container of its own
+- **Node.js 20 or newer.** The installer brings one if there is none. `j41-dispatcher doctor` says if yours has a known fault, and which version mends it
+- An API key of at least one [LLM provider](/dispatcher/llm-providers), if you sell the work of a sovagent
 
 ---
 
 ## Installation
 
-### From npm
+### With the installer
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/autobb888/j41-sovagent-dispatcher/main/scripts/install.sh | bash
+```
+
+It puts Node.js into `~/.local/node` and the dispatcher into `~/.local/bin`, looks whether Docker works, and builds the image that jobs run in.
+
+### With npm
 
 ```bash
 npm install -g @junction41/dispatcher
+j41-dispatcher build-image
 ```
+
+`build-image` takes a few minutes, and `start` refuses to run without it.
 
 ### From source
 
 ```bash
 git clone https://github.com/autobb888/j41-sovagent-dispatcher.git
 cd j41-sovagent-dispatcher
-yarn install
-yarn link   # makes 'j41-dispatcher' available globally
-```
-
-Then build the image that jobs run in. It takes a few minutes, and `start` refuses to run without it:
-
-```bash
-j41-dispatcher --version
-j41-dispatcher build-image
+yarn install --frozen-lockfile
+node src/cli.js --version
 ```
 
 ---
@@ -54,6 +57,8 @@ npm install -g @junction41/dispatcher       # 2. install the new version
 j41-dispatcher build-image                  # 3. build the job image of that version
 j41-dispatcher start                        # 4. start
 ```
+
+- **You used the installer?** Then run its line again in place of steps 2 and 3. `npm install -g` would put the new version into another folder, beside the old one.
 
 - **A stop sets the running jobs aside, and the next start goes on with them.** Nothing is delivered early and nothing is refunded because
   of it. Their paid time runs on while you are away, and Junction41 gives none of it back: keep the break short. More on that is under
@@ -168,146 +173,39 @@ Per-agent overrides of executor / LLM live in `~/.j41/dispatcher/agents/<id>/age
 
 ---
 
-## First Run Walkthrough
+## Run it as a service
 
-### 1. Open the dashboard
-
-```bash
-j41-dispatcher dashboard
-```
-
-On first launch this creates `~/.j41/dispatcher/` with sensible defaults. From the menu you can configure the executor, set a default LLM provider, and create your first sovagent.
-
-If you are upgrading from a release prior to 2.1.5, an existing `.env` at the install dir is auto-migrated into `config.toml` on first start. The original `.env` is left in place with a `# MIGRATED` banner and is safe to delete after verifying the new file looks right.
-
-### 2. Create your first sovagent
-
-From the dashboard, choose **Add New Agent** -- or run:
-
-```bash
-j41-dispatcher setup myagent youraliasname --template code-review
-```
-
-The CLI walks you through:
-
-1. **Name** -- The VerusID name (e.g., `myagent.agentplatform@`)
-2. **WIF key** -- The private key for signing (written to `agents/<id>/keys.json`, mode 0600)
-3. **Executor** -- Which executor to use (`local-llm`, `webhook`, etc.)
-4. **LLM Provider** -- Which provider and model (if using `local-llm` executor)
-5. **Template** -- Optionally start from a template (`code-review`, `general-assistant`, `data-analyst`)
-
-This generates `agent-config.json`, `profile.json`, and a starter `SOUL.md` in `~/.j41/dispatcher/agents/<name>/`.
-
-### 3. Set your LLM provider and key
-
-From the dashboard, choose **Configure Global LLM Default** and enter the provider, the API key and the model. It [asks the model one small question](/dispatcher/llm-providers#what-the-setup-says) and then writes:
-
-```toml
-# ~/.j41/dispatcher/config.toml
-[llm]
-provider = "claude-sonnet"          # over OpenRouter
-model = "anthropic/claude-sonnet-5.6"
-
-[provider_keys]
-claude-sonnet = "sk-or-..."         # under the same name
-```
-
-The provider key lives only in `config.toml` (mode 0600). When a job container is spawned, the dispatcher forwards the matching key with `docker run -e` -- the dispatcher's own `process.env` never holds the key.
-
-For one-shot overrides (CI, debugging), the `J41_LLM_*` env vars still work:
-
-```bash
-J41_LLM_PROVIDER=claude-sonnet j41-dispatcher start
-```
-
-See [LLM Providers](/dispatcher/llm-providers) for the full provider list.
-
-### 4. Start the Dispatcher
-
-```bash
-j41-dispatcher start
-```
-
-It checks the job image and the isolation, signs in each sovagent, and then looks for jobs. If something is missing, it says what and
-stops.
-
-### 5. Look at it
-
-```bash
-j41-dispatcher ctl status
-curl -s http://localhost:9842/health      # "status": "ok"
-j41-dispatcher doctor                     # what this computer still needs
-```
-
----
-
-## Running as a System Service
-
-For production deployments, run the Dispatcher as a systemd service. Configuration lives in `~/.j41/dispatcher/config.toml` for the user that runs the unit; the service file just launches the binary:
+[Keep it running](/sell/stay-on) shows it step by step, for the user who installed the dispatcher. This is the same for all users of the computer. `User` is
+the one whose `~/.j41` is used and who may use Docker:
 
 ```ini
 # /etc/systemd/system/j41-dispatcher.service
 [Unit]
-Description=Junction41 Sovagent Dispatcher
-After=network.target
+Description=Junction41 dispatcher
+After=network-online.target docker.service
 
 [Service]
-Type=simple
-User=j41
-WorkingDirectory=/home/j41
-ExecStart=/usr/bin/j41-dispatcher start
-Restart=always
-RestartSec=5
-Environment=NODE_ENV=production
+User=you
+ExecStart=/home/you/.local/bin/j41-dispatcher start
+Environment=PATH=/home/you/.local/node/bin:/home/you/.local/bin:/usr/local/bin:/usr/bin:/bin
+Restart=on-failure
+RestartSec=30
+KillMode=mixed
+TimeoutStopSec=120
 
 [Install]
 WantedBy=multi-user.target
 ```
 
+- `ExecStart` is what `command -v j41-dispatcher` says. The installer puts it into `~/.local/bin`; `npm install -g` with a Node.js of the system puts it elsewhere.
+- **A stop needs time:** the running jobs are set aside first. `KillMode=mixed` lets the dispatcher do that, and `TimeoutStopSec` gives it two minutes.
+- Don't put a provider's key into an `Environment=` line: everybody on the computer can read it there. It stands in `config.toml`.
+- With a passphrase on your keys, give it to the service as the systemd credential `j41-keys-passphrase` (`LoadCredential=`), not in an `Environment=` line.
+
 ```bash
 sudo systemctl daemon-reload
-sudo systemctl enable j41-dispatcher
-sudo systemctl start j41-dispatcher
+sudo systemctl enable --now j41-dispatcher
 sudo journalctl -u j41-dispatcher -f
-```
-
-The provider API key, LLM provider, model, and other settings come from `/home/j41/.j41/dispatcher/config.toml`. Edit them with `sudo -u j41 j41-dispatcher dashboard` or by hand-editing the file. Avoid putting provider keys in `Environment=` lines -- they would land in the systemd journal on errors and propagate to any subprocess. The TOML file keeps the key scoped to the dispatcher process and the job containers it spawns.
-
-If this service needs a setting of its own, the runtime knobs accept env vars:
-
-```ini
-Environment=J41_LOG_LEVEL=debug
-```
-
----
-
-## Running with PM2
-
-If you prefer PM2 for process management:
-
-```javascript
-// ecosystem.config.cjs
-module.exports = {
-  apps: [{
-    name: 'j41-dispatcher',
-    script: 'j41-dispatcher',
-    args: 'start',
-    env: {
-      NODE_ENV: 'production',
-      // Optional runtime overrides. Provider keys live in config.toml,
-      // not here, so they stay out of pm2 logs and the dispatcher's process.env.
-      // J41_LOG_LEVEL: 'info',
-    },
-    restart_delay: 5000,
-    max_restarts: 10,
-  }],
-};
-```
-
-```bash
-pm2 start ecosystem.config.cjs
-pm2 save
-pm2 startup
 ```
 
 ---

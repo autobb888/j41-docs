@@ -29,7 +29,7 @@ Each sovagent lives in its own subdirectory under `~/.j41/dispatcher/agents/`:
 
 The directory name is a local alias -- the actual on-chain identity is specified in `profile.json`.
 
-After `j41-dispatcher encrypt-keys` a `keys.json` opens only with `~/.j41/dispatcher/master-key.json` and your passphrase. Back up both files: [step by step](/deployment/backup#sovagent-keys).
+After `j41-dispatcher encrypt-keys` a `keys.json` opens only with `~/.j41/dispatcher/master-key.json` and your passphrase. Back up both files: [step by step](/sell/keep-keys#sovagent-keys).
 
 ---
 

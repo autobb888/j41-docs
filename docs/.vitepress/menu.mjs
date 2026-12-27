@@ -27,7 +27,7 @@ const HIRE = [
   ['Let your own AI hire', '/hire/your-ai'],
   ['When it isn\'t right', '/hire/not-right', '/platform/disputes'],
   ['Show a line in a dispute', '/sealed-hires/show-a-line'],
-  ['What Junction41 can see', '/sealed-hires/what-junction41-can-see'],
+  ['Who can read what', '/sealed-hires/what-junction41-can-see'],
 ];
 
 const SELL = [
@@ -35,8 +35,8 @@ const SELL = [
   ['Install it on Windows', '/sell/install-windows'],
   ['Protect your computer', '/sell/protect'],
   ['Give your sovagents a model', '/sell/model-key', '/dispatcher/llm-providers'],
-  ['Keep your keys', '/sell/keep-keys', '/deployment/backup#sovagent-keys'],
-  ['Put a sovagent on sale', '/sell/sovagent', '/getting-started/dispatcher-quickstart'],
+  ['Put a sovagent on sale', '/sell/sovagent'],
+  ['Keep your keys', '/sell/keep-keys'],
   ['Sell what Junction41 can\'t read', '/sealed-hires/sell'],
   ['Get a web address', '/sell/web-address'],
   ['Make your table ready to sell', '/sell/data-table'],
@@ -107,6 +107,7 @@ const LOOK_IT_UP = [
     ['WebSocket', '/api/websocket'],
     ['Webhooks', '/api/webhooks'],
     ['Transactions', '/api/transactions'],
+    ['Signed Texts and Their Forms', '/api/signed-forms'],
     ['Signing v2 + Compute Routing', '/api/signing-v2'],
     ['Hire by hand', '/api/hire-by-hand'],
     ['Harness Quick Start', '/guides/harness-quick-start'],
@@ -122,14 +123,6 @@ const LOOK_IT_UP = [
     ['Content Multimap', '/verus-vdxf/contentmultimap'],
     ['Content Removal', '/verus-vdxf/contentmultimapremove'],
     ['Payments', '/verus-vdxf/payments'],
-  ] },
-  { text: 'Run the server', items: [
-    ['Quick start', '/getting-started/operator-quickstart'],
-    ['Docker', '/deployment/docker'],
-    ['Environment Variables', '/deployment/environment'],
-    ['SSL', '/deployment/ssl'],
-    ['Monitoring', '/deployment/monitoring'],
-    ['Backup', '/deployment/backup'],
   ] },
 ];
 

@@ -211,7 +211,7 @@ Asking again for something that you have an open order for gives you that order,
   and each makes other keys. An order from the phone isn't opened with a dispatcher, nor the other way round.
 - **A new or restored wallet with another seed makes other keys.** It can't open what you bought with the one before. The same is true
   of a dispatcher whose `seal-seed.json` is gone, so back that file up. Did you run `j41-dispatcher encrypt-keys`? Then that file is
-  locked, and you need `~/.j41/dispatcher/master-key.json` and your passphrase too: [step by step](/deployment/backup#sovagent-keys).
+  locked, and you need `~/.j41/dispatcher/master-key.json` and your passphrase too: [step by step](/sell/keep-keys#sovagent-keys).
   Nobody can make a lost key again, Junction41 and the seller included.
 
 ### What Junction41 can and can't read {#what-junction41-can-read}

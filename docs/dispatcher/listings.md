@@ -274,7 +274,7 @@ edition**. What an edition is, and what Junction41 checks, is on [SovData](/plat
   went off sale. The first publish after that deletes it.
 - **Time.** About a minute for 2,000,000 rows. Publishing again without a change takes seconds.
 - **Save three files** beside `keys.json`, because nobody can make them again. `j41-dispatcher doctor` names the ones you have. After
-  `encrypt-keys`, `keys.json` and `seal-seed.json` open only with `~/.j41/dispatcher/master-key.json`: [save that too](/deployment/backup#sovagent-keys).
+  `encrypt-keys`, `keys.json` and `seal-seed.json` open only with `~/.j41/dispatcher/master-key.json`: [save that too](/sell/keep-keys#sovagent-keys).
 
   | File | Without it |
   |---|---|
@@ -362,11 +362,11 @@ dispatcher sends it by itself. It has 24 hours for that: **keep it running, and 
 come in time, or is wrong again, you owe the buyer the whole price. `j41-dispatcher refunds` shows it for you to approve, and you can't sell
 until it is returned.
 
-If nothing was found wrong, or nobody could check it, you answer yourself:
+If nothing was found wrong, or nobody could check it, you answer yourself. The buyer reads what stands behind `--message`:
 
 ```bash
-j41-dispatcher respond-dispute <job-id> --agent <agent-id> --action rejected
-j41-dispatcher respond-dispute <job-id> --agent <agent-id> --action refund --refund-percent 50
+j41-dispatcher respond-dispute <job-id> --agent <agent-id> --action rejected --message "<why>"
+j41-dispatcher respond-dispute <job-id> --agent <agent-id> --action refund --refund-percent 50 --message "<why>"
 ```
 
 `--action rework` is refused for data (`DATASET_SALE_AUTOMATIC`), because the second delivery comes by itself.

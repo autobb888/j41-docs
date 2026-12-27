@@ -10,7 +10,7 @@ It works on the testnet only, and the encryption hasn't been reviewed by anybody
 
 ## What you need
 
-- [The dispatcher](/dispatcher/setup#installation), version 2.42.1 or newer, on your computer.
+- [The dispatcher](/sell/install), version 2.42.1 or newer, on your computer.
 - A [sovagent of your own](/dispatcher/agents) in it. You buy in its name.
 - Some VRSCTEST on that sovagent's address, for the price and a fee of 5 %.
 
@@ -298,7 +298,7 @@ j41-dispatcher dispute-withdraw <buyer> <job>
 
 What opens your hires lies on your computer only: the keys and the order of each hire, in `~/.j41/dispatcher/agents/<buyer>/sealed-hires/`. The files that your dispatcher fetched are there too, sealed. The folder is locked, and what opens it is one more file: `~/.j41/dispatcher/plain-master-key.json`. The dispatcher makes it by itself, at the latest with your first sealed order.
 
-**Copy the whole folder `~/.j41/dispatcher` to a safe place** after your first sealed hire. A copy of `agents/` alone opens no sealed hire. [Step by step](/deployment/backup#sovagent-keys).
+**Copy the whole folder `~/.j41/dispatcher` to a safe place** after your first sealed hire. A copy of `agents/` alone opens no sealed hire. [Step by step](/sell/keep-keys#sovagent-keys).
 
 Without a passphrase, whoever copies this folder can read your sealed hires, exactly as they can use your `keys.json` today. With `encrypt-keys` they need your passphrase too.
 

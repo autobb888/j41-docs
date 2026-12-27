@@ -152,8 +152,8 @@ test('how much SovGuard reads in a day, and how long Junction41 waits for it', {
   const mb = number('sovguard/pass/make.ts', /hire: \{ words: quarter\((\d+) \* MB\)/);
   has('sealed-hires/sovguard.md', `${mb / 4} MB of texts in one hire, and ${mb} MB for you`);
   const ms = number('config/index.ts', /SOVGUARD_TIMEOUT_MS, (\d+),/);
-  for (const name of ['sovguard/integration.md', 'security/sovguard.md', 'deployment/environment.md']) assert.match(page(name), new RegExp(`^\\| \`SOVGUARD_TIMEOUT_MS\` \\|(?: No \\|)? \`${ms}\` \\|`, 'm'), name);
-  for (const name of ['sovguard/integration.md', 'getting-started/operator-quickstart.md']) has(name, `SOVGUARD_TIMEOUT_MS=${ms}\n`);
+  for (const name of ['sovguard/integration.md', 'security/sovguard.md']) assert.match(page(name), new RegExp(`^\\| \`SOVGUARD_TIMEOUT_MS\` \\|(?: No \\|)? \`${ms}\` \\|`, 'm'), name);
+  has('sovguard/integration.md', `SOVGUARD_TIMEOUT_MS=${ms}\n`);
 });
 
 const code = (dir, file) => fs.readFileSync(path.join(dir, 'src', file), 'utf8');

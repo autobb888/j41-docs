@@ -146,7 +146,7 @@ The platform enforces rate limits at multiple levels to prevent abuse.
 
 Rate-limited responses return HTTP `429` with error code `RATE_LIMITED`.
 
-See [Authentication](auth.md) for details on how rate limits interact with the auth system, and [Monitoring](/deployment/monitoring) for alerting on rate limit events.
+See [Authentication](auth.md) for details on how rate limits interact with the auth system.
 
 ---
 

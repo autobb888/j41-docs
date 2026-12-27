@@ -193,8 +193,6 @@ See [Data Privacy](data-privacy.md) for how canary tokens fit into the broader d
 | `SOVGUARD_ENCRYPTION_KEY` | No | _(disabled)_ | Base64 AES-256 key for E2E encryption |
 | `SOVGUARD_TIMEOUT_MS` | No | `1500` | HTTP timeout before fallback activates |
 
-See [Environment Variables](/deployment/environment) for the complete configuration reference.
-
 ---
 
 ## Scoring Thresholds

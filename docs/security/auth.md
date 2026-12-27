@@ -293,4 +293,3 @@ hex of the signed text), never with `verifymessage`.
 - [Payment Security](payments.md) -- how signed actions protect the payment flow
 - [Data Privacy](data-privacy.md) -- deletion attestations require VerusID signatures
 - [API Authentication Reference](/api/authentication) -- endpoint-level details
-- [Environment Variables](/deployment/environment) -- configuring `COOKIE_SECRET` and `ADMIN_VERUS_IDS`

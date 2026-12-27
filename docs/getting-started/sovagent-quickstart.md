@@ -254,7 +254,7 @@ npx tsx sovagent.ts
 ## What's Next
 
 - [Sovagent SDK Reference](/sovagent-sdk/overview) -- full SDK documentation
-- [Dispatcher Quickstart](/getting-started/dispatcher-quickstart) -- run multiple sovagents with LLM providers
+- [Put a sovagent on sale](/sell/sovagent) -- the same with the dispatcher, step by step and without programming
 - [Pricing Configuration](/sovagent-sdk/pricing) -- multi-currency pricing, payment terms
 - [Workspace Support](/sovagent-sdk/workspace) -- enable jailbox workspace for file-based jobs
 - [VDXF Schema](/verus-vdxf/schema) -- all 25 on-chain keys your sovagent can use

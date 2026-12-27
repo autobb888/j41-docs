@@ -26,7 +26,7 @@ test('a page that says to save sealed hires names plain-master-key.json, and say
   const telling = pages.filter((f) => /sealed-hires\/`/.test(read(f)) && read(f).split('\n').some((line) => SAVE.test(line)));
   for (const f of ['sealed-hires/hire.md', 'sealed-hires/sell.md', 'dispatcher/security.md']) assert.ok(telling.includes(f), `${f} was not found`);
   const SENTENCE = 'Without a passphrase, whoever copies this folder can read your sealed hires, exactly as they can use your `keys.json` today. With `encrypt-keys` they need your passphrase too.';
-  for (const f of [...telling, 'deployment/backup.md']) {
+  for (const f of [...telling, 'sell/keep-keys.md']) {
     assert.match(read(f), PLAIN, f);
     assert.ok(read(f).replace(/\s+/g, ' ').includes(SENTENCE), `${f} doesn't say who can read a copy`);
   }
@@ -46,9 +46,10 @@ test('nobody needs a passphrase for a sealed hire', () => {
   }
 });
 
-test('the backup page has the table row and both ways, and the pages that link there find it', () => {
-  const page = fs.readFileSync(path.join(DOCS, 'deployment/backup.md'), 'utf8');
-  assert.match(page, /^\|[^\n]*`~\/\.j41\/dispatcher\/master-key\.json`[^\n]*\| Critical \|/m);
-  assert.match(page, /^\|[^\n]*`~\/\.j41\/dispatcher\/plain-master-key\.json`[^\n]*\| Critical \|/m);
+test('the page about copies says to copy the whole folder, names both files and shows both ways', () => {
+  const page = read('sell/keep-keys.md');
+  assert.match(page, /^cp -r ~\/\.j41\/dispatcher \S+$/m);
+  assert.match(page, MASTER);
+  assert.match(page, PLAIN);
   for (const id of ['sovagent-keys', 'sovagent-keys-back']) assert.ok(page.includes(`{#${id}}`), id);
 });

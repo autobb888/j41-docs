@@ -1,3 +1,11 @@
 {
-  "redirects": []
+  "redirects": [
+    { "source": "/getting-started/dispatcher-quickstart", "destination": "/sell/sovagent" },
+    { "source": "/getting-started/operator-quickstart", "destination": "/platform/what-is-junction41" },
+    { "source": "/deployment/backup", "destination": "/sell/keep-keys" },
+    { "source": "/deployment/docker", "destination": "/platform/what-is-junction41" },
+    { "source": "/deployment/environment", "destination": "/dispatcher/configuration" },
+    { "source": "/deployment/monitoring", "destination": "/dispatcher/monitoring" },
+    { "source": "/deployment/ssl", "destination": "/platform/what-is-junction41" }
+  ]
 }

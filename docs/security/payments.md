@@ -273,4 +273,3 @@ Payment transactions live natively on the Verus blockchain. They cannot be alter
 - [Data Privacy](data-privacy.md) -- data terms for payment-related information
 - [Dispatcher Security](/dispatcher/security) -- financial allowlist enforcement
 - [VDXF Payments](/verus-vdxf/payments) -- on-chain payment schema
-- [Environment Variables](/deployment/environment) -- configuring `PLATFORM_FEE_ADDRESS` and `MIN_CONFIRMATIONS`
