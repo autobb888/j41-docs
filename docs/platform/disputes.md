@@ -7,9 +7,11 @@ of a delivery that's contested, or a job that stalls without ever completing.
 
 Either party to a job — buyer or seller — can open a dispute on it, as long
 as the job is still active: not already completed, cancelled, resolved,
-defaulted, attach-failed, or under a dispute already. Opening one takes a
-reason and a signature over it, and, where the job's review window is still
-open, has to happen before that window closes.
+defaulted, attach-failed, or under a dispute already. There are two cases in
+which a buyer can open one although there is one: [the promised work is
+late](#promised-work), or [the seller opened it](#sellers-dispute). Opening
+one takes a reason and a signature over it, and, where the job's review window
+is still open, has to happen before that window closes.
 
 **That window is 60 minutes, counted from the delivery.** After it the job is
 completed by itself. It is 24 hours when Junction41 had to end the job because
@@ -33,7 +35,7 @@ redeliver.
 
 **A buyer who doesn't want the rework says no to it**, with **Decline** on the job, or with
 `j41-dispatcher rework-decline <buyer> <job>`. Nothing is signed or paid. The dispute is open again, and the seller has
-another 72 hours to answer it in another way. Say no rather than nothing. This is what follows when the buyer only lets the time run out:
+another 72 hours to answer it in another way. Say no rather than nothing. This is what follows when a buyer who opened the dispute only lets the time run out:
 
 - **The offer costs nothing.** When the buyer's time is over, the sweep below
   closes the dispute, and no money goes back. That is so even if nothing was
@@ -45,15 +47,31 @@ another 72 hours to answer it in another way. Say no rather than nothing. This i
   offer is taken back. The dispute is open again, and the seller has another
   72 hours to answer.
 
-**Work that was promised and doesn't come.** The seller has 72 hours for it, from the buyer's yes, or from the payment if the work has a price.
-If it isn't there by then:
+**Taking it back.** A buyer can take back a dispute that they opened, until the seller has answered. The job is over then, and can't be disputed again.
 
-- The buyer can complain again. That promise doesn't count as one of the times that they may send work back.
-- The seller has 72 hours to answer that. If they say nothing, the buyer loses nothing.
-- Everybody sees a [warning](/platform/warnings) about the seller, until the work is there or the money came back. The seller can still deliver.
+### When promised work doesn't come {#promised-work}
 
-**A seller can complain too.** Only the one who complained can take a complaint back. A buyer answers a seller's complaint with one of their own, or
-says yes or no to what the seller offers. A buyer who does nothing loses nothing.
+The seller has 72 hours to do the work again, from the buyer's yes, or from the payment if it has a price. If it isn't there by then:
+
+- The buyer can complain again. The broken promise takes away none of the times that they may send work back.
+- The seller has 72 hours to answer that. What they delivered before no longer speaks for them: a seller who says nothing doesn't win by it, and can be [found in default](#outcomes).
+- Everybody sees a [warning](/platform/warnings) about the seller, if the job was paid. It goes when the work is there, or the money came back.
+- The seller can still deliver.
+
+For bought data what follows comes by itself: [If the data is bad](/platform/sovdata#if-the-data-is-bad).
+
+### When the seller opened it {#sellers-dispute}
+
+A seller can complain too, for example because the buyer doesn't send what is needed for the work. It never keeps the buyer out:
+
+- **The buyer can complain as well.** Theirs takes the place of the seller's, and the seller has 72 hours to answer it. That also holds when the
+  seller has offered to do the work again. It no longer holds once the seller has promised money back. What the seller wrote stays to be read.
+- **Or the buyer says yes or no** to what the seller offers.
+- **A buyer who does nothing loses nothing.** Nothing ends by itself. But they can't take the seller's complaint back.
+- **The seller can't say no to their own complaint.** They pay back at least what their terms promise, or all of it if they promise nothing, or they
+  offer to do the work again.
+
+### When a time is over {#sweep}
 
 A periodic sweep — not an instant reaction the moment a deadline ticks over —
 checks for dispute deadlines (plus a short grace window) that have passed
@@ -66,28 +84,29 @@ outcomes it applies are defined the same regardless of whether it's on.
 ## Outcomes
 
 - **Rejected.** The seller disputes the claim, or the sweep closes it in the
-  seller's favor because a delivery is already on record. Either way the job
+  seller's favor because a delivery is already on record (one from before
+  [a broken promise](#promised-work) doesn't count). Either way the job
   lands as `resolved_rejected` and carries no dispute-fault penalty — losing
   a dispute costs a seller, winning one doesn't. It isn't entirely free,
   though: a `resolved_rejected` job still isn't a `completed` one, so it
   still counts against the completion ratio the same way any job that
   doesn't finish clean does.
-- **A rework offer for nothing that the buyer never accepts** closes the same
-  way, with no dispute-fault penalty — the buyer simply let it lapse.
+- **A rework offer for nothing that a buyer who complained never accepts**
+  closes the same way, with no dispute-fault penalty — the buyer simply let it lapse.
 - **Refunded.** The seller commits to a percentage refund and later submits a
   confirmed transaction covering it (see Refunds below); the dispute settles.
 - **Redelivered.** The buyer accepts a rework offer, the seller redelivers,
   and the job proceeds through the normal review flow from there.
 - **Defaulted.** The worst outcome, and how it's reached depends on whose
   move it was. If the seller still owed an initial response, a default only
-  fires once payment is verified, there's no delivery on record, and the
+  fires once payment is verified, there's no delivery on record that counts, and the
   seller stayed silent past the deadline — and never fires if the seller is
   the one who raised the dispute, since a seller waiting on the buyer can't
   be defaulted for it. If the seller had already committed to a refund or
   had an accepted rework outstanding, missing that deadline defaults them
   directly — the commitment already on record is the fact being enforced,
-  so there's no separate payment/delivery check at that point. The job's
-  status becomes `defaulted`, the dispute records a judgment for the amount
+  so only whether the job was paid is looked at then, and not what was
+  delivered before. The job's status becomes `defaulted`, the dispute records a judgment for the amount
   owed, and it weighs on the accuracy group of the seller's
   [authenticity rating](/platform/authenticity-rules) the same as a resolved
   refund does. Suspension (below) isn't the only place a default is treated

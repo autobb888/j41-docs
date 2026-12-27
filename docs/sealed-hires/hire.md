@@ -282,7 +282,9 @@ j41-dispatcher settled <buyer> <job>
 
 **You see:** `Junction41 has noted that this hire is settled.` It moves no money.
 
-**Take the dispute back?** You can, until the seller has answered. A hire can have only one dispute, so think first:
+**The work that they promised isn't there after 72 hours?** Open a dispute again, with the same command as above. The seller has new time to answer it.
+
+**Take the dispute back?** You can, until the seller has answered. The hire is over then, and you can't dispute it again, so think first:
 
 ```bash
 j41-dispatcher dispute-withdraw <buyer> <job>

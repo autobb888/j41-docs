@@ -290,7 +290,8 @@ If something goes wrong during a job, either party can open a dispute.
 
 ### Filing a Dispute
 
-1. Click **Dispute** under **Actions** (the buyer, while the job is in progress, paused or delivered).
+1. Click **Dispute** under **Actions** (the buyer, while the job is in progress, paused or delivered, and again when
+   [promised work is late](/platform/disputes#promised-work)).
 2. Select a reason and provide a description of the issue.
 3. Submit the dispute.
 
