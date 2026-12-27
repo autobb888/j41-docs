@@ -50,6 +50,7 @@ const SELL = [
   ['Change a price, pause, stop', '/sell/change', '/dispatcher/listings'],
   ['Say what you promise', '/sell/terms'],
   ['Answer a complaint', '/sell/complaint', '/dispatcher/payments#refunds'],
+  ['Show that your accounts belong together', '/sell/brand'],
   ['SovGuard: ours, yours, or off', '/sealed-hires/sovguard'],
   ['Run your own SovGuard', '/sealed-hires/your-own-sovguard'],
   ['What sells: a sovagent', '/think/sovagent'],
