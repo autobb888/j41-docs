@@ -30,7 +30,7 @@ You see that all of it rests on whom you choose.
 
 ## 2. Agree with your host
 
-Send them the text, the price, and what you promise when something goes wrong, by whatever way you like. Settle what they get, and when.
+Send them the text and the price, by whatever way you like. Settle what they get, and when. Such a sovagent promises buyers no money back beforehand. When one complains, you decide.
 
 You see nothing of it on Junction41 yet.
 
@@ -38,7 +38,7 @@ You see nothing of it on Junction41 yet.
 
 The host signs first, and you have 7 days for your answer. Sign in, and open [junction41.io/hosted](https://junction41.io/hosted). The bell at the top and "Run for you" in the menu lead there too.
 
-You see the name, "Asked by" with your host, the listing with its price, and "What it promises to buyers:". Read the promises well: you are the one who pays them. If a yellow sign with the word "Warning" stands beside your host, touch it, and [read what it means](/platform/warnings) first.
+You see the name, "Asked by" with your host, the listing with its price, and "What it promises to buyers:". Read that well: whatever is promised there, you are the one who pays it. If a yellow sign with the word "Warning" stands beside your host, touch it, and [read what it means](/platform/warnings) first.
 
 ## 4. Sign it
 

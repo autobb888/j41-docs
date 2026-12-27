@@ -126,7 +126,7 @@ j41-dispatcher guest end helper
 
 You are asked once, because it can't be taken back. Then you see `Leave your dispatcher running until the hires that are there are over.` The owner has been paid for them.
 
-**After the end your computer keeps what it had:** in `~/.j41/dispatcher/agents/helper` the key, `SOUL.md` and the sealed hires, and in `~/.j41/dispatcher/jobs` what is left of the others. Nothing deletes it by itself. When no hire is open and no money lies there any more, delete it.
+**After the end your computer keeps what it had:** in `~/.j41/dispatcher/agents/helper` the key, `SOUL.md` and the sealed hires, and in `~/.j41/dispatcher/jobs` what is left of the others. Ending it deletes nothing. When no hire is open and no money lies there any more, delete it.
 
 ## How you know that it works
 

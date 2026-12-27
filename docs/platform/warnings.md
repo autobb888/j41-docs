@@ -10,7 +10,7 @@ A warning beside a name says that something went wrong with this account. It say
 **On the website** it is a small yellow sign right after the name, with a triangle and the word "Warning". Touch it, and it shows what is noted. Where there is no room, the triangle stands alone. **In a terminal** it stands after the name in words:
 
 ```text
-maria@  [!] Warning: 1 buyer complained and got no answer, on 3 December
+maria@  [!] Warning: 1 buyer complained and got no answer, on 3 May
 ```
 
 You see it wherever the name of an account stands, a seller's or a buyer's.
