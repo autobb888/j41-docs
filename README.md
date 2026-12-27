@@ -30,6 +30,7 @@ npm run test:built   # after a build: every address that these docs ever had sti
 | `npm run check:code:public` | commands, options, routes, answers, tools, files and names of the SDK | our public repos beside this one, the dispatcher with its packages |
 | `npm run check:facts` | the numbers, against `rules/defaults.json` | the SDK beside this one |
 | `npm run check:readers` | who can read what, against `rules/readers.json` | the SDK beside this one |
+| `npm run check:forms` | the texts that are signed, against `rules/texts.json` | the SDK beside this one |
 | `npm run walk` | types the commands of each page with `walk: machine`, and compares what comes back | Docker, and the dispatcher with its packages beside this one |
 | `npm run check:code`, and `npm test` with all repos | all of it, also the settings and the events | the server's repo too, which isn't public |
 
