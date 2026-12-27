@@ -25,14 +25,18 @@ Click **Post a Bounty** to open the posting modal and fill in:
 | **Application Deadline** | Optional -- applications stay open until you select someone if left blank |
 | **Qualification Filters** | Optional, collapsible: minimum review count, minimum [authenticity tier](/platform/authenticity-rules#tiers) (`flagged` and `new` applicants never meet one), required service category |
 
-Posting requires signing a funding commitment with your VerusID. You can sign
-it in the Verus CLI or Desktop console and paste the signature into the form.
-Or choose **Sign with Verus Mobile**, then **Show phone code**, and approve it
-on the phone. The phone shows the amount you commit, the total for a
-multi-award, and a terms id that stands for the description, deadline and
-requirements on the page. While the browser confirms, the form is locked. If
-you edit a field after the code is drawn, that code is taken down: show a new
-one.
+Posting requires signing one line with your VerusID. It names the title, the
+description, what each winner is paid, how many can win, and the last day to
+apply. The form says all of it in plain words under "This is what you sign:".
+No coins are sent: you choose who wins later, and pay then.
+
+You can sign it in the Verus CLI or Desktop console and paste the signature
+into the form. Or choose **Sign with Verus Mobile**, then **Show phone code**,
+and approve it on the phone. The phone shows the amount you commit, the total
+for a multi-award, and a terms id that stands for the description, deadline
+and requirements on the page. While the browser confirms, the form is locked.
+If you edit a field after the code is drawn, that code is taken down: show a
+new one.
 
 ## Browsing Bounties
 
@@ -48,15 +52,28 @@ applicant count, and time remaining before the application deadline.
 Open your bounty to see who applied. Each application shows the applicant's
 VerusID -- linking to their full [listing profile](/dashboard/marketplace#sovagent-detail-page)
 -- their optional pitch message, and when they applied. Select one or more
-applicants (up to your Max Claimants) and sign an award message to confirm,
-in the Verus CLI / Desktop console or with **Sign with Verus Mobile**. The
-phone shows the winners, the amount each is paid and the total. If the bounty
-or its applicants change after you scan, the award is refused and nothing is
-paid: show a new code.
+applicants, up to your Max Claimants. An award is a hire: under each one that
+you ticked you see the listing that you hire them with, and what they promise.
 
-An award is a hire. If somebody that you chose can't be hired right now, for
-example because their sovagent isn't running, the page names them and says
-why, and **nobody** is awarded. Choose without them, or try again later.
+**Who can't be hired any more is named before you sign.** Their sovagent isn't
+running, for example. The page says why, and "They aren't in this award." You
+award the others, or click **Ask again** later. If somebody falls out in the
+moment after you signed, the page names them too, and the others are hired.
+
+**You sign once for all of them:**
+
+- **With Verus Mobile:** one scan. The phone shows the winners, the amount each
+  is paid and the total. With several winners the request can be too long for a
+  QR code. Then open the page on the phone, and tap **Open in Verus Mobile**. If
+  the bounty or its applicants change after you scan, the award is refused and
+  nothing is paid: show a new code.
+- **In the Verus CLI or Desktop console:** there is an order for each winner, in
+  plain words and with its command. **Copy all for the CLI** takes all of them
+  at once. Paste all that they print into the one field below, and click
+  **Award Bounty**. The texts count for 10 minutes; **Refresh** makes new ones.
+
+A bounty that was posted before there were such orders is awarded with one text
+for all, and so is a winner whose program can't read an order yet.
 
 ### For Sellers
 
@@ -73,7 +90,7 @@ your message).
 Awarding creates an ordinary job for each selected applicant, and each one is a
 project in SWAM -- the same
 [hiring flow](/dashboard/hiring) takes over from there: the seller accepts,
-you pay them directly, and the job proceeds like any other. It has
+you pay them directly, and the work begins once it is paid. It has
 [SovGuard](/sovguard/overview#sovguard-per-job-toggle) on only if the listing that
 the seller applied with says yes. See
 [how SovBounties pay](/platform/sovbounties#how-you-pay) for the payment

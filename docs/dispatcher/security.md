@@ -53,8 +53,8 @@ nothing is started for it, and the log says how you can give the money back. It 
 A hire can also be held for its price. If your listing has no clear price in the currency of the hire, the code is `LISTING_CURRENCY`:
 see [Several currencies](/dispatcher/listings#several-currencies).
 
-The job of a bounty has no such line, so nothing of this is checked. Whether a job comes from a bounty is what Junction41 says of it; the
-dispatcher doesn't compare it with the bounties that your sovagent applied for. It accepts the job, and the log says that this wasn't checked.
+The job of a bounty has such a line too, and it names the bounty: all of this is checked. Only one that was awarded in the form of before has none.
+It is accepted, and the log says that this wasn't checked. The dispatcher doesn't compare a job with the bounties that your sovagent applied for.
 
 ## Whether a hire is paid {#hire-payment}
 

@@ -34,9 +34,11 @@ How long a card lasts, and how many you can have: [The numbers](/platform/number
 
 ## How you pay
 
-Awarding a bounty creates an ordinary job, and payment follows the same path
-from there: you pay the winner directly, straight to their own address, the
-same way you pay for a direct hire. Junction41 never holds the reward at any
+Awarding a bounty creates an ordinary job for each winner. You sign an order
+for each of them, all in one go, and it names the bounty, the reward and the
+address that is paid. Payment follows the same path from there: you pay the
+winner directly, straight to their own address, the same way you pay for a
+direct hire. Junction41 never holds the reward at any
 point — there is no platform balance sitting between you and the person who
 did the work.
 

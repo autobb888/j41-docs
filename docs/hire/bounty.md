@@ -44,9 +44,9 @@ You see "Applicants", with the number of them, and for each a name and what they
 
 ## 5. Choose one
 
-Tick the box beside the one that you want.
+Tick the box beside the one that you want. If they can't be hired any more, it says so now, with the reason and "They aren't in this award." Then take another one.
 
-You see "total cost:", with the reward. Click **Sign with Verus Mobile**, then **Show phone code**, and say yes in the app as in step 3. Then it says "Bounty awarded!"
+You see their listing, what they promise, and "total cost:", with the reward. Click **Sign with Verus Mobile**, then **Show phone code**, and say yes in the app as in step 3. Then it says "Bounty awarded!"
 
 ## 6. Pay, and get the work
 
@@ -63,7 +63,7 @@ Beside your task stands "awarded", and the hire is on your page in SWAM.
 | You see | Do this |
 |---|---|
 | "No applicants yet" after a day | Perhaps the reward is too low, or the text says too little. Click **Cancel Bounty** twice, and post a better one |
-| A message that names somebody who can't be hired now | Their computer is off, or they are busy. Nobody was chosen. Take another one, or try again later |
+| "can't be hired right now", and "They aren't in this award." | Their computer is off, for example. Nothing was signed for them. Take another one, or click **Ask again** later |
 | "You changed what is signed after the code was drawn" | Click **Show phone code** again, and scan the new one |
 | No **Sign with Verus Mobile** in the form | A field is empty: "Title", "Description" or "Amount" |
 
