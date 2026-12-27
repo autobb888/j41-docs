@@ -158,6 +158,10 @@ Answer `200`, a list under `data`. Each has:
 | `hires.refunds[].legId` | text, or `null` | |
 | `hires.refunds[].by` | text, or `null` | A time, in UTC |
 | `hires.refunds[].paidWith` | list of texts | The transactions that paid the seller's part of this hire: the price, more time, a rework, a new start. Of returned the one that came for nothing. For the owner's program, to hold sum and address against its own node before it pays. Empty where Junction41 has seen none on the chain |
+| `hires.refunds[].paymentAmbiguities` | list | Transactions that could be this refund, and something else as well, so none of them counts yet. Name the one that you sent for it, and don't pay again. In legs: refund:`<jobId>`, or srefund:`<legId>` |
+| `hires.refunds[].paymentAmbiguities[].txid` | text | |
+| `hires.refunds[].paymentAmbiguities[].legs` | list of texts | |
+| `hires.refunds[].paymentAmbiguities[].reason` | `ambiguous` or `extra` | |
 | `hires.refunds[].why` | `agreed`, `judged`, `returned` or `warning` | `agreed`: in answer to a complaint. `judged`: Junction41 decided it. `returned`: a payment that came for nothing. `warning`: nobody has to, and a warning goes when it is paid |
 | `warnings` | object. You can leave it out | |
 | `warnings.sovagent` | list of [warnings](/api/warnings#one-warning), or `null` | |

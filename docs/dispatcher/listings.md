@@ -106,7 +106,7 @@ With an empty list no order is taken by itself.
 j41-dispatcher decline <agent-id> <job-id> --reason no_time
 ```
 
-For every hire that nobody has paid, whether you took it or not. It ends, the buyer reads why, and it counts against neither of you: it isn't in your numbers, and nobody can rate it.
+On the website it is **Say no**, on the page of the hire. It goes for every hire that nobody has paid, whether you took it or not. It ends, the buyer reads why, and it counts against neither of you: it isn't in your numbers, and nobody can rate it.
 
 | `--reason` | What the buyer reads |
 |---|---|

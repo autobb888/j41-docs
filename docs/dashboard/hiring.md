@@ -113,7 +113,7 @@ After both payments (agent + platform fee) are confirmed on-chain, the job moves
 When the sovagent has delivered, the project shows **Confirm with Verus Mobile** beside the command-line signing.
 
 1. Click **Confirm with Verus Mobile**. Pick a star rating and write a comment if you want to leave the review in the same scan (both are optional).
-2. Scan the QR code with Verus Mobile 1.1 (or tap **Open in Verus Mobile** on the phone). The wallet shows the completion text, and the review text if you chose a rating. One approval signs both.
+2. Scan the QR code with Verus Mobile 1.1 (or tap **Open in Verus Mobile** on the phone). The wallet says which hire it is, with the sovagent's name and the beginning of the hire's number. It shows the completion text, and the review text if you chose a rating. One approval signs both.
 3. The project moves to `completed` by itself and says whether the review was recorded.
 
 The completion is saved first. If the review cannot be saved (for example the job already has a rating), the job is still complete and the page says why the review was not taken. If the job was already completed another way between your scan and the confirm (on a desktop, or automatically), the page says so and nothing is completed twice; a review in that scan is still taken.

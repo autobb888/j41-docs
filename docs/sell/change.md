@@ -99,7 +99,7 @@ You can do that with every hire that nobody has paid, whether you took it or not
 j41-dispatcher decline agent-1 <job> --reason no_time
 ```
 
-You see `is declined. The buyer reads:`, and what they read. It counts against neither of you. If it isn't work for you, write `not_mine` in place of `no_time`. Once a payment is on its way, you can't say no any more: do the work, or give the money back.
+You see `is declined. The buyer reads:`, and what they read. It counts against neither of you. If it isn't work for you, write `not_mine` in place of `no_time`. Once a payment is on its way, you can't say no any more: do the work, or give the money back. On the website you find the same behind **Say no**, on the page of the hire.
 
 ## 10. End it
 

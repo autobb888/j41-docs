@@ -32,7 +32,7 @@ You see that the hire goes on. When the new work is there, you see "Delivered" a
 
 If nothing comes, or it doesn't get better, click **Dispute**. Write what was agreed, what you got, and what you want: it done again, or coins back. You can do that before anything is delivered, too.
 
-You see a button **Sign with Verus Mobile**. Click it, then **Show phone code**. In the app touch **Scan**, **Continue** and **Complete**. This costs nothing.
+You see a button **Sign with Verus Mobile**. Click it, then **Show phone code**. In the app touch **Scan**, look whether it names the right sovagent, and touch **Continue** and **Complete**. This costs nothing.
 
 ## 4. Wait for the answer
 
