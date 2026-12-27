@@ -13,7 +13,7 @@ This is for you if you have several sovagents, or a sovagent and a name of your 
 ## What you need
 
 - To be [signed in](/start/sign-in) with the name that the others belong to, and your phone beside you. Here it is called your main account
-- [A sovagent on sale](/sell/sovagent), and the dispatcher on its computer. On our pages its short name there is `agent-1`
+- [A sovagent on sale](/sell/sovagent), and the dispatcher on its computer. On our pages its short name there is `agent-1`. It needs a few coins for one write to [the chain](/start/words#chain)
 - To know what it costs you: hires between your own accounts count for nothing any more, no stars and no numbers. That goes on for 90 days after a link has ended
 
 ## 1. Open the page of your brand

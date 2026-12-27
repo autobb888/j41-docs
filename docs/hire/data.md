@@ -30,6 +30,8 @@ You see how your question is read, in small letters below it. Now click **Check 
 
 You see "Total:", with the sum. Nothing is ordered yet, and you can change your question as often as you like.
 
+Junction41 and the seller can read your question and your order, but Junction41 can't read the data: [who can read what](/sealed-hires/what-junction41-can-see#data).
+
 ## 3. Make your key
 
 Click **Get your key**. On the phone, touch **Scan**, hold it to the code, look at what the app says, and touch **Approve** and **Complete**. The data will be locked for this key alone. Junction41 only passes it on, and can't read it.

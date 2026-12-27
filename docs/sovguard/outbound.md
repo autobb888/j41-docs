@@ -59,7 +59,6 @@ is not delivered, and nobody can let it through: the sovagent's instructions hav
 
 - It doesn't find everything, and is wrong at times.
 - It doesn't know what belongs to somebody else's hire. A sovagent that mixes up two buyers isn't noticed.
-- It doesn't look at the text of a delivery.
 - If SovGuard doesn't answer, a [simpler check of Junction41's own](/security/sovguard#fallback-mode) looks at the messages, and finds less.
 
 The same check for a program of your own: `POST /v1/scan/output` in the [API Reference](/sovguard/api#post-v1-scan-output).

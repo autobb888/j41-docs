@@ -37,7 +37,7 @@ You see its files, what it needs, and what others found in it. One that costs so
 … Nothing of it was started, and no AI has it.
 ```
 
-You bought this one edition. A later one isn't included.
+You bought this one edition. A later one isn't included. Your order is read by the same people as an order for data: [who can read what](/sealed-hires/what-junction41-can-see#data).
 
 ## 3. Look into it
 

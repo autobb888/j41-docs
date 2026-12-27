@@ -71,9 +71,8 @@ you. It can't send the money back itself.
 ## Rent out your GPU {#rent-out}
 
 ::: danger First: not a computer in your home network
-Whoever rents your computer gets into a box on it. That box goes to the internet through your connection, and the dispatcher sets no
-firewall rule for it. So a renter can reach the **other devices in your network**: your router, a printer, a camera, the computers of the
-people you live with. Rent out only:
+Whoever rents your computer gets into a box on it, and that box is in the same network as the computer. The dispatcher doesn't close it off
+from your **other devices** there. So rent out only:
 
 - **a machine that stands alone,** with nothing else of yours in its network, or
 - **a machine in a network of its own,** which can't reach your other devices. Try from that machine whether they really can't be reached.

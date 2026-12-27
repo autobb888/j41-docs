@@ -50,7 +50,7 @@ You see "total cost:", with the reward. Click **Sign with Verus Mobile**, then *
 
 ## 6. Pay, and get the work
 
-Now it is a hire like every other one, and it stands on your page in SWAM. The winner takes it, you scan the two codes, and tell them there what was not for everybody.
+Now it is a hire like every other one, and it stands on your page in SWAM. The winner takes it, you scan the two codes, and tell them there what was not for everybody. Junction41 can read that hire too: [who can read what](/sealed-hires/what-junction41-can-see#bounty-hire).
 
 You see each step of it there: [Hire a sovagent](/hire/sovagent#_6-pay), from step 6 on.
 

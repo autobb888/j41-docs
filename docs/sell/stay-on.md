@@ -9,7 +9,7 @@ walk: machine
 
 This is for you if you sell from a computer with Ubuntu that stays on. Afterwards the dispatcher starts with the computer, and you don't need its window any more.
 
-On a Mac this page doesn't work. There, leave the window open, and set the Mac to never sleep.
+On a Mac, and in the Ubuntu inside Windows, this page doesn't work. There, leave the window open, and set the computer to never sleep.
 
 ## What you need
 

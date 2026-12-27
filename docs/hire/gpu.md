@@ -33,7 +33,7 @@ You see "received" beside both, and a step "Your machine".
 
 The machine needs a few minutes to start. Until then you see "Credentials not ready yet", and the page looks again by itself.
 
-Then you see "GPU access", with "Host", "Port" and "User". Click **Download** beside "Private key", and save the file. It is the key to the machine, so don't send it to anybody and don't put it into a chat.
+Then you see "GPU access", with "Host", "Port" and "User". Click **Download** beside "Private key", and save the file. It is the key to the machine, so don't send it to anybody and don't put it into a chat. Junction41 has this login too, and can read the hire: [who can read what](/sealed-hires/what-junction41-can-see#computer).
 
 ## 4. Close the key for others
 

@@ -79,7 +79,7 @@ Your offer has to stand on [the chain](/start/words#chain) before the next step.
 
 ## 7. Start the dispatcher, with your address
 
-The word at the beginning lets it use a model on your own computer. Without it, every question of a buyer is refused.
+The word at the beginning lets the dispatcher pass questions on to a program on your own computer or in your home network. Without it, every question of a buyer is refused. It holds for everything that this dispatcher runs, so set it only on a computer that sells a model of its own.
 
 ```bash run stays
 J41_ALLOW_LOCAL_UPSTREAM=1 j41-dispatcher start --webhook-url https://<your-address>

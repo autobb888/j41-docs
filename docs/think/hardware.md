@@ -60,9 +60,7 @@ Junction41 doesn't check this. By selling, you say that you may. This is no lega
 ## The computer itself: read this first {#rent-out}
 
 ::: danger Not a computer in your home network
-Whoever rents your computer gets into a box on it. That box goes to the internet through your connection, and the dispatcher doesn't stop it from reaching the **other devices in your network**: your router, a printer, a camera, the computers of the people you live with.
-
-Rent out only one of these two:
+Whoever rents your computer gets into a box on it, and that box is in the same network as the computer. The dispatcher doesn't close it off from your **other devices** there. So rent out only one of these two:
 
 - **A machine that stands alone,** with nothing else of yours in its network.
 - **A machine in a network of its own,** which can't reach your other devices. Somebody who knows networks can set that up, and has to try from that machine whether your other devices really can't be reached.
@@ -82,7 +80,7 @@ What a renter does on the web also comes from your address. And you can see all 
 | A disk on which Docker can limit how much a box takes | A usual Ubuntu can't do that. It needs a disk for Docker that is set up as `btrfs`, `zfs`, or as `XFS` with `prjquota` |
 | Memory and disk space that you can give away for the whole time | You say how much of each |
 
-One card has one renter at a time. You choose how long a payment lasts, from one hour to seven days, and the box is deleted when the time is over.
+One card has one renter at a time. You choose how long a payment lasts, from one minute to seven days, and the box is deleted when the time is over.
 
 If all of this is there, and the machine stands alone, go on with [Rent out your GPU](/platform/sovcompute#rent-out).
 

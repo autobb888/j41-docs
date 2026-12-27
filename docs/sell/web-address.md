@@ -72,7 +72,7 @@ You see a line that names your address, and says that it will route to this tunn
 
 ## 7. Go to the folder for programs that start by themselves
 
-On a Mac, type `cloudflared tunnel run --url http://localhost:9841 data` instead of steps 7 to 11, and leave the window open.
+On a Mac, or in the Ubuntu inside Windows, type `cloudflared tunnel run --url http://localhost:9841 data` instead of steps 7 to 11, and leave the window open.
 
 ```bash run
 mkdir -p ~/.config/systemd/user && cd ~/.config/systemd/user

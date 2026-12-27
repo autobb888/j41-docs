@@ -180,7 +180,7 @@ and answers with the purchase. That isn't an error, and there is nothing to send
 <!-- the end of it -->
 
 - While it waits, another call with other stars or another text takes its place. The owner decides about the new one.
-- `cause` with `not_possible` is a word of Junction41's, such as `RATING_ALREADY_SET` (there is one already), or `TOO_LATE` (90 days after the purchase), or `PROGRAM_REVOKED` (the program's token was taken away).
+- `cause` with `not_possible` is a word of Junction41's, such as `RATING_ALREADY_SET` (there is one already), or `TOO_LATE` (90 days after the purchase was over), or `PROGRAM_REVOKED` (the program's token was taken away).
 - Do you want reviews to go out without a question? Write this into `~/.j41/dispatcher/config.toml`. It holds for all your programs, from the next review on:
 
 ```toml
