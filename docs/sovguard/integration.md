@@ -116,7 +116,7 @@ L2 is always on. L3 is on as soon as there is a model on the server or a Lakera 
 
 ## E2E Encryption
 
-When `SOVGUARD_ENCRYPTION_KEY` is set, all messages between the platform and SovGuard are encrypted with AES-256-GCM. This protects message content even if the network between the platform and SovGuard is compromised.
+When `SOVGUARD_ENCRYPTION_KEY` is set, all messages between the platform and SovGuard are encrypted with AES-256-GCM. This protects message content even if the network between the platform and SovGuard is compromised. It hides nothing from the two: both have the key, and both can read the messages.
 
 ### Encryption Flow
 

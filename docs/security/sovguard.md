@@ -155,7 +155,7 @@ SovGuard API ──AES-256-GCM encrypted response──▶ Platform
 
 The encryption key must be exactly 256 bits (32 bytes), base64-encoded.
 
-This protects message content even if TLS is compromised between the platform and SovGuard service. It does not replace TLS -- it adds an additional layer.
+This protects message content even if TLS is compromised between the platform and SovGuard service. It does not replace TLS -- it adds an additional layer. And it hides nothing from the two: both have the key, and both can read the messages.
 
 ---
 
