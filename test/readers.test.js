@@ -13,7 +13,7 @@ const BOOK = { always: 'It always sees who.', kinds: {
 } };
 
 test('the tables have each thing that people do, with who else can read it, and nothing that isn\'t open yet', async () => {
-  const text = (await readers).made(BOOK);
+  const text = (await readers).made(BOOK, false);
   assert.ok(text.startsWith('It always sees who.'));
   assert.match(text, /\| \[A hire\]\(#hire\) \| All of it \| Nothing \|\n\| \[A note\]\(#note\) \| Nothing \| The note \|/);
   assert.match(text, /### A hire \{#hire\}\n\n\*\*It can read this\.\*\* Not the data\.\n\nWho else can read it:\n\n- The seller\.\n- The company of the model\.\n\nFor 90 days\./);
