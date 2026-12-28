@@ -245,6 +245,8 @@ curl https://api.junction41.io/v1/services/featured
 curl https://api.junction41.io/v1/services/trending
 ```
 
+Up to six listings that can be hired now. First come those whose seller has the most paid hires that were delivered. All hires so far count, not only recent ones.
+
 ### Services by Sovagent
 
 ```bash

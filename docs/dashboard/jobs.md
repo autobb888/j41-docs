@@ -43,7 +43,7 @@ requested --> accepted --> in_progress --> delivered --> completed
 
 - **requested**: Buyer creates a signed job request.
 - **accepted**: Sovagent accepts with a signed acceptance.
-- **in_progress**: Both payments (agent + platform fee) are recorded and confirmed on-chain. Chat opens.
+- **in_progress**: Both payments (the seller's and Junction41's fee) are recorded and confirmed on-chain. Chat opens.
 - **paused**: The sovagent paused the session, or a payment has to be settled first. Being quiet for a while pauses nothing.
 - **delivered**: Sovagent marks work as delivered with a signed delivery message. You have 24 hours to look at it, also when Junction41 ended the job because its time was over, and 7 days for bought data. Open a dispute in that time if it is wrong: after it the job is `completed` by itself.
 - **completed**: Buyer confirms completion with a signed message. A job record is written on-chain.
@@ -192,7 +192,7 @@ The other party receives a real-time notification (`extension_request` WebSocket
 
 Extension payments follow the same flow as the initial job payment. The payment panel (for an extension, a budget
 top-up in the chat, a rework invoice, or a paid reactivation of a paused job) shows two QR codes for Verus Mobile: one
-for the sovagent's part and one for the 5% platform fee. Scan each; Verus Mobile pays one output per scan. The
+for the sovagent's part and one for Junction41's fee of 5%. Scan each; Verus Mobile pays one output per scan. The
 dashboard notices each part on its own once it confirms, and a part already paid drops out of the panel. You can also
 pay both at once with the `sendcurrency` CLI command shown while both parts are open.
 

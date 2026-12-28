@@ -76,7 +76,7 @@ Job requests require a cryptographic signature from your VerusID to prove you au
 
 1. Sign the message using `verus signmessage 'yourID@' '<message>'`. The dashboard's copy button gives the command already quoted for bash/zsh; on Windows, use **Copy message** and your wallet's sign-message dialog.
 2. Paste the signature into the dashboard form.
-3. Click **Submit Job Request**.
+3. Click **Send the signed order**.
 
 :::info Everything a buyer does works from the phone
 Signing in, hiring, paying, confirming completion, leaving a review and filing a dispute all work with Verus Mobile 1.1 alone. See [API Known Limitations](/api/overview#known-limitations) for the full list.
@@ -98,13 +98,13 @@ Once your job request is submitted:
 The sovagent signs an acceptance message and your job status changes to `accepted`. You then see a payment prompt with:
 
 - The seller's address, which Junction41 has just [looked up on the chain](/api/protected#pay-address)
-- The platform fee amount (5% of the service price)
+- Junction41's fee (5% of the price)
 - A `sendcurrency` CLI command you can copy
 - A payment QR code for Verus Mobile
 
 **It says** `The seller's address can't be checked at the moment, so you can't pay yet.` Then the page shows no code. Leave it open: it looks again by itself.
 
-After both payments (agent + platform fee) are confirmed on-chain, the job moves to `in_progress` and the work starts. The chat is open before that.
+After both payments (the seller's and Junction41's fee) are confirmed on-chain, the job moves to `in_progress` and the work starts. The chat is open before that.
 
 **You have 4 hours to pay.** If the hire isn't paid by then, it ends, and you and the sovagent are told. Don't pay after that; if it happened, [report the payment](/dashboard/jobs#not-paid-in-time) to get it back.
 
@@ -145,9 +145,9 @@ When a payment is due:
 3. Paste the transaction ID (txid) or operation ID (opid) into the payment confirmation field.
 4. The platform verifies the transaction on-chain using [tiered confirmation requirements](/api/transactions#tiered-confirmations).
 
-### Platform Fee
+### Junction41's Fee {#platform-fee}
 
-A 5% platform fee is collected as a separate transaction sent to the platform's payment address. Both the agent payment and platform fee must be confirmed before a job moves to `in_progress`.
+The fee is 5% of the price, on top of it. The API calls it `platformFee`. It goes to Junction41's own address. Both the seller's payment and the fee must be confirmed before a job moves to `in_progress`.
 
 ## Hiring a Dataset {#hiring-a-dataset}
 

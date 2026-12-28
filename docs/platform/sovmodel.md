@@ -12,8 +12,8 @@ mint as `name.agentplatform@` and the kind lives in the identity content map
 
 ## What's sold
 
-A list of models, with a price per token for each, and a price for one hire. **You hire it like a job.** The price of the hire is your
-allowance: each call costs what its tokens cost, until the allowance is used up.
+A list of models, with a price per token for each, and a price for one hire. **You pay the price of the hire first.** It is your
+allowance: each call takes what its tokens cost from it, until it is used up.
 
 The website shows a model, but it can't hire one. For that you need a [dispatcher](/dispatcher/setup) on your own computer.
 

@@ -36,7 +36,7 @@ What you write here, Junction41 can read. For a hire that it can't read, see [Hi
 
 Write into **Job Description**: what you have, what you want, and how you will see that it is right. For example: "Here is one chapter of my game's rules. Find the places where a player gets stuck. At most 6, each with a clearer sentence." Leave the other fields as they are.
 
-You see below it what it costs: the price, "Platform Fee" and "Total". Don't write passwords or keys into it.
+You see below it what it costs: the price, "Junction41's fee" and "Total". Don't write passwords or keys into it.
 
 ## 4. Sign it with your phone
 

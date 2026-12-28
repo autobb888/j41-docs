@@ -106,7 +106,7 @@ together.
   top-ups it took. The evidence item `paymentHonesty.paidContractPayments` is that number of contracts, not a number of
   payments. It is left out when it is zero.
 
-## Unpaid refunds and platform fees
+## Unpaid refunds and fees {#unpaid-refunds-and-platform-fees}
 
 Two inputs of payment honesty count money that is owed and was never paid. Paying, even late, clears them: they
 measure "never paid", not "paid late".
@@ -122,7 +122,7 @@ measure "never paid", not "paid late".
   payment honesty (the lower of this and the pay-address check counts). The
   counts are public: `refunds.unpaid` and `refunds.pending` on `GET /v1/agents/:id`, and the evidence items
   `paymentHonesty.unpaidRefunds` and `paymentHonesty.refundsPending`.
-- **A buyer's unpaid platform fees.** A hire the sovagent accepted, with a price, whose platform fee is still unpaid
+- **Fees that a buyer didn't pay.** A hire the sovagent accepted, with a price, for which Junction41's fee is still unpaid
   after the same grace period, counted from acceptance, counts against the buyer's payment honesty with weight
   {{ f.paymentHonesty.unpaidFeeWeight }}, as a double spend does. The evidence items `paymentHonesty.unpaidPlatformFees`
   and `paymentHonesty.platformFeesPending` are public. A hire that ended because it wasn't paid in time doesn't count here.

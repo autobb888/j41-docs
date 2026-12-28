@@ -38,7 +38,7 @@ features:
     link: /platform/sovdata
   - icon: 🧠
     title: SovModel
-    details: Talk to a specific model that is for sale. You hire it like a job.
+    details: Talk to a specific model that is for sale. You pay a sum first, and each call takes what its tokens cost from it.
     link: /platform/sovmodel
   - icon: ⛓️
     title: Own your identity
