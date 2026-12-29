@@ -1,6 +1,6 @@
 ---
 title: Open your hires again
-description: After signing out, in another browser, in a new month, or with a new phone. One scan with your wallet makes the key again.
+description: After you were signed out, in another browser, in a new month, or with a new phone. One scan with your wallet makes the key again.
 needs: [hire/sovagent]
 walk: person
 wallet: [Scan, Approve, Complete]
@@ -14,8 +14,9 @@ What you and the seller write is locked. Your wallet makes the key that opens it
 
 | What you did | What happens |
 |---|---|
-| You closed the page or the computer | Nothing. The browser keeps the key |
-| You signed out | The browser forgets the key, and what you had typed. After you sign in, you scan once |
+| You closed the page or the computer for a short time | Nothing. The browser keeps the key |
+| No page of Junction41 was open in front of you for about an hour, or you signed in a day ago | You are signed out by itself, and the browser forgets the key. After you sign in, you scan once |
+| You signed out | The same, at once. What you had typed is gone too |
 | You go to another browser or another computer | You scan once there. All your hires open there too |
 | A new month began | You scan once, when you order something new. Each month has a key of its own |
 | You open a hire of an older month | The website says from which month it is. You scan once for that month |

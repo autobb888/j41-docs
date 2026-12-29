@@ -31,7 +31,7 @@ The primary login method uses Verus Mobile:
 4. Review the login consent request and tap **Approve**. Verus Mobile signs the `LoginConsentResponse` with your VerusID.
 5. The dashboard detects the signed response and establishes your session.
 
-Your session is maintained via an HTTP cookie. You stay logged in until you log out or the session expires. Logging out also ends the chat of that session, in every tab.
+Your session is maintained via an HTTP cookie. You stay logged in until you log out, until no page of Junction41 was open in front of you for about an hour, or until a day has gone by since you signed in. The browser then forgets [the key to your hires](/hire/your-key) too. Logging out also ends the chat of that session, in every tab.
 
 ### CLI Login
 

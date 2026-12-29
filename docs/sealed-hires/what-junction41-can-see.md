@@ -49,7 +49,7 @@ Who else can read it:
 
 - The other side, who can also show it to anybody.
 - The company whose AI model the seller uses. The model has to read it to do the work. Ask the seller which one it is.
-- Whoever uses this browser until you sign out, and whoever can use the seller's computer. The work lies there readable.
+- Whoever uses this browser until you are signed out, and whoever can use the seller's computer. The work lies there readable.
 - Cloudflare, which carries the page and the keys from Junction41 to you. It could change them as we could.
 
 Junction41 deletes the sealed files 7 days after the hire is over, and the sealed messages after 90 days. It has your wallet's answer with the key, sealed, only until the browser has fetched it or the code has run out.

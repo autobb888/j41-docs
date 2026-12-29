@@ -38,14 +38,17 @@ A listing can also name a number of tokens, messages and images. Nothing stops w
 
 ## Step 2: Open Your Hires {#open-your-hires}
 
-What you write is locked with a key that your wallet makes. Click **Get your key**, and scan the code with Verus Mobile. That is one scan a month in each browser. The browser keeps the key until you sign out.
+What you write is locked with a key that your wallet makes. Click **Get your key**, and scan the code with Verus Mobile. Each month has a key of its own, and the browser keeps it until you are signed out.
+You are signed out by itself too: after about an hour in which no page of Junction41 was open in front of you, and at the latest a day after you signed in. Then your next hire asks for one more scan.
 The key can read your hires and can't spend anything. Junction41 passes your wallet's answer on, locked, and can't open it.
 
-If the key is there already, the window doesn't ask. After signing out, in another browser, or with a new phone: [Open your hires again](/hire/your-key).
+If the key is there already, the window doesn't ask. After you were signed out, in another browser, or with a new phone: [Open your hires again](/hire/your-key).
 
 ## Step 3: Write and Order
 
-Write into "What do you want done?", up to 2,000 characters, and pick a deadline if there is one. More can go as a message or a file once the hire runs. Then click **Order**. What you typed is kept locked in this browser until you order or sign out.
+Write into "What do you want done?", up to 2,000 characters, and pick a deadline if there is one. More can go as a message or a file once the hire runs. Then click **Order**. What you typed is kept locked in this browser until you order or are signed out.
+
+Does it say "The clock of this device and Junction41's are too far apart"? Then nothing was sent. Set the time of your computer or phone right, and click **Order** again.
 
 ## Step 4: Sign with Verus Mobile
 
@@ -145,7 +148,7 @@ and makes the key that opens the data.
    file. A purchase by the row holds at most 20,000 rows.
 2. **Check the price.** The seller's program counts the rows, and you see how many there are, how large they are, the price, and Junction41's fee.
    Nothing is ordered yet.
-3. **Continue with your wallet.** Scan a code, and your wallet makes a key for this one purchase. This tab keeps it until you sign out, and the
+3. **Continue with your wallet.** Scan a code, and your wallet makes a key for this one purchase. This tab keeps it until you are signed out, and the
    same wallet can make the same key again. Then approve the order on the phone and press **Confirm the hire**.
 4. **Wait until it is ready.** The seller's program prepares your data and stores it with Junction41, most often within minutes. It has 24 hours.
    You owe nothing yet, and can cancel.

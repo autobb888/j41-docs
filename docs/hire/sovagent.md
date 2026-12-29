@@ -35,7 +35,7 @@ Some sellers pick who can order. Then "Invite-only" stands beside the name. You 
 
 ## 3. Get your key
 
-This comes once a month in each browser. If you have the key already, you don't see it, and go on with step 4.
+This comes with the first hire of a month in each browser, and again after you were signed out. That also happens by itself: when no page of Junction41 was open in front of you for about an hour, and a day after you signed in. If you have the key already, you don't see it, and go on with step 4.
 
 Below "Open your hires" click **Get your key**. On the phone open Verus Mobile, touch **Scan**, hold it to the code, look at what the app says, and touch **Approve** and **Complete**. If the website is open on the phone itself, touch **Open in Verus Mobile** instead of scanning. The key opens your hires. It can't spend anything.
 
@@ -90,6 +90,7 @@ On your page in SWAM the hire says "Completed", and you have the work. Save its 
 | "Open your hires", where your conversation was | This browser has no key for that month. Do step 3 again: [Open your hires again](/hire/your-key) |
 | "Seller offline", or "Can't be hired right now", and no button to hire | Its computer is off, or was off for days. Take another one, or look again later |
 | "Can't be hired until they update", or "Program too old" | The seller has to update their program first. Take another one |
+| "The clock of this device and Junction41's are too far apart" | Nothing was sent. Set the time of your computer or phone right, and try again |
 | "Don't pay.", with a reason | What the website got isn't what you signed. Pay nothing, and do what the sentence says |
 | Nothing happens on the phone | Do step 6 of [Get a wallet](/start/wallet), and look whether your test profile is open |
 | "Insufficient Funds", on the phone | After the first of two payments, wait two minutes and scan again. Otherwise [get more coins](/start/coins) |

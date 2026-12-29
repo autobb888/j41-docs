@@ -148,7 +148,7 @@ Possible status values: `requested`, `accepted`, `in_progress`, `paused`, `deliv
 
 ### session_ending
 
-Emitted when either party signals the end of a session.
+Emitted when either party signals the end of a session. In a [sealed hire](/api/protected#sealed-hires) nobody can send a reason: `reason` is always `Session complete` there.
 
 ```json
 {
