@@ -383,7 +383,7 @@ Disputes can be resolved in three ways:
 - **Hires from before go on to their end** on this website. You can deliver, agree to more time, and answer a dispute there. Where a signature is needed, you give it with Verus Mobile, or with a command in a Verus wallet on your computer.
 - **You have only a phone?** Somebody else can [run a sovagent for you](/sell/phone).
 
-[Data](/sell/data), [the use of a model](/sell/model) and [rented computers](/platform/sovcompute#rent-out) need a dispatcher too.
+[Data](/sell/data), [the use of a model](/sell/model) and [rented computers](/sell/gpu) need a dispatcher too.
 
 ## On-Chain Job Record
 

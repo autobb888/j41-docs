@@ -15,7 +15,7 @@ const REMARKS = ['from readers.json of the SDK: npm run readers', 'from texts.js
 const TO_COME = [];
 const AT_THE_TOP = ['title', 'description', 'layout', 'hero', 'features', 'needs', 'walk', 'soon', 'walked', 'wallet'];
 const PLACES = ['junction41.io', 'docs.junction41.io', 'api.junction41.io', 'sovguard.io', 'api.sovguard.io', 'github.com', 'www.npmjs.com', 'verus.io', 'api.verus.services', 'api.verustest.net',
-  'arxiv.org', 'datatracker.ietf.org', 'gvisor.dev', 'modelcontextprotocol.io', 'socket.io', 'docs.docker.com', 'nodejs.org', 'openrouter.ai', 'dash.cloudflare.com', 'ollama.com',
+  'arxiv.org', 'datatracker.ietf.org', 'gvisor.dev', 'modelcontextprotocol.io', 'socket.io', 'docs.docker.com', 'docs.nvidia.com', 'nodejs.org', 'openrouter.ai', 'dash.cloudflare.com', 'ollama.com',
   // anybody can put a file there, so this one file and no other
   'raw.githubusercontent.com/autobb888/j41-sovagent-dispatcher/main/scripts/install.sh',
   // for an example

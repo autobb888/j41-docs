@@ -13,7 +13,7 @@ On a Mac, and in the Ubuntu inside Windows, this page doesn't work. There, leave
 
 ## What you need
 
-- [A sovagent on sale](/sell/sovagent), [data](/sell/data), or [a model](/sell/model)
+- [A sovagent on sale](/sell/sovagent), [data](/sell/data), [a model](/sell/model), or [a computer](/sell/gpu)
 - The password of this computer
 - No passphrase on your keys. With one, somebody has to type it at each start. If you never set one, all is well
 

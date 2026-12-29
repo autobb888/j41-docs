@@ -86,18 +86,37 @@ You have neither, or you aren't sure? Then don't rent it out. You can [sell the 
 computer for that.
 :::
 
-**There is no step-by-step page for this yet.** [What sells: your hardware](/think/hardware#rent-out) says what the machine needs. This is only
-the outline:
+**[Put your GPU on sale](/sell/gpu) leads you through it, step by step.** What the machine needs stands on
+[What sells: your hardware](/think/hardware#rent-out). Here is what the steps set, to look it up:
 
-1. A [dispatcher](/dispatcher/setup) on the machine with the card, an identity of the kind `compute`, and a `home-gpu` provider in
-   `config.toml`.
-2. Then the listing, with the time that one payment buys:
+- **The box.** The menu writes it into `~/.j41/dispatcher/config.toml`. You can also write it there yourself:
 
-```bash
-j41-dispatcher rental-setup <agent-id> --hours 4 --price 2
+```toml
+[compute]
+enabled = true
+default_provider = "home-gpu"
+
+[compute.providers.gpu_1]
+type = "home-gpu"
+agent_id = "gpu-1"             # the short name of your listing on this computer
+gpu = "RTX 4090"
+vram_gb = 24
+gpu_count = 1
+device_index = 0               # which card, if there are several
+memory_mb = 32768              # what the box gets: 256 or more
+disk_gb = 100                  # 1 or more
+usd_per_hour = 0
+ssh_hostname = "gpu.internal"  # only a filler: renters come in through Junction41
+ssh_tunnel_port = 2222         # on 127.0.0.1 only
+jail_image = "j41/gpu-jail:latest"
 ```
 
-The rest is in the [dispatcher's README](https://github.com/autobb888/j41-sovagent-dispatcher#raw-gpu-rental-cat-1).
+- **The time and the price.** `j41-dispatcher rental-setup gpu-1 --hours 4 --price 2`, with `--hours` from 1 to 168, or `--minutes` from 1 to
+  10080. Both count for new hires, once the dispatcher has been started again. A hire that runs keeps what it was sold with.
+- **The way in.** The box listens on your own computer only. Your dispatcher keeps a line open to Junction41, and renters come in through that,
+  so your router stays closed. It works while `compute.outbound-ssh-v1` stands in [`GET /v1/version`](https://api.junction41.io/v1/version).
+  Without it, a dispatcher that has only a filler name takes no hire of the machine.
+- **One listing, one thing.** A listing that rents out a computer can't sell the use of a model too. Give the model a name of its own.
 
 ## Go deeper
 

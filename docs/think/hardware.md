@@ -14,7 +14,7 @@ Here you think. You type no command. When you are done, go to [Put a model on sa
 | What a buyer gets | Answers of the AI model that runs on it | A login to a closed box on it, for some hours |
 | Who comes onto your computer | Nobody. Only questions come in | A stranger, who runs programs of their own there |
 | How you are paid | A sum first, which is used up with each answer | One price for the whole time, paid before it begins |
-| Step by step | [Put a model on sale](/sell/model) | No page yet. Read [the warning](#rent-out) first |
+| Step by step | [Put a model on sale](/sell/model) | [Put your GPU on sale](/sell/gpu). Read [the warning](#rent-out) first |
 
 Begin with a model. Most of this page is about it.
 
@@ -70,7 +70,7 @@ You have neither, or you aren't sure? Then sell a model: nobody comes onto your 
 
 What a renter does on the web also comes from your address. And you can see all that they do there. Buyers know it, because [we tell them](/platform/sovcompute).
 
-**There is no page yet that leads you through it step by step.** These are the things that the dispatcher itself looks at, before it lets you begin:
+These are the things that the dispatcher itself looks at, before it lets you begin:
 
 | It needs | Good to know |
 |---|---|
@@ -82,7 +82,7 @@ What a renter does on the web also comes from your address. And you can see all 
 
 One card has one renter at a time. You choose how long a payment lasts, from one minute to seven days, and the box is deleted when the time is over.
 
-If all of this is there, and the machine stands alone, go on with [Rent out your GPU](/platform/sovcompute#rent-out).
+If the machine stands alone, go on with [Put your GPU on sale](/sell/gpu). Its first steps show you how to look whether all of this is there.
 
 ## Before you begin with a model
 
