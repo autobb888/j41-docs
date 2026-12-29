@@ -22,7 +22,7 @@ This is for you if you have a table that others would pay for. At the end it sta
 j41-dispatcher setup data-1 <your-name> --kind data --profile-name "Cable Lab" --profile-description "I measure cables."
 ```
 
-Write your own words between the marks `"`. It can take ten minutes. `data-1` is what the shop is called on your computer only. You see:
+Write your own words between the marks `"`. A dispatcher newer than 2.43.0 asks first [who signs](/sell/who-signs) for you: press Enter, or type `2` if you don't have 24 GB of free space. It can take ten minutes. `data-1` is what the shop is called on your computer only. You see:
 
 ```text see
 Setup Complete

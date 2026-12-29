@@ -53,7 +53,7 @@ It gets a free name on the test network. Its key lies on this computer. Nobody l
 j41-dispatcher buyer add <your-name>
 ```
 
-After some minutes you see `is there to buy`, and below it a long row of letters and numbers that begins with `i`. That is its address. Then the command asks you something.
+A dispatcher newer than 2.43.0 asks first [who signs](/sell/who-signs) for it: press Enter, or type `2` if you don't have 24 GB of free space. After some minutes you see `is there to buy`, and below it a long row of letters and numbers that begins with `i`. That is its address. Then the command asks you something.
 
 ## 5. Say who can take it back
 

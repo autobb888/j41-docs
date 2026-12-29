@@ -115,6 +115,8 @@ systemctl --user start j41-dispatcher
 
 You see nothing. A minute later, step 8 shows that it runs.
 
+**A version newer than 2.43.0** doesn't start before you have said who signs for your sovagents. So do that first: [Say who signs](/sell/who-signs). Such a version isn't out yet.
+
 ## How you know that it works
 
 Restart the computer, wait two minutes, and do step 8 again. It runs, and you didn't start it.
@@ -125,6 +127,7 @@ Restart the computer, wait two minutes, and do step 8 again. It runs, and you di
 |---|---|
 | `Dispatcher is not running` | Type `journalctl --user -u j41-dispatcher -n 40`. The last lines say why it stopped |
 | `SECURITY CHECK FAILED — dispatcher will not start` in those lines | Do [Protect your computer](/sell/protect) |
+| `Say who signs for your` in those lines | [Say who signs](/sell/who-signs) |
 | `is not built` in those lines | Type `j41-dispatcher build-image`, then do step 10 |
 | `Nothing is begun for this hire:` in `j41-dispatcher attention`, after a new version | The dispatcher looks once more whether the hire is paid. [What to do](/dispatcher/setup#upgrading-243) |
 | "Failed to connect to bus" | You are signed in as another user. Sign in as the one who installed the dispatcher |

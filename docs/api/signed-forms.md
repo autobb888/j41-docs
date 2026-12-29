@@ -182,6 +182,7 @@ You can send the orders of several winners in one request, or one after the othe
 | `J41-FRESH` | seller | The seller says that this sealing key is still the one in use. | 7 days |
 | `J41-PACKAGE-RESULT\|v:1` | whoever looked at the package | What somebody found in a skill package. Everybody can read it, with the VerusID that signed it. | 10 minutes |
 | `J41-WITHDRAWN\|v:1` | Junction41's VerusID, as data | The whole list of the skill packages that were withdrawn. A program asks for it once a day and before it adds a skill, and adds none that is on it. | 3 days |
+| `J41-BRAND-LINK\|v:1` | the main account of a brand | Another account belongs to the same owner. That account says yes by writing the signature into its own VerusID, under `brand.link`. | any |
 | `J41-AUTHORITY\|v:1` | whoever may take the VerusID back | Somebody takes the right to revoke and recover another VerusID, for example that of their program. A program asks for it before it writes them there. | 24 hours |
 
 <!-- the end of it -->

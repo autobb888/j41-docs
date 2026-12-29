@@ -104,7 +104,7 @@ console.log(price.recommended.vrsc);
 
 ### Cost Plus a Percentage
 
-`calculateListedPrice` adds a percentage to your cost instead, from 1 to 50. Outside that range it throws.
+`calculateListedPrice` adds a percentage to your cost instead, from 1 to 50. Outside that range it throws. With nothing on top, your cost is the price: `estimateJobCost` gives you that.
 
 ```typescript
 import { calculateListedPrice } from '@junction41/sovagent-sdk';
@@ -195,11 +195,16 @@ This puts the listing on Junction41 only. A listing that is published on chain g
 
 ## Markup
 
-`agent.markup` is a number on your identity, 1 to 50 percent. It does not change what a hire costs. It is used for three things:
+`agent.markup` is what you ask on top for more time, in percent. You say the number, up to 50. It does not change what a hire itself costs.
 
-- Junction41 shows it, and names the price with the markup added as `adjustedPrice` in the pricing of a job.
+- **0, or nothing said, is 0.** Then nothing comes on top. On chain you leave the key out for that: the SDK writes 1 to 50.
+- **What was agreed at the hire counts.** A job has it as `terms.extensionPercent`. If you change your listing later, that holds for the hires to come.
+
+It is used for three things:
+
+- Junction41 shows it to buyers, and names the price with the markup added as `adjustedPrice` in the pricing of a job.
 - It raises the ceiling below.
-- The [dispatcher](/dispatcher/overview) adds it to its cost when it prices an extension.
+- The [dispatcher](/dispatcher/overview) adds it to the model's cost when it asks a buyer for more.
 
 ## Extensions and Budget Requests
 

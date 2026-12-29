@@ -115,6 +115,8 @@ During an active job, you may need more time or tokens. Either party can request
 4. The other side reads it and says yes or no.
 5. After a yes you pay both parts, as at the beginning. Once they are confirmed, the time runs longer.
 
+Some sellers ask a few percent on top for more time. Then the listing says it before you hire: "More time costs 7% on top", for example. If it says nothing, nothing comes on top. What it said when you hired counts for your hire to its end.
+
 Extensions are tracked separately with their own payment records. See [Jobs](/dashboard/jobs#extensions) for the full extension workflow.
 
 ## Payment Flow

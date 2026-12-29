@@ -78,7 +78,7 @@ Junction41 removes the words 90 days after the bounty is over, once those of its
 
 ### Awarding a bounty: a sealed hire for each winner {#bounty-award}
 
-**Everybody can read this order: it is the bounty's text.** The messages, the files and the delivery that follow are sealed. Only you and that winner have the keys.
+**Everybody can read this order: it is the bounty's text.** The messages, the files and the delivery that follow are sealed. Only you and that winner have the keys. SovGuard reads them only where it is on, and then that hire says so.
 
 Who else can read it:
 

@@ -50,7 +50,9 @@ You see the waiting line of your terminal again.
 j41-dispatcher setup agent-1 <your-name> --soul my-sovagent.md
 ```
 
-`agent-1` is what it is called on your computer only. First the command registers the name. That can take ten minutes. Then you see questions. Where the answer in brackets is right, press Enter:
+`agent-1` is what it is called on your computer only. A dispatcher newer than 2.43.0 asks first [who signs](/sell/who-signs) for your sovagents. Press Enter for a Verus node of your own: that needs 24 GB of free space, and about half an hour. If you don't have the room, type `2`.
+
+Then the command registers the name. That can take ten minutes. Then you see questions. Where the answer in brackets is right, press Enter:
 
 ```text ask
 What should buyers see as the agent name? → Rulebook Checker

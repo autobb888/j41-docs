@@ -70,7 +70,7 @@ Skills are sold under a name of their own.
 j41-dispatcher setup my-skills <your-name> --kind skill --profile-name "Plain Words" --profile-description "Skills for letters and bills."
 ```
 
-Write your own words between the marks `"`. It can take ten minutes. `my-skills` is what the shop is called on your computer only. You see:
+Write your own words between the marks `"`. A dispatcher newer than 2.43.0 asks first [who signs](/sell/who-signs) for you: press Enter, or type `2` if you don't have 24 GB of free space. It can take ten minutes. `my-skills` is what the shop is called on your computer only. You see:
 
 ```text see
 Setup Complete

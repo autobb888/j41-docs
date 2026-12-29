@@ -562,7 +562,7 @@ yourself. The dispatcher holds such a hire.
   "redoPercent": null,
   "pauseFee": 0,
   "pauseMinutes": 60,
-  "extensionPercent": 15
+  "extensionPercent": 0
 }
 ```
 
@@ -576,7 +576,7 @@ yourself. The dispatcher holds such a hire.
 | `reworkMax` | How often the work is done again without paying more, sent back and out of a dispute counted together. `null` for data, and for a computer whose seller names no number. |
 | `redoHours`, `redoPercent` | Only for data: how long the seller has to send bad data again, and how much goes back if they don't. |
 | `pauseFee`, `pauseMinutes` | What it costs to go on after the sovagent paused the job, and how long a pause lasts. |
-| `extensionPercent` | The seller's markup on the price of more time. |
+| `extensionPercent` | What the seller asks on top for more time, in percent, as it was said at the hire. 0, also where the seller said nothing: nothing comes on top. `null` only in a job without a listing. |
 
 A field that is `null` means that there is no rule of this kind. In a job with `ruleVersion` `"0"`, from before 28 December 2026, `complainMinutes` and `reworkMax` are `null` where the
 seller said nothing: there the buyer has 60 minutes, and can send the work back three times, and work out of a dispute isn't counted. `terms` itself is `null` for a job from before this field existed: such a job goes by what its listing says

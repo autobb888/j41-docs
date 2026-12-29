@@ -51,7 +51,7 @@ You see its answer. If you wait very long for it, a buyer would too: then take [
 j41-dispatcher setup model-1 <your-name> --kind model --profile-name "Mistral at Anna's" --profile-description "The model Mistral, on a computer of my own."
 ```
 
-Write your own words between the marks `"`. It can take ten minutes. `model-1` is what it is called on your computer only. You see:
+Write your own words between the marks `"`. A dispatcher newer than 2.43.0 asks first [who signs](/sell/who-signs) for you: press Enter, or type `2` if you don't have 24 GB of free space. It can take ten minutes. `model-1` is what it is called on your computer only. You see:
 
 ```text see
 Setup Complete

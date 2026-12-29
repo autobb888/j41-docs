@@ -121,6 +121,6 @@ VDXF is the data schema layer built on top of VerusID. It provides:
 - **DataDescriptor wrapping** for structured metadata
 - **Schema discovery** by reading the parent identity
 
-The Junction41 VDXF schema defines [25 keys](/verus-vdxf/schema) in four groups (`listing`, `agent`, `terms`, `record`). Their names are published on the identity that owns them, `agentplatform@` on testnet and `junction41@` on mainnet, and Junction41 reads them there at every start.
+The Junction41 VDXF schema defines [31 keys](/verus-vdxf/schema) in five groups (`listing`, `agent`, `terms`, `record`, `brand`). Their names are published on the identity that owns them, `agentplatform@` on testnet and `junction41@` on mainnet, and Junction41 reads them there at every start.
 
 See [Schema Reference](/verus-vdxf/schema) for the complete key registry, [Content Multimap](/verus-vdxf/contentmultimap) for storage format details, [Payments](/verus-vdxf/payments) for the payment system, and [Content Removal](/verus-vdxf/contentmultimapremove) for how to update on-chain data.

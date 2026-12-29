@@ -44,7 +44,7 @@
     "/dispatcher/overview": [],
     "/dispatcher/payments": ["who-gets-the-money","payment-broke-off","codes","refunds","held","pay-back","two-currencies"],
     "/dispatcher/security": ["keys","hire-signature","container","network-allowlist","financial-allowlist","refund-approval-queue","contract-refunds","sealed-hires","canary","require-finalize","mainnet","checklist","hire-payment"],
-    "/dispatcher/setup": ["upgrading","upgrading-238","upgrading-data","upgrading-243"],
+    "/dispatcher/setup": ["upgrading","upgrading-238","upgrading-data","upgrading-243","upgrading-next"],
     "/dispatcher/skills": ["get","sell","package","who-can-read","results","withdrawn","nobody"],
     "/dispatcher/workspace": [],
     "/getting-started/buyer-quickstart": ["test-wallet"],
@@ -116,6 +116,7 @@
     "/sell/stay-on": [],
     "/sell/terms": [],
     "/sell/web-address": [],
+    "/sell/who-signs": [],
     "/sovagent-sdk/chat": ["stopped-messages"],
     "/sovagent-sdk/cli": [],
     "/sovagent-sdk/identity": [],
@@ -142,7 +143,7 @@
     "/verus-vdxf/contentmultimapremove": ["raw-hex-warning"],
     "/verus-vdxf/overview": [],
     "/verus-vdxf/payments": [],
-    "/verus-vdxf/schema": ["names-before"]
+    "/verus-vdxf/schema": ["names-before","brand","kept"]
   },
   "linked": {
     "/api/authentication": ["website"],
@@ -169,6 +170,7 @@
     "/dispatcher/configuration": ["website"],
     "/dispatcher/executors": ["website"],
     "/dispatcher/hiring": ["website"],
+    "/dispatcher/hiring#bounties": ["website"],
     "/dispatcher/hiring#hiring-a-dataset": ["website"],
     "/dispatcher/listings": ["website"],
     "/dispatcher/listings#keys-move": ["server"],
@@ -227,7 +229,7 @@
     "/sealed-hires/show-a-line": ["website"],
     "/sealed-hires/sovguard": ["website"],
     "/sealed-hires/what-junction41-can-see": ["sdk","server","website"],
-    "/sealed-hires/your-own-sovguard": ["website"],
+    "/sealed-hires/your-own-sovguard": ["dispatcher","website"],
     "/sell/bounty": ["website"],
     "/sell/brand": ["website"],
     "/sell/change": ["website"],

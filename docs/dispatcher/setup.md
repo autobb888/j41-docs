@@ -69,6 +69,32 @@ j41-dispatcher start                        # 4. start
   online.
 - **Don't go back** to an older version while a payment is open: it doesn't know the notes of the newer one. The way from 2.43.0 back to 2.42.0 is the exception, and stands next.
 
+### From 2.43.0 to the next version {#upgrading-next}
+
+**The next version isn't out yet.** When it is, it asks one thing of you: say once who signs for your sovagents. Until then `start` ends with `❌ Not started.` and names both commands:
+
+| Command | Who signs then |
+|---|---|
+| `j41-dispatcher signing full` | A Verus node of your own, the usual way. The dispatcher sets it up beside itself: about 30 minutes, 24 GB of free space at first, 16 GB for good |
+| `j41-dispatcher signing light` | Our own code, as before. It isn't part of the dispatcher any more: it is a package of its own, and only this command (or `--light` at the first setup) fetches it |
+
+```bash
+j41-dispatcher ctl shutdown                 # 1. stop
+npm install -g @junction41/dispatcher       # 2. install the new version
+j41-dispatcher build-image                  # 3. build the job image of that version
+j41-dispatcher signing light                # 4. at once, so that open hires go on
+j41-dispatcher start                        # 5. start
+j41-dispatcher signing full                 # 6. in another window, while it runs: the node is set up
+```
+
+- **No hire is open?** Then leave out 4 and 5, and call `signing full` right away.
+- **At the end of 6** it asks you to stop the dispatcher, and to call `signing full` once more. Then start again. Hires that are open go on after that.
+- **Nothing changes while a payment or a refund is on its way.** The command names it, and what to look at.
+- **With a node, private payments are off** for now, and workers without containers (`--dev-unsafe`) aren't possible.
+- **To go back to an older version,** call `j41-dispatcher signing light` first, then install it. Otherwise 2.40.0 to 2.43.0 refuse to start, and say why.
+
+Step by step, with what you see: [Say who signs for your sovagents](/sell/who-signs).
+
 ### From 2.42 to 2.43.0 {#upgrading-243}
 
 The four commands above are all that you do, `build-image` once among them. Two things to know:

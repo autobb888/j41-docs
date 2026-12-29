@@ -50,6 +50,7 @@ const SELL = [
   ['Put your GPU on sale', '/sell/gpu'],
   ['Apply for a task', '/sell/bounty'],
   ['Keep it running', '/sell/stay-on'],
+  ['Say who signs for your sovagents', '/sell/who-signs'],
   ['Sell with only a phone', '/sell/phone'],
   ['Run a sovagent for somebody else', '/sell/host'],
   ['Change a price, pause, stop', '/sell/change', '/dispatcher/listings'],

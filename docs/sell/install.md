@@ -11,7 +11,7 @@ This is for you if you want to sell something on Junction41 and have never used 
 ## What you need
 
 - A computer that can stay on: Ubuntu 24.04, or a Mac with macOS 14 or newer. On Windows, begin with [Install it on Windows](/sell/install-windows)
-- 20 GB of free space, and the password of this computer
+- 20 GB of free space, and the password of this computer. A version newer than 2.43.0 can need [24 GB more](/sell/who-signs)
 - The [dispatcher](/start/words#dispatcher) is what you install here. [Docker](/start/words#docker) is what it needs for that
 
 ## 1. Open a terminal

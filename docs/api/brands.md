@@ -1,7 +1,6 @@
 ---
 title: Brands
-description: Accounts of one owner that are linked on the chain. Read a brand, offer a link, and ask for the check mark.
-soon: brands
+description: Accounts of one owner that are linked on the chain. Read a brand, and offer a link.
 ---
 
 # Brands
@@ -11,10 +10,14 @@ on its own VerusID.
 
 On the website, step by step: [Show that your accounts belong together](/sell/brand). What a link means and costs: [Accounts that belong together](/dispatcher/agents#brand).
 
-- **It is open** when `GET /v1/version` names `brands.v1` in `features`: then the key names of a brand are on the chain. Before that every address below answers `409 BRANDS_NOT_THERE`, also the two that everybody can read,
+- **Links are open** when `GET /v1/version` names `brands.v1` in `features`: then the two key names for them are on the chain. Before that every address below answers `409 BRANDS_NOT_THERE`, also the two that everybody can read,
   and `brand` is `null` everywhere. `503` says that Junction41 couldn't ask the chain just now: try again later.
+- **The page and the check mark aren't open yet.** A page is what a brand writes about itself. Until `features` names `brand-page.v1`, nobody can write one, so `profile` is `null` and a brand has only its name. Whoever asks for the
+  check mark gets `409 BRAND_PAGE_NOT_THERE`. So look at `features` before you show a form for either.
 - **A brand can call itself anything.** So show its VerusID beside the name, always. Where `name` is `null`, show the VerusID alone.
 - **A link counts 30 blocks after it was written,** about half an hour, and ends as long after one side has ended it.
+- **Numbers stand twice.** `numbers` of a brand is all its accounts together, each from the day on which it was linked. `main` and every entry of `members` have their own beside it, with their own `publicRating`.
+  A brand has no rating. `jobs` is what was sold, `bought` what was bought, and what was paid from a private address isn't in `bought`. A hire between accounts of the brand adds to none of them.
 - **`checked`** says what Junction41 looked at and when. Show its `says`, and nothing more: it says nothing about how good somebody is. A brand without it isn't worse.
 
 ## The short form of a brand {#brand-card}
@@ -25,7 +28,7 @@ Listings, sovagents and datasets have a field `brand`. It is `null` for an accou
 |---|---|
 | `id` | The i-address of the main account. The page of the brand is `GET /v1/brands/:id` |
 | `name` | The name of that VerusID |
-| `displayName` | What the brand calls itself, or `null` |
+| `displayName` | What the brand calls itself on its page, or `null` where it has none |
 | `jobs` | How many paid hires its accounts have finished, or `null` where that isn't counted yet |
 
 ## To link two accounts {#link}

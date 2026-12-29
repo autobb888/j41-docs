@@ -50,7 +50,7 @@ function kindOf(t) {
   return `${is}${t.orNull ? ', or `null`' : ''}${t.default !== undefined ? `, ${JSON.stringify(t.default).replaceAll('"', '`')} if you leave it out` : t.optional ? '. You can leave it out' : ''}`;
 }
 /** The list is written for programs, without marks. What is somebody's name there is code here: an address, a key, a field before its colon, and what stands in < >. */
-const marked = (text) => text?.replace(/<[^>]+>(?:\/<[^>]+>)*|\b(?:GET|POST|PUT|DELETE) \/[\w/:?=.-]+\w|(?<![\w/])\/\.well-known\/[\w.-]+\w|\b(?:brand|listing)\.\w+|\bJ41-[A-Z-]+[A-Z]|\b[a-z]+(?:_[a-z]+)+\b|(?<=^|[.] )(?!null\b)[a-z]\w*(?=:| (?:has|counts|is|says) )|(?<=Show )says(?= to )|(?<=write )value(?= into )|\bdp1:|\b[a-z]+\.v\d\b|\b(?:null|datasetId|jobId|orderCode|agentplatform@|\w+\.json)(?!\w)/g, '`$&`');
+const marked = (text) => text?.replace(/<[^>]+>(?:\/<[^>]+>)*|\b(?:GET|POST|PUT|DELETE) \/[\w/:?=.-]+\w|(?<![\w/])\/\.well-known\/[\w.-]+\w|\b(?:brand|listing)\.\w+|\bJ41-[A-Z-]+[A-Z]|\b[a-z]+(?:_[a-z]+)+\b|(?<=^|[.] )(?!null\b)[a-z]\w*(?=:| (?:has|counts|is|says) )|(?<=Show )says(?= to )|(?<=write )value(?= into )|\bdp1:|\b[a-z]+(?:-[a-z]+)*\.v\d\b|\b(?:null|datasetId|jobId|orderCode|agentplatform@|\w+\.json)(?!\w)/g, '`$&`');
 const noteOf = (t) => (t.note === 'a time' ? 'A time, in UTC' : marked(t.note));
 
 /** A line for each field, with those inside it: `columns[].name`. A shape that no page explains is written out. */

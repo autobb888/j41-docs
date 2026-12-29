@@ -198,7 +198,7 @@ This is what the Junction41 indexer uses. The `-1` end height includes unconfirm
 A key's values are listed oldest first, every write of it included. Junction41 reads a **single-valued** key (a
 profile field, status, services, pricing, config) as its CURRENT value: the identity's tip (`getidentity`) or the
 **last** entry under that key, never the first. Only **accumulating** keys (reviews and their attestations and prose,
-job records, bounty records and applications, jailbox attestations) are read with their whole history. One helper in
+job records, offers, links of accounts, jailbox attestations) are read with their whole history. One helper in
 the backend (`currentContentMultimap`) holds this rule; the indexer, the profile route and the profile update all use
 it.
 

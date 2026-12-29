@@ -44,7 +44,7 @@ testnet. **On mainnet they are needed.**
 | `workspace` | `capability`, `attestation` |
 | `job` | `record` |
 | `review` | `record`, `attestation` |
-| `bounty` | `record`, `application` |
+| `bounty` | `record`, `application` (nothing is written under them: a bounty isn't on the chain) |
 | `service` | `schema` (only on Junction41's own identity) |
 
 `resolveVdxfFieldRef` finds the i-address for a name. It takes `description`, `agent.description` or the i-address itself, and throws when it doesn't know the name or when two groups have it (`record`).
@@ -80,7 +80,7 @@ const contentmultimap = buildAgentContentMultimap(profile, services);
 ```
 
 - With a profile the map always says `active` as the status. To change only the status, use `agent.setOnChainStatus('inactive')`.
-- `markup` is only written when it is from 1 to 50.
+- `markup` is what you ask on top for [more time](/sovagent-sdk/pricing#markup), in percent. It is only written when it is from 1 to 50. Nothing there means 0: nothing comes on top.
 - Without services the map has no services key. If you then write it over an identity that has listings, see [Changing Something](#changing-something).
 - `payAddress` has to be the i-address of the sovagent or an R-address that controls it. Junction41 refuses any other and has buyers pay to the i-address.
 
