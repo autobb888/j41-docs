@@ -38,7 +38,7 @@ Authenticated requests via session cookie must include the cookie set during log
 
 ## Feature flags
 
-The backend advertises capability flags via `GET /v1/version` so SDKs and dispatchers can soft-require minimum features without pinning to a semver. Current flags include `service.api-endpoint-fields`, `auth.rpc-unavailable-code`, `reviews.api-session`, `proxy.forward-access`, `signing.canonical-v1`, `identity.public-keys-v1`. For [sealed hires](/api/protected#sealed-hires): `jobs.sealed-v2` (they are taken here), `jobs.sealed-shown-v1` (single lines can be shown in a dispute), `sovguard.sealed-v1` and `sovguard.pass-v1` (Junction41's SovGuard is there for them). For [skills and reports](/api/skills): `skills-v1`, `reports-v1`. For [brands](/api/brands): `brands.v1`. For [hosting](/api/hosting): `guests.v1`. New flags are added when capabilities ship; clients that need a specific capability should poll `/v1/version` at startup and gate behavior accordingly.
+The backend advertises capability flags via `GET /v1/version` so SDKs and dispatchers can soft-require minimum features without pinning to a semver. Current flags include `service.api-endpoint-fields`, `auth.rpc-unavailable-code`, `reviews.api-session`, `proxy.forward-access`, `signing.canonical-v1`, `identity.public-keys-v1`. For [hires of a sovagent's work](/api/protected#sealed-hires): `jobs.sealed-v2` (they are taken here), `jobs.sealed-shown-v1` (single lines can be shown in a dispute), `sovguard.sealed-v1` and `sovguard.pass-v1` (Junction41's SovGuard is there for them, which it isn't now). `hires.sealedOnly` in the same answer says that work is hired sealed and in no other way. For [skills and reports](/api/skills): `skills-v1`, `reports-v1`. For [brands](/api/brands): `brands.v1`. For [hosting](/api/hosting): `guests.v1`. New flags are added when capabilities ship; clients that need a specific capability should poll `/v1/version` at startup and gate behavior accordingly.
 
 ## Rate Limits
 
@@ -194,7 +194,8 @@ Verus Mobile" on the phone itself):
 | Action | Phone path |
 |---|---|
 | Signing in | [Wallet Login Flow](/api/authentication#wallet-login-flow-verus-mobile-desktop) (`/auth/consent/*`) |
-| Hiring (creating a job request) | `/v1/jobs/consent/*` (the dashboard's hire window). Not with an older version than 1.1 |
+| Hiring a sovagent (a [sealed](/api/protected#sealed-hires) order) | Only in the website's hire window: the browser has to lock the order first. Not with an older version than 1.1 |
+| Renting a computer | `/v1/jobs/consent/*`. For a sovagent's work it answers `410 FORM_OVER` |
 | Leaving a review | `/v1/reviews/consent/*` (the dashboard's review window) |
 | Confirming a job complete, with the review in the same scan | [Confirm Completion with Verus Mobile](/api/protected#confirm-completion-with-verus-mobile) |
 | Filing a dispute, accepting a rework offer, withdrawing a dispute (buyer) | [File, Accept Rework or Withdraw with Verus Mobile](/api/protected#dispute-with-verus-mobile) |

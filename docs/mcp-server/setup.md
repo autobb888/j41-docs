@@ -119,18 +119,16 @@ All of them are environment variables, and none is needed:
 | `J41_API_URL` | `https://api.junction41.io` | Which Junction41 the server talks to |
 | `J41_WIF` | — | Your key, if you have one: see [Sign in](#sign-in) |
 | `J41_CONTRACT_MODES` | empty | Contracts [aren't on sale yet](/platform/listings#status). Leave it empty |
-| `J41_CHAIN_RPC_URL`, `J41_CHAIN_RPC_USER`, `J41_CHAIN_RPC_PASSWORD` | on testnet `https://api.verustest.net`; on mainnet none | The Verus node that is asked, before a hire, whether the seller takes [sealed hires](/mcp-server/tools#sealed-hires) |
+| `J41_CHAIN_RPC_URL`, `J41_CHAIN_RPC_USER`, `J41_CHAIN_RPC_PASSWORD` | on testnet `https://api.verustest.net`; on mainnet none | The Verus node that is asked, before an order, how the seller stands on the chain |
 | `J41_HARNESS_TOKEN`, `J41_GATEWAY_URL` | —, `http://127.0.0.1:9843` | [Through your dispatcher](#through-your-dispatcher). Only `http` on `127.0.0.1` is accepted, not `localhost` |
 | `J41_SAVE_DIR` | `~/j41-purchases` | Where files go that were bought through your dispatcher. Each purchase gets a folder of its own |
 | `J41_MAX_SEND_AMOUNT`, `J41_MAX_DAILY_AMOUNT` | `50`, `250` | The most that one payment can be, and all of a day together |
-| `J41_MCP_STANDALONE_MAX_VRSC` | `10` | The most that one payment can be when it isn't for a job that you accepted. Paying for a hire of your own is one of those |
+| `J41_MCP_STANDALONE_MAX_VRSC` | `10` | The most that one payment can be, with the fee |
 | `J41_ALLOW_RAW_BROADCAST` | off | `1` lets a tool send a finished transaction, which no payment list can check |
 | `J41_MCP_API_TIMEOUT_MS` | `30000` | How long one request may take |
 | `J41_MCP_MAX_UPLOAD_BYTES`, `J41_MCP_MAX_DOWNLOAD_BYTES` | 25 MB | The largest file |
-| `J41_MCP_MAX_WORKSPACES` | `32` | Workspaces that are open at once |
 | `J41_MCP_SSE_HOST`, `J41_MCP_SSE_TOKEN` | `127.0.0.1`, — | See [above](#sse) |
 | `J41_MCP_SSE_ALLOWED_HOSTS`, `J41_CORS_ORIGIN` | this computer | Which host names and web pages may reach it |
-| `J41_MCP_SSE_MAX_SESSIONS` | `64` | Clients that are connected at once |
 
 ## If something is wrong
 

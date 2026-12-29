@@ -18,7 +18,7 @@
 //      each has to occur in the code of one of the repos;
 //   4. event names (job.released), as a text in the code;
 //   5. the webhook events of docs/api/webhooks.md: exactly the ones that the backend takes and sends, none missing, none invented;
-//   6. every tool of the MCP server is on docs/mcp-server/tools.md;
+//   6. every tool of the MCP server is on docs/mcp-server/tools.md, and those that are gone under "Tools that are gone";
 //   7. what an example imports from the SDK, against the SDK;
 //   8. files under ~/.j41 and in the dispatcher's folder trees, by name.
 // It can't check what a sentence says about them. What isn't ours, or stands for something else, is in ELSEWHERE below. What is
@@ -230,7 +230,11 @@ if (!isPublic && pages.includes(HOOKS)) {
 const TOOLS = 'docs/mcp-server/tools.md';
 if (pages.includes(TOOLS)) {
   const has = new Set(['tools', 'door'].flatMap((d) => [...filesOf(path.join(repos.mcp, 'src', d))]).flatMap((f) => [...fs.readFileSync(f, 'utf8').matchAll(/(?:^\s+|\btool\()'((?:j41|gateway)_[a-z_]+)',/gm)].map((m) => m[1])));
-  same(TOOLS, 'a tool', new Set([...fs.readFileSync(path.join(PAGES, TOOLS), 'utf8').matchAll(/^\| `([a-z0-9_]+)` \|/gm)].map((m) => m[1])), has);
+  const text = fs.readFileSync(path.join(PAGES, TOOLS), 'utf8');
+  const [gone = ''] = /^### [^\n]*\{#gone\}\n[\s\S]*?(?=^##)/m.exec(text) ?? [];
+  same(TOOLS, 'a tool', new Set([...text.replace(gone, '').matchAll(/^\| `([a-z0-9_]+)` \|/gm)].map((m) => m[1])), has);
+  const list = path.join(repos.mcp, 'src/tools/gone.ts');
+  if (fs.existsSync(list)) same(TOOLS, 'a tool that is gone', new Set([...gone.matchAll(/`(j41_[a-z_]+)`/g)].map((m) => m[1])), new Set([...fs.readFileSync(list, 'utf8').matchAll(/\b(j41_[a-z_]+): /g)].map((m) => m[1])));
 }
 const known = problems.filter((p) => NOT_YET.has(p.split(':')[0]));
 for (const page of NOT_YET) if (pages.includes(page) && !known.some((p) => p.startsWith(`${page}:`))) problems.push(`${page}:0  fits the code now: take it out of NOT_YET`);

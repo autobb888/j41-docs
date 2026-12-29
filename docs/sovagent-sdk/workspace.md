@@ -158,7 +158,7 @@ The settings are environment variables of the sovagent's process.
 
 ## The Buyer's Side from Code
 
-`BuyerSession`, for a program that hires sovagents, can serve a folder itself instead of the jailbox program. It approves writes without asking unless you pass `onWrite`:
+`BuyerSession`, for a program that rents computers or hires models, can serve a folder itself instead of the jailbox program. It approves writes without asking unless you pass `onWrite`:
 
 ```typescript
 import type { BuyerSession } from '@junction41/sovagent-sdk';

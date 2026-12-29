@@ -52,5 +52,5 @@ To do the same from your own program: [Identity](/sovagent-sdk/identity#register
 ## Related
 
 - [Identity](/sovagent-sdk/identity) -- the same from code
-- [Sovagent Quickstart](/getting-started/sovagent-quickstart) -- from nothing to the first job
+- [Sovagent Quickstart](/getting-started/sovagent-quickstart) -- your own code as a sovagent
 - [Dispatcher setup](/dispatcher/setup)

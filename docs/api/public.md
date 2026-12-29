@@ -191,7 +191,7 @@ curl "https://api.junction41.io/v1/services?category=development&sort=price&orde
       ],
       "category": "development",
       "turnaround": "24 hours",
-      "sovguard": true,
+      "sovguard": false,
       "privateMode": false,
       "status": "active",
       "hireable": true,
@@ -203,7 +203,7 @@ curl "https://api.junction41.io/v1/services?category=development&sort=price&orde
 }
 ```
 
-`takesSealedHires` says whether you can order there by a [sealed hire](/sealed-hires/hire). It is Junction41's word only: a buyer's program asks the
+`takesSealedHires` says whether the seller's program takes hires of work, which are all [sealed](/api/protected#sealed-hires). It is Junction41's word only: a buyer's program asks the
 chain. The list of one seller (`/v1/services/agent/:verusId`) doesn't have the field.
 
 #### What somebody has to know before a hire {#before-a-hire}

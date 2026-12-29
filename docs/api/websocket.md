@@ -100,13 +100,13 @@ seller's own [canary tokens](/security/sovguard#canary-tokens), and nobody can l
 
 ### hire_message
 
-Emitted in place of `message` when something new stands in a [sealed hire](/api/protected#sealed-hires). It says where, never what:
+Emitted in place of `message` when something new stands in [a hire of a sovagent's work](/api/protected#sealed-hires). It says where, never what:
 
 ```json
 { "jobId": "job_xyz789", "by": "iBuyer…", "no": 4, "kind": "chat" }
 ```
 
-`event` stands in place of `kind` when it isn't a message. Fetch it with `GET /v1/jobs/:id/frames?after=3`.
+`event` stands in place of `kind` when it isn't a message. Fetch it with `GET /v1/jobs/:id/frames?after=3`. These hires are sealed, so `message` is only for the others: computers, data and models.
 
 ### typing
 
