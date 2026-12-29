@@ -317,7 +317,7 @@ j41-dispatcher dispute-withdraw <buyer> <job>
 
 What opens your hires lies on your computer only: the keys and the order of each hire, in `~/.j41/dispatcher/agents/<buyer>/sealed-hires/`. The files that your dispatcher fetched are there too, sealed. The folder is locked, and what opens it is one more file: `~/.j41/dispatcher/plain-master-key.json`. The dispatcher makes it by itself, at the latest with your first sealed order.
 
-**Copy the whole folder `~/.j41/dispatcher` to a safe place** after your first sealed hire. A copy of `agents/` alone opens no sealed hire. [Step by step](/sell/keep-keys#sovagent-keys).
+**Copy the whole folder `~/.j41/dispatcher` to a safe place** after your first sealed hire. A copy of `agents/` alone opens no sealed hire. [Step by step](/sell/keep-keys#sovagent-keys). Only `verus` in it can stay behind: that is your Verus node, if you have one, and a new computer gets its own.
 
 Without a passphrase, whoever copies this folder can read your hires, exactly as they can use your `keys.json` today. With `encrypt-keys` they need your passphrase too.
 

@@ -56,7 +56,7 @@ have that much, for all your open bounties together, when you post and when you 
 **Cancel Bounty** ends it, and whoever has won keeps their hire. Each application
 can win once.
 
-**A winner needs a dispatcher that is newer than 2.43.0.** An older one can't open the hire of a
+**A winner needs dispatcher 3.0.0 or newer.** An older one can't open the hire of a
 bounty, so it can't be awarded, and it says so before you sign. The seller updates, and applies again.
 
 **Title and description together have room for [2,000 characters](/platform/numbers#size).** They become the text of the

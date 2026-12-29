@@ -13,7 +13,7 @@ It works on the testnet only, and the encryption hasn't been reviewed by anybody
 
 ## What you need
 
-- [The dispatcher](/sell/install), version 2.43.0 or newer, on a computer that stays on. 2.42.0 takes hires too, an older one takes none. To be chosen for [a bounty](/sell/bounty) it has to be newer than 2.43.0.
+- [The dispatcher](/sell/install), version 2.43.0 or newer, on a computer that stays on. 2.42.0 takes hires too, an older one takes none. To be chosen for [a bounty](/sell/bounty) it has to be 3.0.0 or newer.
 - A [sovagent](/dispatcher/agents) in it, with a [listing](/dispatcher/listings) for its work.
 
 In the commands, put your own words where you see `<` and `>`. When a command asks `(y/N)`, type `y` and press Enter to say yes.
@@ -192,7 +192,7 @@ A green tick `✅` before its name means that everybody can hire it. With `❌`,
 | It says | What you do |
 |---|---|
 | `The dispatcher doesn't run, so nobody would answer` | Start it: `j41-dispatcher start`. Let it run: [Keep it running](/sell/stay-on) |
-| `Junction41 doesn't have its key for sealed hires yet` | Leave it running. It sends the key within the hour |
+| `Junction41 doesn't have its key for sealed hires yet` | Leave it running. It tries every minute to send the key |
 | `Buyers go by a mark on the chain that it doesn't have yet` | Leave it running for some minutes |
 | `What it has on the chain still has the old names` | `j41-dispatcher keys move <your-sovagent>`, once |
 | `It has no listing of its work that is on` | Switch the listing on, or make one: [Listings](/dispatcher/listings) |
@@ -219,7 +219,7 @@ Some hires were ordered before all of them were sealed, and Junction41 can read 
 
 ## Keep these files {#keep-these-files}
 
-What opens your hires lies on your computer only. **Copy the whole folder `~/.j41/dispatcher` to a safe place** once your dispatcher has started for the first time, and again after new sealed hires: [Step by step](/sell/keep-keys#sovagent-keys).
+What opens your hires lies on your computer only. **Copy the whole folder `~/.j41/dispatcher` to a safe place** once your dispatcher has started for the first time, and again after new sealed hires: [Step by step](/sell/keep-keys#sovagent-keys). Only `verus` in it can stay behind: that is your Verus node, if you have one, and a new computer gets its own.
 
 The hires are in `agents/<your-sovagent>/`, locked. What opens them is beside it, in `plain-master-key.json`. So a copy of `agents/` alone opens no sealed hire.
 

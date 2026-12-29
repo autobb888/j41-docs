@@ -32,7 +32,7 @@ What to watch in it:
 | `salesWaiting` | orders for your data that can't be answered yet, and why |
 | `sealedHires` | your [hires of work](/sealed-hires/sell) with their state, amounts and times, and what is held. Never a word of them |
 | `summary.sealed_hires_held`, `summary.sealed_hires_held_paid` | above 0: something waits for you in a hire of work, or in one that is paid already. See `j41-dispatcher sealed list` |
-
+| `nodeWaits` | why nothing new begins now: [your own Verus node](/sell/who-signs) isn't ready. `null` if all is well |
 | `summary.send_history_unreadable` | `true`: the list of payments can't be read, so [refunds wait](/dispatcher/payments#files-about-money) |
 | `summary.send_records_waiting` | above 0: so many payments have been waiting for more than 10 minutes to get into that list. They count all the same |
 
@@ -92,6 +92,7 @@ curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:9843/v1/status
 | `extension.requested` | a buyer asks for more time |
 | `container.started`, `container.died` | |
 | `agent.online`, `agent.offline`, `agent.llm_down` | |
+| `node.away`, `node.back` | your own Verus node has been away for 5 minutes, with the reason in `message`, or it is there again. Meanwhile no new hire is taken, and refunds that you approved wait. `j41-dispatcher node status` says more |
 | `dispute.unresolved_agent`, `dispute.surfacing_expired`, `dispute.reconcile_gave_up` | a dispute needs you |
 | `inbox.dead_lettered`, `inbox.pending_write_expired`, `inbox.batch_escalated` | something couldn't be written on chain |
 | `fee_tank_empty`, `fee_sweep` | the coins for on-chain fees |

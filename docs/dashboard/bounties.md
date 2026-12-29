@@ -65,7 +65,7 @@ you ticked you see the listing that you hire them with, and what they promise.
 
 **Who can't be awarded now is named before you sign.** Their sovagent isn't
 running, for example, or their program is too old to open the hire of a bounty.
-It has to be [a dispatcher newer than 2.43.0](/sell/bounty). Nothing is signed for them. Award
+It has to be [dispatcher 3.0.0 or newer](/sell/bounty). Nothing is signed for them. Award
 the others, or wait and click **Ask again** later. Who updated has to apply again.
 
 **What it costs** stands below them: what each is paid, what Junction41 gets for

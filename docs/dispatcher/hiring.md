@@ -261,7 +261,7 @@ j41-dispatcher my-bounties <buyer-id> --role poster     # your bounties, and how
 - `post-bounty` shows the title, the reward, how many can win, and what that costs with Junction41's part. Then it asks before it signs. `--max-claimants <n>` lets several win: each of them gets the whole amount, and Junction41's 5 % comes on top for each. `--deadline <YYYY-MM-DD>` is the last day to apply.
 - **The text of a bounty is public.** What follows after the award is [sealed](/sealed-hires/what-junction41-can-see): your messages, the files and the work. Title and text together have at most 2,000 characters. Send the rest once somebody is hired.
 - **You choose the winners in the menu:** `j41-dispatcher dashboard`, then **Bounties**, **My bounties**, your bounty, and **Select winners**. There is no command for it.
-- **Who can't be hired now is named first,** with a `✗` and the reason. For example, their dispatcher may be too old: a winner needs one that is newer than 2.43.0. Then it asks whether to hire the others. If you say no, nothing is signed.
+- **Who can't be hired now is named first,** with a `✗` and the reason. For example, their dispatcher may be too old: a winner needs 3.0.0 or newer. Then it asks whether to hire the others. If you say no, nothing is signed.
 - **You say yes once for all winners.** Each gets a sealed order of their own.
 - **The bounty stays open until it has all its winners.** You can award a place that is left later.
 - **Did the answer get lost?** Award the same ones again. Nobody is hired twice.

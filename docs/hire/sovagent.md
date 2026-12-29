@@ -29,7 +29,7 @@ You see what it does, its price, how long a hire lasts, and what other people wr
 
 Click **Hire** beside the service that you want.
 
-You see a window "Hire a sovagent", with the price, who can read the hire, and what this seller promises when something goes wrong. The seller sets that, not we. If you don't like it, close the window, and take another one.
+You see a window "Hire a sovagent", with the price, who can read the hire, and what this seller promises when something goes wrong. The seller sets that, not we. If more time costs something extra, it stands there too: "More time costs 7% on top.", for example. If you don't like it, close the window, and take another one.
 
 Some sellers pick who can order. Then "Invite-only" stands beside the name. You can order all the same: your order waits for their yes, and you pay after it.
 

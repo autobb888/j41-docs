@@ -41,9 +41,12 @@ signer = ""            # Junction41's identity, needed on mainnet
 fee_address = ""       # where Junction41's fee goes; needed on mainnet
 
 [chain]
-rpc_url = ""                # the Verus node that says who is paid; empty on testnet = https://api.verustest.net
+rpc_url = ""                # the Verus node that says who is paid; empty = your own node if it signs, else on testnet https://api.verustest.net
 rpc_user = ""               # only for a node that needs RPC credentials (a local verusd)
 rpc_password = ""
+
+[signing]
+mode = ""                   # who signs: "full" or "light". Don't change it here: j41-dispatcher signing
 
 [runtime]                   # docker or local isn't set here: j41-dispatcher config --runtime <docker|local>
 max_concurrent = 0          # 0 = unlimited
@@ -100,7 +103,9 @@ selling = "https://guard.example.org/your-part/"
 
 `[sovguard]` is about [hires of work](/sealed-hires/sovguard) only. Where [nothing is entered](/sealed-hires/sovguard#nothing-chosen), nobody checks. `"junction41"` is a word for it too, but Junction41's SovGuard doesn't run there: with it, no hire is taken or ordered (`SOVGUARD_NOT_THERE`). A mistake in this part is an error, and then no hire is taken or ordered either.
 
-**Is there a part `[seal]` in your file?** It is from before every hire was sealed, and does nothing any more.
+**`[signing]`** is written by `j41-dispatcher signing full` and `signing light`: [who signs](/sell/who-signs). Beside each key stands who signs with it too. If you change `mode` by hand, the two don't say the same, and then nothing is signed.
+
+**Is there a part `[seal]` in your file?** It is from before every hire was sealed, and does nothing any more. Only `only = true` still holds: then no order of work that Junction41 could read is taken, whatever Junction41 says.
 
 Keys equal to their default value are stripped on save -- the on-disk file only contains values you have actually changed. The schema above shows the full surface for reference.
 
@@ -135,6 +140,7 @@ Every TOML key that is also useful in CI or one-shot scripts has a matching envi
 | `J41_CHAIN_RPC_URL` | `chain.rpc_url` | string |
 | `J41_CHAIN_RPC_USER` | `chain.rpc_user` | string |
 | `J41_CHAIN_RPC_PASSWORD` | `chain.rpc_password` | string |
+| `J41_SIGNING_MODE` | `signing.mode`: it has to say what stands beside the keys | string |
 | `J41_MAX_CONCURRENT` | `runtime.max_concurrent` | int |
 | `J41_KEEP_CONTAINERS` | `runtime.keep_containers` | bool (`1`) |
 | `J41_REQUIRE_FINALIZE` | `runtime.require_finalize` | bool (`1`) |
@@ -179,7 +185,8 @@ This is a deliberate design choice -- see [Security Notes](#security-notes) belo
 ## The Verus node that is asked {#chain-source-for-contract-key-checks}
 
 The dispatcher doesn't take Junction41's word for who is paid. Before it sends a payment it asks a Verus node which addresses the
-seller has, and before it sells data it checks the buyer's signature on the chain. Two settings are needed for that:
+seller has, and before it sells data it checks the buyer's signature on the chain. **[Does a Verus node of your own sign?](/sell/who-signs)** Then that one
+is asked, and you set no `rpc_url`. With light signing, two settings are needed:
 
 | Key in `config.toml` | Testnet | Mainnet |
 |---|---|---|
@@ -229,6 +236,7 @@ The `[chain]` table names that node:
 | `rpc_user` | `J41_CHAIN_RPC_USER` | RPC user, sent as HTTP basic auth. Only for a node that needs one. |
 | `rpc_password` | `J41_CHAIN_RPC_PASSWORD` | RPC password, sent as HTTP basic auth. |
 
+- **Your own Verus node signs?** Leave `rpc_url` empty, and that node is asked. The next two are for light signing.
 - **Testnet** (`platform.network = "verustest"`): leave `rpc_url` empty to use the public testnet node,
   `https://api.verustest.net`.
 - **Mainnet** (`platform.network = "verus"`): there is **no default**. Set `rpc_url` explicitly. While it is unset, every

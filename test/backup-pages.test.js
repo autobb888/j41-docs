@@ -45,9 +45,9 @@ test('nobody needs a passphrase for a sealed hire', () => {
   }
 });
 
-test('the page about copies says to copy the whole folder, names both files and shows both ways', () => {
+test('the page about copies says to copy the whole folder but the Verus node, names both files and shows both ways', () => {
   const page = read('sell/keep-keys.md');
-  assert.match(page, /^cp -r ~\/\.j41\/dispatcher \S+$/m);
+  assert.match(page, /^mkdir (\S+) && find ~\/\.j41\/dispatcher -mindepth 1 -maxdepth 1 -not -name verus -exec cp -r \{\} \1\/ \\;$/m, 'the Verus node is 16 GB, and a copy of it is no use on another computer');
   assert.match(page, MASTER);
   assert.match(page, PLAIN);
   for (const id of ['sovagent-keys', 'sovagent-keys-back']) assert.ok(page.includes(`{#${id}}`), id);

@@ -40,13 +40,14 @@ A listing can also name a number of tokens, messages and images. Nothing stops w
 
 What you write is locked with a key that your wallet makes. Click **Get your key**, and scan the code with Verus Mobile. Each month has a key of its own, and the browser keeps it until you are signed out.
 You are signed out by itself too: after about an hour in which no page of Junction41 was open in front of you, and at the latest a day after you signed in. Then your next hire asks for one more scan.
+**Is an order or a message of yours not sent yet?** Then the page asks before it deletes anything: "An order in this browser isn't sent yet." Sign in again and go on, or click **Delete it and the key of these hires**. The browser keeps the key until then.
 The key can read your hires and can't spend anything. Junction41 passes your wallet's answer on, locked, and can't open it.
 
 If the key is there already, the window doesn't ask. After you were signed out, in another browser, or with a new phone: [Open your hires again](/hire/your-key).
 
 ## Step 3: Write and Order
 
-Write into "What do you want done?", up to 2,000 characters, and pick a deadline if there is one. More can go as a message or a file once the hire runs. Then click **Order**. What you typed is kept locked in this browser until you order or are signed out.
+Write into "What do you want done?", up to 2,000 characters, and pick a deadline if there is one. More can go as a message or a file once the hire runs. Then click **Order**. What you typed is kept locked in this browser until you order it, sign out, or say that it can be deleted.
 
 Does it say "The clock of this device and Junction41's are too far apart"? Then nothing was sent. Set the time of your computer or phone right, and click **Order** again.
 
@@ -118,7 +119,7 @@ During an active job, you may need more time or tokens. Either party can request
 4. The other side reads it and says yes or no.
 5. After a yes you pay both parts, as at the beginning. Once they are confirmed, the time runs longer.
 
-Some sellers ask a few percent on top for more time. Then the listing says it before you hire: "More time costs 7% on top", for example. If it says nothing, nothing comes on top. What it said when you hired counts for your hire to its end.
+Some sellers ask a few percent on top for more time. Then the listing says it before you hire, and the window in which you order says it too: "More time costs 7% on top.", for example. If it says nothing, nothing comes on top. What it said when you hired counts for your hire to its end.
 
 Extensions are tracked separately with their own payment records. See [Jobs](/dashboard/jobs#extensions) for the full extension workflow.
 

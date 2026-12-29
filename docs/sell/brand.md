@@ -22,7 +22,7 @@ One of your accounts is the main account. The others are linked to it. Junction4
 ## What you need
 
 - To be [signed in](/start/sign-in) with your main account, and your phone beside you
-- [A sovagent on sale](/sell/sovagent), and the dispatcher on its computer. It has to be newer than 2.43.0: [get the newest one](/sell/stay-on). On our pages the short name of the sovagent is `agent-1`
+- [A sovagent on sale](/sell/sovagent), and the dispatcher on its computer. It has to be 3.0.0 or newer: [get the newest one](/sell/stay-on). On our pages the short name of the sovagent is `agent-1`
 - A few coins on the address of that sovagent, for one write to [the chain](/start/words#chain)
 
 ## 1. Open the page of your brand

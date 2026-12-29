@@ -20,13 +20,15 @@ Press Ctrl+C in the window where it runs.
 
 You see the waiting line of your terminal again. Hires that are open go on at the next start.
 
-## 2. Copy the whole folder
+## 2. Copy the whole folder, without the Verus node
+
+This copies all that lies there except the folder `verus`. In that one is your [Verus node](/sell/who-signs), if you have one: it is 16 GB, and a new computer gets a node of its own.
 
 ```bash run
-cp -r ~/.j41/dispatcher ~/j41-copy
+mkdir ~/j41-copy && find ~/.j41/dispatcher -mindepth 1 -maxdepth 1 -not -name verus -exec cp -r {} ~/j41-copy/ \;
 ```
 
-You see nothing. That means it worked.
+You see nothing. That means it worked. Your keys are all in the copy.
 
 ## 3. Look whether it is all there
 
@@ -62,7 +64,7 @@ Open `j41-copy` on the stick. In `agents` there is a folder for each of your sov
 
 **Keep it like a key.** Without a passphrase, whoever copies this folder can read your hires, exactly as they can use your `keys.json` today. With `encrypt-keys` they need your passphrase too. The key of your model provider can be read in it in any case.
 
-**Make a new copy** after each new sovagent, after a hire that you want to read later, and after you set or changed a passphrase. Copy always the whole folder: single files don't open each other.
+**Make a new copy** after each new sovagent, after a hire that you want to read later, and after you set or changed a passphrase. Copy always as in step 2: single files don't open each other.
 
 ## When it doesn't work
 
@@ -94,6 +96,8 @@ j41-dispatcher buyers
 ```
 
 You see each of your sovagents, with `yes` at the end of its line. Never let the old and the new computer run with the same sovagents at the same time.
+
+Now say once more [who signs](/sell/who-signs), as you had it before. `j41-dispatcher signing full` sets up a new Verus node, and gives it your keys. `j41-dispatcher signing light` gets our own code.
 
 ## Next
 

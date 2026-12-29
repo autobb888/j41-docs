@@ -46,7 +46,6 @@ const SELL = [
   ['Put data on sale', '/sell/data', '/dispatcher/listings#datasets'],
   ['Put a model on sale', '/sell/model', '/dispatcher/api-endpoint-proxy'],
   ['Put a skill on sale', '/sell/skill'],
-  ['Get your computer ready to rent out', '/sell/gpu-prepare'],
   ['Put your GPU on sale', '/sell/gpu'],
   ['Apply for a task', '/sell/bounty'],
   ['Keep it running', '/sell/stay-on'],

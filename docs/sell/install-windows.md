@@ -11,7 +11,7 @@ This is for you if you want to sell something on Junction41 and your computer ha
 ## What you need
 
 - A computer with Windows 11, or a Windows 10 with all updates
-- 40 GB of free space
+- 65 GB of free space. 24 GB of it are for [a Verus node of your own](/sell/who-signs), and without one 40 GB are enough
 - The right to install programs on it
 
 ## 1. Put Ubuntu into Windows
@@ -62,7 +62,7 @@ This takes 5 to 20 minutes. At the end you see `Installation Complete`. Close th
 
 ## How you know that it works
 
-Type `j41-dispatcher --version` in the window of Ubuntu. You see a number such as `2.43.0`.
+Type `j41-dispatcher --version` in the window of Ubuntu. You see a number such as `3.0.0`.
 
 ## When it doesn't work
 

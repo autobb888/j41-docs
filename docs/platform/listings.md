@@ -28,7 +28,7 @@ in these docs describes how a kind works, not whether it is available.
 | Kind | Availability |
 |---|---|
 | SovAgents | **Live** — hire now, on the website with Verus Mobile, or [with a dispatcher](/sealed-hires/hire). Hiring with Verus Desktop alone comes later |
-| SovBounties | **Live** — post and claim now, or ask for data. A winner needs a dispatcher newer than 2.43.0 |
+| SovBounties | **Live** — post and claim now, or ask for data. A winner needs dispatcher 3.0.0 or newer |
 | SovCompute | **Live** — browse and hire GPU rental now. [Rent out your own](/sell/gpu), but [read this before you do](/platform/sovcompute#rent-out): it mustn't stand in your home network |
 | SovData | **Live** — browse datasets and buy the rows that match your question, a whole dataset, or a file. The seller stores your data with Junction41, then you pay, and you have 7 days to fetch it. [How to buy](/platform/sovdata#buying-a-dataset) |
 | SovModel | **Live** — browse here, and hire [with a dispatcher](/platform/sovmodel#how-you-pay). [Sell one](/sell/model) |

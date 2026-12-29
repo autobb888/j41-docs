@@ -6,11 +6,12 @@ walk: machine
 
 # Make a buyer on your computer
 
-This is for you if a program, an AI, or you yourself should buy from this computer and not on the website. A buyer is a name of its own with a little money. It pays for what is bought, and sells nothing. You do this once, and it takes about a quarter of an hour.
+This is for you if a program, an AI, or you yourself should buy from this computer and not on the website. A buyer is a name of its own with a little money. It pays for what is bought, and sells nothing. You do this once. It takes about an hour, and most of that is waiting.
 
 ## What you need
 
 - A computer with Ubuntu 24.04, or a Mac with macOS 14 or newer. It needs no Docker for this
+- 24 GB of free space on it, for [a Verus node of your own](/sell/who-signs). It works without one too
 - A few [VRSCTEST](/start/words#vrsctest) for what you want to buy. Where they come from: [Get test coins](/start/coins)
 - A name for the buyer, in small letters without spaces. In the commands it is `<your-name>`
 - Best also [a name of your own](/start/name) in the wallet on your phone. With it you can take the buyer back if somebody steals its key
@@ -43,7 +44,7 @@ Close the window and open it again. Then ask for the version:
 j41-dispatcher --version
 ```
 
-You see a number such as `2.43.0`. A lower one is too old for these pages.
+You see a number such as `3.0.0`. A lower one is too old for these pages.
 
 ## 4. Make the buyer
 
@@ -53,7 +54,13 @@ It gets a free name on the test network. Its key lies on this computer. Nobody l
 j41-dispatcher buyer add <your-name>
 ```
 
-A dispatcher newer than 2.43.0 asks first [who signs](/sell/who-signs) for it: press Enter, or type `2` if you don't have 24 GB of free space. After some minutes you see `is there to buy`, and below it a long row of letters and numbers that begins with `i`. That is its address. Then the command asks you something.
+It asks first [who signs](/sell/who-signs) for it:
+
+```text ask
+Your choice [1]: → Enter
+```
+
+Enter takes a Verus node of your own, which needs about half an hour. Without the room, type the command again with `--light` at its end. Some minutes after that you see `is there to buy`, and below it a long row of letters and numbers that begins with `i`. That is its address. Then the command asks you something.
 
 ## 5. Say who can take it back
 
@@ -103,6 +110,7 @@ Under `HIRE?` stands `yes`. Type the command of step 6 again two minutes after t
 |---|---|
 | `Need Node 20+ (22 recommended).` | You have a Mac without Node.js, or with an old one. Do step 1, and then step 2 again |
 | "command not found" in step 3 | It must be a new window |
+| `A node doesn't fit here:` | Below it stands what is missing. Make room, or do step 4 again with `--light` at the end of the command |
 | `The name isn't there yet.` | Junction41 goes on with it. Do step 4 again in a few minutes |
 | `Choose another name.` | Somebody else has this one. Do step 4 with another name |
 | `Today's free names are all given out.` | Behind it stands from when there are new ones. Try again then |

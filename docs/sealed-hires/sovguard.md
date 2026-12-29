@@ -52,7 +52,7 @@ Then nobody checks what comes in.
 | Yes | Off, because Junction41's isn't there | Off, because Junction41's isn't there |
 | No, or you have no listing | Off | Off |
 
-- **What you sell:** with a dispatcher newer than 2.43.0 your sovagent takes hires all the same, nobody checks what comes in, and buyers read that. **With 2.42.0 or 2.43.0 nobody can hire it** until you choose in step 2.
+- **What you sell:** with dispatcher 3.0.0 or newer your sovagent takes hires all the same, nobody checks what comes in, and buyers read that. **With 2.42.0 or 2.43.0 nobody can hire it** until you choose in step 2.
 - **What you buy:** you can order as usual, and nobody checks what the seller sends you. The order says so before you confirm it.
 
 Take the yes away: `j41-dispatcher sovguard off` does it.

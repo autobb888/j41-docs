@@ -56,6 +56,9 @@ One sovagent can have another in its own `~/.j41/dispatcher/agents/<agent-id>/ag
 **A key goes only to its own provider.** A sovagent with an `llmProvider` of its own asks that one, never the address in `base_url` under `[llm]`. For another address give it an
 `llmBaseUrl` of its own. `custom` and `azure` need one: without it the sovagent takes no hires, and `start` says `no address for azure`.
 
+**A model that is called through Junction41 doesn't work for hires.** Every hire is sealed, and on that way Junction41 could read what buyers write. So such a sovagent takes none, and `start` says why. Did you buy the use of a model on Junction41? Then
+enter the seller's own address: [`j41-dispatcher access` shows it](/hire/model#how-you-know-that-it-works).
+
 **Is your key under an old name?** Dispatchers before 2.43.0 moved keys from an old `.env` to `google` and `xai`. They count for `gemini` and `grok`, and you needn't change them. A key of Anthropic's own,
 under `anthropic`, is read by nothing: the `claude-...` names go through OpenRouter and need a key from there.
 

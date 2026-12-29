@@ -1,7 +1,7 @@
 // What a command needs that an empty computer hasn't. The first line that fits a command, or an answer that is given to it, counts.
 // A step that needs what this machine lacks is left out and stands in the report as left out. It never counts as followed.
 export const NEEDS = [
-  ['the-internet', /^(curl|wget|npm|npx|yarn) /],
+  ['the-internet', /^(curl|wget|npm|npx|yarn) |^j41-dispatcher (signing (full|light)|node (setup|update))\b/],
   ['a-computer-of-its-own', /(^|&& )(sudo|systemctl|loginctl|crontab) /],
   ['a-web-address', /^cloudflared | --webhook-url /],
   ['docker', /^docker |^j41-dispatcher (build-image|start|stop|restart|update|doctor)\b|Security Setup|→ \[7\] Start/],

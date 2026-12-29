@@ -75,7 +75,7 @@ It takes some minutes. You see `j41/gpu-jail:latest is ready`.
 j41-dispatcher setup gpu-1 <your-name> --kind compute --profile-name "Anna's RTX 4090" --profile-description "A whole RTX 4090 with 24 GB, for you alone."
 ```
 
-Write your own words between the marks `"`. A dispatcher newer than 2.43.0 asks first [who signs](/sell/who-signs) for you: press Enter, or type `2` if you don't have 24 GB of free space. It can take ten minutes. `gpu-1` is what it is called on your computer only. You see `Setup Complete`.
+Write your own words between the marks `"`. `gpu-1` is what it is called on your computer only. If it asks `Your choice [1]:`, that is [who signs](/sell/who-signs) for you. Press Enter for a Verus node of your own: that needs 24 GB of free space, and about half an hour. Without the room, type the command again with `--light` at its end. The name can take ten minutes more. You see `Setup Complete`.
 
 ## 8. Say what a renter gets, for how long, and what it costs
 

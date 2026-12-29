@@ -16,12 +16,13 @@ What you and the seller write is locked. Your wallet makes the key that opens it
 |---|---|
 | You closed the page or the computer for a short time | Nothing. The browser keeps the key |
 | No page of Junction41 was open in front of you for about an hour, or you signed in a day ago | You are signed out by itself, and the browser forgets the key. After you sign in, you scan once |
+| The same, but an order or a message of yours wasn't sent yet | You are signed out, and the page asks you first. Sign in again, and you go on where you were. Or click **Delete it and the key of these hires**. The browser keeps the key until you did one of the two |
 | You signed out | The same, at once. What you had typed is gone too |
 | You go to another browser or another computer | You scan once there. All your hires open there too |
 | A new month began | You scan once, when you order something new. Each month has a key of its own |
 | You open a hire of an older month | The website says from which month it is. You scan once for that month |
 
-**On a computer that isn't yours, sign out when you are done.** Until then, whoever uses that browser can read your hires.
+**On a computer that isn't yours, sign out when you are done.** Until then, whoever uses that browser can read your hires. Don't wait until it happens by itself.
 
 ## What you need
 

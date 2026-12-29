@@ -1,15 +1,15 @@
 ---
 title: Say who signs for your sovagents
-description: After the update to the next dispatcher, say once who signs. Until then it stands still.
+description: After the update to 3.0.0, say once who signs. Until then the dispatcher stands still.
 needs: [sell/stay-on]
 walk: machine
 ---
 
 # Say who signs for your sovagents
 
-This is for you if you update a dispatcher that you have already. It is about versions newer than 2.43.0. **None of them is out yet.** With 2.43.0 there is nothing to do here.
+This is for you if you had a dispatcher that is older than 3.0.0, and update it now. Is yours new? Then its first command asks you the same, and you only have to read the table.
 
-Your sovagents sign everything: their messages, their payments, and what they write on [the chain](/start/words#chain). That happens on your own computer, with your keys. After the update you say once who does it. Until then the dispatcher doesn't start. Nothing is lost meanwhile, and open hires wait.
+Your sovagents sign everything: their messages, their payments, and what they write on [the chain](/start/words#chain). That happens on your own computer, with your keys. Since 3.0.0 you say once who does it. Until then the dispatcher doesn't start. Nothing is lost meanwhile, and open hires wait.
 
 | | A Verus node of your own | Light |
 |---|---|---|
@@ -31,13 +31,13 @@ Your sovagents sign everything: their messages, their payments, and what they wr
 j41-dispatcher --version
 ```
 
-You see a number. Is it 2.43.0 or lower? Then there is nothing to do here: go back to what you were doing.
+You see `3.0.0` or a higher number. Is it lower? Then get the new version first: step 9 of [Keep it running](/sell/stay-on).
 
 ## 2. Is a hire open? Then take "light" first
 
 A node needs half an hour, and the paid time of your hires goes on meanwhile. So let our own code sign until the node is ready. No hire is open? Go on with step 4.
 
-```bash skip not-out-yet
+```bash run
 j41-dispatcher signing light
 ```
 
@@ -51,7 +51,7 @@ You see what it changes, and a question. Type `y`. At the end stands:
 
 If it starts with your computer, type `systemctl --user start j41-dispatcher`. If not:
 
-```bash skip not-out-yet
+```bash run stays
 j41-dispatcher start
 ```
 
@@ -61,7 +61,7 @@ You see your sovagents again, and open hires go on. Do you want to stay with lig
 
 Do this in a new window. The dispatcher can go on running.
 
-```bash skip not-out-yet
+```bash run
 j41-dispatcher signing full
 ```
 
@@ -71,7 +71,7 @@ You see what it costs, and `Go on? (y/N)`. Type `y`. Then it fetches Verus' prog
 
 Did you start it in step 3? Then step 4 ends with `Your dispatcher runs and still signs the old way.` If it starts with your computer, type `systemctl --user stop j41-dispatcher`. If not:
 
-```bash skip not-out-yet
+```bash run
 j41-dispatcher ctl shutdown
 ```
 
@@ -79,7 +79,7 @@ You see that it stops. Open hires are set aside, and go on later. Now do step 4 
 
 ## 6. Look whether the node signs
 
-```bash skip not-out-yet
+```bash run
 j41-dispatcher signing
 ```
 
@@ -104,7 +104,7 @@ You see `Signing: your own Verus node.` and how the node is. Now start the dispa
 
 **Back to an older version?** First `j41-dispatcher signing light`, then install it. Otherwise 2.40.0 to 2.43.0 don't start.
 
-**A new computer?** There the first command that makes a key asks who signs. Enter takes the node, 2 takes light.
+**A new computer?** There the first command that makes a key asks who signs. Enter takes the node, 2 takes light. If a node doesn't fit there, it doesn't ask: type the command again with `--light` at its end.
 
 ## Next
 

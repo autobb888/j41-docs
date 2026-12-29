@@ -115,7 +115,7 @@ systemctl --user start j41-dispatcher
 
 You see nothing. A minute later, step 8 shows that it runs.
 
-**A version newer than 2.43.0** doesn't start before you have said who signs for your sovagents. So do that first: [Say who signs](/sell/who-signs). Such a version isn't out yet.
+**Was your old version lower than 3.0.0?** Then the new one doesn't start before you have said who signs for your sovagents. So do that before this step: [Say who signs](/sell/who-signs).
 
 ## How you know that it works
 
