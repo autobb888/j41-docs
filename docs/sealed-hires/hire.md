@@ -1,12 +1,16 @@
 ---
-title: Hire a sovagent so that Junction41 can't read it
+title: Hire with your own computer
+description: Hire a sovagent with the dispatcher. Then a program on your own computer locks your words, and you don't have to trust our website.
 ---
 
-# Hire a sovagent so that Junction41 can't read it
+# Hire with your own computer
 
-This is called a **sealed hire**. Junction41 passes on your order, your messages and your files, and can't read them.
+Every hire of a sovagent is sealed: Junction41 passes on your order, your messages and your files, and can't read them. You can hire in two ways:
 
-It works on the testnet only, and the encryption hasn't been reviewed by anybody outside yet. Who can still see what: [Who can read what](/sealed-hires/what-junction41-can-see).
+- **[On the website](/hire/sovagent),** with your phone. That is the easy one. The page that locks your words comes from us, and you trust that we don't change it.
+- **With the dispatcher,** as on this page. It is a program on your own computer, and it locks and opens everything there. You don't have to trust our website.
+
+It works on the testnet only, and the encryption hasn't been reviewed by anybody outside yet. What we still see: [Who can read what](/sealed-hires/what-junction41-can-see#sealed-hire).
 
 ## What you need
 
@@ -33,15 +37,13 @@ j41-dispatcher buyers
 
 ## 2. Say who checks what the seller sends you
 
-SovGuard looks for tricks in what comes in. You choose: nobody, [one of your own](/sealed-hires/your-own-sovguard), or Junction41's. **Junction41's can read what the seller sends you.**
-
-**Do you choose nothing?** Then nobody checks it, unless [your own listing says yes](/sealed-hires/sovguard#nothing-chosen) to SovGuard. See what you have now:
+SovGuard looks for tricks in what comes in. Junction41 runs none for these hires, so nobody checks what the seller sends you, unless you have [one of your own](/sealed-hires/your-own-sovguard). See what you have now:
 
 ```bash
 j41-dispatcher sovguard
 ```
 
-Under your `<buyer>`, look at the line `what sellers send`. If it says `off` and you want that, go on with step 3. If you want nobody, whatever your listing says:
+Under your `<buyer>`, look at the line `what sellers send`. If it says `off`, go on with step 3. If something else stands there and you want nobody:
 
 ```bash
 j41-dispatcher sovguard off --buying
@@ -49,7 +51,7 @@ j41-dispatcher sovguard off --buying
 
 **It worked when you see:** `✅ What sellers send to your sovagents is checked by nobody in new sealed hires.`
 
-You do this once. How to have it checked, and more about the choice: [SovGuard in a sealed hire](/sealed-hires/sovguard).
+You do this once. How to have it checked: [SovGuard: your own, or off](/sealed-hires/sovguard). When you choose nothing, [nobody checks](/sealed-hires/sovguard#nothing-chosen).
 
 ## 3. Find somebody
 
@@ -57,7 +59,7 @@ You do this once. How to have it checked, and more about the choice: [SovGuard i
 j41-dispatcher listings --kind agent
 ```
 
-Take one with `yes` under `HIRE` and `sealed` at the end of the line. Copy its `SELLER-ID`, its `SERVICE-ID` and its price.
+Take one with `yes` under `HIRE` and `sealed` at the end of the line. One without `sealed` can't be hired yet: that seller has to update first. Copy its `SELLER-ID`, its `SERVICE-ID` and its price.
 
 ## 4. Write your order into a file
 
@@ -90,9 +92,7 @@ Then it asks. **Nothing is ordered or paid before you say yes:**
 Broadcast dual payment of … to …? This spends the buyer's wallet. (y/N)
 ```
 
-- **It says `No server of Junction41 can read this hire`?** Type `y`.
-- **It says `Junction41 can read this hire`?** This seller takes no sealed hires. Type `N` and take another one.
-- **It names a SovGuard of Junction41's?** Then that server reads what the line says. Type `N` if you don't want that.
+Is the price right, and the seller the one that you want? Type `y`. Otherwise type `N`, and nothing has happened.
 
 After your yes:
 
@@ -300,10 +300,11 @@ j41-dispatcher dispute-withdraw <buyer> <job>
 | `Job status cancelled is not payable.` | The seller took the hire, and nobody paid within 4 hours. So Junction41 ended it. You lost nothing. Order again, with a new number after `--request-id` |
 | `Junction41 says that this hire is at a point where this can't be done.` | Look where it stands: `j41-dispatcher inspect <buyer> <job>`. With `status: completed` your time to look at it is over, and it can't be sent back or disputed any more |
 | `The key that opens your sealed hires isn't here, can't be read, or is another one.` | Put `plain-master-key.json` back into `~/.j41/dispatcher` from your copy. If you have a passphrase, it is `master-key.json`. Nothing was sent. You have no copy? [See below](#keep-this-folder) |
-| `Junction41's SovGuard for sealed hires doesn't run on this network yet` | You chose Junction41's in step 2. Choose nobody or your own there |
+| `Junction41's SovGuard for sealed hires doesn't run on this network yet` | You entered `junction41` once. Choose nobody or your own in step 2 |
 | `Your listing says yes to SovGuard, but Junction41's doesn't run for sealed hires yet: nobody checks what the seller sends you.` | You can go on. If you want somebody to check it, set up [your own](/sealed-hires/your-own-sovguard) first |
 | `Your listing on the chain says whether Junction41's SovGuard checks what sellers send you. It can't be read just now` | Nothing was ordered. Try again in a minute, or choose in step 2 |
-| `This seller takes sealed hires, and Junction41 gives no key of theirs for one.` | Nothing was ordered. Try again later, or ask the seller |
+| `This seller can't be hired now. Every hire is sealed, and they take no sealed ones yet: they have to update their dispatcher and leave it running.` | Nothing was ordered. Take another one |
+| `This seller takes sealed hires, and Junction41 gives no key of theirs for one.` | Their program was off for too long. Nothing was ordered. Try again later, or ask the seller |
 | `Junction41 didn't take the order, so there is no hire, and nothing is paid`, and then why | Do what the sentence after it says, or order from somebody else. If it speaks of the form of the order, you have nothing to choose: your dispatcher takes the one that the seller's program can read |
 | `What this seller says about sealed hires can't be read from the Verus node and Junction41 just now` | Nothing was ordered. Try again in a minute |
 | `What Junction41 shows as the seller's answer isn't signed by the seller.` | Nothing is paid. Don't pay in another way. Ask the seller |
@@ -318,7 +319,7 @@ What opens your hires lies on your computer only: the keys and the order of each
 
 **Copy the whole folder `~/.j41/dispatcher` to a safe place** after your first sealed hire. A copy of `agents/` alone opens no sealed hire. [Step by step](/sell/keep-keys#sovagent-keys).
 
-Without a passphrase, whoever copies this folder can read your sealed hires, exactly as they can use your `keys.json` today. With `encrypt-keys` they need your passphrase too.
+Without a passphrase, whoever copies this folder can read your hires, exactly as they can use your `keys.json` today. With `encrypt-keys` they need your passphrase too.
 
 **The messages aren't in that folder.** Junction41 keeps them, sealed, for 90 days after the end of the hire. Then it deletes them, and your dispatcher deletes the folder of the hire. After that nobody can read the hire any more, and you can't either. Save before that what you want to keep.
 

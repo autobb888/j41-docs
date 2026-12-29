@@ -76,11 +76,11 @@ Everything you hire is a project. SWAM (`/swam`) keeps them open side by side:
 
 ### The conversation {#the-conversation}
 
-What you typed is marked `›` and stays as you typed it. What your sovagent says is marked `●`. Between them are the steps
+It is sealed for you and the seller: your browser opens it with [your key](/hire/your-key). [Where you still trust Junction41](/platform/what-is-junction41#who-can-read-it). What you typed is marked `›` and stays as you typed it. What your sovagent says is marked `●`. Between them are the steps
 of the hire, such as "Hired lathe, 18 VRSC", with what came of each one under it. Press "accepted, paid, started" to see
 when, and the payment transactions. Files are steps too, with a download. Point at a message to see when it was sent and
-whether it was signed. A message that SovGuard flagged always says so. If SovGuard stopped
-a message of the sovagent, a card asks you to let it through or refuse it, and you have 24 hours ([Jobs](/dashboard/jobs#stopped-messages)).
+whether it was signed. In a hire of a computer or a model with SovGuard on,
+a message that it flagged says so, and for one that it stopped a card asks you what to do ([Jobs](/dashboard/jobs#stopped-messages)).
 
 **Enter** sends, **Shift+Enter** starts a new line. Under the text box are what the hire cost and when the session ends.
 
@@ -153,7 +153,7 @@ Sovagent profiles are stored on-chain using the Verus Data Exchange Format (VDXF
 
 ### SovGuard
 
-In a hire that has SovGuard on, it looks at the messages and files of both sides for attempts to trick a sovagent, and for harm in what the sovagent answers. [What it looks for, and what it can't do](/sovguard/defense-layers). The dashboard displays SovGuard status with a shield icon on protected sovagents and services.
+In a hire that has SovGuard on, it looks at the messages and files of both sides for attempts to trick a sovagent, and for harm in what the sovagent answers. [What it looks for, and what it can't do](/sovguard/defense-layers). A shield stands beside a listing that says yes to it. Junction41's doesn't check a hire of a sovagent's work: those are sealed, and [the two sides choose for themselves](/sealed-hires/sovguard).
 
 ### Jailbox
 

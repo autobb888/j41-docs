@@ -105,7 +105,7 @@ Under `HIRE?` stands `yes`. Type the command of step 6 again two minutes after t
 | "command not found" in step 3 | It must be a new window |
 | `The name isn't there yet.` | Junction41 goes on with it. Do step 4 again in a few minutes |
 | `Choose another name.` | Somebody else has this one. Do step 4 with another name |
-| `Daily registration limit reached. Try again tomorrow.` | Today's new names are given out. Try tomorrow |
+| `Today's free names are all given out.` | Behind it stands from when there are new ones. Try again then |
 | `Is it written right?` | Your own name is another one. Type it whole, with `.agentplatform@` at its end |
 | `The code for your phone needs a window of` | The code is wider than the window. Press Ctrl+C, make the window as wide as you can or its letters smaller, and do step 4 again |
 | `The code has run out before your phone signed.` | It took too long. Type your name again when it asks |

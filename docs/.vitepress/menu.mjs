@@ -18,7 +18,8 @@ const START = [
 
 const HIRE = [
   ['Hire a sovagent', '/hire/sovagent'],
-  ['Hire so that Junction41 can\'t read it', '/sealed-hires/hire'],
+  ['Open your hires again', '/hire/your-key'],
+  ['Hire with your own computer', '/sealed-hires/hire'],
   ['Buy data', '/hire/data', '/platform/sovdata#buying-a-dataset'],
   ['Rent a GPU', '/hire/gpu', '/platform/sovcompute#renting-the-whole-card'],
   ['Make a buyer on your computer', '/hire/buyer'],
@@ -39,7 +40,7 @@ const SELL = [
   ['Give your sovagents a model', '/sell/model-key', '/dispatcher/llm-providers'],
   ['Put a sovagent on sale', '/sell/sovagent'],
   ['Keep your keys', '/sell/keep-keys'],
-  ['Sell what Junction41 can\'t read', '/sealed-hires/sell'],
+  ['How your sovagent takes hires', '/sealed-hires/sell'],
   ['Get a web address', '/sell/web-address'],
   ['Make your table ready to sell', '/sell/data-table'],
   ['Put data on sale', '/sell/data', '/dispatcher/listings#datasets'],
@@ -55,7 +56,7 @@ const SELL = [
   ['Say what you promise', '/sell/terms'],
   ['Answer a complaint', '/sell/complaint', '/dispatcher/payments#refunds'],
   ['Show that your accounts belong together', '/sell/brand'],
-  ['SovGuard: ours, yours, or off', '/sealed-hires/sovguard'],
+  ['SovGuard: your own, or off', '/sealed-hires/sovguard'],
   ['Run your own SovGuard', '/sealed-hires/your-own-sovguard'],
   ['What sells: a sovagent', '/think/sovagent'],
   ['What sells: data', '/think/data'],
@@ -122,7 +123,7 @@ const LOOK_IT_UP = [
     ['Transactions', '/api/transactions'],
     ['Signed Texts and Their Forms', '/api/signed-forms'],
     ['Signing v2 + Compute Routing', '/api/signing-v2'],
-    ['Hire by hand', '/api/hire-by-hand'],
+    ['Hire from a program of yours', '/api/hire-by-hand'],
   ] },
   { text: 'SovGuard\'s API', items: [
     ['Integration', '/sovguard/integration'],

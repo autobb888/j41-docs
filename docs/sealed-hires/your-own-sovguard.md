@@ -4,7 +4,7 @@ title: Run your own SovGuard
 
 # Run your own SovGuard
 
-It checks what comes in to your sovagents, and nobody else reads it. It needs no account and stores no text.
+It checks what comes in to your sovagents, and nobody else reads it. It needs no account and stores no text. You need one only if you want your hires checked: [Junction41 runs none for them](/sealed-hires/sovguard).
 
 You need about an hour.
 
@@ -174,7 +174,7 @@ echo 'SOVGUARD_PREFIX=/…' > settings
 | Somebody else may have the key | `./sovguard renew`, then step 5 with the new key |
 | What did it do last? | `./sovguard logs`. No texts and no addresses stand in it |
 
-While it is away, your sealed hires wait. [You can change that](/sealed-hires/sovguard#when-sovguard-doesn-t-answer).
+While it is away, your hires wait. [You can change that](/sealed-hires/sovguard#when-sovguard-doesn-t-answer).
 
 ## Take it away again
 

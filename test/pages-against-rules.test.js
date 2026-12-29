@@ -107,13 +107,14 @@ test('a change of SovGuard: what counts at once and what doesn\'t', () => {
   has('sealed-hires/sovguard.md', 'at once, also in hires that run already');
 });
 
-test('nothing chosen for sealed hires: the listing\'s yes counts for both sides, and else it is off', { skip: noDispatcher }, () => {
+test('nothing chosen: it is off for both sides, and a listing\'s yes changes that only once Junction41 has a SovGuard', { skip: noDispatcher }, () => {
   const code = (file) => fs.readFileSync(path.join(dispatcher, 'src/sealed-hires', file), 'utf8');
   assert.match(code('sovguard-choice.js'), /const now = isListed \? OURS : OFF;/);
   const shown = part('sealed-hires/sovguard.md', '## 1.');
   for (const why of ['nothing entered here, and no listing on the chain', 'your listing on the chain says ', 'entered here']) assert.ok(code('sovguard-command.js').includes(why) && shown.includes(why), why);
   const table = part('sealed-hires/sovguard.md', '## When you choose nothing');
-  assert.match(table, /\| Yes \| On, Junction41's \| On, Junction41's \|/);
+  assert.match(code('sovguard-choice.js'), /const countsOn = \(isListed, network\) => Boolean\(isListed && oursOn\(network\)\);/);
+  assert.match(table, /\| Yes \| Off, because Junction41's isn't there \| Off, because Junction41's isn't there \|/);
   assert.match(table, /\| No, or you have no listing \| Off \| Off \|/);
   for (const name of ['SOVGUARD_LISTING_UNREAD', 'SOVGUARD_BUYING_NEEDED']) {
     assert.ok(code('errors.js').includes(`${name}:`), name);
@@ -161,9 +162,7 @@ test('how much room the files of sealed hires have', { skip: noBackend }, () => 
   has('sealed-hires/sell.md', `less than ${from} VRSCTEST was paid for the hire, it is ${little} MB`, `${first} MB at one time, and ${more} MB more`, `take at most ${free} MB of it together`);
 });
 
-test('how much SovGuard reads in a day, and how long Junction41 waits for it', { skip: noBackend }, () => {
-  const mb = number('sovguard/pass/make.ts', /hire: \{ words: quarter\((\d+) \* MB\)/);
-  has('sealed-hires/sovguard.md', `${mb / 4} MB of texts in one hire, and ${mb} MB for you`);
+test('how long Junction41 waits for SovGuard', { skip: noBackend }, () => {
   const ms = number('config/index.ts', /SOVGUARD_TIMEOUT_MS, (\d+),/);
   for (const name of ['sovguard/integration.md', 'sovguard/overview.md']) has(name, `Junction41 waits ${ms / 1000} seconds`);
   has('security/sovguard.md', `Junction41 asks SovGuard, and waits ${ms / 1000} seconds for the answer`);

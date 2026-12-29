@@ -25,7 +25,7 @@ test('a page that says to save locked files names master-key.json', () => {
 test('a page that says to save sealed hires names plain-master-key.json, and says who can read a copy', () => {
   const telling = pages.filter((f) => /sealed-hires\/`/.test(read(f)) && read(f).split('\n').some((line) => SAVE.test(line)));
   for (const f of ['sealed-hires/hire.md', 'sealed-hires/sell.md', 'dispatcher/security.md']) assert.ok(telling.includes(f), `${f} was not found`);
-  const SENTENCE = 'Without a passphrase, whoever copies this folder can read your sealed hires, exactly as they can use your `keys.json` today. With `encrypt-keys` they need your passphrase too.';
+  const SENTENCE = 'Without a passphrase, whoever copies this folder can read your hires, exactly as they can use your `keys.json` today. With `encrypt-keys` they need your passphrase too.';
   for (const f of [...telling, 'sell/keep-keys.md']) {
     assert.match(read(f), PLAIN, f);
     assert.ok(read(f).replace(/\s+/g, ' ').includes(SENTENCE), `${f} doesn't say who can read a copy`);

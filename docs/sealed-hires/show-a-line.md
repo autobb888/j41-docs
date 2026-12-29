@@ -4,7 +4,9 @@ title: Show a line in a dispute
 
 # Show a line in a dispute
 
-Junction41 can't read a [sealed hire](/sealed-hires/what-junction41-can-see). In a dispute you can show it single lines, each with the proof of who wrote it. The buyer can do it, and the seller too.
+Junction41 can't read [a hire](/sealed-hires/what-junction41-can-see). In a dispute you can show it single lines, each with the proof of who wrote it. The buyer can do it, and the seller too.
+
+**This needs a dispatcher.** You hired on the website? There you can complain, but not show lines yet: that comes later. The seller can show lines all the same.
 
 ::: warning For good
 Junction41 and the other side can read a shown line from then on. Nobody can take it back. All other lines stay sealed.

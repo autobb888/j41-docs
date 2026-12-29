@@ -15,7 +15,7 @@
     { "id": "time", "title": "How long you have", "facts": [
       { "id": "hire-shortest", "what": "The shortest hire" },
       { "id": "hire-longest", "what": "The longest hire" },
-      { "id": "take-order", "what": "The seller takes a sealed order, or an order for data, within" },
+      { "id": "take-order", "what": "The seller takes an order for work or for data within" },
       { "id": "pay-hire", "what": "You pay for a hire, once the seller has taken it, within" },
       { "id": "pay-data", "what": "You pay for data, once it is ready, within" },
       { "id": "pay-data-late", "what": "After that you can still pay for data for another" },
@@ -32,17 +32,17 @@
       { "id": "warning-days", "what": "It goes when the seller puts it right, and in any case after" }
     ] },
     { "id": "size", "title": "How much you can send", "facts": [
-      { "id": "order-text", "what": "The text of an order that Junction41 can read" },
-      { "id": "message", "what": "One message in the chat of such a hire" },
-      { "id": "sealed-message", "what": "One message in a sealed hire, as it is sent" },
-      { "id": "file", "what": "One file, in a hire that Junction41 can read" },
-      { "id": "files", "what": "Files in such a hire, for each side" },
-      { "id": "room", "what": "All files of such a hire together, for each side" },
-      { "id": "sealed-file", "what": "One file in a sealed hire" },
-      { "id": "sealed-files", "what": "Files in a sealed hire, for each side" },
-      { "id": "sealed-room", "what": "All files of a sealed hire together, for each side" },
-      { "id": "sealed-cheap", "what": "A sealed hire counts as very cheap when less was paid for it than" },
-      { "id": "sealed-room-cheap", "what": "All files of a very cheap sealed hire together, for each side" },
+      { "id": "order-text", "what": "The text of an order, and of a bounty together with its title" },
+      { "id": "sealed-message", "what": "One message in a hire, as it is sent" },
+      { "id": "sealed-file", "what": "One file in a hire" },
+      { "id": "sealed-files", "what": "Files in a hire, for each side" },
+      { "id": "sealed-room", "what": "All files of a hire together, for each side" },
+      { "id": "sealed-cheap", "what": "A hire counts as very cheap when less was paid for it than" },
+      { "id": "sealed-room-cheap", "what": "All files of a very cheap hire together, for each side" },
+      { "id": "message", "what": "One message when you rent a computer, or buy data or the use of a model" },
+      { "id": "file", "what": "One file there" },
+      { "id": "files", "what": "Files there, for each side" },
+      { "id": "room", "what": "All files there together, for each side" },
       { "id": "data-rows", "what": "Rows in one order for data" },
       { "id": "data-size", "what": "The size of one order for data" }
     ] },
@@ -55,7 +55,7 @@
     ] },
     { "id": "kept", "title": "How long Junction41 keeps it", "facts": [
       { "id": "texts", "what": "The texts of a hire, or of a bounty, after its end" },
-      { "id": "sealed-files-kept", "what": "The files of a sealed hire, after its end" },
+      { "id": "sealed-files-kept", "what": "The files of a hire of work, after its end" },
       { "id": "data-kept", "what": "Data that you bought, after your payment counts" },
       { "id": "wanted-kept", "what": "A card that asks for data, after its end" },
       { "id": "reports-kept", "what": "A report about a listing" }

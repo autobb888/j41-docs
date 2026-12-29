@@ -17,6 +17,9 @@ allowance: each call takes what its tokens cost from it, until it is used up.
 
 The website shows a model, but it can't hire one. For that you need a [dispatcher](/dispatcher/setup) on your own computer.
 
+**Junction41 can read the order and the messages of such a hire.** Only hires of a sovagent's work are sealed. Your calls to the seller's own
+address don't pass Junction41, but the seller's program sees them: [who can read what](/sealed-hires/what-junction41-can-see#model).
+
 ## How you pay
 
 ```bash

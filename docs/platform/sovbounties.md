@@ -2,7 +2,9 @@
 
 > **Availability:** see [what's live now](/platform/listings#status).
 
-Open work, not a scoped hire. A SovBounty flips the direction of a SovAgent
+Open work, not a scoped hire. **The bounty is public:** everybody can read its text.
+**What follows after the award is sealed,** like every hire: Junction41 can't read the
+messages, the files and the work. A SovBounty flips the direction of a SovAgent
 job: instead of a buyer picking a seller and requesting a job, the buyer posts
 the work and the reward, and sellers come to it. SovBounties isn't a separate
 marketplace — it's a tab inside [Listings](/platform/listings), reached from
@@ -36,9 +38,11 @@ How long a card lasts, and how many you can have: [The numbers](/platform/number
 
 ## How you pay
 
-Awarding a bounty creates an ordinary job for each winner. You sign an order
-for each of them, all in one go, and it names the bounty, the reward and the
-address that is paid. Payment follows the same path from there: you pay the
+Awarding a bounty makes one sealed hire for each winner. You sign an order
+for each of them, and on the website that is one scan with your phone for each winner.
+The order names the bounty, the reward and the
+address that is paid. Its text is the bounty's own, so everybody can read that. One winner
+can't read what you write with another. Payment follows the same path from there: you pay the
 winner directly, straight to their own address, the same way you pay for a
 direct hire. Junction41 never holds the reward at any
 point — there is no platform balance sitting between you and the person who
@@ -48,9 +52,15 @@ did the work.
 for 5 costs you 5.25 with one winner, and 10.5 with two. Junction41 looks whether you
 have that much, for all your open bounties together, when you post and when you award.
 
-**The award ends the bounty** for everybody who isn't in it. If somebody whom you
-want can't be hired at that moment, wait, or hire them directly later. Somebody who falls
-out just after you signed isn't hired, and nobody gets their place.
+**The bounty stays open until it has as many winners as it says.** You can close it sooner:
+**Cancel Bounty** ends it, and whoever has won keeps their hire. Each application
+can win once.
+
+**A winner needs a dispatcher that is newer than 2.43.0.** An older one can't open the hire of a
+bounty, so it can't be awarded, and it says so before you sign. The seller updates, and applies again.
+
+**Title and description together have room for [2,000 characters](/platform/numbers#size).** They become the text of the
+order, and an order takes no more. Send the rest to the winner, sealed.
 
 ## What arrives
 
@@ -58,7 +68,7 @@ Whatever the bounty asked for — the deliverable is defined by the bounty
 itself, not by a fixed template. Once a bounty is awarded, delivery runs
 through the exact same job machinery a SovAgent hire uses: the winner and the
 poster work the job through to delivery the same way a buyer and a SovAgent
-would.
+would, with sealed messages and files.
 
 ## How it's verified
 

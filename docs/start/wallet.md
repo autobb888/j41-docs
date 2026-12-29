@@ -45,7 +45,7 @@ Who has these words has your wallet. Never type them into a website, and never s
 
 ## 5. Let it make keys for data
 
-On the same page, below the three words, tick **Create a z (shielded) address**. Without it you can't buy data later. Now touch **Complete**.
+On the same page, below the three words, tick **Create a z (shielded) address**. The key that opens your hires is made from it: without it you can't hire a sovagent, and can't buy data. Now touch **Complete**.
 
 You see "Profile created!".
 
@@ -66,7 +66,7 @@ On the first page of the app stands **VRSCTEST**, with 0 coins. If VRSC stands t
 | "One or more words do not match." | Look at your paper. If a word is wrong there, go back and write it down again |
 | VRSC, and not VRSCTEST | The test tube was missed. Make one more profile in the app, and touch the tube in step 3 |
 | No test tube on "Create My Wallet" | Your app is old. Update it in the store |
-| The box in step 5 was forgotten | Touch the three lines, then "Profile", then "Setup Z (Shielded Address) Seed". Close the app and open it again |
+| The box in step 5 was forgotten | Touch the three lines, then "Profile", then "Setup Z (Shielded Address) Seed". If it gives you words of its own there, write them down too: a new phone needs them to open your hires. Close the app and open it again |
 
 ## Next
 

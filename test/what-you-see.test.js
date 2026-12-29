@@ -13,7 +13,7 @@ const ELSEWHERE = {
   'sell/data-table.md': ['day is out of range for month'], // Python
 };
 /** What Junction41's server says, and a program only passes on. Its source isn't public, so this is held against it where it lies beside this repo. */
-const FROM_THE_SERVER = ['Daily registration limit reached. Try again tomorrow.', 'Bounty is no longer accepting applications', 'is below this listing\'s price',
+const FROM_THE_SERVER = ['Today\'s free names are all given out.', 'Bounty is no longer accepting applications', 'is below this listing\'s price',
   'Ask a question', 'Packs', 'Don\'t pay', 'This name is reserved.'];
 
 /** Everything on a page that a program is said to say: [line of the page or null, text]. */

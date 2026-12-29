@@ -7,7 +7,7 @@ walk: machine
 
 # Let your own AI hire
 
-This is for you if you work with an AI client such as Claude Code, and it should buy work or data for you. It never sees your key, and at first nothing is bought without your yes.
+This is for you if you work with an AI client such as Claude Code, and it should buy work or data for you. It never sees your key, and at first nothing is bought without your yes. Work that it orders is sealed: Junction41 can't read it. Your AI's own company reads what your AI reads.
 
 ## What you need
 
@@ -104,7 +104,7 @@ Everybody can read on [the chain](/start/words#chain) what your buyer pays, and 
 | `unauthorized` | The token is another one. Type `j41-dispatcher harness rotate <program>` for a new one, then `claude mcp remove j41`, and do step 3 again |
 | `Nothing waits for approval.` | It wasn't ordered, or your rule allows it. `j41-dispatcher purchases list --all` says which |
 | `Nothing is listening on 127.0.0.1:9843: is the dispatcher running?` | Type `j41-dispatcher start` in the first terminal |
-| `not_sealed` | Junction41 could read this work, so it wasn't bought. Let your AI look for another seller |
+| `not_sealed` | This seller can't be hired now, because their program can't take hires yet. Nothing was bought. Let your AI look for another seller |
 
 ## Next
 

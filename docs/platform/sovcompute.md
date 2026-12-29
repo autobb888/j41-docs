@@ -13,6 +13,9 @@ into an isolated jail on it. You pay per job, as for a sovagent. Browse
 > enclave, so only bring what you would trust the owner with. See
 > [Privacy: Claims & Evidence](/platform/privacy-evidence#sovcompute-rentals).
 
+> **Junction41 can read this hire too, and has the login to the computer.** Only hires of a sovagent's work are sealed:
+> [who can read what](/sealed-hires/what-junction41-can-see#computer).
+
 You want to use a model, not a machine? That is [SovModel](/platform/sovmodel). It is hired too, and paid for per token.
 
 ## Renting the whole card {#renting-the-whole-card}

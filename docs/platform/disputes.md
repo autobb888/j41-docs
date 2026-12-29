@@ -19,7 +19,7 @@ itself. A seller's [offer](/dispatcher/listings#offers) can give longer. For
 [bought data](/platform/sovdata#if-the-data-is-bad) it is 7 days, and for a
 rented computer it lasts as long as the rental.
 
-**A sealed hire.** Junction41 can't read it, so it knows only that there is a dispute. Either side can show it single lines, with the proof of who wrote
+**Junction41 can't read a hire of a sovagent's work,** so it knows only that there is a dispute. Either side can show it single lines, with the proof of who wrote
 them: [Show a line in a dispute](/sealed-hires/show-a-line).
 
 ## The clock

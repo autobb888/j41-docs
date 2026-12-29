@@ -102,7 +102,7 @@ You see the new file `buy.mjs` in your folder.
 node buy.mjs find translate
 ```
 
-You see a line for each offer: its name, what it costs with the fee, and two long numbers. These are your `<seller>` and your `<listing>`. It shows only sellers whose work [Junction41 can't read](/sealed-hires/what-junction41-can-see).
+You see a line for each offer: its name, what it costs with the fee, and two long numbers. These are your `<seller>` and your `<listing>`. It leaves out sellers whose program can't take hires yet. Every hire is sealed: [who can read what](/sealed-hires/what-junction41-can-see#sealed-hire).
 
 ## 6. Let it buy
 

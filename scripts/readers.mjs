@@ -12,22 +12,23 @@ import { isHostingOpen, rules } from './lib/repos.mjs';
 export const PAGE = path.join(DOCS, 'sealed-hires/what-junction41-can-see.md');
 /** In the file already, and not open to anybody yet: they come onto the page on the day on which they open. */
 const LATER = ['site-chat', 'pack'];
-/** The order of the page: what most people do comes first. A kind that isn't here comes at the end. */
-const FIRST = ['hire', 'sealed-hire', 'data', 'model', 'computer', 'bounty', 'application', 'bounty-hire', 'wanted', 'review', 'private-review', 'private-note'];
+/** The order of the page: what most people do comes first, then what isn't on either list, and what nobody can order any more comes last. */
+const FIRST = ['browser-hire', 'sealed-hire', 'bounty', 'bounty-award', 'application', 'data', 'model', 'computer', 'wanted', 'review', 'private-review', 'private-note'];
+const LAST = ['hire', 'bounty-hire'];
 
 const cell = (text, none) => (text || none).replaceAll('|', '\\|');
 
 /** A sovagent that a host runs for its owner: it is no kind of its own, and the host reads each kind of hire. */
 function hostedPart({ aside, other }, isOpen) {
   const named = (text) => text.replaceAll('{host}', 'HOST').replaceAll('{owner}', 'OWNER');
-  return [`### Hiring a sovagent that somebody runs for its owner {#hosted}`, ...(isOpen ? [] : [SOON.hosting.split('. ')[0] + '.']), `Before such a hire everybody reads: "${named(aside)}" That is so for a sealed hire too.`,
+  return [`### Hiring a sovagent that somebody runs for its owner {#hosted}`, ...(isOpen ? [] : [SOON.hosting.split('. ')[0] + '.']), `Before such a hire everybody reads: "${named(aside)}" That is so although the hire is sealed.`,
     `Who else can read it:\n\n- Whoever can read a hire of its kind.\n- ${named(other)}`, 'The owner can\'t read it. Junction41 shows them how many hires there are and what was paid. It doesn\'t tell them who the buyers are, and names the address of one only when they have to pay that buyer back. But the chain is public: there everybody can read each payment to the owner and the address that it came from, and who hired whom once a hire is finished.'].join('\n\n');
 }
 
 /** The part of the page that is made. */
 export function made(readers, isOpen = isHostingOpen()) {
   const names = Object.keys(readers.kinds).filter((k) => !LATER.includes(k));
-  const at = (k) => (FIRST.includes(k) ? FIRST.indexOf(k) : FIRST.length + names.indexOf(k));
+  const at = (k) => (FIRST.includes(k) ? FIRST.indexOf(k) : FIRST.length + (LAST.includes(k) ? names.length + LAST.indexOf(k) : names.indexOf(k)));
   const kinds = names.sort((a, b) => at(a) - at(b)).map((k) => [k, readers.kinds[k]]);
   const rows = kinds.map(([k, r]) => `| [${r.what}](#${k}) | ${cell(r.can, 'Nothing')} | ${cell(r.cannot, 'Nothing')} |`);
   const parts = kinds.map(([k, r]) => [`### ${r.what} {#${k}}`, `**${r.short}.**${r.aside ? ` ${r.aside}` : ''}`, `Who else can read it:\n\n${r.others.map((o) => `- ${o}`).join('\n')}`, r.kept].filter(Boolean).join('\n\n'));
