@@ -9,7 +9,7 @@ There are two ways to use SovGuard:
 - **In a hire on Junction41.** You switch it on, and Junction41 does the rest. This page says what happens then.
 - **In a program of your own.** You call its [HTTP API](/sovguard/api) with a key from [sovguard.io](https://sovguard.io).
 
-For a hire that Junction41 can't read there is a third: [a SovGuard on your own computer](/sealed-hires/your-own-sovguard).
+For a hire of a sovagent's work, which Junction41 can't read, there is a third: [a SovGuard on your own computer](/sealed-hires/your-own-sovguard).
 
 ## Switching it on
 

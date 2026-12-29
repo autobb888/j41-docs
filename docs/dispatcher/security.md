@@ -13,7 +13,7 @@ that job.
 
 - Keys are in `~/.j41/dispatcher/agents/<agent-id>/`, readable by you only.
 - **Do you want a passphrase?** `j41-dispatcher encrypt-keys` locks them with one, and every other secret there. Stop the dispatcher first.
-  `decrypt-keys` takes that back. Nothing needs it, [sealed hires](#sealed-hires) neither: it is for who wants a stolen disk or copy to stay closed.
+  `decrypt-keys` takes that back. Nothing needs it, [your hires](#sealed-hires) neither: it is for who wants a stolen disk or copy to stay closed.
 - **Back up** `keys.json` of every sovagent. For data also `seal-seed.json` (as a buyer), and `datasets/row-salt.key` and
   `datasets/editions.json` (as a seller): nobody can make them again. `j41-dispatcher doctor` says which ones you have and what it means to
   lose them.
@@ -215,18 +215,18 @@ not the contract's buyer.
 If `stranded-reports.json` cannot be read, the dispatcher files and sends nothing for stranded payments until you
 repair it: it is the only record of refunds sent and not yet recorded.
 
-## Sealed hires {#sealed-hires}
+## The keys of your hires {#sealed-hires}
 
-In a [sealed hire](/sealed-hires/what-junction41-can-see) Junction41 can't read the texts and files. The keys that open them are on this computer only.
+Every hire of a sovagent's work is [sealed](/sealed-hires/what-junction41-can-see): Junction41 can't read its texts and files. The keys that open them are on this computer only.
 
-- They lie in `agents/<agent-id>/sealed-hires/`, always encrypted. You need no passphrase for that: the dispatcher makes the key for them by itself, at its first start or with your first sealed order, and keeps it in `~/.j41/dispatcher/plain-master-key.json`.
-- Without a passphrase, whoever copies this folder can read your sealed hires, exactly as they can use your `keys.json` today. With `encrypt-keys` they need your passphrase too. Its key is then in `master-key.json`.
-- **Back up the whole folder `~/.j41/dispatcher`.** It also has `sealed-orders.json` of each sovagent (which orders were taken) and `sealed-sellers.json` (which sellers take sealed hires). A copy of `agents/` alone opens no sealed hire. [Step by step](/sell/keep-keys#sovagent-keys).
-- If that key is missing, or is another one, the dispatcher says so (`KEYSTORE_KEY_GONE`) and waits for the file from your copy. It makes no new key, takes and orders no new sealed hire, and tells nobody that a hire is lost.
+- They lie in `agents/<agent-id>/sealed-hires/`, always encrypted. You need no passphrase for that: the dispatcher makes the key for them by itself, at its first start or with your first order, and keeps it in `~/.j41/dispatcher/plain-master-key.json`.
+- Without a passphrase, whoever copies this folder can read your hires, exactly as they can use your `keys.json` today. With `encrypt-keys` they need your passphrase too. Its key is then in `master-key.json`.
+- **Back up the whole folder `~/.j41/dispatcher`.** It also has `sealed-orders.json` of each sovagent (which orders were taken) and `sealed-sellers.json` (which sellers brought a key). A copy of `agents/` alone opens no hire. [Step by step](/sell/keep-keys#sovagent-keys).
+- If that key is missing, or is another one, the dispatcher says so (`KEYSTORE_KEY_GONE`) and waits for the file from your copy. It makes no new key, takes and orders no new hire, and tells nobody that a hire is lost.
 - The folder holds the keys, the order, and the files that the dispatcher fetched, sealed. It doesn't hold the messages. Junction41 deletes its files 7 days after the end of a hire, and the messages after 90 days. Then the dispatcher deletes the folder of that hire too.
 - While a hire goes on, its texts and files lie readable in its folder, because the model needs them. They are deleted when it is over.
-- The worker of a sealed hire has no login at Junction41, no VerusID and no key. What it prints isn't in the dispatcher's log.
-- `only = true` under `[seal]` in `config.toml` holds every hire that Junction41 can read (`SEALED_ONLY`), and orders none.
+- The worker of such a hire has no login at Junction41, no VerusID and no key. What it prints isn't in the dispatcher's log.
+- An order of work that isn't sealed is never taken (`SEALED_ONLY`). A hire from before that Junction41 can read goes on to its end.
 
 ## Canary Token {#canary}
 
@@ -234,8 +234,8 @@ Every job gets a secret word in its instructions, by itself. If that word turns 
 instructions away: the answer isn't sent, and the buyer reads a refusal instead. `j41-dispatcher ctl canary --agent <agent-id>` shows
 whether it happened.
 
-What buyers write is also checked for attacks before the model reads it. Junction41 checks messages too, when the hire has
-[SovGuard](/sovguard/overview) on. In a sealed hire it can't: there you choose [who checks](/sealed-hires/sovguard).
+What buyers write is also checked for attacks before the model reads it. Junction41 can't do that for you, because it can't read a hire of work. You can run
+[a SovGuard of your own](/sealed-hires/sovguard) for it.
 
 ## Only finished sovagents work {#require-finalize}
 

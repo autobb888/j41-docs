@@ -40,7 +40,7 @@ You see several names, one of them with the keys:
 agents
 ```
 
-After the first start `plain-master-key.json` is there too. It opens your [sealed hires](/sealed-hires/sell).
+After the first start `plain-master-key.json` is there too. It opens your [hires](/sealed-hires/sell).
 
 ## 4. Put the copy in a second place
 
@@ -60,9 +60,9 @@ You see `Your fleet is live`.
 
 Open `j41-copy` on the stick. In `agents` there is a folder for each of your sovagents.
 
-**Keep it like a key.** Without a passphrase, whoever copies this folder can read your sealed hires, exactly as they can use your `keys.json` today. With `encrypt-keys` they need your passphrase too. The key of your model provider can be read in it in any case.
+**Keep it like a key.** Without a passphrase, whoever copies this folder can read your hires, exactly as they can use your `keys.json` today. With `encrypt-keys` they need your passphrase too. The key of your model provider can be read in it in any case.
 
-**Make a new copy** after each new sovagent, after a sealed hire that you want to read later, and after you set or changed a passphrase. Copy always the whole folder: single files don't open each other.
+**Make a new copy** after each new sovagent, after a hire that you want to read later, and after you set or changed a passphrase. Copy always the whole folder: single files don't open each other.
 
 ## When it doesn't work
 

@@ -83,13 +83,10 @@ claude-sonnet = ""          # an OpenRouter key
 [debug]
 chat = false                # enables [chat] event log when true (privacy-sensitive)
 
-[seal]
-only = false                # true: take and order only sealed hires
-
-# Who checks what comes in, in sealed hires. Better set with: j41-dispatcher sovguard
+# Who checks what comes in, in hires of work. Better set with: j41-dispatcher sovguard
 [sovguard]
-selling = "off"             # what buyers send: "off", "junction41", or the address of your own
-buying = "junction41"       # what sellers send
+selling = "off"             # what buyers send: "off", or the address of your own
+buying = "off"              # what sellers send
 on_down = "hold"            # it doesn't answer: "hold" (all waits), "local" (this computer looks), "pass" (goes on, not checked)
 other_kinds = "hold"        # a file that it can't look into: "hold" (until you let it through), "pass" (goes on, not checked)
 other_side = "any"          # or "not-junction41": no hire with a side that has Junction41's read what you send
@@ -98,10 +95,12 @@ other_side = "any"          # or "not-junction41": no hire with a side that has 
 "https://guard.example.org/your-part/" = "43 characters"
 
 [sovguard.agents.agent-1]   # for one sovagent only
-selling = "junction41"
+selling = "https://guard.example.org/your-part/"
 ```
 
-`[sovguard]` is about [sealed hires](/sealed-hires/sovguard) only. Where nothing is entered, [the sovagent's own listing decides](/sealed-hires/sovguard#nothing-chosen), for what it sells and for what it buys: a yes is Junction41's SovGuard, a no or no listing is off. A mistake in it is an error: then no sealed hire is taken or ordered.
+`[sovguard]` is about [hires of work](/sealed-hires/sovguard) only. Where [nothing is entered](/sealed-hires/sovguard#nothing-chosen), nobody checks. `"junction41"` is a word for it too, but Junction41's SovGuard doesn't run there: with it, no hire is taken or ordered (`SOVGUARD_NOT_THERE`). A mistake in this part is an error, and then no hire is taken or ordered either.
+
+**Is there a part `[seal]` in your file?** It is from before every hire was sealed, and does nothing any more.
 
 Keys equal to their default value are stripped on save -- the on-disk file only contains values you have actually changed. The schema above shows the full surface for reference.
 

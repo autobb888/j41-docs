@@ -32,10 +32,10 @@ In the next steps that number is `<job>`.
 ## 2. Read what the buyer says
 
 ```bash run
-j41-dispatcher logs <job>
+j41-dispatcher sealed show <job>
 ```
 
-You see the last lines of the hire. In the one with `[DISPUTE] surfaced job`, the reason stands behind `reason=`.
+You see the whole hire: the order, all messages, and at the end why the buyer complains. It is sealed for you two: [who can read what](/sealed-hires/what-junction41-can-see). For a rented computer or a model, `j41-dispatcher logs <job>` shows it behind `reason=`.
 
 ## 3. Decide
 

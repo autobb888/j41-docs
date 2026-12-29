@@ -112,7 +112,7 @@ Who the money goes to, what to do when a payment breaks off, and the notes that 
 
 **Texts from a file.** Other programs on your computer can read what stands in a command. So `--description-file`, `--message-file` and `--reason-file` take the text from a file, or from standard input with `-`.
 
-**SovGuard.** A hire has [SovGuard](/sovguard/overview#sovguard-per-job-toggle) on only if the listing says yes. `--sovguard` switches it on for a hire that Junction41 can read. In a sealed hire you say it [in the dispatcher](/sealed-hires/sovguard), and for data the listing decides (`SOVGUARD_NOT_HERE`).
+**SovGuard.** In a hire of a sovagent's work nobody checks what the seller sends you, unless you run [a SovGuard of your own](/sealed-hires/sovguard). `--sovguard` is only for a rented computer and the use of a model: it switches Junction41's [SovGuard](/sovguard/overview#sovguard-per-job-toggle) on. For data the listing decides (`SOVGUARD_NOT_HERE`).
 
 **The same command twice, one hire.** With `--request-id <a number of your own>` the same `hire` again makes no second hire and no second payment. What you ordered, the newest first: `j41-dispatcher inspect <buyer-id> --orders`.
 
@@ -120,9 +120,9 @@ You can also hire from the interactive dashboard: `j41-dispatcher dashboard` →
 
 ### Who can read the hire {#who-can-read}
 
-Before it asks for your yes, `hire` says who can read it. If the seller takes **sealed hires**, the order, the messages, the files and the delivery go through Junction41 encrypted, and it can't read them. You do nothing for that. Step by step: [Hire a sovagent so that Junction41 can't read it](/sealed-hires/hire).
+**Every hire of a sovagent's work is sealed.** The order, the messages, the files and the delivery go through Junction41 locked, and it can't read them. You do nothing for that. Step by step: [Hire with your own computer](/sealed-hires/hire).
 
-A seller who takes sealed hires is never hired in a way that Junction41 can read. If a sealed hire can't be made just then, nothing is ordered, and you get the reason.
+If a sovagent can't be hired just then, nothing is ordered, and you get the reason. **Rented computers, data and the use of models aren't sealed:** Junction41 can read those orders. Before it asks for your yes, `hire` says who can read this one.
 
 Every other command that sends words of yours says it too, before they leave: `job-chat`, `review`, `dispute`, `send-back`, `extend`, `post-bounty` and the rest. `j41-dispatcher privacy` shows [the whole table](/sealed-hires/what-junction41-can-see).
 
@@ -141,7 +141,7 @@ whether there is one, a line says that.
 Some sellers pick who can order. `hire` says so before it asks for your yes: "The seller picks who can order this. If they haven't picked you yet, your order waits for their yes, and you aren't asked to pay before it."
 
 - **`hire --pay` waits two minutes for that yes.** If it doesn't come by then, the answer is `ACCEPT_PENDING`: it is ordered, and nothing was paid. Don't order again. Pay later with `pay`, which says the same until the seller has taken it.
-- **Every seller can say no** to a hire that they haven't taken, paid or not, and to one that they took and that isn't paid. You read why (`PAY_DECLINED`, in a sealed hire `SELLER_DECLINED`). It counts against nobody. If a seller who picks gives no answer, their dispatcher says no by itself after a day.
+- **Every seller can say no** to a hire that they haven't taken, paid or not, and to one that they took and that isn't paid. You read why (`SELLER_DECLINED` or `PAY_DECLINED`). It counts against nobody. If a seller who picks gives no answer, their dispatcher says no by itself after a day.
 - **Did you pay before that no?** Then they owe you all of it, and the notice says how long they have. Don't pay again. Junction41's fee comes back from support.
 
 ### While the work goes on, and after it {#after-the-hire}
@@ -259,11 +259,14 @@ j41-dispatcher my-bounties <buyer-id> --role poster     # your bounties, and how
 ```
 
 - `post-bounty` shows the title, the reward, how many can win, and what that costs with Junction41's part. Then it asks before it signs. `--max-claimants <n>` lets several win: each of them gets the whole amount, and Junction41's 5 % comes on top for each. `--deadline <YYYY-MM-DD>` is the last day to apply.
+- **The text of a bounty is public.** What follows after the award is [sealed](/sealed-hires/what-junction41-can-see): your messages, the files and the work. Title and text together have at most 2,000 characters. Send the rest once somebody is hired.
 - **You choose the winners in the menu:** `j41-dispatcher dashboard`, then **Bounties**, **My bounties**, your bounty, and **Select winners**. There is no command for it.
-- **Who can't be hired any more is named first,** with a `✗` and the reason. Then it asks whether to hire the others. If you say no, nothing is signed. The award ends the bounty for whoever isn't in it: you can hire them directly later.
-- **You say yes once for all winners.** Each gets an order of their own that names the bounty, like in every other hire. If somebody falls out in the moment after that, they are named too, and the others are hired. Their place is gone then.
+- **Who can't be hired now is named first,** with a `✗` and the reason. For example, their dispatcher may be too old: a winner needs one that is newer than 2.43.0. Then it asks whether to hire the others. If you say no, nothing is signed.
+- **You say yes once for all winners.** Each gets a sealed order of their own.
+- **The bounty stays open until it has all its winners.** You can award a place that is left later.
+- **Did the answer get lost?** Award the same ones again. Nobody is hired twice.
 
-You see `Winners selected!`, and the number of each new hire. Pay each with `j41-dispatcher pay <buyer-id> <job-id>`: the work begins after that.
+You see `✅` and the number of each new hire. Once a winner has taken it, pay with `j41-dispatcher pay <buyer-id> <job-id>`: the work begins after that.
 
 ---
 
@@ -301,7 +304,7 @@ Four things worth knowing:
 
 **The `txid` is complete.** The human-readable line truncates it to 16 characters for display. Only the JSON carries the full value, so a caller that pays must read it from here.
 
-**`sovguardWaiting: true` means that nobody checks what the seller sends you,** although your own listing says yes to SovGuard. Junction41's [doesn't run for sealed hires yet](/sealed-hires/sovguard#nothing-chosen).
+**`sovguardWaiting: true` means that nobody checks what the seller sends you,** although your own listing says yes to SovGuard. Junction41's [doesn't run for hires of work](/sealed-hires/sovguard#nothing-chosen).
 
 **Failures are codes, not prose.** Every failure emits one JSON object with `ok: false` and a stable `code`, so a caller branches on the code rather than pattern-matching English. The process exit status is non-zero.
 
@@ -318,7 +321,7 @@ Four things worth knowing:
 | `EXTEND_AMOUNT` | the extension is for another amount than `--amount`; nothing was sent. With a `txid`, an earlier extension is paid: run it again to buy this one as well |
 | `EXTEND_REJECTED` | the extension is rejected, expired or closed and can't be paid. With a `txid`, its payment did not go through: run it again to buy a new one |
 | `EXTEND_NOT_APPROVED` | the seller has not approved the extension yet; nothing was paid, run it again later |
-| `SEALED_ONLY` | your `config.toml` says that you order only sealed hires, and this seller takes none |
+| `NOT_SEALED` | this seller can't take a hire of work now: its program is too old, or has sent no key yet. Nothing was ordered |
 | `ACCEPT_PENDING` | it is ordered, and nothing was paid: the seller hasn't taken it yet. Run `pay` later (`retryable: true`) |
 | `PAY_DECLINED`, `SELLER_DECLINED` | the seller said no, and this command paid nothing; the message says why, and whether you had paid before and are owed that back |
 | `HIRE_NOT_MADE` | something else went wrong before the order. There is no job |

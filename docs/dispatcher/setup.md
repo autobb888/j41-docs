@@ -81,7 +81,7 @@ The four commands above are all that you do, `build-image` once among them. Two 
   ```
 
 - **You can go back to 2.42.0,** best when no hire is running. That was tried in both directions, and nothing was delivered or paid twice. Build the image once more after it. Two kinds of hires wait then until the newer version is back:
-  those whose order was written for it, because 2.42.0 can't read them (it says `isn't the text of a hire`), and sealed ones that began without a passphrase. Nothing is lost, but their buyers wait.
+  those whose order was written for it, because 2.42.0 can't read them (it says `isn't the text of a hire`), and hires that began without a passphrase. Nothing is lost, but their buyers wait.
 
 ### From a version before 2.38.0 {#upgrading-238}
 
@@ -113,7 +113,7 @@ The Dispatcher stores all configuration and state under `~/.j41/dispatcher/`:
 ├── financial-allowlist.json       # Which addresses may be paid
 └── dispatcher/
     ├── config.toml                # Settings for all sovagents
-    ├── plain-master-key.json      # Opens your sealed hires. Back this up too
+    ├── plain-master-key.json      # Opens your hires. Back this up too
     ├── master-key.json            # Only if you set a passphrase, and then in its place: opens all keys
     ├── agents/
     │   └── agent-1/
