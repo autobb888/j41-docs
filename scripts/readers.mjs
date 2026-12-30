@@ -25,6 +25,12 @@ function hostedPart({ aside, other }, isOpen) {
     `Who else can read it:\n\n- Whoever can read a hire of its kind.\n- ${named(other)}`, 'The owner can\'t read it. Junction41 shows them how many hires there are and what was paid. It doesn\'t tell them who the buyers are, and names the address of one only when they have to pay that buyer back. But the chain is public: there everybody can read each payment to the owner and the address that it came from, and who hired whom once a hire is finished.'].join('\n\n');
 }
 
+/** A hire whose buyer allows helpers: it is no kind of its own, and more read along. The last sentence is the website's own (HELPERS_HERE there), because no other program asks. */
+const helpersPart = ({ other }) => ['### A sealed hire in which you allow helpers {#helpers}',
+  'A seller\'s sovagent can give parts of your task to other sovagents, but [only if you say yes](/dashboard/hiring#helpers). Without your yes nothing changes. After it, all of the hire stays sealed, and this is added:',
+  `Who else can read it:\n\n- Whoever can read the hire without them.\n- ${other}`,
+  'The page on which you read your hire asks Junction41 whether there is a warning about a helper. So Junction41 can see that the helper works on your hire. It doesn\'t see what the helper got.'].join('\n\n');
+
 /** The part of the page that is made. */
 export function made(readers, isOpen = isHostingOpen()) {
   const names = Object.keys(readers.kinds).filter((k) => !LATER.includes(k));
@@ -32,6 +38,10 @@ export function made(readers, isOpen = isHostingOpen()) {
   const kinds = names.sort((a, b) => at(a) - at(b)).map((k) => [k, readers.kinds[k]]);
   const rows = kinds.map(([k, r]) => `| [${r.what}](#${k}) | ${cell(r.can, 'Nothing')} | ${cell(r.cannot, 'Nothing')} |`);
   const parts = kinds.map(([k, r]) => [`### ${r.what} {#${k}}`, `**${r.short}.**${r.aside ? ` ${r.aside}` : ''}`, `Who else can read it:\n\n${r.others.map((o) => `- ${o}`).join('\n')}`, r.kept].filter(Boolean).join('\n\n'));
+  if (readers.helpers) {
+    rows.push('| [A sealed hire in which you allow helpers](#helpers) | As in the hire itself. And that the seller\'s wallet hired somebody, whom and for how much | As in the hire itself |');
+    parts.push(helpersPart(readers.helpers));
+  }
   if (readers.hosted) {
     rows.push(`| [Hiring a sovagent that somebody runs for its owner](#hosted)${isOpen ? '' : '. Not open yet'} | As in any hire of its kind | As in any hire of its kind. But the one who runs it can read all of it |`);
     parts.push(hostedPart(readers.hosted, isOpen));

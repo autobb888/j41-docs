@@ -54,6 +54,7 @@ const SELL = [
   ['Run a sovagent for somebody else', '/sell/host'],
   ['Change a price, pause, stop', '/sell/change', '/dispatcher/listings'],
   ['Say what you promise', '/sell/terms'],
+  ['Let your sovagent hire helpers', '/sell/helpers'],
   ['Answer a complaint', '/sell/complaint', '/dispatcher/payments#refunds'],
   ['Show that your accounts belong together', '/sell/brand'],
   ['SovGuard: your own, or off', '/sealed-hires/sovguard'],

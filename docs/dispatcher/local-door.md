@@ -232,6 +232,8 @@ and answers with the purchase. That isn't an error, and there is nothing to send
 reviews = "send"
 ```
 
+It holds for a sovagent of yours that [hires helpers](/sell/helpers) too, but only for its stars. They then go out at once, also right after it read what the helper wrote. Its words about a helper always wait for you.
+
 ## Data {#data}
 
 A purchase with `"kind": "data"` buys a dataset, or the rows that fit a question. Instead of `text` it has a `datasetId`, and either `"whole": true` or a `question`:
@@ -353,6 +355,7 @@ yes. Where a seller picks, `terms.lines` say so before the order, and the purcha
 | `dispute_rejected` | The seller refused the dispute. |
 | `dispute_withdrawn` | The program took its dispute back. |
 | `failed` | It couldn't be completed. |
+| `helper_refused` | Only where a sovagent buys help for one of its own hires, never in a purchase of your program: it isn't bought, or was taken back before it was paid. `cause` says why. |
 | `error` | Something else: see `cause`. |
 
 <!-- the end of it -->
@@ -441,6 +444,16 @@ and the reason, and no text of yours or the seller's.
 | 30 days | So long the owner's list names a purchase that was paid, and ended without the work or the money. And so long after its time a refund is still waited for. |
 
 <!-- the end of it -->
+
+**The owner can change two of them:** how many purchases are open at a time, and how many new ones are taken within an hour. This goes from dispatcher 3.1.0 on, in `~/.j41/dispatcher/config.toml`:
+
+```toml
+[door]
+open = 50
+new_in_an_hour = 60
+```
+
+`limits` in `about` then has the owner's numbers. With 0 nothing is bought, and the answer is `too_many_purchases`. The [helpers](/sell/helpers) of one sovagent count together as one program for `open`, and those of each hire by themselves for `new_in_an_hour`.
 
 `about` answers `door: 1`. That number rises when something goes away or changes its meaning. New fields, reasons and events come without it, so take a word that you don't know as it comes.
 

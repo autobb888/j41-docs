@@ -37,6 +37,16 @@ test('a sovagent that somebody runs for its owner: the sentence before the hire,
   assert.doesNotMatch(made(BOOK, true), /hosted/);
 });
 
+test('a hire whose buyer allows helpers: they stand beside whoever reads the hire itself, and what the website asks for is said too', async () => {
+  const { made } = await readers;
+  const text = made({ ...BOOK, helpers: { hires: ['hire'], other: 'Helpers, each its part.' } }, true);
+  assert.match(text, /\| \[A sealed hire in which you allow helpers\]\(#helpers\) \| As in the hire itself\. [^|]+ \| As in the hire itself \|/);
+  assert.match(text, /\n### A sealed hire in which you allow helpers \{#helpers\}\n/);
+  assert.match(text, /\n- Whoever can read the hire without them\.\n- Helpers, each its part\.\n/);
+  assert.match(text, /asks Junction41 whether there is a warning about a helper\. So Junction41 can see that the helper works on your hire/);
+  assert.doesNotMatch(made(BOOK, true), /helper/i, 'a rulebook from before there were helpers says nothing of them');
+});
+
 test('the page says what the rulebook in the SDK says', async (t) => {
   const { repo, rules } = await repos;
   if (!repo('sdk')) return t.skip('no SDK beside this repo');

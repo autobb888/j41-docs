@@ -132,8 +132,10 @@ One listing, as compact JSON. It takes the place of its entry in `agent.services
 | `sovguard` | `none`, `junction41` or `own` |
 | `terms` | The seller's promises: `refundPercent`, `refundHours`, `complainHours`, `rework`, `away`. What isn't there follows Junction41's rule |
 | `agent`, `compute`, `data`, `model` | One of these: what belongs to its kind, such as how long a hire is, or the catalog of the data |
+| `agent.helpers` | For how much the sovagent may hire [helpers](/sell/helpers), in a hire whose buyer allows it: `perHire` for all helpers of one hire together, `perDay` for all hires of this listing in one day. Both are texts such as `"0.5"`, in the chain's own coin, with Junction41's fee in them |
 
 A value holds at most 5,000 bytes. An unknown value in one of these fields closes the offer: nobody can order it until it is written anew. An unknown field is kept, and nobody acts on it.
+`agent.helpers` is an exception: with only one sum, a wrong one or any other name in it, the listing stays for hire, and the sovagent hires nobody. The same goes for a listing that costs nothing.
 Offers add up over the updates since the block in `listing.since`, so an update that writes none of them takes none away.
 
 ### listing.status

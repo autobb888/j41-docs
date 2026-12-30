@@ -76,6 +76,25 @@ test('each page that says which dispatcher is new enough says the same', () => {
   assert.deepEqual([...new Set(said.map(([f]) => f))].sort(), ['dispatcher/local-door.md', 'hire/buyer.md', 'hire/skill.md', 'mcp-server/setup.md', 'sealed-hires/hire.md', 'sealed-hires/sell.md', 'sealed-hires/sovguard.md', 'sell/host.md', 'sell/install-windows.md', 'sell/install.md', 'sell/skill.md', 'sell/terms.md']);
 });
 
+test('what the pages quote about helpers is what the programs write', { skip }, async () => {
+  const { repo } = await import('../scripts/lib/repos.mjs');
+  const said = { // what stands on a page, and in the file that writes it
+    'dashboard/hiring.md': [["I'm giving a part of this to helper 1: ", 'dispatcher', 'src/helpers/host.js', "I'm giving a part of this to helper ${"], ['To helper 1: ', 'dispatcher', 'src/helpers/host.js', '`To helper ${'],
+      ['**Let the seller hire helpers for parts of this**', 'website', 'src/components/hires/Helpers.jsx', '>Let the seller hire helpers for parts of this<'], ['"Helpers allowed: yes"', 'website', 'src/components/hires/Helpers.jsx', "`Helpers allowed: ${isAllowed ? 'yes' : 'no'}"],
+      ['`helper-`', 'dispatcher', 'src/worker-helpers.js', 'helper-${']],
+    'sell/helpers.md': [['To helper 1: ', 'dispatcher', 'src/helpers/host.js', '`To helper ${'], ['helpers of agent-1', 'dispatcher', 'src/helpers/host.js', '`helpers of ${'],
+      ['If you allow it: the seller may give parts of your task to other sovagents', 'sdk', 'src/offers/terms.ts', 'If you allow it: ${helpersLine']],
+    'api/hire-by-hand.md': [["startsWith('If you allow it:')", 'sdk', 'src/offers/terms.ts', 'If you allow it: ${helpersLine']],
+  };
+  for (const [page, quotes] of Object.entries(said)) {
+    const text = fs.readFileSync(path.join(HOME, 'docs', page), 'utf8');
+    for (const [quote, from, file, words] of quotes) {
+      assert.ok(text.includes(quote), `${page}: ${quote}`);
+      assert.ok(fs.readFileSync(path.join(repo(from), file), 'utf8').includes(words), `${file}: ${words}`);
+    }
+  }
+});
+
 test('what stands where nobody knows whether something is noted', { skip }, async () => {
   const { repo } = await import('../scripts/lib/repos.mjs');
   const { NOT_SAID } = require(path.join(repo('dispatcher'), 'src/warning-mark.js'));
