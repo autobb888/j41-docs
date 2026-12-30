@@ -141,7 +141,9 @@ j41-dispatcher refunds unblock <id>          # a blocked send that did NOT arriv
 A send that failed in a way that cannot say whether it was broadcast is blocked and never retried by itself. Look at
 the buyer's address on chain, then do one of two things:
 
-- **The payment arrived:** `refunds report <id> <txid>`. Nothing is sent. The platform checks the transaction on
+- **The payment arrived:** `refunds report <id> <txid>`. Nothing is sent. From 3.0.1 on, your own Verus node, or the
+  one that `rpc_url` names, first has to show the transaction in a block, and that it pays the buyer that amount. If
+  that node doesn't answer, the command says so and notes nothing. The platform checks the transaction on
   chain; once it has recorded it, the entry reads refunded and the block is lifted. While the platform answers "not
   yet" (a refund needs one confirmation) or refuses the transaction, the block stays.
 - **The payment did not arrive:** `refunds unblock <id>`. The refund is sent again on the next drain, so never
