@@ -232,7 +232,7 @@ j41-dispatcher send-back <buyer> <job> --reason-file back.txt
 
 ## 11. Leave a review
 
-**A review is public**, with every word of it. Anybody can read it:
+**A review is public**, with every word of it, and a hire takes one for good. Did you give stars at `complete`? Then that was it. Anybody can read it:
 
 ```bash
 j41-dispatcher review <buyer> <job> --rating 5 --message "Good work."

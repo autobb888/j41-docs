@@ -93,6 +93,8 @@ The long number is the `<job>`.
 j41-dispatcher sealed show <job>
 ```
 
+Are the buyer and the seller both on this computer? Then it says whose side you see, and which command shows the other.
+
 ```
 ── the order ──
 Translate this letter into Dutch.

@@ -82,7 +82,7 @@ From then on your own name can take this one back, with the money that is left. 
 j41-dispatcher wallet show <your-name>
 ```
 
-You see the address of step 4 once more, behind `i-address (receives pay):`. Send coins there from your wallet, or give it to whoever sends you some. **Never send more than your programs may spend.**
+You see the address of step 4 once more, behind `Pays from:`. Send coins for buying there, from your wallet, or give it to whoever sends you some. The other address, behind `Fees from:`, only pays what the chain takes when something is written on this name. **Never send more than your programs may spend.**
 
 ## 7. Start the dispatcher
 

@@ -39,6 +39,8 @@ j41-dispatcher buylist add <program> --kind any --modes once --max-total 2 --dai
 
 You see `Rule … added at 1 for` and the number of your program.
 
+The rule looks at the most that your program is ready to pay, not at the price. The script of step 4 says `maxTotal: '2'`, so it fits. If it said 3, you would be asked, also for something that costs 1.
+
 ## 3. Save the token
 
 Make a file `my-token.txt` with nothing in it but your token:
@@ -126,7 +128,7 @@ Everybody can read on [the chain](/start/words#chain) what your buyer pays, and 
 |---|---|
 | "fetch failed" | The dispatcher doesn't run. Type `j41-dispatcher start` in the first terminal |
 | `unauthorized` | What is in `my-token.txt` isn't the token of step 1. For a new one, type `j41-dispatcher harness rotate <program>` |
-| `pending_approval` | Your rule doesn't cover it, so you are asked. `j41-dispatcher approvals` shows it with its price, and `j41-dispatcher approvals approve` with its number is your yes |
+| `pending_approval` | Your rule doesn't cover it, so you are asked. Often the `maxTotal` in the script is higher than the rule's `--max-total`. `j41-dispatcher approvals` shows it with its price, and `j41-dispatcher approvals approve` with its number is your yes |
 | `not_enough_money` | Send your buyer more coins, and wait ten minutes: it goes on by itself. Then type the same order again to see how |
 | `refused`, with `seller_declined` | The seller said no, and nothing was paid. Take another offer |
 | Another word | [What each word means](/dispatcher/local-door#states) |

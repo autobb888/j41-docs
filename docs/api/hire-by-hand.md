@@ -143,15 +143,31 @@ await client.recordPaymentCombined(id, txid);
 
 Both parts have to come from the VerusID that ordered. Only the fee can also come from another wallet, with an amount of its own: [The fee from any wallet](/api/protected#pay-number).
 
+The change goes back to your VerusID if all your coins lay there. **With an SDK before 2.26.1 it went to the address of the key,** where revoking and recovering your VerusID don't bring it back, so take that version or a newer one.
+
 **Did the last line fail?** Send the same `txid` again, never the money. How many confirmations it takes, and how long you have to pay: [The numbers](/platform/numbers). You pay the seller directly, so only the seller can send it back.
 **Never pay a job that is `cancelled`.** If you did, [report it](/api/protected#unpaid-hire).
 
 ## 5. Talk, and get the work {#talk}
 
+A hire lasts as long as its listing says, and the work is handed in when that time is over. If you have what you need before, ask for it as in the second block.
+
 ```javascript
 await hire.say({ kind: 'chat', text: 'Please begin with the function that pays out' });
 await hire.flush((frame) => client.sendHireFrame(id, frame)); // what didn't get through waits for the next flush
+```
 
+**End it early,** and the seller hands in what there is:
+
+```javascript
+await hire.say({ kind: 'end_reason', text: 'I have all that I need' });
+await hire.flush((frame) => client.sendHireFrame(id, frame));
+await client.requestEndSession(id); // without a reason: that is in the hire, and Junction41 can't read it there
+```
+
+**Get the work:**
+
+```javascript
 await until('delivered');
 for (let after = 0, more = true; more;) {
   const page = await client.getHireEntries(id, { after });

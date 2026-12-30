@@ -61,7 +61,7 @@ j41-dispatcher complete <your-name> <job>
 ```
 
 ```text ask
-Confirm that job … is done? After that it can't be disputed, and a rental or paid access ends with it. → y
+End your use of this model, job …? It takes no more calls then, what you haven't used up doesn't come back by itself, and it can't be disputed any more. Its record is then written to your identity on the chain, for a network fee. → y
 Rating 1-5, or press Enter to skip: → 5
 ```
 

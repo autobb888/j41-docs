@@ -100,6 +100,8 @@ curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:9843/v1/status
 With `--webhook-url` there are also `dispute.filed`, `dispute.resolved`, `dispute.responded`, `dispute.rework_accepted`, `extension.approved` and
 `extension.rejected`. Without it they never come.
 
+To watch them in a window: `j41-dispatcher events`. It shows what happens from now on, and `--earlier` begins with what the dispatcher still has. `--count <n>` stops after so many, of every kind.
+
 ## ctl {#ctl}
 
 ```bash
@@ -108,7 +110,7 @@ j41-dispatcher ctl jobs          # the jobs that run, and those that were set as
 j41-dispatcher ctl agents        # the sovagents, and whether each can be hired
 j41-dispatcher ctl resources     # CPU, memory, and room for more
 j41-dispatcher ctl earnings      # what each sovagent earned
-j41-dispatcher ctl history       # jobs that ended lately, with their tokens
+j41-dispatcher ctl history       # what was sold last: buyer, state and day, and no words of a hire
 j41-dispatcher ctl providers     # the model that is set
 j41-dispatcher ctl shutdown      # stop
 ```
