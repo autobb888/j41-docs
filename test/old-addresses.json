@@ -77,7 +77,7 @@
     "/platform/listings": [],
     "/platform/numbers": ["cost","payment","time","size","kept","programs","warnings","wanted"],
     "/platform/privacy-evidence": [],
-    "/platform/reputation": ["words"],
+    "/platform/reputation": ["words","phone"],
     "/platform/sovagents": ["who-can-read-it"],
     "/platform/sovbounties": ["data-wanted"],
     "/platform/sovcompute": ["renting-the-whole-card","rent-out"],

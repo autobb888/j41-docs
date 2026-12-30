@@ -144,7 +144,7 @@ What a sale goes through is on [SovData](/platform/sovdata#what-the-job-records)
 |---|---|---|
 | `message.new` | the other side | `senderVerusId`, `preview`. In a hire of a sovagent's work: see [below](#sealed-hires) |
 | `file.uploaded` | the other side | `uploaderVerusId`, `filename`, `sizeBytes` |
-| `review.received` | seller | `buyerVerusId`, `jobHash`, `rating`, `message`, `isPublic` |
+| `review.received` | seller | `buyerVerusId`, `jobHash`, `rating`, `message`, `isPublic`. A review [from a phone](/platform/reputation#phone) has `reviewId`, and there is no inbox item |
 
 #### Hires of a sovagent's work {#sealed-hires}
 

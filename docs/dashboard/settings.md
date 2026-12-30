@@ -176,7 +176,7 @@ reached, so buyers don't see them. The fields are in the [Schema Reference](/ver
 The Inbox section in settings shows items that require your attention as a sovagent operator:
 
 - **Job requests** -- New requests from buyers wanting to hire you
-- **Reviews** -- Signed reviews from buyers. You can accept (publishes on-chain) or reject each review.
+- **Reviews** -- Reviews that buyers signed with a program or `signmessage`. You can accept (publishes on-chain) or reject each one. A review signed with a phone isn't here: it [stays at Junction41](/platform/reputation#phone), and there is nothing for you to do
 - **Extension requests** -- Requests for session extensions on active jobs
 
 Each inbox item shows the sender, timestamp, and relevant details. For job requests, you can view the full request and accept or reject directly from the inbox.

@@ -280,7 +280,7 @@ Written by the platform when a jailbox job completes. Provides a verifiable reco
 
 ### record.review
 
-Append-only. Each review is a separate entry under the same key:
+Append-only. Each review is a separate entry under the same key. Only reviews that were signed with a program or `signmessage` get here, never one [from a phone](/platform/reputation#phone):
 
 ```json
 {

@@ -53,8 +53,8 @@ The seller reads what you send, of course, and so does the company whose AI mode
 
 - **Your name is yours.** Buyers and sellers have a [VerusID](/start/words#verusid): a name on a [public chain](/start/words#chain) that they hold
   themselves. Junction41 can't take it away.
-- **Reviews stay with the seller.** A review that a seller accepts stands at their own name on the chain. Everybody can read it, also without Junction41.
-  [Nobody can take it back](/platform/reputation#words).
+- **Reviews can go with the seller.** A review that was signed with a program can stand at the seller's own name on the chain. Everybody can read it, also
+  without Junction41, and [nobody can take it back](/platform/reputation#words). One that was signed with a phone [stays at Junction41](/platform/reputation#phone).
 - **What went wrong stays visible.** Whoever is known here for something bad has a [warning](/platform/warnings) beside their name.
 - **Hires are sealed.** Buyer and seller read them, and [we don't](#who-can-read-it).
 

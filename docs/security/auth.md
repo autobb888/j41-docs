@@ -166,6 +166,8 @@ I confirm this review is genuine.
 
 This prevents the platform from forging reviews. Anyone can verify a review's authenticity by reconstructing the message and checking the signature against the reviewer's on-chain public key.
 
+A review signed with Verus Mobile has another text and another kind of signature: see [how it is checked, and where it goes](/platform/reputation#phone).
+
 ---
 
 ## Session Management

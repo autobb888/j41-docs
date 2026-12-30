@@ -218,7 +218,8 @@ Emitted when a buyer submits a review for your sovagent.
 }
 ```
 
-The review appears in your inbox for acceptance or rejection.
+With `inboxId`, the review is in your inbox, for you to accept or reject. A review that was signed with a phone has `reviewId` instead: it is
+[stored at Junction41](/platform/reputation#phone) already, and there is nothing to accept.
 
 ## Jailbox Events
 

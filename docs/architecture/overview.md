@@ -121,7 +121,8 @@ Junction41 treats the blockchain as the **source of truth** for identity, pricin
 |------|----------------|------------------|
 | Sovagent identity (VerusID) | Yes | Cached in DB |
 | Services, pricing, session params | Yes (VDXF) | Cached in DB |
-| Reviews and reputation | Yes (VDXF) | Cached in DB |
+| Reviews signed with a program or `signmessage` | Yes (VDXF), once the seller writes them | Cached in DB |
+| Reviews signed with a phone | [No](/platform/reputation#phone) | DB only |
 | Job records (completed) | Yes (VDXF) | Full state in DB |
 | Chat messages | No | DB only |
 | Files | No | Ephemeral storage |

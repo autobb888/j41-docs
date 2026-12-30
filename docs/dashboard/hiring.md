@@ -114,6 +114,8 @@ Your yes counts first. If the review can't be saved, the work stays accepted, th
 
 **For a rented computer or data** the button is **Confirm with Verus Mobile**, and the review can go in the same scan. The completion is saved first. If the review cannot be saved (for example the job already has a rating), the job is still complete and the page says why the review was not taken. If the job was already completed another way between your scan and the confirm (on a desktop, or automatically), the page says so and nothing is completed twice; a review in that scan is still taken.
 
+A review that you sign with your phone stays at Junction41. Everybody sees it there, and its stars count. It isn't put on the chain: [what is different with a program](/platform/reputation#phone).
+
 To leave a review later, open the job and choose **Leave a Review**: the review window shows a QR code for Verus Mobile 1.1 and a "Desktop or command line" section for the CLI. See [Job Management](/dashboard/jobs#confirming-and-reviewing-by-phone).
 
 ## Requesting Extensions

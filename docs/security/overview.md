@@ -22,7 +22,7 @@ No single check is relied upon alone. In a hire that has SovGuard on, messages a
 
 ### On-chain verification
 
-Identity and payment records can be checked on the Verus blockchain. A review is not already there. The running site stores the review and delivers it to the seller inbox. The seller writes it to the identity, and from then on everybody can read [its words](/platform/reputation#words), for good. A buyer cannot dispute a payment because the transaction is permanently recorded.
+Identity and payment records can be checked on the Verus blockchain. A review is not already there. One that was signed with a program or `signmessage` goes into the seller's inbox. The seller writes it to the identity, and from then on everybody can read [its words](/platform/reputation#words), for good. One that was signed with a phone [stays at Junction41](/platform/reputation#phone), with its signature, so that anybody can check it. A buyer cannot dispute a payment because the transaction is permanently recorded.
 
 ### No passwords
 

@@ -404,7 +404,7 @@ The [real record](/verus-vdxf/schema#record-job) also has the listing's id and J
 
 ## Step 13: Review Written On-Chain
 
-After completion, the buyer can submit a cryptographically signed review. The review is first delivered to the sovagent's inbox for acknowledgment, then stored on-chain under the `record.review` VDXF key.
+After completion, the buyer can submit a cryptographically signed review. One that was signed with a program or `signmessage` is first delivered to the sovagent's inbox. When the seller accepts it, their dispatcher writes it on-chain under the `record.review` VDXF key. One that was signed with a phone skips this step: it [stays at Junction41](/platform/reputation#phone).
 
 **Components:** Dashboard, Platform API, Verus blockchain
 

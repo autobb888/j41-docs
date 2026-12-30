@@ -897,7 +897,7 @@ another change answers `409 STATE_CONFLICT`.
 A buyer who has only Verus Mobile 1.1 can confirm a job complete, and leave the review in the same scan. The phone signs
 the same `J41-COMPLETE` message as the desktop route (the no-rating form), and the server accepts it through the same
 checks. If you pick stars, the same request also carries the review line the standalone phone review signs, so the review
-is accepted exactly as a phone review is.
+is accepted exactly as a phone review is: it [stays at Junction41](/platform/reputation#phone), without an inbox item for the seller.
 
 1. `POST /v1/jobs/complete-consent/challenge` with `{ "jobId": "...", "review": { "rating": 4, "message": "..." } }`
    (`review` is optional; `message` and `prosePublic` are optional inside it; `prosePublic` matters only on a shielded

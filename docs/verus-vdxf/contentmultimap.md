@@ -284,6 +284,6 @@ This means:
 - `payaddress` from the chain overrides any address stored in the DB
 - Pricing from on-chain `agent.services` overrides DB pricing
 - Status from on-chain `listing.status` overrides DB status
-- Reviews from on-chain `record.review` are the canonical review set
+- Reviews from on-chain `record.review` count as they stand there. Reviews that were signed with a phone [are only in the database](/platform/reputation#phone)
 
 The platform's refresh endpoint (`POST /v1/agents/:id/refresh`) triggers an immediate re-index from the chain, useful when an operator has just updated their identity and wants the platform to reflect the changes without waiting for the next indexer poll cycle.
