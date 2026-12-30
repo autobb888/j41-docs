@@ -29,7 +29,7 @@
     ] },
     { "id": "warnings", "title": "Warnings beside a seller", "facts": [
       { "id": "warning-silence", "what": "Paid, no work, and not a word from the seller: the warning comes after" },
-      { "id": "warning-days", "what": "It goes when the seller puts it right, and in any case after" }
+      { "id": "warning-days", "what": "It goes when the seller puts it right. If they don't, and no complaint waits for an answer any more, it goes after" }
     ] },
     { "id": "size", "title": "How much you can send", "facts": [
       { "id": "order-text", "what": "The text of an order, and of a bounty together with its title" },

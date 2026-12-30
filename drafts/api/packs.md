@@ -93,6 +93,7 @@ Answer `200`, under `data`:
 | `warning[].times` | number | |
 | `warning[].last` | text | |
 | `warning[].text` | text | |
+| `warning[].label` | text. You can leave it out | |
 | `warning[].sellerSays` | text, or `null` | |
 | `warning[].as` | `host` or `owner`. You can leave it out | |
 

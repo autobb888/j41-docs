@@ -264,7 +264,7 @@ j41-dispatcher inspect <buyer> <job>
 
 | It says | What you do |
 |---|---|
-| `dispute: pending` | Wait. The seller has 72 hours to answer |
+| `dispute: pending` | Wait. The seller has 72 hours to answer. After that it [stays open](/platform/disputes#no-answer) until they do, or until you take it back: `j41-dispatcher dispute-withdraw <buyer> <job>` |
 | `The seller's answer to your dispute: 50 % of the money back.` | Wait. The seller has 72 hours to send it. Once it is sent, `inspect` shows its number after `refund_txid` |
 | `… the work again, for free.` | Within 72 hours: `j41-dispatcher rework-accept <buyer> <job>` |
 | `… the work again for 0.25 VRSCTEST.` | The same. Then pay within 24 hours: `j41-dispatcher pay-rework <buyer> <job>` |

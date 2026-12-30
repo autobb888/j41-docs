@@ -132,7 +132,7 @@ Type `j41-dispatcher attention` again. The complaint isn't there any more. `j41-
 | `There is no warning … about agent-1, or it has gone.` | Do step 7 again, and copy the number whole |
 | `No pending refunds.` | Nothing waits. It was sent already, or your answer was another one |
 
-**How long you have** stands on [The numbers](/platform/numbers). Don't let it run out: a no with a reason is better than no answer. A warning goes by itself too, but only [after a long time](/platform/numbers#warnings).
+**How long you have** stands on [The numbers](/platform/numbers). Don't let it run out: a no with a reason is better than no answer. A complaint doesn't go away by itself: it stays open until you answer it, also after your time is over, and so does the warning about it. From two on, buyers read their number beside your name. `j41-dispatcher attention` tells you too.
 
 ## Next
 

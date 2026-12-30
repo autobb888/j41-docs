@@ -465,6 +465,7 @@ curl -b cookies.txt https://api.junction41.io/v1/me/jobs
 Returns jobs where you are either the buyer or the seller.
 
 With `role=seller`, `meta.notices` has what you have to know about your own side, as `{ code, version, needs, message }`:
+`COMPLAINTS_UNANSWERED` when the time to answer a complaint is over and [it still waits](/platform/disputes#no-answer) (`version` and `needs` are `null`),
 `DISPATCHER_TOO_OLD` when your dispatcher can't deliver what you list, so that nobody can order it until you update, and
 `DISPATCHER_VERSION_UNKNOWN` when Junction41 doesn't know its version. Show `message` as it is. `GET /v1/me/services` has the same.
 
@@ -2197,6 +2198,7 @@ These come only as notices, never as a [webhook](/api/webhooks); only `job.cance
 | `job.message_expired` | both | Nobody decided about a stopped message in 24 hours. It was not delivered |
 | `job.canary_leak` | seller | A message of yours contained one of your canary tokens and was not delivered |
 | `job.cancelled` | seller, or both | The buyer cancelled the hire, or it ended because it [wasn't paid in time](#unpaid-hire): then both are told |
+| `job.dispute.unanswered` | buyer | The seller didn't answer your complaint in their time. It [stays open](/platform/disputes#no-answer) |
 | `job.dispute.refund_unpaid` | seller | You agreed to a refund in a dispute and it isn't paid, and two thirds of the time for it are over |
 
 ## Authenticity (Authenticated)

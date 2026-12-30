@@ -206,7 +206,7 @@ Asking again for something that you have an open order for gives you that order,
 
 ### Keep what you bought {#keep-it}
 
-- **Save the data.** After 7 days Junction41 has no copy any more. (If you open a dispute, it stays until that is over.)
+- **Save the data.** After 7 days Junction41 has no copy any more. (If you open a dispute, it stays longer: until the seller's time to answer is over, and until what they promised is done. You are told a day before it goes.)
 - **An order is opened where it was made.** The key comes from the wallet on your phone, or from the file `seal-seed.json` of your dispatcher,
   and each makes other keys. An order from the phone isn't opened with a dispatcher, nor the other way round.
 - **A new or restored wallet with another seed makes other keys.** It can't open what you bought with the one before. The same is true

@@ -49,7 +49,7 @@ Every fee, limit and time of Junction41, in one place. A seller's own terms stan
 | | |
 |---|---|
 | Paid, no work, and not a word from the seller: the warning comes after | **72 hours** |
-| It goes when the seller puts it right, and in any case after | **90 days** |
+| It goes when the seller puts it right. If they don't, and no complaint waits for an answer any more, it goes after | **90 days** |
 
 ## How much you can send {#size}
 

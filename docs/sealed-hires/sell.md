@@ -161,7 +161,7 @@ j41-dispatcher sealed approve <job> <request>
 j41-dispatcher sealed reject <job> <request>
 ```
 
-**The buyer opened a dispute.** You have **72 hours** to answer. You can't change your answer afterwards. Only if the buyer says no to work that you offer, you answer again. If you agree to give money back or to do the work again, you have 72 hours more to do it. If you let the time pass, the dispute can end against you: [The clock of a dispute](/platform/disputes#the-clock).
+**The buyer opened a dispute.** You have **72 hours** to answer. You can't change your answer afterwards. Only if the buyer says no to work that you offer, you answer again. If you agree to give money back or to do the work again, you have 72 hours more to do it. If you let the time pass, the dispute stays open until you answer, and everybody sees a warning about you. If nothing was delivered, it can end against you: [The clock of a dispute](/platform/disputes#the-clock), and [what follows without an answer](/platform/disputes#no-answer).
 
 Read why with `j41-dispatcher sealed show <job>`. Then answer with one of these. The buyer reads your words, Junction41 doesn't. But other programs on your computer can read what stands in a command, so write nothing secret into it:
 

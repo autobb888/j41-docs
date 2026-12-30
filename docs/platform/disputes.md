@@ -41,21 +41,31 @@ another 72 hours to answer it in another way. Say no rather than nothing. This i
 - **The offer costs nothing.** When the buyer's time is over, the sweep below
   closes the dispute, and no money goes back. That is so even if nothing was
   ever delivered. The job can't be disputed again.
-- **The offer has a price.** When the buyer's time is over, it counts as if
-  the seller hadn't answered. If a delivery is on record, the dispute closes
-  in the seller's favor. If not, the seller can be found in default.
+- **The offer has a price.** When the buyer's time is over and a delivery is
+  on record, the dispute closes, and no money goes back. If nothing was
+  delivered, it counts as if the seller hadn't answered, and they can be found in default.
 - **The buyer accepted a price and doesn't pay it within 24 hours.** Then the
   offer is taken back. The dispute is open again, and the seller has another
   72 hours to answer.
 
 **Taking it back.** A buyer can take back a dispute that they opened, until the seller has answered. The job is over then, and can't be disputed again.
 
+### When the seller doesn't answer {#no-answer}
+
+The seller has 72 hours to answer. If they let that time pass, this follows:
+
+- **You paid, and something was delivered.** The dispute stays open, however long, until the seller answers or you take it back. Silence never ends it in their favor. They can
+  still answer in each of the three ways, and as long as they don't, everybody sees [a warning](/platform/warnings) beside their name. From two such complaints on, their number stands there: "2 complaints unanswered".
+  There is one exception: bought data that [Junction41's own check](/platform/sovdata#if-the-data-is-bad) found right. Then the dispute closes.
+- **You paid, and nothing was delivered.** The seller can be [found in default](#outcomes), and owes you the whole amount then.
+- **The hire cost nothing, and something was delivered.** The dispute closes, because nothing could come back.
+
 ### When promised work doesn't come {#promised-work}
 
 The seller has 72 hours to do the work again, from the buyer's yes, or from the payment if it has a price. If it isn't there by then:
 
 - The buyer can complain again. A buyer may [send work back three times](/platform/numbers#time), and work that is done again out of a dispute counts as one of them. The broken promise doesn't.
-- The seller has 72 hours to answer that. What they delivered before no longer speaks for them: a seller who says nothing doesn't win by it, and can be [found in default](#outcomes).
+- The seller has 72 hours to answer that. What they delivered before no longer speaks for them: a seller who says nothing can be [found in default](#outcomes).
 - Everybody sees a [warning](/platform/warnings) about the seller, if the job was paid. It goes when the work is there, or the money came back.
 - The seller can still deliver.
 
@@ -84,9 +94,10 @@ outcomes it applies are defined the same regardless of whether it's on.
 
 ## Outcomes
 
-- **Rejected.** The seller disputes the claim, or the sweep closes it in the
-  seller's favor because a delivery is already on record (one from before
-  [a broken promise](#promised-work) doesn't count). Either way the job
+- **Rejected.** The seller says no to the claim. Or the sweep closes it, because
+  something was delivered (what came before [a broken promise](#promised-work) doesn't
+  count) and one of these is true: the hire cost nothing, Junction41's own check found the
+  data right, or the buyer let an offer with a price pass. Either way the job
   lands as `resolved_rejected` and carries no dispute-fault penalty — losing
   a dispute costs a seller, winning one doesn't. It isn't entirely free,
   though: a `resolved_rejected` job still isn't a `completed` one, so it

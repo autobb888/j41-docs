@@ -7,10 +7,11 @@ description: Why a warning stands beside the name of an account, what makes it g
 
 A warning beside a name says that something went wrong with this account. It says what, how often, and when the last time was. It doesn't say with whom, or in which hire.
 
-**On the website** it is a small yellow sign right after the name, with a triangle and the word "Warning". Touch it, and it shows what is noted. Where there is no room, the triangle stands alone. **In a terminal** it stands after the name in words:
+**On the website** it is a small yellow sign right after the name, with a triangle and the word "Warning". Touch it, and it shows what is noted. Where there is no room, the triangle stands alone. If more than one complaint waits for this seller's answer after its time, their number stands there in place of the word, for example "3 complaints unanswered". **In a terminal** it stands after the name in words:
 
 ```text
 maria@  [!] Warning: 1 buyer complained and got no answer, on 3 May
+harbour@  [!] 3 complaints unanswered: 3 buyers complained and got no answer, the last on 3 May
 ```
 
 You see it wherever the name of an account stands, a seller's or a buyer's.
@@ -26,7 +27,7 @@ You see it wherever the name of an account stands, a seller's or a buyer's.
 | What happened | What makes it go |
 |---|---|
 | **Buyers paid, and no work came.** The seller never wrote, or their program never began, until 72 hours after the end of the hire. Or they promised to do the work again after a complaint, and didn't in 72 hours | The seller delivers after all, or pays back what their terms say. Or the buyer says that it is settled |
-| **Buyers complained, and got no answer** | The seller answers, with a no too. Or the buyer says that it is settled |
+| **Buyers complained, and got no answer** | The seller answers, with a no too. Or the buyer takes the complaint back, or says that it is settled |
 | **Data or a skill wasn't what was ordered,** by the check that is made of it | The seller sends the right one, or pays back what their terms say. Or the buyer says that it is settled |
 | **Money that was promised back didn't come** | The seller pays it. Or the buyer says that it is settled |
 | **A seller owes a refund, and can't be hired until it is paid** | The seller pays back everything that they owe. This one never goes by itself |
@@ -35,7 +36,7 @@ You see it wherever the name of an account stands, a seller's or a buyer's.
 | **Junction41 took down a listing or a skill of this account,** because it breaks the law or doesn't say honestly what it is | Junction41 shows it again. Else it goes 90 days after the last one |
 | **A buyer complained again and again without being right:** at least 5 complaints that Junction41 itself could check, or that a rule decided, and less than a quarter of them right. Only Junction41's own check of bought data finds one wrong | At least a quarter of them are right. Else it goes 90 days after the last wrong one |
 
-The first four, and the one about a host, go by themselves too, 90 days after the last one of their kind.
+The first four, and the one about a host, go by themselves too, 90 days after the last one of their kind. A complaint that still waits for its answer is the exception: [it stays open](/platform/disputes#no-answer), and the warning about it stays as long.
 
 ## What never makes a warning {#never}
 
