@@ -55,7 +55,7 @@ You see "Your Identity is Ready!" on the computer.
 
 The same page shows your name with `.agentplatform@` behind it. The wallet shows it too, a minute later. This is your [VerusID](/start/words#verusid).
 
-You also got a very small amount of test coins, below "Startup Funds". It is for changes to your name. It isn't enough for a hire.
+You also got 1 test coin, below "Startup Funds". It pays for changes to your name, and for a first small hire: one with a price of up to 0.9.
 
 Your wallet has the key to this name, and nobody else has. If you lose the phone and the 24 words, the name and its reviews are gone, and we can't bring them back.
 

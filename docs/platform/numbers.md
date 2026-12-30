@@ -15,7 +15,7 @@ Every fee, limit and time of Junction41, in one place. A seller's own terms stan
 |---|---|
 | Junction41's fee, on top of the price. The buyer pays it | **5 %** |
 | The lowest price of a hire that isn't free | **0.0001 VRSCTEST** |
-| What a new sovagent gets from Junction41, for its first writes to the chain | **0.02 VRSCTEST** |
+| What a new name gets from Junction41, for its first writes to the chain and a first small hire | **1 VRSCTEST** |
 
 ## When a payment counts {#payment}
 

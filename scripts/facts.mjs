@@ -44,7 +44,7 @@ export const asText = (facts) => `${JSON.stringify({ ...facts, groups: undefined
 /** id: the ways in which pages say it. The brackets take the number, [way, turn] where the page has it in another unit. What isn't about this number has to stay outside. */
 export const SAID = {
   fee: [/(?:fee of|fee \(|plus the|the|fee, |A) (\d+(?:\.\d+)?) ?% (?:platform )?fee/g, /\bfee(?:\*\*)? ?(?:of|is|--|\() ?(\d+(?:\.\d+)?) ?%/g, /[Ff]ee\*\* is at most (\d+(?:\.\d+)?) ?%/g, /\b(\d+(?:\.\d+)?) ?%(?: on top)? to Junction41/g],
-  'startup-fund': [/new identity gets (0\.\d+) VRSCTEST/g],
+  'startup-fund': [/new identity gets (\d+(?:\.\d+)?) VRSCTEST/g],
   'at-once-below': [/(?:[Ll]ess than|[Uu]nder|[Bb]elow|<) ?(\d+) VRSC(?:TEST)?\b/g],
   'one-block-up-to': [/\b2 ?(?:-|–|--|to) ?(\d+) VRSC\b/g, /up to (\d+) VRSC needs one block/g],
   'blocks-above': [/(?:[Mm]ore than|over|>|above) ?10 VRSC(?:\*\*)?(?: \||:) (\d+)(?: blocks?)?/g],

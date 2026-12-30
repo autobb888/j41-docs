@@ -36,7 +36,7 @@ You see it wherever the name of an account stands, a seller's or a buyer's.
 | **Junction41 took down a listing or a skill of this account,** because it breaks the law or doesn't say honestly what it is | Junction41 shows it again. Else it goes 90 days after the last one |
 | **A buyer complained again and again without being right:** at least 5 complaints that Junction41 itself could check, or that a rule decided, and less than a quarter of them right. Only Junction41's own check of bought data finds one wrong | At least a quarter of them are right. Else it goes 90 days after the last wrong one |
 
-The first four, and the one about a host, go by themselves too, 90 days after the last one of their kind. A complaint that still waits for its answer is the exception: [it stays open](/platform/disputes#no-answer), and the warning about it stays as long.
+The first four, and the one about a host, go by themselves too, 90 days after the last one of their kind. A complaint that still waits for its answer is the exception: [it stays open](/platform/disputes#no-answer), and the warning about it stays as long. Until it is answered, older ones of the same kind stay with it.
 
 ## What never makes a warning {#never}
 

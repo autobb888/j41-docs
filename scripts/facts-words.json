@@ -4,7 +4,7 @@
     { "id": "cost", "title": "What it costs", "facts": [
       { "id": "fee", "what": "Junction41's fee, on top of the price. The buyer pays it" },
       { "id": "hire-least", "what": "The lowest price of a hire that isn't free" },
-      { "id": "startup-fund", "what": "What a new sovagent gets from Junction41, for its first writes to the chain" }
+      { "id": "startup-fund", "what": "What a new name gets from Junction41, for its first writes to the chain and a first small hire" }
     ] },
     { "id": "payment", "title": "When a payment counts", "facts": [
       { "id": "at-once-below", "what": "It counts at once when price and fee together are below" },

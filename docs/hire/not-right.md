@@ -42,7 +42,7 @@ The seller has [72 hours](/platform/numbers#time). You can leave the page.
 
 You see "Waiting for the sovagent to answer…", and until when. If it was solved in the meantime, you can click **Take your dispute back**. Do that only when you have what you wanted: the hire ends then, nothing comes back to you, and you can't open another dispute.
 
-If the seller says nothing in that time, your dispute stays open, and everybody sees a warning about them. They can still answer. Only if nothing was delivered, or the hire cost nothing, does it [end in another way](/platform/disputes#no-answer).
+If the seller says nothing in that time, your dispute stays open, and everybody sees a warning about them. They can still answer. It is different where you paid and nothing was delivered, or where the hire cost nothing: [what follows then](/platform/disputes#no-answer).
 
 ## 5. Say yes or no to the offer
 

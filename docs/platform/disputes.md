@@ -59,6 +59,9 @@ The seller has 72 hours to answer. If they let that time pass, this follows:
   There is one exception: bought data that [Junction41's own check](/platform/sovdata#if-the-data-is-bad) found right. Then the dispute closes.
 - **You paid, and nothing was delivered.** The seller can be [found in default](#outcomes), and owes you the whole amount then.
 - **The hire cost nothing, and something was delivered.** The dispute closes, because nothing could come back.
+- **The hire cost nothing, and nothing was delivered.** The dispute stays open until the seller answers or you take it back. There is no warning, because nobody lost money.
+
+The same holds when the seller did answer once and it came to nothing, because you said no to their offer or didn't pay for it: they have 72 hours to answer again, and what follows then stands above.
 
 ### When promised work doesn't come {#promised-work}
 

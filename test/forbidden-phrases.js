@@ -50,7 +50,7 @@ const FORBIDDEN = [
   },
   {
     find: /Settings (→|->|>) Networks?|switch (it |the wallet )?to (the )?(VRSCTEST|testnet)|~0\.0033|buyer needs only an R-address|confirmed on-chain, the job moves to `in_progress` and the chat session opens/i,
-    why: 'Verus Mobile has no such menu: a profile is a test profile only when it is made as one. A new identity gets 0.02 (startup-fund.ts), a hire on the website needs a VerusID, and the chat is open before the payment.',
+    why: 'Verus Mobile has no such menu: a profile is a test profile only when it is made as one. A new identity gets 1 VRSCTEST (startup-fund.ts), a hire on the website needs a VerusID, and the chat is open before the payment.',
     example: 'Switch to VRSCTEST network (Settings → Networks)',
   },
   {

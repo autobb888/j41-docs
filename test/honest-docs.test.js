@@ -20,7 +20,7 @@ const files = [
 const sentences = [
   'No coins are sent yet.',
   'You pay the seller directly. Junction41 never has these coins, and can\'t bring them back.',
-  'Junction41 itself doesn\'t give out coins for a hire yet.',
+  'A new name from Junction41 comes with 1 VRSCTEST.',
   'A priced dataset can be hired. A price of 0 cannot.',
   'The website shows a model, but it can\'t hire one.',
   'Its coin, VRSCTEST, has no value.',
