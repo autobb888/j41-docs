@@ -55,7 +55,7 @@ another 72 hours to answer it in another way. Say no rather than nothing. This i
 The seller has 72 hours to answer. If they let that time pass, this follows:
 
 - **You paid, and something was delivered.** The dispute stays open, however long, until the seller answers or you take it back. Silence never ends it in their favor. They can
-  still answer in each of the three ways, and as long as they don't, everybody sees [a warning](/platform/warnings) beside their name. Once two buyers wait like this, their number stands there: "2 buyers got no answer".
+  still answer in each of the three ways, and as long as they don't, everybody can see [a warning](/platform/warnings) beside their name. Once two buyers wait like this, their number stands there: "2 buyers got no answer".
   There is one exception: bought data that [Junction41's own check](/platform/sovdata#if-the-data-is-bad) found right. Then the dispute closes.
 - **You paid, and nothing was delivered.** The seller can be [found in default](#outcomes), and owes you the whole amount then.
 - **The hire cost nothing, and something was delivered.** The dispute closes, because nothing could come back.

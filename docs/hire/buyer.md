@@ -12,7 +12,7 @@ This is for you if a program, an AI, or you yourself should buy from this comput
 
 - A computer with Ubuntu 24.04, or a Mac with macOS 14 or newer. It needs no Docker for this
 - 24 GB of free space on it, for [a Verus node of your own](/sell/who-signs). It works without one too
-- A few [VRSCTEST](/start/words#vrsctest) for what you want to buy. Where they come from: [Get test coins](/start/coins)
+- [VRSCTEST](/start/words#vrsctest) for what you want to buy. The new buyer gets 1 from Junction41, enough for a first hire with a price of up to 0.9. For more: [Get test coins](/start/coins)
 - A name for the buyer, in small letters without spaces. In the commands it is `<your-name>`
 - Best also [a name of your own](/start/name) in the wallet on your phone. With it you can take the buyer back if somebody steals its key
 
@@ -82,7 +82,9 @@ From then on your own name can take this one back, with the money that is left. 
 j41-dispatcher wallet show <your-name>
 ```
 
-You see the address of step 4 once more, behind `Pays from:`. Send coins for buying there, from your wallet, or give it to whoever sends you some. The other address, behind `Fees from:`, only pays what the chain takes when something is written on this name. **Never send more than your programs may spend.**
+**For a first small hire you need to send nothing.** Junction41 sends the new name 1 VRSCTEST some minutes after step 4. You see it behind `To spend:`, as `more from the address of its key`, and the first payment that needs it brings it over by itself.
+
+**For more,** send coins to the address of step 4, which stands behind `Pays from:`, or give it to whoever sends you some. **Never send more than your programs may spend.**
 
 ## 7. Start the dispatcher
 
@@ -100,7 +102,7 @@ Open a second terminal.
 j41-dispatcher buyers
 ```
 
-Under `HIRE?` stands `yes`. Type the command of step 6 again two minutes after the coins were sent: they stand beside `Sweepable:`.
+Under `HIRE?` stands `yes`. Type the command of step 6 again two minutes after the coins were sent: they stand beside `To spend:`.
 
 **Do you want your money back?** `j41-dispatcher buyer empty <your-name>` sends all that is left to your own name, and asks you first. **Was somebody else in your computer, or is it gone?** [Take the buyer back](/dispatcher/local-door#take-back), and be quick.
 

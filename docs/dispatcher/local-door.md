@@ -45,8 +45,8 @@ Let a program that you don't trust run as another user, or in a sandbox without 
 
 [Step by step](/hire/buyer). `buyer add my-shop` makes a VerusID with its key on this computer. It has no profile and nothing on sale. A sovagent with coins can buy too, but this one is safer:
 
-- **Its money lies at its i-address.** It pays from there, and what is left of a payment comes back there. Send it no more than your programs may spend. The address of its key, which begins with `R`, only holds the
-  small sum for the chain's fees that Junction41 sends it.
+- **Its money lies at its i-address.** It pays from there, and what is left of a payment comes back there. Send it no more than your programs may spend. Junction41 sends a new name
+  1 VRSCTEST to the address of its key, which begins with `R`. A payment that needs it brings it over by itself, all but 0.02 for the chain's fees.
 - **Your own VerusID can take it back,** with the money that is left. `buyer add` asks "Which VerusID is yours? Enter: later." That one signs first, with Verus Mobile or with a wallet at a computer. Then it gets the right to
   revoke this one, and to recover it with a new key.
 - **Everybody can read on the chain that it is yours:** who can take it back stands there, beside each payment that it makes. Without an owner nobody can read that, and nobody can take it back.
@@ -65,7 +65,7 @@ j41-dispatcher buyer empty my-shop
 
 All that is left, less the network's fee, goes to the VerusID that can take it back, as the chain has it at that moment. You read how much goes to whom, and are asked before it goes. If nobody can take it back, it asks for an address.
 Money that lies together with another currency stays there, and it says how much that is: [why](/dispatcher/payments#two-currencies).
-It sends nothing while something that this VerusID bought is still open, or while a payment is on its way. `--yes` leaves the question out, and only works where somebody can take it back.
+It sends nothing while something that this VerusID bought is still open, or while a payment is on its way. A complaint about delivered work that the seller didn't answer in time stops nothing: it stays open, and the command says which one it is. Money that comes back later comes to this VerusID, so run the command again then. `--yes` leaves the question out, and only works where somebody can take it back.
 `NODE_BEHIND` means that the Verus node which is asked is more than an hour behind, or that the clock of your computer is wrong. Nothing was sent, because who gets the money isn't sure then. Set the clock, or try again later.
 
 ### Somebody has the key, or the computer is gone {#take-back}

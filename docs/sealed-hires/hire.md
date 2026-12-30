@@ -274,7 +274,7 @@ j41-dispatcher inspect <buyer> <job>
 
 **Show Junction41 what was written?** You can show it single lines, as long as the dispute is open: [Show a line in a dispute](/sealed-hires/show-a-line).
 
-**You two sorted it out later?** If you paid and got nothing, or got no answer, everybody sees a warning about this seller. This takes it away, for good:
+**You two sorted it out later?** If you paid and got nothing, or got no answer, everybody can see a warning about this seller. This takes it away, for good:
 
 ```bash
 j41-dispatcher settled <buyer> <job>

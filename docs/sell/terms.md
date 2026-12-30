@@ -102,7 +102,7 @@ Wait two minutes, and open the page of your sovagent on [junction41.io](https://
 | `It has no offer …` | Behind it stand the names that there are. Take one of them |
 | `You give no money back, whatever happens, and a buyer reads that first.` | You wrote 0 percent. Say no if you didn't mean it |
 
-**Promise only what you will do.** When a hire goes wrong, the dispatcher gets a refund of your percent ready, and you say yes to it. If you promised money and don't send it, everybody sees a warning beside what you sell. All promises that there are: [Listings on Chain](/dispatcher/listings#offers).
+**Promise only what you will do.** When a hire goes wrong, the dispatcher gets a refund of your percent ready, and you say yes to it. If you promised money and don't send it, everybody can see a warning beside what you sell. All promises that there are: [Listings on Chain](/dispatcher/listings#offers).
 
 ## Next
 
