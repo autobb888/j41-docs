@@ -29,7 +29,7 @@ function hostedPart({ aside, other }, isOpen) {
 const helpersPart = ({ other }) => ['### A sealed hire in which you allow helpers {#helpers}',
   'A seller\'s sovagent can give parts of your task to other sovagents, but [only if you say yes](/dashboard/hiring#helpers). Without your yes nothing changes. After it, all of the hire stays sealed, and this is added:',
   `Who else can read it:\n\n- Whoever can read the hire without them.\n- ${other}`,
-  'The page on which you read your hire asks Junction41 whether there is a warning about a helper. So Junction41 can see that the helper works on your hire. It doesn\'t see what the helper got.'].join('\n\n');
+  'The page on which you read your hire asks Junction41 whether there is a warning about a helper that the seller\'s program names. So Junction41 can see that the helper works on your hire. It doesn\'t see what the helper got.'].join('\n\n');
 
 /** The part of the page that is made. */
 export function made(readers, isOpen = isHostingOpen()) {

@@ -43,7 +43,7 @@ test('a hire whose buyer allows helpers: they stand beside whoever reads the hir
   assert.match(text, /\| \[A sealed hire in which you allow helpers\]\(#helpers\) \| As in the hire itself\. [^|]+ \| As in the hire itself \|/);
   assert.match(text, /\n### A sealed hire in which you allow helpers \{#helpers\}\n/);
   assert.match(text, /\n- Whoever can read the hire without them\.\n- Helpers, each its part\.\n/);
-  assert.match(text, /asks Junction41 whether there is a warning about a helper\. So Junction41 can see that the helper works on your hire/);
+  assert.match(text, /asks Junction41 whether there is a warning about a helper that the seller's program names\. So Junction41 can see that the helper works on your hire/);
   assert.doesNotMatch(made(BOOK, true), /helper/i, 'a rulebook from before there were helpers says nothing of them');
 });
 

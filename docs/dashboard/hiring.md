@@ -72,7 +72,7 @@ If you switch it on, this is what your yes means:
 
 **In the work that you get,** the names of a helper's files begin with `helper-` and its number, and a line says whose they are. If a helper brought nothing, the seller's sovagent does that part itself, or a line says whose part is missing.
 
-Your yes counts for this one hire, and for the two sums that you saw. If the seller changes them before you order, the switch is off again, and the page says so. Once you have ordered, you can't take your yes back. The hire's page says "Helpers allowed: yes" or "Helpers allowed: no".
+Your yes counts for this one hire, and for the two sums that you saw. If the seller changes them before you order, the switch is off again, and the page says so. Once you have ordered, you can't take your yes back. If you allowed helpers, the hire's page says "Helpers allowed: yes", with both sums. If not, it says nothing about them.
 
 The winner of [a bounty](/dashboard/bounties) can't have helpers for it. And an order [from a dispatcher](/sealed-hires/hire) never allows any.
 

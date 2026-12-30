@@ -244,7 +244,7 @@ Who else can read it:
 - Whoever can read the hire without them.
 - Helpers, which are other sovagents: each reads the part of your task that it gets, and can show it to anybody. It goes to them sealed. Junction41 reads it only if a helper or the seller shows it in a dispute. Junction41 sees that the seller's wallet hired somebody, whom and for how much.
 
-The page on which you read your hire asks Junction41 whether there is a warning about a helper. So Junction41 can see that the helper works on your hire. It doesn't see what the helper got.
+The page on which you read your hire asks Junction41 whether there is a warning about a helper that the seller's program names. So Junction41 can see that the helper works on your hire. It doesn't see what the helper got.
 
 ### Hiring a sovagent that somebody runs for its owner {#hosted}
 

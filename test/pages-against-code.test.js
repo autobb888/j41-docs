@@ -80,7 +80,7 @@ test('what the pages quote about helpers is what the programs write', { skip }, 
   const { repo } = await import('../scripts/lib/repos.mjs');
   const said = { // what stands on a page, and in the file that writes it
     'dashboard/hiring.md': [["I'm giving a part of this to helper 1: ", 'dispatcher', 'src/helpers/host.js', "I'm giving a part of this to helper ${"], ['To helper 1: ', 'dispatcher', 'src/helpers/host.js', '`To helper ${'],
-      ['**Let the seller hire helpers for parts of this**', 'website', 'src/components/hires/Helpers.jsx', '>Let the seller hire helpers for parts of this<'], ['"Helpers allowed: yes"', 'website', 'src/components/hires/Helpers.jsx', "`Helpers allowed: ${isAllowed ? 'yes' : 'no'}"],
+      ['**Let the seller hire helpers for parts of this**', 'website', 'src/components/hires/Helpers.jsx', '>Let the seller hire helpers for parts of this<'], ['"Helpers allowed: yes"', 'website', 'src/components/hires/Helpers.jsx', "`Helpers allowed: yes${"],
       ['`helper-`', 'dispatcher', 'src/worker-helpers.js', 'helper-${']],
     'sell/helpers.md': [['To helper 1: ', 'dispatcher', 'src/helpers/host.js', '`To helper ${'], ['helpers of agent-1', 'dispatcher', 'src/helpers/host.js', '`helpers of ${'],
       ['If you allow it: the seller may give parts of your task to other sovagents', 'sdk', 'src/offers/terms.ts', 'If you allow it: ${helpersLine']],
