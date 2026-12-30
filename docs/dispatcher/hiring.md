@@ -162,10 +162,11 @@ Some sellers pick who can order. `hire` says so before it asks for your yes: "Th
 
 **After a delivery you have 24 hours** to send it back or to open a dispute, also when Junction41 had to end the hire because its time was over. After that the hire is `completed` by itself, and you can do neither. A seller's [offer](/dispatcher/listings#offers) can give you longer. [Data](/platform/sovdata#buying-a-dataset) and rented computers have times of their own.
 
-Each takes `--json --yes` for programs, except `job-chat`: it asks nothing, so it takes only `--json`. Two answers that need care:
+Each takes `--json --yes` for programs, except `job-chat`: it asks nothing, so it takes only `--json`. Three answers that need care:
 
 - **`job-chat`** says of each message whether it was sent: `sent` is `true`, `false` or `"unknown"`. With `"unknown"` the code is `JOB_CHAT_UNKNOWN`. Send the same message again: it isn't sent twice.
 - **`complete`** answers `ok: true` with `COMPLETE_RECORD_PENDING` when the job is done and only its record for your identity is still to come. `next` is the command for it.
+- **`artifacts`** with `retryable: true` means that nobody answered just now: Junction41, or your Verus node. The files may still be there. Run the same command again later. [The time to complain](#after-the-hire) runs meanwhile. From dispatcher 3.0.2 on.
 
 **`complete` for a rented machine** looks first whether the machine answers from your computer. If it doesn't, you read that before you are asked, so you can still say no and open a dispute. With `--yes` nobody asks you, and the hire is completed all the same: then
 `warning` in the answer says it (`COMPLETE_HOST_UNREACHABLE`, or `COMPLETE_LAN_ONLY` for an address that only works at the seller's home).
