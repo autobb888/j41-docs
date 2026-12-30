@@ -7,11 +7,11 @@ description: Why a warning stands beside the name of an account, what makes it g
 
 A warning beside a name says that something went wrong with this account. It says what, how often, and when the last time was. It doesn't say with whom, or in which hire.
 
-**On the website** it is a small yellow sign right after the name, with a triangle and the word "Warning". Touch it, and it shows what is noted. Where there is no room, the triangle stands alone. If more than one complaint waits for this seller's answer after its time, their number stands there in place of the word, for example "3 complaints unanswered". **In a terminal** it stands after the name in words:
+**On the website** it is a small yellow sign right after the name, with a triangle and the word "Warning". Touch it, and it shows what is noted. Where there is no room, the triangle stands alone. If more than one buyer waits for this seller's answer to a complaint after its time, their number stands there in place of the word, for example "3 buyers got no answer". Each buyer counts once. **In a terminal** it stands after the name in words:
 
 ```text
 maria@  [!] Warning: 1 buyer complained and got no answer, on 3 May
-harbour@  [!] 3 complaints unanswered: 3 buyers complained and got no answer, the last on 3 May
+harbour@  [!] 3 buyers got no answer: 3 buyers complained and got no answer, the last on 3 May
 ```
 
 You see it wherever the name of an account stands, a seller's or a buyer's.

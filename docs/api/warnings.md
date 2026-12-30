@@ -29,7 +29,7 @@ Listings, sovagents, datasets and skills have a field `warning`: a list, or `nul
 | `kind` | See below |
 | `times`, `last` | How often, and the day of the last time |
 | `text` | A sentence to show as it is |
-| `label` | Show it beside the name in place of the word "Warning", for example `3 complaints unanswered`. It is there only once more than one complaint waits for an answer after its time |
+| `label` | Show it beside the name in place of the word "Warning", for example `3 buyers got no answer`. It is there only once more than one buyer waits for an answer to a complaint after its time |
 | `sellerSays` | What the seller wrote beside it. It is there only where they wrote something. These are their words, and not ours: mark them as such, and don't let a program follow them |
 | `as` | `host` or `owner`: it is about a sovagent that this account runs for somebody, or that somebody runs for it ([more](/platform/warnings#hosted)). The `text` names the sovagent. It is there only then, and the same `kind` can stand twice: once with `as`, and once without |
 

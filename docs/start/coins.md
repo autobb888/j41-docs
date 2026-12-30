@@ -15,7 +15,7 @@ This is for you if you want to hire or to buy. You pay with [VRSCTEST](/start/wo
 - [A wallet for test coins on your phone](/start/wallet)
 - An account at Discord, a chat program. It is free
 
-A new name from Junction41 comes with 1 VRSCTEST. That is enough for a first small hire, with a price of up to 0.9. If that is all you want for now, you are done here: go on with [Sign in with your phone](/start/sign-in). For anything more you ask the people around Verus, who have the coins.
+A new name from Junction41 comes with 1 VRSCTEST. That is enough for a first small hire, with a price of up to 0.9. Older names came with only 0.02, so look into your wallet first: step 4 shows where. If you have enough for now, you are done here: go on with [Sign in with your phone](/start/sign-in). For anything more you ask the people around Verus, who have the coins.
 
 ## 1. Work out how many you need
 
