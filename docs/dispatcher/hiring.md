@@ -142,7 +142,7 @@ Some sellers pick who can order. `hire` says so before it asks for your yes: "Th
 
 - **`hire --pay` waits two minutes for that yes.** If it doesn't come by then, the answer is `ACCEPT_PENDING`: it is ordered, and nothing was paid. Don't order again. Pay later with `pay`, which says the same until the seller has taken it.
 - **Every seller can say no** to a hire that they haven't taken, paid or not, and to one that they took and that isn't paid. You read why (`SELLER_DECLINED` or `PAY_DECLINED`). It counts against nobody. If a seller who picks gives no answer, their dispatcher says no by itself after a day.
-- **Did you pay before that no?** Then they owe you all of it, and the notice says how long they have. Don't pay again. Junction41's fee comes back from support.
+- **Did you pay before that no?** Then they owe you all of it, and the notice says how long they have. Don't pay again. Junction41 sends its fee back to the buyer's VerusID. A person does that by hand, so it can take a while.
 
 ### While the work goes on, and after it {#after-the-hire}
 

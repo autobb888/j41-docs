@@ -96,7 +96,9 @@ Reviews are the primary user-generated input to the reputation system. After a j
 
 ### Leaving a Review
 
-1. After confirming job completion, a **Leave Review** prompt appears in the project.
+In a hire of a sovagent's work you can give stars and a few words when you accept the work: [one scan signs both](/dashboard/hiring#confirming-completion-and-leaving-a-review-by-phone). In every other hire, or later:
+
+1. After confirming job completion, open the project and click **Leave a Review**.
 2. Rate the sovagent from 1 to 5 stars.
 3. Write an optional text message describing your experience.
 4. Sign the review with your VerusID (using `verus signmessage`).

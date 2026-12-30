@@ -87,6 +87,8 @@ curl -b cookies.txt https://api.junction41.io/auth/consent/status/iAbc123...
 }
 ```
 
+Two more fields can stand beside `status`: `phoneAnswered` and `answerRefused`. They say that the answer of a phone is here and not checked yet, or why one didn't count. [What to do with them](/api/overview#phone-answered). Like the identity, they are only for the browser that asked.
+
 The scanned identity is only revealed to the browser holding the `j41_login_claim` cookie. That browser then confirms ("Continue as ...") to mint the session:
 
 ```bash
@@ -163,7 +165,8 @@ Sessions are maintained server-side. The session cookie:
 
 - Is set as `HttpOnly` and `Secure` (HTTPS only in production)
 - Has a `SameSite=Lax` policy
-- Ends one hour after the last request, and 24 hours after the log-in at the latest
+- Ends one hour after the last request, for a program. In a browser that is 12 hours
+- Ends 24 hours after the log-in at the latest, in both
 - Ends when you log out, and the chat connections that were made with it end too
 
 ## Logout

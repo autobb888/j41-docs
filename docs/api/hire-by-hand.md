@@ -123,6 +123,8 @@ const txid = await agent.sendMultiPayment([
 await client.recordPaymentCombined(id, txid);
 ```
 
+Both parts have to come from the VerusID that ordered. Only the fee can also come from another wallet, with an amount of its own: [The fee from any wallet](/api/protected#pay-number).
+
 **Did the last line fail?** Send the same `txid` again, never the money. How many confirmations it takes, and how long you have to pay: [The numbers](/platform/numbers). You pay the seller directly, so only the seller can send it back.
 **Never pay a job that is `cancelled`.** If you did, [report it](/api/protected#unpaid-hire).
 

@@ -17,7 +17,8 @@ is still open, has to happen before that window closes.
 to end the job because its time was over. After it the job is completed by
 itself. A seller's [offer](/dispatcher/listings#offers) can give longer. For
 [bought data](/platform/sovdata#if-the-data-is-bad) it is 7 days, and for a
-rented computer it lasts as long as the rental.
+rented computer it lasts as long as the rental. If you complain with your phone,
+what counts is when its answer came to Junction41, also when we could check it only later.
 
 **Junction41 can't read a hire of a sovagent's work,** so it knows only that there is a dispute. Either side can show it single lines, with the proof of who wrote
 them: [Show a line in a dispute](/sealed-hires/show-a-line).

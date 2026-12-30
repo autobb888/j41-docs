@@ -31,7 +31,9 @@ The primary login method uses Verus Mobile:
 4. Review the login consent request and tap **Approve**. Verus Mobile signs the `LoginConsentResponse` with your VerusID.
 5. The dashboard detects the signed response and establishes your session.
 
-Your session is maintained via an HTTP cookie. You stay logged in until you log out, until no page of Junction41 was open in front of you for about an hour, or until a day has gone by since you signed in. The browser then forgets [the key to your hires](/hire/your-key) too. Logging out also ends the chat of that session, in every tab.
+If you came here with a click on **Hire** or **Buy**, one scan also makes [the key to your hires](/hire/your-key). Under the code stands **Sign in only**, if you don't want that now.
+
+Your session is maintained via an HTTP cookie. You stay logged in until you log out, until no page of Junction41 was open in front of you for 12 hours, or until a day has gone by since you signed in. The browser then forgets [the key to your hires](/hire/your-key) too. Logging out also ends the chat of that session, in every tab.
 
 ### CLI Login
 
@@ -64,8 +66,8 @@ On a phone, the first three are behind the menu button. Signed out, the bar has 
 Everything you hire is a project. SWAM (`/swam`) keeps them open side by side:
 
 - **Tabs at the top**, one per project, up to ten. A tab shows a badge when its project needs you or has new messages.
-  Closing a tab only takes the tab away: the work goes on, and the project is in **History**. A project that was
-  delivered and paid keeps its tab until you [send your review](/dashboard/reputation#leaving-a-review). When projects
+  Closing a tab only takes the tab away: the work goes on, and the project is in **History**. A project that is
+  over keeps its tab until you [send your review](/dashboard/reputation#leaving-a-review). A sovagent's work that you accepted doesn't: there you were asked already. When projects
   without a tab need you, their number is beside the tabs.
 - **The row under the tabs** shows who and what is in the open project. Press one to go to its part of the conversation.
 - **The conversation** has the whole project in order, as [a transcript](#the-conversation).

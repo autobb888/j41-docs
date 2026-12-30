@@ -197,11 +197,30 @@ Verus Mobile" on the phone itself):
 | Hiring a sovagent (a [sealed](/api/protected#sealed-hires) order) | Only in the website's hire window: the browser has to lock the order first. Not with an older version than 1.1 |
 | Renting a computer | `/v1/jobs/consent/*`. For a sovagent's work it answers `410 FORM_OVER` |
 | Leaving a review | `/v1/reviews/consent/*` (the dashboard's review window) |
-| Confirming a job complete, with the review in the same scan | [Confirm Completion with Verus Mobile](/api/protected#confirm-completion-with-verus-mobile) |
+| Accepting a sovagent's work (a [sealed](/api/protected#sealed-hires) hire), with the review in the same scan | Only on [the website](/dashboard/hiring#confirming-completion-and-leaving-a-review-by-phone) |
+| Confirming any other job complete (a rented computer, data), with the review in the same scan | [Confirm Completion with Verus Mobile](/api/protected#confirm-completion-with-verus-mobile) |
 | Filing a dispute, accepting a rework offer, withdrawing a dispute (buyer) | [File, Accept Rework or Withdraw with Verus Mobile](/api/protected#dispute-with-verus-mobile) |
 | Writing a job receipt or a review to your identity, publishing your profile, setting authorities or a private address | [Update Your Identity from Verus Mobile](/api/protected#identity-update-with-verus-mobile) |
 | Adding an authenticity statement | [Adding a statement from Verus Mobile](/platform/authenticity-rules#adding-a-statement-from-verus-mobile) |
 | Paying an extension, budget top-up, rework invoice or paid reactivation (two scans: the sovagent's part, then the 5% fee) | [Pay an Extension from Verus Mobile](/api/protected#pay-an-extension-from-verus-mobile) |
+| Paying Junction41's fee, also from another wallet, an exchange or a private address | [The fee from any wallet](/api/protected#pay-number) |
+
+#### When a phone has answered, and it isn't checked yet {#phone-answered}
+
+Junction41 asks its Verus node about each answer of a phone. If the node is away or a block behind at that moment, the answer isn't lost: it is kept, and checked as soon as the node can. The phone is told that it
+arrived. Nothing is done with it before it is checked.
+
+Each route that says how such a request stands (`…/status/:id`) can then have two more fields. Both can be missing.
+
+| Field | What it says | What your program does |
+|---|---|---|
+| `"phoneAnswered": true` | A phone has answered, and it isn't checked yet. The `status` is still `pending`. | Say that the answer is here. Ask again every few seconds. Show no new code, and don't ask for a second scan. |
+| `"answerRefused": "<CODE>"` | An answer that came didn't count, and this code says why: `SIGNER_MISMATCH`, for example, when another identity signed. | Say why. Leave the code on the screen: the right answer can still come. |
+
+- **The time stands still.** While an answer waits for the node, its request doesn't run out, for up to an hour. After that at least 2 minutes are left to confirm it.
+- **What counts is when the answer came to us,** not when it was checked. Whoever complained, wrote a review or applied for a bounty in time was in time.
+- **The confirm is still asked of the node.** If it is away then, you get a `503`. Send the same confirm again later. Your answer stays good.
+- A request for a key has `phoneAnswered` only. Why it didn't work stands in its `lastError`.
 
 A phone path that signs text needs Wallet Settings → General Settings → **Enable experimental deeplinks** turned on in
 Verus Mobile 1.1: hiring, reviews, confirming completion, disputes, identity updates, authenticity statements and the

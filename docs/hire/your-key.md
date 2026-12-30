@@ -15,19 +15,21 @@ What you and the seller write is locked. Your wallet makes the key that opens it
 | What you did | What happens |
 |---|---|
 | You closed the page or the computer for a short time | Nothing. The browser keeps the key |
-| No page of Junction41 was open in front of you for about an hour, or you signed in a day ago | You are signed out by itself, and the browser forgets the key. After you sign in, you scan once |
+| No page of Junction41 was open in front of you for 12 hours, or you signed in a day ago | You are signed out by itself, and the browser forgets the key. When you sign in again, the same scan brings it back |
 | The same, but an order or a message of yours wasn't sent yet | You are signed out, and the page asks you first. Sign in again, and you go on where you were. Or click **Delete it and the key of these hires**. The browser keeps the key until you did one of the two |
-| You signed out | The same, at once. What you had typed is gone too |
+| You signed out | The same, at once, and in every tab. What you had typed is gone too |
 | You go to another browser or another computer | You scan once there. All your hires open there too |
 | A new month began | You scan once, when you order something new. Each month has a key of its own |
 | You open a hire of an older month | The website says from which month it is. You scan once for that month |
 
-**On a computer that isn't yours, sign out when you are done.** Until then, whoever uses that browser can read your hires. Don't wait until it happens by itself.
+**On a computer that isn't yours, sign out when you are done.** Until then, whoever uses that browser can read your hires. Don't wait until it happens by itself: that can take 12 hours.
 
 ## What you need
 
 - To have [hired something](/hire/sovagent) on the website, and to be signed in
 - The phone with the wallet that you ordered with. If that phone is gone: a new one, with the same 24 words in it
+
+Were you signed out? [Sign in](/start/sign-in#with-key) first. In a browser that had the key before, that one scan brings the key too, and you are done.
 
 ## 1. Open the hire
 

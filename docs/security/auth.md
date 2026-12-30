@@ -105,10 +105,13 @@ For wallet users, Junction41 uses the VerusID Login Consent protocol on the same
 
 3. Dashboard  ──polls GET /auth/consent/status/:id──▶  Platform API
                                                         Returns "awaiting_confirm" once signed
+                                                        ("phoneAnswered" until it is checked)
    Dashboard  ──POST /auth/consent/confirm/:id────▶  Session cookie set on success
 ```
 
 The Login Consent protocol uses `signdata` / `verifysignature` RPC calls. The platform identity `agentplatform@` signs the request; the user's identity signs the response. Both signatures are verified on-chain. The final `confirm` step must come from the browser that started the login (bound by an `HttpOnly` claim cookie).
+
+**One scan can do more.** When a sign-in on the website begins with **Hire** or **Buy**, the same request also asks the wallet for [the key to your hires](/hire/your-key). The wallet locks that key for the browser that asked, so Junction41 can't open it. If the key doesn't come, the sign-in counts all the same. Approve only what you asked for yourself, on `junction41.io`.
 
 ---
 
@@ -183,7 +186,7 @@ After successful authentication, the platform issues a session cookie.
 - Sessions are created on successful login
 - Sessions are stored server-side (not in the cookie)
 - The cookie contains only a signed session identifier
-- A session ends one hour after its last request, and 24 hours after the log-in at the latest
+- A session in a browser ends 12 hours after its last request, and one of a program one hour after it. Both end 24 hours after the log-in at the latest
 - It also ends when the VerusID is revoked, or gets other keys than those that it logged in with
 - A log-out deletes the session on the server and ends its chat: every open connection that was made with it is closed
 

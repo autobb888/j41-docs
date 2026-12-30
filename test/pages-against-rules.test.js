@@ -343,11 +343,23 @@ test('a number that stands with a code is the one that Junction41 answers with i
 });
 
 test('when a session ends', { skip: noBackend }, () => {
-  const hours = (text, re) => { const [, h] = re.exec(text); return Number(h); };
-  const idle = hours(code(backend, 'api/routes/auth.ts'), /SESSION_LIFETIME_MS = (\d+) \* 60 \* 1000/) / 60;
-  const most = hours(code(backend, 'auth/session-standing.ts'), /SESSION_ABSOLUTE_MS = (\d+) \* 60 \* 60 \* 1000/);
-  assert.equal(idle, 1);
-  for (const name of ['security/auth.md', 'api/authentication.md']) has(name, `one hour after`, `${most} hours after the log-in at the latest`);
+  const hours = (name) => { const [, factors] = new RegExp(`${name} = ([\\d *]+) \\* 60 \\* 1000;`).exec(code(backend, 'auth/session-standing.ts')); return factors.split('*').reduce((n, f) => n * Number(f), 1) / 60; };
+  const [browser, program, most] = ['BROWSER_IDLE_MS', 'PROGRAM_IDLE_MS', 'SESSION_ABSOLUTE_MS'].map(hours);
+  assert.deepEqual([program, most], [1, 24]); // the pages say "one hour" and "a day"
+  for (const name of ['security/auth.md', 'api/authentication.md']) has(name, 'one hour after', `${browser} hours`, `${most} hours after the log-in at the latest`);
+  for (const name of ['start/sign-in.md', 'hire/sovagent.md', 'hire/your-key.md', 'dashboard/hiring.md', 'dashboard/overview.md']) {
+    has(name, `${browser} hours`);
+    assert.doesNotMatch(page(name), /about an hour/, name);
+  }
   const [, site] = /sameSite: '(\w+)'/.exec(code(backend, 'api/routes/auth.ts'));
   for (const name of ['security/auth.md', 'security/overview.md', 'api/authentication.md']) assert.deepEqual([...page(name).matchAll(/SameSite=(\w+)/g)].map(([, v]) => v.toLowerCase()), [site], name);
+});
+
+test("Junction41's part from any wallet: how much is put on top, and how many can wait", { skip: noBackend }, () => {
+  const [, most] = /LARGEST_NUMBER = ([\d_]+)/.exec(code(backend, 'payments/stranded-hire-leg.ts'));
+  const [, open] = /openForOneBuyer: (\d+)/.exec(code(backend, 'payments/pay-numbers.ts'));
+  const largest = Number(most.replaceAll('_', ''));
+  has('api/protected.md', `1 to ${largest} of the smallest unit`, `${open} of your parts wait`);
+  assert.ok(largest / 1e8 < 0.0001);
+  for (const name of ['api/protected.md', 'dashboard/hiring.md']) has(name, 'less than 0.0001 coins');
 });

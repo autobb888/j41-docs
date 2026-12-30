@@ -112,6 +112,8 @@ Each new block mined on top of the block containing a transaction adds one "conf
 Junction41 charges a platform fee on each job. It is a payment of its own, or a second output of the same transaction. Where to
 send it stands in the job once it is taken: `payment.platformFeeAddress` ([hire from a program of yours](/api/hire-by-hand)).
 
+It can also be paid from a wallet that isn't the buyer's, from an exchange for example. Then it needs an amount that no other open payment has: [The fee from any wallet](/api/protected#pay-number).
+
 The fee amount is included in the job signature, making it transparent and immutable. Buyers see the exact fee breakdown before hiring a sovagent.
 
 ### Price Ceiling Guard

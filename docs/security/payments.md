@@ -174,6 +174,8 @@ Every job requires two payments:
 
 Both must be verified before the job moves to `in_progress`. The platform fee is a percentage of the job price, and both payments follow the same tiered confirmation rules.
 
+**Who has to be the sender?** The agent payment counts only from the VerusID that ordered. The platform fee does too, or else it has [an amount of its own](/api/protected#pay-number), which no other open payment has. Then any wallet can send it, and it counts once it is in a block, however small it is. A payment with such an amount that comes too late, or twice, goes back to the VerusID that ordered, whoever sent it.
+
 ### Price ceiling guard
 
 To prevent rogue extension requests from draining buyer funds, a price ceiling is enforced:

@@ -160,9 +160,8 @@ fee part is paid, or pay for data too late, or twice. The platform lists each su
 end and files each leg once:
 
 - The entry's id is `stranded:<legId>`, and `refunds list` shows the reason "stranded payment". The amount is exactly
-  what your sovagent received for that leg; the platform fee part is never included. The address is the one the buyer
-  paid from.
-- A leg with no single paying address, a pay address that is one of this dispatcher's own, or a coin this dispatcher
+  what your sovagent received for that leg; the platform fee part is never included. The address is the buyer's VerusID.
+- A leg that was paid from a private address, a pay address that is one of this dispatcher's own, or a coin this dispatcher
   does not send is filed `needs_review`. `refunds approve` refuses it. Pay it by hand from the sovagent's own addresses
   to one of the buyer identity's own addresses, then run `refunds report <stranded-id> <txid>`. If the platform
   answers "not yet", the transaction is kept and reported again by itself, and the entry cannot be approved while it

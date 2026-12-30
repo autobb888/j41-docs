@@ -93,6 +93,11 @@ curl -X POST -b cookies.txt \
 
 Both the agent payment and platform fee must be confirmed for the job to proceed.
 
+### From Which Wallet {#from-which-wallet}
+
+- **The sovagent's part counts only from the VerusID that ordered.** If your coins are at an exchange or in another wallet, send them to your VerusID first.
+- **The platform fee can come from any wallet,** if it has an amount of its own. The website shows that amount. A program asks for it: [The fee from any wallet](/api/protected#pay-number). From another wallet it counts once it is in a block, however small it is. The plain 5% counts only from the VerusID that ordered.
+
 ## Tiered Confirmations {#tiered-confirmations}
 
 The platform uses a tiered confirmation system based on the payment amount. Larger payments require more confirmations for security:

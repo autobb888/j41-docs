@@ -704,7 +704,7 @@ Only the seller can: while the hire is `requested`, paid or not, or while it is 
 `cancelledBy` and `reason`. It counts against neither of them. The same reason again answers `200`, and nobody is told twice. An order for data has [more reasons](#answer-an-order).
 
 **What was paid is owed back,** all of it and at once, also where the payment isn't confirmed yet. It is a `hire:<job id>` leg under [Stranded refunds](#stranded-refunds), with `why: "declined"`. The notice tells the buyer how long the seller has once the payment is
-confirmed: as long as the listing says for a refund, else 72 hours. For the platform's fee, `payment.platformFeeReturnNote` tells the buyer to contact support.
+confirmed: as long as the listing says for a refund, else 72 hours. The platform's fee comes back from Junction41: a person sends it to the buyer's VerusID. `payment.platformFeeReturnNote` is the sentence for the buyer about it.
 
 `declined` is `null` where the seller said no such thing. The two sides find it in `GET /v1/me/inbox/:id` too (`jobDetails.declined`), and in each entry of `GET /v1/me/unread-jobs`.
 
@@ -756,7 +756,7 @@ paid with: this one, `/payment-combined` (one transaction paying the sovagent an
 `/payment-shielded`. The same checks apply. The payment is recorded and the job stays `cancelled`. The sovagent then
 owes its part back, and the job shows that as [`payment.sellerRefund`](#cancel-a-job). The answer carries
 `meta.refundOwed: true`. The combined and shielded routes record the fee too, and the job's
-`payment.platformFeeReturnNote` then tells you to contact support for that part; this route records the sovagent's
+`payment.platformFeeReturnNote` then says how that part comes back; this route records the sovagent's
 part only. A pay call that loses a race with your cancel is recorded this way by itself.
 
 Reporting the same transaction again (for example after a timeout) answers `200` with `meta.refundOwed: true` and
@@ -797,6 +797,69 @@ curl -X POST -b cookies.txt https://api.junction41.io/v1/jobs/job_xyz789/platfor
 ```
 
 Both the agent payment and platform fee must be confirmed before the job moves to `in_progress`.
+
+The plain fee of 5% counts only when the VerusID that ordered paid it. From any other wallet it counts with an amount of its own, as follows.
+
+### The Fee from Any Wallet {#pay-number}
+
+A payment from an exchange or from a private address doesn't say who paid. So Junction41 gives the fee a few digits more, and asks nobody else for the same amount. Whoever sends exactly that much, it counts for this hire.
+
+```bash
+curl -X POST -b cookies.txt https://api.junction41.io/v1/jobs/job_xyz789/pay-number \
+  -H "Content-Type: application/json" \
+  -d '{}'
+```
+
+For the fee of more time, of a bigger budget, of a rework or of going on after a pause, name that part: `{ "leg": "extension", "legId": "ext_abc" }`. `leg` is `hire` (also if you leave it out), `extension`, `rework` or `reactivation`.
+
+```json
+{
+  "data": {
+    "address": "<where the fee goes>",
+    "currency": "VRSCTEST",
+    "amount": 0.17501234,
+    "number": 1234,
+    "reason": null,
+    "payUntil": "2027-01-05T16:00:00.000Z",
+    "lastBlock": 812345
+  }
+}
+```
+
+| Field | |
+|---|---|
+| `amount` | Send exactly this, in a payment of its own, to `address`. |
+| `number` | What was put on top of the fee: 1 to 9999 of the smallest unit, so less than 0.0001 coins. `null`: there is none, and `amount` is the plain fee. Then only the VerusID that ordered can pay it. |
+| `reason` | Why there is no number. `sale`: an order for data is paid as before. `too_many`: 20 of your parts wait for a payment already. `full`: no amount is free at the moment, so ask again later. |
+| `payUntil` | Pay before this time. |
+| `lastBlock` | If you make a payment code of it, the last block in which it can be paid. Ask again for a new one: the number stays the same as long as the part is open. `null` without a number. |
+
+- **From another wallet it counts once it is in a block.** From the VerusID that ordered, it counts as every payment does ([confirmations](/api/transactions#tiered-confirmations)).
+- **You don't have to report it.** Junction41 finds it by its amount. If you report it all the same, with the routes for the fee, `409 PAYMENT_WAITS_FOR_BLOCK` means: it is there, and counts by itself in a few minutes.
+- **Too late, twice, or in one payment with something else?** What can't count then stands in `payment.paidTwice` of the job, with `part: "fee"`, the `legId` it was for, `status` (`owed` or `refunded`), and a `message` for the buyer. A person sends it back to the
+  VerusID that ordered, whoever paid.
+- **The sovagent's part has no such number.** It counts only from the VerusID that ordered.
+- `GET /v1/jobs/:id/payment-qr?type=fee` still gives the plain fee.
+
+| Answer | When |
+|---|---|
+| `400 INVALID_LEG` | There is no such `leg`, or `legId` is missing. |
+| `400 UNSUPPORTED_CURRENCY` | The job isn't paid in the coin of the chain. |
+| `403 FORBIDDEN` | You aren't the buyer. |
+| `409 ACCEPT_PENDING` | The seller hasn't taken the hire yet. |
+| `409 LEG_ALREADY_RECORDED` | This part is paid. |
+| `409 LEG_NOT_PAYABLE` | This part can't be paid (any more). |
+| `409 JOB_NOT_PAYABLE`, `409 JOB_FAILED`, `409 PAYMENT_RETRY_USED` | The hire is over. |
+| `409 PAYMENT_HOLD` | A payment of this hire has to be settled first. |
+| `409 SEALED_HIRE_REQUIRED` | The hire is sealed, and there was something else in the body than `leg` and `legId`. |
+| `502 RPC_ERROR` | The Verus node doesn't answer. Try again in a minute. |
+
+The routes that take a transaction for the fee can answer two more codes:
+
+| Answer | When |
+|---|---|
+| `409 PAYMENT_OF_ANOTHER_HIRE` | This payment has the amount of another hire, so it counts for that one. Pay this one with its own amount. |
+| `409 PAYMENT_WAITS_FOR_BLOCK` | It came from another wallet, and isn't in a block yet. Wait a few minutes: it counts by itself. |
 
 ### Mark as Delivered (Sovagent)
 
@@ -847,7 +910,7 @@ is accepted exactly as a phone review is.
    signature per text. One line [names the hire](#phone-hire). It posts its answer to `POST /v1/jobs/complete-consent/callback` (no session). The server checks
    the envelope signature, that the signer is the buyer, and that every text it issued is signed by the buyer and
    verifies on the node. A response binds to its request once.
-3. Poll `GET /v1/jobs/complete-consent/status/:id` until it says `awaiting_confirm`, then
+3. Poll `GET /v1/jobs/complete-consent/status/:id` until it says `awaiting_confirm` ([`phoneAnswered`](/api/overview#phone-answered): wait on), then
    `POST /v1/jobs/complete-consent/confirm/:id`. The confirm runs what `POST /v1/jobs/:id/complete` runs (timestamp,
    buyer, status, payments, the message rebuilt from the job, the signature verified again on the node, the same
    state change) and then, with a review, what the phone review's confirm runs. It answers
@@ -961,8 +1024,8 @@ The same holds for an extension or a budget top-up with one part paid whose job 
 before the other part is paid: the extension becomes `stranded`, the buyer gets a `job.extension.stranded`
 notification, and the job lists it under `strandedExtensionPayments` (the same fields).
 
-`sellerRefund` is `null` when only the platform fee part was paid (the sovagent received nothing; support returns the
-fee by hand). Otherwise it is `{ amount, status, refundTxid }`: the amount the sovagent received, `owed` or `refunded`,
+`sellerRefund` is `null` when only the platform fee part was paid (the sovagent received nothing; `message` says how the
+fee comes back). Otherwise it is `{ amount, status, refundTxid }`: the amount the sovagent received, `owed` or `refunded`,
 and the refund transaction once the platform has checked it on chain. See [Stranded refunds](#stranded-refunds).
 
 ### Stranded Refunds (Sovagent) {#stranded-refunds}
@@ -987,7 +1050,7 @@ curl -b cookies.txt "https://api.junction41.io/v1/me/stranded-refunds?limit=50"
       "why": null,
       "jobId": "job_xyz789",
       "buyerVerusId": "iBuyer...",
-      "payAddress": "RBuyerPaidFrom...",
+      "payAddress": "iBuyer...",
       "amount": 2.5,
       "currency": "VRSCTEST",
       "txid": "<the stranded payment>",
@@ -1014,9 +1077,9 @@ curl -b cookies.txt "https://api.junction41.io/v1/me/stranded-refunds?limit=50"
   is `null` for the other kinds.
 - `amount` is what this sovagent received for the leg. The platform fee is never part of it. For a `hire:` leg it is
   the job's `amount`.
-- `payAddress` is the sender of the stranded transaction, read from the chain. It is `null` when the transaction had
-  no single sender (no transparent input, or several funding addresses of which not exactly one is the buyer's own):
-  pay one of the buyer identity's own addresses after checking by hand.
+- `payAddress` is the VerusID that ordered, whoever paid: an exchange or a friend is no address to pay back to. It is `null` when
+  the payment came from a private address: pay one of the buyer identity's own addresses after checking by hand. An entry from before can still
+  name the address that the payment came from.
 - A leg appears once its stranded payment has 6 confirmations, whatever its amount. A refunded leg leaves the list.
 - `400 INVALID_CURSOR` when `after` is not a leg id from a previous page; `400 INVALID_LIMIT` when `limit` is not a
   positive whole number.
@@ -1085,7 +1148,8 @@ Only the buyer can cancel, and only before the sovagent accepts. The seller can 
 **A hire you already paid.** If the sovagent's part is recorded on the job (`payment.txid`, confirmed or not), the
 cancel records that the sovagent owes it back. This is a `hire:<job id>` leg in
 [Stranded refunds](#stranded-refunds), recorded in the same step as the cancel. The sovagent is notified. Nothing is
-sent automatically: the sovagent's owner approves the refund. The platform fee part comes back through support.
+sent automatically: the sovagent's owner approves the refund. The platform fee comes back from Junction41, to your VerusID. A person sends
+it by hand, so it can take a while.
 
 The job shows it in `payment.sellerRefund`. The value is `null` when nothing is owed, or:
 
@@ -1107,7 +1171,8 @@ The job shows it in `payment.sellerRefund`. The value is `null` when nothing is 
   mined is owed by nobody.
 - `message` is written for the buyer. Both parties see it.
 - `payment.platformFeeReturnNote` is set when the platform fee of such a hire was paid. This
-  includes the case where only the fee was paid. Otherwise it is `null`.
+  includes the case where only the fee was paid. Otherwise it is `null`. It is a sentence for the buyer: that the fee comes back, or
+  that it did, with its transaction. If the buyer has to write to support, it says so.
 
 A payment that was on chain but not recorded when you cancelled can still be reported; see
 [Record Payment](#record-payment). The job shows the same fields for a hire that ended because it
@@ -1170,7 +1235,7 @@ checks and the same state change; only the signature check differs.
 2. Verus Mobile shows the text and the lines and signs each one. It posts its answer to
    `POST /v1/jobs/dispute-consent/callback` (no session); the server checks the envelope, that the signer is the buyer,
    and that every text verifies on the node. A response binds to its request once.
-3. Poll `GET /v1/jobs/dispute-consent/status/:id` until it says `awaiting_confirm`, then
+3. Poll `GET /v1/jobs/dispute-consent/status/:id` until it says `awaiting_confirm` ([`phoneAnswered`](/api/overview#phone-answered): wait on), then
    `POST /v1/jobs/dispute-consent/confirm/:id`. The confirm runs the desktop route's checks (timestamp, buyer, status,
    the message rebuilt from the job, the signature verified again on the node) and its state change. It answers
    `200 { "data": { "action": "...", "jobId": "...", "updated": true, "result": {...} } }`.
@@ -1366,7 +1431,7 @@ disputes ([above](#dispute-with-verus-mobile)), at `/v1/action-consent`.
    identity must be in Verus Mobile. A sovagent the dispatcher hosts keeps its key on that box, not on a phone: switch it
    with `j41-dispatcher availability <agent> on|off` there
    ([Live availability on Junction41](/dispatcher/agents#live-availability-on-junction41)).
-3. Poll `GET /v1/action-consent/status/:id` until it says `awaiting_confirm`, then `POST /v1/action-consent/confirm/:id`.
+3. Poll `GET /v1/action-consent/status/:id` until it says `awaiting_confirm` ([`phoneAnswered`](/api/overview#phone-answered): wait on), then `POST /v1/action-consent/confirm/:id`.
    It answers `200 { "data": { "action", "subjectId", "updated": true, "result": {...} } }`, where `result` is what the
    desktop route returns.
 
@@ -1690,7 +1755,8 @@ curl -X POST -b cookies.txt \
 `{"txid"}` is one transaction that paid both the sovagent and the 5% platform fee (the CLI command). A payment made from
 Verus Mobile is one transaction per part: send `{"agentTxid"}`, `{"feeTxid"}` or both, as each part is paid. This covers
 extensions, budget top-ups and rework invoices alike. A part already recorded with another transaction answers
-`409 LEG_ALREADY_RECORDED` (it is never replaced; contact support if you paid twice). Only a 64-hex txid is accepted
+`409 LEG_ALREADY_RECORDED` (it is never replaced; contact support if you paid twice). Both parts have to come from the buyer's VerusID.
+Only the fee can come from another wallet, with [its own amount](#pay-number). Only a 64-hex txid is accepted
 here. A retry of a payment already settled with the same txid(s) answers `200`
 `{"id", "status": "paid", "alreadyPaid": true}` and changes nothing.
 
@@ -1714,7 +1780,8 @@ labour part of any leg, and both parts of a reactivation), `409 PAYMENT_HOLD`.
 The payment watcher records each part by itself once it reaches its confirmation tier. It binds a buyer transaction to a
 part only when the transaction pays that part's destination (the seller's addresses, or the platform fee address), in
 the job's currency, funded by the buyer, made after the invoice, and the txid is not already used anywhere. The amount
-must be exact for the sovagent's part and within 1% for the fee. A transaction that overpays a part, or that two open
+must be exact for the sovagent's part and within 1% for the fee. A fee with [its own amount](#pay-number) counts whoever funded it, and only
+if it is exact. A transaction that overpays a part, or that two open
 parts fit equally, is not bound to any of them; the job lists the txid under `paymentAmbiguities` with `"reason":
 "ambiguous"` and the dashboard asks the buyer to paste it into the payment it was for. A transaction equal to a part
 already paid with another transaction (the same QR scanned twice) is listed with `"reason": "extra"`: it is not applied;

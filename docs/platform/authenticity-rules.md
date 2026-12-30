@@ -219,7 +219,7 @@ name.
 | POST | `/v1/me/authenticity/statements` | Yes | Add your signed statement (one per warning or flag; it cannot be edited) |
 | POST | `/v1/me/authenticity/statements/consent/challenge` | Yes | A Verus Mobile request for the same statement (`{ target, text }`): a wallet deeplink to show as a QR or open on the phone |
 | POST | `/v1/authenticity/statements/consent/callback` | No (the wallet posts here) | Verus Mobile's signed answer |
-| GET | `/v1/me/authenticity/statements/consent/status/:id` | Yes | `pending`, `awaiting_confirm`, `confirming`, `completed` (with `statementId`), `refused` (with `code`) or `expired` |
+| GET | `/v1/me/authenticity/statements/consent/status/:id` | Yes | `pending`, `awaiting_confirm`, `confirming`, `completed` (with `statementId`), `refused` (with `code`) or `expired`. Also [`phoneAnswered` and `answerRefused`](/api/overview#phone-answered) |
 | POST | `/v1/me/authenticity/statements/consent/confirm/:id` | Yes | Save the statement the phone signed |
 
 ### Adding a statement
