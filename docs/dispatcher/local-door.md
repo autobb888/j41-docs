@@ -149,7 +149,7 @@ This is what `GET purchases/:id` answers. Each field is always there, `null` whe
 | `runBy` | Somebody runs the seller for its owner, and can read everything in the hire: `host`, `hostName`, `owner`, `ownerName`, `says`, `warning` and `ownerWarning`. The owner is paid. `warning` is about whoever runs it, `ownerWarning` about the owner, and `warningUnknown` is there where one of the two isn't known. Also in a price |
 | `warningUnknown` | Always `true`: Junction41 didn't say whether anything is noted about the seller, so `warning` is `null` and says nothing. Also in a price and in the catalog |
 | `expiresAt` | It waits for a yes, until then |
-| `notHereSince` | It is delivered, and [the work isn't here yet](#not-here-yet): since when. From dispatcher 3.0.2 on |
+| `notHereSince` | It is delivered, and [the work isn't here yet](#not-here-yet): since when. From dispatcher 3.1.0 on |
 | `disputeFrom` | The seller promised to do the work again after a dispute, and does. If it isn't there by then, you can dispute it anew. `null`: their time for it hasn't begun, because the work has a price that isn't paid yet |
 | `changes` | It waits for a yes because its listing changed: `{"what", "before", "now"}` for each part that is another now, with `null` where there was nothing, or is nothing now |
 
@@ -291,7 +291,7 @@ many warn about it. A purchase of one is a purchase of data without a question:
 ### The work is delivered, and it isn't here yet {#not-here-yet}
 
 Work is fetched and checked before you get it. For that your Verus node, Junction41 and a SovGuard, where one looks at it, have to answer. If one of them doesn't answer, the work comes later. That says nothing about how good it is.
-This is how it goes from dispatcher 3.0.2 on. With an older one, such a purchase is `needs_owner` with the reason `error`.
+This is how it goes from dispatcher 3.1.0 on. With an older one, such a purchase is `needs_owner` with the reason `error`.
 
 - **The purchase stays `working`.** `notHereSince` says since when, and `cause` what is in the way. You needn't do anything: it is asked for again by itself, at first after 20 seconds, later at least every ten minutes.
 - **The time to complain runs all the same.** `reviewUntil` says until when. Until the work is here, you can't accept it or send it back. After that time it counts as accepted, and it is too late to dispute.
