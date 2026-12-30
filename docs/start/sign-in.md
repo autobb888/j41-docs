@@ -33,7 +33,11 @@ Open Verus Mobile, touch **Scan** at the bottom, and hold it to the code. If the
 
 You see on the website: "Wallet signed. Confirm sign-in as:", with your name below it.
 
-Does the window say "One scan signs you in and makes the key that reads your hires in this browser."? Then this code does two things at once. It comes when you clicked **Hire** or **Buy** to get here, or when this browser had [your key](/hire/your-key) before. The app says "Encryption Key Request" then. Look at the name that it shows, choose yours if it is another one, touch **Approve**, and go on until the app is done. If you only want to sign in, click **Sign in only** below the code. {#with-key}
+Does the window say "One scan signs you in and makes the key that reads your hires in this browser."? Then this code does two things at once. It comes in a browser where you have signed in before: when you clicked **Hire** or **Buy** to get here, or when it had [your key](/hire/your-key) already. The app says "Encryption Key Request" then. Look at the name that it shows, choose yours if it is another one, touch **Approve**, and go on until the app is done. If you only want to sign in, click **Sign in only** below the code. {#with-key}
+
+The first time in a browser it takes two scans: one signs you in, and one makes the key when you need it. It is the same with a name that hasn't signed in there for 90 days. If the window asked for both, it says that your key isn't here yet, and you go on without it.
+
+For this the browser remembers up to five names, for 90 days after each one's last sign-in, also when you sign out. It keeps them in a form that nobody can read.
 
 ## 4. Go in
 
@@ -47,6 +51,8 @@ Click **SWAM**. It is [your own page](/start/words#swam), and only you see it. A
 
 You stay signed in for 12 hours after you last used the website, and for a day at most. **Sign Out** ends it at once. On a computer that isn't yours, always do that at the end.
 
+Did you not use the website for more than an hour? Then you are still signed in. You can read, write to sellers, send files in a hire, and order. For some other things the website asks for one scan first: to cancel a hire, to send work back, or to change your settings, for example. A window comes by itself and says "You were away for a while. Scan once to go on." Scan with the same name, and the website does what you had clicked. A page that only stands open doesn't count as used. {#away}
+
 ## When it doesn't work
 
 | You see | Do this |
@@ -56,6 +62,7 @@ You stay signed in for 12 hours after you last used the website, and for a day a
 | "This request was created for testnet", on the phone | The app is open with a normal profile. Close it, and choose your test profile |
 | Nothing happens on the phone, or the button to say yes stays grey | The app can't make the key yet. Click **Sign in only**, and scan that code. What the key needs is in steps 5 and 6 of [Get a wallet](/start/wallet) |
 | "Your phone's answer is here. Junction41 is still checking it." | Leave the page open, and don't scan again. It goes on by itself |
+| "That was", and another name than yours | You were away, and scanned with another name. Scan the new code with the name that you are signed in with |
 | "An answer that came for this code didn't count", with a reason | The code is still good. Scan it again |
 | Your name isn't in the app | It comes a minute after it was made. Look again later. If it was made with another wallet, only that one has it |
 

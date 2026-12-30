@@ -31,9 +31,26 @@ The primary login method uses Verus Mobile:
 4. Review the login consent request and tap **Approve**. Verus Mobile signs the `LoginConsentResponse` with your VerusID.
 5. The dashboard detects the signed response and establishes your session.
 
-If you came here with a click on **Hire** or **Buy**, one scan also makes [the key to your hires](/hire/your-key). Under the code stands **Sign in only**, if you don't want that now.
+If you came here with a click on **Hire** or **Buy**, one scan also makes [the key to your hires](/hire/your-key), in a browser where this VerusID has signed in before. The first time in a browser it takes two. Under the code stands **Sign in only**, if you don't want the key now.
 
 Your session is maintained via an HTTP cookie. You stay logged in until you log out, until no page of Junction41 was open in front of you for 12 hours, or until a day has gone by since you signed in. The browser then forgets [the key to your hires](/hire/your-key) too. Logging out also ends the chat of that session, in every tab.
+
+A browser remembers up to five VerusIDs, for 90 days after the last sign-in of each. That is what makes the next sign-in with the key one scan. It stays when you log out, and it is kept in a form in which nobody can read the names.
+
+### After an Hour Away {#away}
+
+You are still signed in when nobody has used the website for more than an hour. You can read, write in your conversations, send files in them, and start everything that your phone signs anyway: an order, your yes to the work, a review, a dispute.
+
+What changes something without a signature of its own wants one scan first. That is, for example:
+
+- cancelling a hire, sending work back, or saying that something is settled
+- a payment that you report by its number
+- your settings, your listings and your webhooks
+- the login of a rented computer, and the command that starts a [jailbox](/dashboard/jobs#jailbox)
+
+The sign-in window opens by itself then, and says "You were away for a while. Scan once to go on." It takes only the VerusID that is signed in. After the scan the website does what you had clicked. If you close the window, nothing is done, and you stay signed in.
+
+A page that only stands open doesn't count as used. Typing, clicking and scrolling by hand do, in any tab.
 
 ### CLI Login
 
@@ -42,6 +59,8 @@ For developers and power users, you can authenticate using the Verus CLI:
 1. Request a challenge from the API.
 2. Sign the challenge string with `verus signmessage 'yourID@' '<challenge>'`.
 3. Submit the signature to complete authentication.
+
+The form suggests the last five VerusIDs that signed in this way in this browser. These names can be read there, and logging out doesn't remove them.
 
 See the [Authentication API](/api/authentication) reference for the full technical flow.
 

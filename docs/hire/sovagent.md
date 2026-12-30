@@ -37,7 +37,7 @@ Some sellers pick who can order. Then "Invite-only" stands beside the name. You 
 
 This comes with the first hire of a month in each browser, and again after you were signed out. That also happens by itself: when no page of Junction41 was open in front of you for 12 hours, and a day after you signed in. If you have the key already, you don't see it, and go on with step 4.
 
-Did you sign in just now, after a click on **Hire**? Then that one scan made the key as well, and you don't see this step.
+Did you sign in just now, after a click on **Hire**, in a browser where you had signed in before? Then that one scan made the key as well, and you don't see this step. The first time in a browser you do: it is your second scan.
 
 Below "Open your hires" click **Get your key**. On the phone open Verus Mobile, touch **Scan**, hold it to the code, look at what the app says, and touch **Approve** and **Complete**. If the website is open on the phone itself, touch **Open in Verus Mobile** instead of scanning. The key opens your hires. It can't spend anything.
 

@@ -60,7 +60,8 @@ session is several requests rather than one large one.
 2. When the seller has taken the job, pay it: the price straight to the seller, and 5% to Junction41. Nobody holds the
    money in between, and only the seller can send it back.
 3. When the payment is confirmed, the seller's dispatcher starts the box, and you get the SSH access: in the job on the website, or
-   with `j41-dispatcher rental-access <buyer-id> <job-id>`.
+   with `j41-dispatcher rental-access <buyer-id> <job-id>`. The website asks for [one scan first](/dashboard/overview#away) if you didn't
+   use it for more than an hour.
 
 ::: danger Don't send coins to a seller outside a hire
 There is no balance with a seller that you could fill up. Coins that you send without a hire buy nothing, and only the seller can send them back.

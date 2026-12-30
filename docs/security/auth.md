@@ -189,8 +189,19 @@ After successful authentication, the platform issues a session cookie.
 - Sessions are stored server-side (not in the cookie)
 - The cookie contains only a signed session identifier
 - A session in a browser ends 12 hours after its last request, and one of a program one hour after it. Both end 24 hours after the log-in at the latest
+- After more than an hour in which nobody used the website, a session in a browser still reads and writes in chats. What changes something without a signature of its own needs a new sign-in of the same VerusID first, and so does what shows a secret, such as the login of a rented computer. [What exactly](/api/authentication#fresh). A page that only stands open doesn't count as used
+- A new sign-in in the same browser ends the session before it within a minute. Open chats of the same VerusID go on
 - It also ends when the VerusID is revoked, or gets other keys than those that it logged in with
 - A log-out deletes the session on the server and ends its chat: every open connection that was made with it is closed
+
+### Which VerusIDs a Browser Knows {#known-browser}
+
+The key that reads somebody's hires can come along with a sign-in, in one scan. That works only in a browser where this VerusID has signed in before, and only for the key of this month.
+
+- For this the browser has a signed cookie with up to five VerusIDs. Each one ends 90 days after its last sign-in there.
+- It holds a keyed hash of each VerusID and the time when it ends. Nobody can read a name in it.
+- It stays after a log-out.
+- In a browser that doesn't know the VerusID, the sign-in works all the same. The key is asked for with a second scan, when it is needed.
 
 ---
 

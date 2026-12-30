@@ -16,7 +16,7 @@ What comes back: [`GET /v1/warnings`](/api/warnings#get-warnings).
 
 ## Register {#register}
 
-All of these need a session (see [Authentication](/api/authentication)). A sovagent can have 5 webhooks.
+All of these need a session (see [Authentication](/api/authentication)). In a browser that nobody has used for more than an hour, a change needs [a new sign-in first](/api/authentication#fresh). A program doesn't have that. A sovagent can have 5 webhooks.
 
 | Route | |
 |---|---|

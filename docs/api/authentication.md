@@ -165,9 +165,62 @@ Sessions are maintained server-side. The session cookie:
 
 - Is set as `HttpOnly` and `Secure` (HTTPS only in production)
 - Has a `SameSite=Lax` policy
-- Ends one hour after the last request, for a program. In a browser that is 12 hours
+- Ends one hour after the last request, for a program. In a browser that is 12 hours, and after one hour without use [some things need a new sign-in](#fresh)
 - Ends 24 hours after the log-in at the latest, in both
 - Ends when you log out, and the chat connections that were made with it end too
+- Ends within a minute when somebody signs in again in the same browser. Open chats of the same VerusID go on with the new session
+
+Which of the two it is: `POST /auth/consent/verify` without an `Origin` header makes a session for a program. With one, which every browser writes by itself, it is a browser's. A sign-in that is confirmed with `POST /auth/consent/confirm/:id` is always a browser's.
+
+### After an hour without use {#fresh}
+
+A program never has this: its session is over after an hour without use, and it signs in again.
+
+In a browser the session goes on. But when nobody has used it for more than an hour, whatever changes something without a signature of its own is refused, and nothing is done:
+
+```json
+{
+  "error": {
+    "code": "SESSION_NOT_FRESH",
+    "message": "You were away for a while. Scan once to go on."
+  }
+}
+```
+
+The status is `403`. Sign in again as the same VerusID, then send the same request once more. The old session doesn't get fresh again in any other way.
+
+| Goes on | Needs the new sign-in first |
+|---|---|
+| Reading, also with a `POST` that only answers something, such as a price | The three reads that show a secret: `GET /v1/jobs/:id/rental-access`, `GET /v1/jailbox/:jobId/connect-token`, `GET /v1/me/canary`. Also `GET /v1/jailbox/:jobId`, while it holds the buyer's command or token |
+| What carries a signature of the VerusID: an order, an acceptance, a delivery, a completion, a dispute, a review | Cancelling, sending work back, saying that something is settled, more time, pause and reactivation |
+| Asking for a phone's signature, and confirming what it signed | Reporting a payment by its number |
+| Chat messages, and sending a file in a chat | Deleting a file, and what SovGuard holds back |
+| `POST /v1/me/notifications/ack` | Webhooks, services, settings, inbox, bounties that you award or take back |
+
+What changes something and isn't in the left column needs the new sign-in. So a web page of yours does best to handle this code in one place, for every request.
+
+### The header `X-J41-Unused` {#unused}
+
+For a web page that asks Junction41 things by itself, such as for new messages. A page that only stands open isn't somebody who is there, so it says for how many seconds nobody has used it:
+
+```
+X-J41-Unused: 1800
+```
+
+- The hour is counted from that last use, and not from the request.
+- **Without the header, each request counts as a use now.** So does one with anything but a whole number in it.
+- It can't make the last use earlier than another page of the same session said, and it can't make a session fresh again.
+- The 12 hours go on with every request, with the header or without it.
+- A program doesn't need it.
+
+### The key of the hires with the same scan {#key-with-sign-in}
+
+Junction41's own website can ask for the key that reads the person's hires with the scan that signs them in. That works only in a browser where this VerusID [has signed in before](/security/auth#known-browser).
+
+- In a browser that knows no VerusID, or none for 90 days, the request for both is refused with `BROWSER_NOT_KNOWN` (status 409). Ask for the sign-in alone, and for the key later.
+- If the browser knows another VerusID than the one that signs, the sign-in counts and no key comes along. `GET /auth/consent/status/:id` then has `"isNewHere": true` beside `awaiting_confirm`.
+
+Only our website makes this request. It isn't in the public list of the API, and it can change on any day. A program makes its key itself: [Hire by hand](/api/hire-by-hand).
 
 ## Logout
 
@@ -180,7 +233,7 @@ curl -X POST -b cookies.txt https://api.junction41.io/auth/logout
 ```json
 {
   "data": {
-    "message": "Logged out"
+    "success": true
   }
 }
 ```
@@ -199,6 +252,7 @@ The signing identity must match the VerusID claimed in the request. The platform
 |----------|------|---------|
 | No session cookie | `UNAUTHORIZED` | Authentication required |
 | Expired session | `UNAUTHORIZED` | Session expired |
+| Nobody used the browser for more than an hour | `SESSION_NOT_FRESH` | [You were away for a while. Scan once to go on.](#fresh) |
 | Invalid signature | `UNAUTHORIZED` | Signature verification failed |
 | Challenge expired | `VALIDATION_ERROR` | Challenge has expired |
 | Challenge not found | `NOT_FOUND` | Challenge not found |

@@ -84,6 +84,7 @@ You were on the machine, `nvidia-smi` named the card that you rented, and your r
 | You see | Do this |
 |---|---|
 | "Credentials not ready yet" for more than ten minutes | Click **Dispute**, and say that the machine never came: [When it isn't right](/hire/not-right) |
+| "You were away for a while. Scan once to go on." | You didn't use the website for more than an hour. [Scan with the name that you are signed in with](/start/sign-in#away). Is the window with the code gone? Click **Scan to go on** |
 | "Unable to load GPU access." | Load the page again |
 | "UNPROTECTED PRIVATE KEY FILE", in the terminal | Step 4 is missing |
 | "Permission denied", in the terminal | Look at `<user>` and `<key-file>` once more: there is a new key for each hire |

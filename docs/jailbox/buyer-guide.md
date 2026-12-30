@@ -47,7 +47,7 @@ Before running the CLI, you need a workspace token. There are two ways to get on
 
 **1. Dashboard (recommended for most users)**
 
-In the job detail page, click "Open Workspace" to generate a token. The dashboard shows the full CLI command to copy.
+In the job detail page, click "Open Workspace" to generate a token. The dashboard shows the full CLI command to copy. If you didn't use the website for more than an hour, it asks for [one scan first](/dashboard/overview#away).
 
 **2. REST API**
 

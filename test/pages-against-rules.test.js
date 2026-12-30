@@ -355,6 +355,20 @@ test('when a session ends', { skip: noBackend }, () => {
   for (const name of ['security/auth.md', 'security/overview.md', 'api/authentication.md']) assert.deepEqual([...page(name).matchAll(/SameSite=(\w+)/g)].map(([, v]) => v.toLowerCase()), [site], name);
 });
 
+test('what a browser may do after an hour without use, and which VerusIDs it knows', { skip: noBackend }, () => {
+  const standing = code(backend, 'auth/session-standing.ts');
+  assert.match(standing, /FRESH_MS = 60 \* 60 \* 1000;/); // the pages say "more than an hour"
+  const [, , , closed] = /NOT_FRESH = \{ code: '(\w+)', message: '(([^']+))' \}/.exec(code(backend, 'api/fresh-session.ts'));
+  for (const name of ['start/sign-in.md', 'dashboard/overview.md', 'hire/gpu.md', 'hire/not-right.md', 'api/authentication.md']) has(name, closed, 'more than an hour');
+  const [, secrets] = /SECRETS[^=]*= \{([\s\S]*?)\n\};/.exec(code(backend, 'api/fresh-session.ts'));
+  has('api/authentication.md', ...[...secrets.matchAll(/'(GET [^']+)':/g)].map(([, route]) => `\`${route}\``), `The ${['', 'one', 'two', 'three', 'four'][[...secrets.matchAll(/'GET /g)].length]} reads that show a secret`);
+  const known = code(backend, 'auth/known-browser.ts');
+  const [, days] = /KNOWN_FOR_MS = (\d+) \* 24 \* 60 \* 60 \* 1000;/.exec(known);
+  assert.match(known, /MOST = 5;/); // the pages say "up to five"
+  for (const name of ['start/sign-in.md', 'dashboard/overview.md', 'security/auth.md']) has(name, 'up to five', `${days} days`);
+  for (const name of ['hire/your-key.md', 'api/authentication.md']) has(name, `${days} days`);
+});
+
 test("Junction41's part from any wallet: how much is put on top, and how many can wait", { skip: noBackend }, () => {
   const [, most] = /LARGEST_NUMBER = ([\d_]+)/.exec(code(backend, 'payments/stranded-hire-leg.ts'));
   const [, open] = /openForOneBuyer: (\d+)/.exec(code(backend, 'payments/pay-numbers.ts'));

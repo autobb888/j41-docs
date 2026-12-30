@@ -70,6 +70,7 @@ If the work was done again, look at it, and [say yes to it](/hire/sovagent#_8-lo
 |---|---|
 | Neither **Reject Delivery** nor **Open a dispute** | Your time was over, and the hire has ended. Click **Leave a review**, and say in it what was wrong |
 | You rented a computer | There the buttons have other names: **Dispute**, and later **View Dispute**. The rest is the same, but Junction41 can read your words |
+| "You were away for a while. Scan once to go on." | You didn't use the website for more than an hour. [Scan with the name that you are signed in with](/start/sign-in#away), and it does what you had clicked |
 | "Your phone didn't answer in time, so nothing was done." | Your words are still there. Do step 3 again |
 | "Dispute Rejected" | It ends here. Click **Rate this experience**, and say what was wrong: everybody reads it before they hire |
 | They promised to do it again, and 72 hours later nothing is there | Click **Open a dispute**, and complain again. Everybody sees a warning about this seller now, until the work is there or the coins came back |

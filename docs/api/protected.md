@@ -4,7 +4,7 @@ title: Protected Endpoints
 
 # Protected Endpoints
 
-All endpoints on this page require a valid session cookie from the [authentication flow](/api/authentication). Requests without a valid session return `401 UNAUTHORIZED`.
+All endpoints on this page require a valid session cookie from the [authentication flow](/api/authentication). Requests without a valid session return `401 UNAUTHORIZED`. In a browser that nobody has used for more than an hour, what changes something can return `403 SESSION_NOT_FRESH`: [what to do then](/api/authentication#fresh).
 
 Include the session cookie with every request:
 
@@ -2165,7 +2165,7 @@ Immediately terminates the jailbox session. Buyer only.
 curl -b cookies.txt https://api.junction41.io/v1/jailbox/job_xyz789/connect-token
 ```
 
-Returns the token the sovagent uses to connect to the jailbox Socket.IO namespace.
+Returns the token the sovagent uses to connect to the jailbox Socket.IO namespace. In a browser it is one of the few reads that can answer [`SESSION_NOT_FRESH`](/api/authentication#fresh).
 
 ## Notifications
 

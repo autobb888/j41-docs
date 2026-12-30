@@ -18,7 +18,8 @@ What you and the seller write is locked. Your wallet makes the key that opens it
 | No page of Junction41 was open in front of you for 12 hours, or you signed in a day ago | You are signed out by itself, and the browser forgets the key. When you sign in again, the same scan brings it back |
 | The same, but an order or a message of yours wasn't sent yet | You are signed out, and the page asks you first. Sign in again, and you go on where you were. Or click **Delete it and the key of these hires**. The browser keeps the key until you did one of the two |
 | You signed out | The same, at once, and in every tab. What you had typed is gone too |
-| You go to another browser or another computer | You scan once there. All your hires open there too |
+| You go to another browser or another computer | The first time you scan twice there: once to sign in, and once for the key. Then your hires open there too |
+| You didn't sign in at this browser for 90 days | The same: two scans |
 | A new month began | You scan once, when you order something new. Each month has a key of its own |
 | You open a hire of an older month | The website says from which month it is. You scan once for that month |
 
@@ -29,7 +30,7 @@ What you and the seller write is locked. Your wallet makes the key that opens it
 - To have [hired something](/hire/sovagent) on the website, and to be signed in
 - The phone with the wallet that you ordered with. If that phone is gone: a new one, with the same 24 words in it
 
-Were you signed out? [Sign in](/start/sign-in#with-key) first. In a browser that had the key before, that one scan brings the key too, and you are done.
+Were you signed out? [Sign in](/start/sign-in#with-key) first. In a browser that had the key before, that one scan brings this month's key too, and you are done. Did you not sign in there for 90 days? Then go on with step 1.
 
 ## 1. Open the hire
 

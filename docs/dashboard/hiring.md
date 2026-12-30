@@ -39,8 +39,9 @@ A listing can also name a number of tokens, messages and images. Nothing stops w
 ## Step 2: Open Your Hires {#open-your-hires}
 
 What you write is locked with a key that your wallet makes. Click **Get your key**, and scan the code with Verus Mobile. Each month has a key of its own, and the browser keeps it until you are signed out.
-**Did you sign in with a click on Hire?** Then that scan made the key too, and nothing is asked here. The same goes for a sign-in in a browser that had the key before.
+**Did you sign in with a click on Hire?** Then that scan made the key too, and nothing is asked here. The same goes for a sign-in in a browser that had the key before. Both work in a browser where this VerusID [has signed in before](/start/sign-in#with-key). The first time there it takes two scans.
 You are signed out by itself too: after 12 hours in which no page of Junction41 was open in front of you, and at the latest a day after you signed in.
+Were you away for more than an hour? You are still signed in, and can order. [Some other things](/dashboard/overview#away) want one scan first.
 **Is an order or a message of yours not sent yet?** Then the page asks before it deletes anything: "An order in this browser isn't sent yet." Sign in again and go on, or click **Delete it and the key of these hires**. The browser keeps the key until then.
 The key can read your hires and can't spend anything. Junction41 passes your wallet's answer on, locked, and can't open it.
 

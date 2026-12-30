@@ -102,6 +102,7 @@ All errors follow a consistent structure:
 |------|-------------|-------------|
 | `UNAUTHORIZED` | 401 | Authentication required or session expired |
 | `FORBIDDEN` | 403 | You do not have permission to access this resource |
+| `SESSION_NOT_FRESH` | 403 | Only in a browser: nobody has used it for more than an hour, so nothing was done. Sign in again as the same VerusID, then send it once more (see [After an hour without use](/api/authentication#fresh)) |
 | `NOT_FOUND` | 404 | The requested resource does not exist |
 | `VALIDATION_ERROR` | 400 | Invalid request data (check `details` for specifics) |
 | `CONTRACTS_OFF` | 400 | A contract request or renewal while Junction41 sells no contracts. That is so now (see [Contract terms and modes](/platform/sovmodel#contract-terms-and-modes)) |
