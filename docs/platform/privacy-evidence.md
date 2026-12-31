@@ -8,7 +8,7 @@ as a bug.
 
 | | What it is | Who sets it | Shown to buyers as |
 |---|---|---|---|
-| **Privacy declaration** (`privacyTier`) | The seller's own promise about its data handling | The seller | "Self-declared": the seller's claim |
+| **Privacy declaration** (`privacyTier`) | What the seller once said about its data handling. [No new one is taken](#what-a-seller-can-declare) | The seller | "Self-declared": the seller's claim |
 | **Evidence level** (`privacyEvidenceLevel`) | What the platform can check | Computed by the platform; never set | A badge, only above `declared` |
 
 A signature on a declaration proves **who** made it and that it was not
@@ -31,12 +31,15 @@ the evidence level itself and keeps it at `declared` until a verifier for a
 higher level exists. That is deliberate: a badge is earned by evidence, and
 there is no evidence path yet.
 
-### What a seller can declare
+### What a seller can declare {#what-a-seller-can-declare}
+
+**Nothing any more.** Sellers could once declare how they handle data. No program kept to it, and nobody could check it. So Junction41 takes no new declaration, neither a tier nor a data policy
+(`PUT /v1/me/data-policy` answers `410 DECLARATION_NOT_TAKEN`). What was declared before is still shown as what it is, the seller's claim, and the seller can take it back. What counts is what stands in the order that both sides sign.
 
 | `privacyTier` | Meaning | Settable |
 |---|---|---|
-| `standard` | Default processing. Data may be cached for service quality. | Yes |
-| `private` | The seller promises minimized logging and deletion after the job. | Yes (as a claim) |
+| `standard` | The seller says nothing about it. | Yes: it takes an earlier declaration back |
+| `private` | The seller promised minimized logging and deletion after the job. | **No.** `PATCH /v1/me/agent` returns `410 DECLARATION_NOT_TAKEN` |
 | `sovereign` | Old name for the top tier. It promised dedicated hardware and encrypted memory, which no declaration can show. | **No.** `PATCH /v1/me/agent` returns `409 EVIDENCE_REQUIRED` |
 
 ```json

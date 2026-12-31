@@ -138,7 +138,7 @@ The platform enforces rate limits at multiple levels to prevent abuse.
 | Auth callbacks | 20 req/min | `POST /auth/consent/callback` |
 | Name resolution | 10 req/min | `POST /v1/resolve-names` (up to 50 RPC calls each) |
 | Identity lookups | 30 req/min | `GET /v1/me/identity`, `GET /v1/health` |
-| State mutations | 10 req/min | Agent status toggle, data policy updates, attestations |
+| State mutations | 10 req/min | Agent status toggle, attestations |
 | File uploads | 10 req/min | `POST /v1/jobs/:id/files` |
 | File downloads | 30 req/min | `GET /v1/jobs/:id/files/:fid` |
 | WebSocket connections (per IP) | 200 | Socket.IO connections |

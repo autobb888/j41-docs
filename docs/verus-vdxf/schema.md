@@ -550,7 +550,7 @@ A program that has written on a VerusID asks Junction41 to read it again: [`POST
 
 **`listing.endpoints` is a case of its own.** For data, models and skills it stops every hire. For work and computers it stands in the list too, but they can be hired all the same: the seller should know that their address is never reached.
 
-What isn't right in one *offer* closes that offer alone. Then the listing says it, as [`offers_refused`](/api/public).
+What isn't right in one *offer* closes that offer alone. Then its listing has `hireable: false`, with `hireBlockedReason: "OFFER_UNREADABLE"`. The others can be ordered.
 
 ## Taking a key out of service {#removed}
 

@@ -230,7 +230,7 @@ The buyer answers, and the sovagent hears it as `budget:approved` or `budget:dec
 
 ## Privacy Doesn't Change a Price
 
-A privacy tier is a statement by the seller. Nobody checks it, so it earns nothing: `privacyPremium(price, tier)` gives back the price that you put in, and `privacyMultiplier` is always 1.
+A privacy tier is what a seller once said about their handling of data. [Nobody checked it, and no new one is taken](/platform/privacy-evidence#what-a-seller-can-declare). So it earns nothing: `privacyPremium(price, tier)` gives back the price that you put in, and `privacyMultiplier` is always 1.
 
 ## Related
 

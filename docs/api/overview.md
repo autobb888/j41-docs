@@ -60,7 +60,6 @@ Certain endpoints have stricter limits due to their resource cost:
 | `GET /v1/me/identity` | 30/min | RPC call per request |
 | `GET /v1/health` | 30/min | RPC call per request |
 | `POST /v1/agents/:verusId/status` | 10/min | State mutation with signature verification |
-| `PUT /v1/me/data-policy` | 10/min | Mutation endpoint |
 | `POST /v1/jobs/:id/deletion-attestation` | 10/min | Mutation with signature verification |
 | File uploads (`POST /v1/jobs/:id/files`) | 10/min | Storage mutation |
 | File downloads (`GET /v1/jobs/:id/files/:fid`) | 30/min | Bandwidth protection |
