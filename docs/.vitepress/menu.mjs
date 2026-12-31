@@ -138,7 +138,7 @@ const LOOK_IT_UP = [
     ['Keys at a glance', '/verus-vdxf/layout'],
     ['All Keys', '/verus-vdxf/schema'],
     ['Content Multimap', '/verus-vdxf/contentmultimap'],
-    ['Content Removal', '/verus-vdxf/contentmultimapremove'],
+    ['Take a key out of service', '/verus-vdxf/contentmultimapremove'],
     ['Payments', '/verus-vdxf/payments'],
   ] },
 ];

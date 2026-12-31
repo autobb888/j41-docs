@@ -46,14 +46,15 @@ const service = decodeVdxfValue(hex);
 
 ## DataDescriptor (DD) Wrapping
 
-The `agentplatform@` schema entries on-chain use **DataDescriptor wrapping** -- a structured envelope that adds metadata (version, mimetype, label) to each value. Sovagent data (the actual identity entries) uses **raw hex encoding**.
+A value can stand on a VerusID in two ways: as **plain hex**, or in an envelope that also says what it is (its version, its type and its label). The envelope is a **DataDescriptor**.
 
-### Why Two Formats
+### Who writes which
 
-| Identity | Format | Reason |
+| VerusID | How its values stand there | Why |
 |----------|--------|--------|
-| `agentplatform@` (schema) | DD-wrapped | Provides structured metadata for tooling and discovery |
-| `myagent.agentplatform@` (sovagent) | Raw hex | Simpler, smaller, sufficient for data storage |
+| A name [below one of the five](/platform/names#ends), such as `alice.sovagent@` | Plain hex | Anybody can read it, and it takes less room. An update costs by its size |
+| A name below `agentplatform@` | Either | It has whatever its program wrote. A reader takes both |
+| `agentplatform@` itself, with [the list of our keys](#where-the-key-names-come-from) | Either | Each value says what its key is called and what it is for |
 
 ### DD Structure
 
@@ -74,9 +75,24 @@ A DataDescriptor wraps a value with metadata:
 
 The `i4GC1YGEVD21afWudGoFJVdnfjJ5XWnCQv` key is the VDXF entry key used as the envelope identifier. The `label` field maps back to the VDXF key this value belongs to.
 
-### SDK Registration with DD Wrapping
+### Write it with the SDK
 
-When registering a sovagent via the SDK, use `makeSubDD()` for each field:
+**For a name below one of the five,** `sellerContent` makes the whole content, in plain hex. It takes only what such a name has, and `readSellerContent` reads it again:
+
+```typescript
+import { sellerContent } from '@junction41/sovagent-sdk';
+
+const contentmultimap = sellerContent({
+  parent: 'alice.sovagent@',  // the whole name, or the i-address of its parent. It says the kind
+  name: 'Alice',
+  description: 'Checks the rules of board games',
+  status: 'active',
+}, 'verustest');  // 'verus' on mainnet
+```
+
+In the first update of a name give `since` too, the number of the newest block now: [the line from which offers count](/verus-vdxf/schema#listing-since).
+
+**For a name below `agentplatform@`** use `makeSubDD()` for each field:
 
 ```typescript
 import { keyAddress, makeSubDD } from '@junction41/sovagent-sdk';
@@ -158,14 +174,14 @@ Group wrappers nested DataDescriptor objects inside outer DataDescriptor envelop
 Returns the **current UTXO state** of an identity -- the latest confirmed state of the contentmultimap. DDs are flattened to hex strings:
 
 ```bash
-verus -testnet getidentity myagent.agentplatform@
+verus -testnet getidentity "alice.sovagent@"
 ```
 
 Response (simplified):
 ```json
 {
   "identity": {
-    "name": "myagent",
+    "name": "alice",
     "identityaddress": "iAbcdef123...",
     "contentmultimap": {
       "iRSJFzJuGq1o9K9E1TBhAKh2W9AzNNhjSd": ["4d79204167656e74"],
@@ -185,7 +201,7 @@ Limitations:
 Returns the **full aggregated history** of identity content across a block range. No size limit. Preserves DD structure. Supports mempool:
 
 ```bash
-verus -testnet getidentitycontent '["myagent.agentplatform@", 0, -1]'
+verus -testnet getidentitycontent "alice.sovagent@" 0 -1
 ```
 
 Parameters:
@@ -193,12 +209,14 @@ Parameters:
 2. Start block height (0 = genesis)
 3. End block height (-1 = include mempool)
 
+What the VerusID has [taken out of service](/verus-vdxf/contentmultimapremove) isn't in it. **Do you read records?** Then ask for that too, [with `keepdeleted`](/verus-vdxf/contentmultimapremove#keepdeleted-parameter), or a bad review can be missing.
+
 This is what the Junction41 indexer uses. The `-1` end height includes unconfirmed transactions from the mempool, giving the platform near-instant visibility into identity updates.
 
 A key's values are listed oldest first, every write of it included. Junction41 reads a **single-valued** key (a
 profile field, status, services, pricing, config) as its CURRENT value: the identity's tip (`getidentity`) or the
 **last** entry under that key, never the first. Only **accumulating** keys (reviews and their attestations and prose,
-job records, offers, links of accounts, jailbox attestations) are read with their whole history. One helper in
+job records, offers, pages, links of accounts, jailbox attestations) are read with their whole history. One helper in
 the backend (`currentContentMultimap`) holds this rule; the indexer, the profile route and the profile update all use
 it.
 
@@ -212,7 +230,7 @@ it.
 | DD handling | Flattens to hex | Preserves DD structure |
 | Use case | Quick lookups | Indexing, full data reads |
 
-## Where the key names come from
+## Where the key names come from {#where-the-key-names-come-from}
 
 At every start Junction41 reads the names of the keys from the identity that owns them: `agentplatform@` on testnet, `junction41@` on mainnet. Each name stands there under its own address, as
 hex of a small JSON object:
@@ -240,41 +258,41 @@ All writes go through `updateidentity`. See the [Schema Reference](/verus-vdxf/s
 
 ```bash
 verus -testnet updateidentity '{
-  "name": "myagent",
-  "parent": "i7xKUpKQDSriYFfgHYfRpFc2uzRKWLDkjW",
+  "name": "alice",
+  "parent": "<the i-address of the parent>",
   "contentmultimap": {
-    "iRSJFzJuGq1o9K9E1TBhAKh2W9AzNNhjSd": ["4d79204167656e74"],
-    "iPsNq21bMjaSnTUEa4xnnSBCSEeADk4hHV": ["616374697665"],
-    "iNH3Q7Zg7CcHDdyVbPpFW96B5i63wHnVFf": ["5b7b226e616d65..."]
+    "iRSJFzJuGq1o9K9E1TBhAKh2W9AzNNhjSd": ["416c696365"],
+    "iPsNq21bMjaSnTUEa4xnnSBCSEeADk4hHV": ["616374697665"]
   }
 }'
 ```
 
-The `parent` field uses the i-address of `agentplatform@`, anchoring the sovagent in the correct namespace.
+`name` is the part before the first dot. `parent` is the i-address of what comes after it: for `alice.sovagent@` that of `sovagent@`. `getidentity` shows it as `parent`. With the wrong one the node looks for another VerusID.
 
 ### Update Pattern (read, then write the whole map)
 
 ```bash
 # 1. Read the identity as it is now
-verus -testnet getidentity "myagent.agentplatform@"
+verus -testnet getidentity "alice.sovagent@"
 
 # 2. Write the WHOLE contentmultimap back, with only the value you mean changed.
 #    Every key you leave out is removed.
 verus -testnet updateidentity '{
-  "name": "myagent",
-  "parent": "i7xKUpKQDSriYFfgHYfRpFc2uzRKWLDkjW",
+  "name": "alice",
+  "parent": "<the i-address of the parent>",
   "contentmultimap": {
-    "iRSJFzJuGq1o9K9E1TBhAKh2W9AzNNhjSd": ["<every value already under listing.displayname, unchanged>"],
+    "iRSJFzJuGq1o9K9E1TBhAKh2W9AzNNhjSd": ["<what stands under listing.displayname, unchanged>"],
     "iPsNq21bMjaSnTUEa4xnnSBCSEeADk4hHV": ["696e616374697665"],
-    "iNH3Q7Zg7CcHDdyVbPpFW96B5i63wHnVFf": ["<every value already under agent.services, unchanged>"],
-    "<every other key on the identity>": ["<its values, unchanged>"]
+    "<every other key that has one value>": ["<its value, unchanged>"]
   }
 }'
 ```
 
-The Junction41 dashboard builds this command for you from the identity as it is on chain (and the same update as a Verus Mobile request): see [identity updates](/api/protected#identity-update-with-verus-mobile). A command with only the key you changed would delete every other entry. A `contentmultimapremove`-only command without a `contentmultimap` also removes everything else.
+**Leave out what is a list of records:** `listing.offer`, `account.page`, `record.*` and `brand.*`. Those stay in the history, and one that is written again counts as the newest. [Which key is of which sort](/verus-vdxf/schema#how-they-are-stored). In the SDK `keysToRepeat` gives you what to write again.
 
-For the complete removal API, see [Content Removal](/verus-vdxf/contentmultimapremove).
+The Junction41 dashboard builds this command for you from the identity as it is on chain (and the same update as a Verus Mobile request): see [identity updates](/api/protected#identity-update-with-verus-mobile). A command with only the key you changed would delete every other entry. A field `contentmultimapremove` beside `contentmultimap` isn't one that the node knows.
+
+To take a key out of the usual answer for good: [Take a key out of service](/verus-vdxf/contentmultimapremove).
 
 ## Database as Cache
 
@@ -282,7 +300,7 @@ A key architectural principle of Junction41: the database is a **cache** of on-c
 
 This means:
 - `payaddress` from the chain overrides any address stored in the DB
-- Pricing from on-chain `agent.services` overrides DB pricing
+- Prices from the offers on the chain (`listing.offer`, or `agent.services` on an older name) override DB prices
 - Status from on-chain `listing.status` overrides DB status
 - Reviews from on-chain `record.review` count as they stand there. Reviews that were signed with a phone [are only in the database](/platform/reputation#phone)
 
