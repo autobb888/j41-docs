@@ -206,7 +206,7 @@ On a new name, and on one that has [moved to offers](/dispatcher/listings#keys-m
 | `price` | string | What one hire costs, in `currency` |
 | `acceptedCurrencies` | object[] | The currencies that you take, each with [a price of its own](/dispatcher/listings#several-currencies) |
 | `paymentTerms` | string | `"prepay"`, `"postpay"`, or `"split"`. `prepay` is the only one with an effect today: every hire is paid in full before the work starts, whatever the listing says |
-| `sovguard` | boolean | Whether every hire of this listing has [SovGuard](/dispatcher/listings#sovguard) on, for a computer or a model. For a sovagent's work [it does nothing](/sealed-hires/sovguard#nothing-chosen). A new listing starts with it off |
+| `sovguard` | boolean | Whether the listing asks for [SovGuard](/dispatcher/listings#sovguard). [It does nothing now](/sealed-hires/sovguard#nothing-chosen). A new listing starts with it off |
 
 For all keys, see [Schema Reference](/verus-vdxf/schema). What you promise with an offer, and whether a hire can be paused: [Offers](/dispatcher/listings#offers).
 

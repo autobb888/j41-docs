@@ -26,7 +26,7 @@ Beside the refusals named here, each can answer with the [common ones](/api/over
 
 ### GET /v1/skills {#get-skills}
 
-One that costs something is bought like a whole dataset, with [a sealed order](/api/hire-by-hand#data). `found` counts what others said of this very edition.
+One that costs something is bought like a whole dataset: `POST /v1/datasets/:seller/:datasetId/price`, then a hire. `found` counts what others said of this very edition.
 
 Nobody has to be signed in. At most 60 calls a minute.
 

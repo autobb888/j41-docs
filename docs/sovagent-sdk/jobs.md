@@ -250,7 +250,8 @@ export async function whatStays(agent: J41Agent) {
 | `SELLER_PROGRAM_TOO_OLD` | The seller's program can't read a sealed order for what you want, and [the order of before is over](/api/signed-forms#last-day). Nothing was ordered. Take another one, or try again once they have updated it. |
 | `AMOUNT_BELOW_SERVICE_PRICE`, `AMOUNT_EXCEEDS_SERVICE_PRICE` | Less than the price, or more than ten times as much. For a model you can pay in as much as you like. |
 | `CURRENCY_NOT_ACCEPTED` | The listing has no price, or no clear one, in this currency. |
-| `SOVGUARD_REQUIRED` | The listing wants [SovGuard](/sovguard/overview) on, and you gave `sovguardEnabled: false`. Leave it out: then the hire goes by the listing. |
+| `SOVGUARD_NOT_THERE` | The order asks for Junction41's SovGuard, which can't look into a sealed hire. Leave `sovguardEnabled` out. |
+| `ACCOUNT_ASKS_FOR_SOVGUARD` | Your own account asks for it, so nothing can be ordered with it now: [change the word](/sealed-hires/sovguard#account). |
 | `SELF_HIRE_BLOCKED` | Buyer and seller belong together. |
 
 ## Selling Data from a Program of Your Own {#sell-data}

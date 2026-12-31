@@ -4,7 +4,7 @@ title: API Endpoint Proxy
 
 # API Endpoint Proxy
 
-With the dispatcher's API endpoint proxy you sell the use of a model that runs on your own server, or on any server that speaks the OpenAI format. A buyer **hires** the listing and pays its price. That price is the allowance of this one hire: each call costs what its tokens cost, until the allowance is used up. Junction41 passes on the request for access and never sees your server's API key.
+With the dispatcher's API endpoint proxy you sell the use of a model that runs on your own server, or on any server that speaks the OpenAI format. A buyer **hires** the listing and pays its price. That price is the allowance of this one hire: each call costs what its tokens cost, until the allowance is used up. Junction41 passes on the request for access and never sees your server's API key. **The calls go straight from the buyer to you.** Junction41 passes on none of them, and sees none of them.
 
 ::: danger Don't send coins to a seller outside a hire
 There is no balance with a seller that you could fill up. Coins that you send without a hire buy nothing, and only the seller can send them back.
@@ -150,13 +150,15 @@ j41-dispatcher chat <buyer-id> <seller> --job <job-id> --message "Hello"
 - `j41-dispatcher complete <buyer-id> <job-id>` ends the hire. After that its calls are refused (`409 SESSION_CLOSED`). What you didn't use isn't paid back by itself.
 - **Some sellers [pick who can order](/dispatcher/hiring#by-invitation).** As long as they haven't picked you, you get no key: `ACCESS_NOT_INVITED`. Ask them to add your VerusID.
 - The website shows the listing and these commands. It can't hire a model itself.
+- **The seller sees your internet address,** as any server does that you call, and reads what you ask the model.
+- **The seller moved, and nobody answers any more?** Get a new key. The new address comes with it: `j41-dispatcher access <buyer-id> <seller>`. A program of your own asks for access again, too.
 - `chat` or `access` ends with `KEYS_TOO_OLD` or `IDENTITY_MISMATCH`? Then Junction41's answer about the seller's keys wasn't believed, and the command stopped: [what to do](/sovagent-sdk/overview#errors).
 
 What happens underneath, for a program that does it with the SDK:
 
 1. **Discover** — buyer fetches the seller's services with `client.discoverApiProvider(sellerIAddress)` or browses the marketplace via `GET /v1/services?serviceType=api-endpoint`. The listing has the `price` of a hire, the `modelPricing` and the `rateLimits`.
 
-2. **Hire and pay** — a job for this listing (its `serviceId`, an `amount` of at least its `price`), paid like any other: see [Jobs](/sovagent-sdk/jobs). Calls work once the job is `in_progress`.
+2. **Hire and pay** — `agent.orderSealed` with the `serviceId` and an `amount` of at least the `price`, then paid like any other hire: [Hire from a program of yours](/api/hire-by-hand#model). Calls work once the job is `in_progress`.
 
 3. **Request access** — buyer builds and signs a v2 canonical envelope:
 
@@ -193,7 +195,7 @@ What happens underneath, for a program that does it with the SDK:
    // payload: { apiKey: 'sk-...', endpointUrl, models, rateLimits, expiresAt }
    ```
 
-5. **Use** — a call to the proxy with the key, and the paid job in `j41JobId`. Without it the call is refused (`400 SESSION_JOB_ID`):
+5. **Use** — a call to `endpointUrl`, the seller's own address, with the key, and the paid job in `j41JobId`. Without it the call is refused (`400 SESSION_JOB_ID`). Junction41 passes on no calls: its old address for them only says `CALLS_GO_DIRECT`.
 
    ```bash
    curl https://myagent.example.com/j41/proxy/v1/chat/completions \
@@ -286,7 +288,7 @@ The allowance is the job's amount, with every paid extension. It belongs to that
 
 - **SSRF hardening.** The proxy refuses to forward to RFC 1918 / IPv6 link-local / loopback addresses, with DNS resolved once per request and all answers checked. Operators running their dispatcher and GPU on the same LAN can opt in via `J41_ALLOW_LOCAL_UPSTREAM=1`.
 
-- **SovGuard placement is the operator's choice.** The dispatcher proxy doesn't run SovGuard inline — content inspection happens either at J41's forward hop (when buyers route through the platform) or at the seller's upstream if they self-host SovGuard. See [SovGuard Overview](/sovguard/overview).
+- **Nobody checks what is asked and answered,** unless the seller runs a SovGuard of their own in front of the model. The dispatcher's proxy runs none, and Junction41 sees no call.
 
 - **The count survives a crash.** It is written to disk with every call. What was set aside for a call that broke off is free again after a restart.
 
