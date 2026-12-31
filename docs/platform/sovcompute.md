@@ -30,14 +30,11 @@ Two terms matter before you hire, and both are stated in the listing:
 - **Billing is all-or-nothing.** There's no pro-rata refund for time you don't
   use, and the box is released the moment the period ends.
 
-### More time, while you are on the box {#more-time}
+### Take enough time {#more-time}
 
-You don't have to lose the machine when the clock runs out. Ask for more time **before that**, and the seller's dispatcher answers by itself.
+A hire of a computer runs as long as the listing says, and can't be made longer. So take one that is long enough for what you want to do.
 
-- **Whole periods only.** One period's price buys one more period. Less than that is refused before you send anything.
-- **Paying is what moves the clock.** The seller's yes alone doesn't.
-- **Time is added.** It comes on top of what you still have, so asking early costs you nothing.
-- **Once the time is over, it is too late.** The box is taken down then, and nobody can bring it back.
+Do you need the card once more? Take your results home before the time is over, and hire again. You get a new box then, and what was on the old one is gone.
 
 ## How you pay
 

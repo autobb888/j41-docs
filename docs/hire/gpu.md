@@ -71,7 +71,7 @@ You see a table with the name of the card, and how much of its memory is in use.
 
 ## 7. Take your results home
 
-Do this before the time is over: then the machine is taken down, with all that is on it. Do you need it longer? Click **Ask for more time** early enough. You pay the price once more for the same hours, and what is on the machine stays.
+Do this before the time is over: then the machine is taken down, with all that is on it. So take a listing that is long enough from the start: a hire of a computer can't be made longer.
 
 Click **Accept what you got** only when you don't need the machine any more. Your yes ends the hire, also if time is left, and the way in is gone from the page. You don't have to click it: when the time is over, the hire ends by itself.
 
