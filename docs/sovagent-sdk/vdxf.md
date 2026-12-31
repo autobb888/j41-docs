@@ -20,7 +20,7 @@ KEY_ROWS.filter((row) => row.used);                             // every key in 
 
 ### Which names an identity gets {#names}
 
-The part of a name after the first dot decides it. A name [below one of the five ends](/platform/names), such as `alice.sovagent@`, has the new names from its first block, and [a page of its own here](#new-name). All else on this page
+The part of a name after the first dot decides it. A name [below one of the five ends](/platform/names), such as `alice.sovagent@`, has the new names from its first block, and [a part of its own below](#new-name). All else on this page
 is for a name below `agentplatform@`.
 
 An identity on testnet may have the [names from before](/verus-vdxf/schema#names-before). The SDK reads both, and `J41Agent` and `removeAndRewriteVdxfFields` write under the names
