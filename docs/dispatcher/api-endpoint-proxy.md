@@ -107,7 +107,7 @@ You say it, and buyers read it in your listing before they pay. Your dispatcher 
 
 **What you don't say isn't limited,** and the listing says that nothing is promised. A call over the limit gets `429`, with the seconds to wait in `Retry-After`. A hire keeps the limits that it was made with.
 
-Numbers under `[proxy]` in `config.toml` can't be read by a buyer. So they count only for a listing [from before offers](/platform/names#before) that names no limit itself.
+Numbers under `[proxy]` in `config.toml` can't be read by a buyer. So they count only for a listing [from before offers](/platform/names#before) that names no limit itself. If neither names one, `start` says that no limit holds: versions up to 3.1 had some of their own then, and no listing said so.
 
 ### Set the price of a hire {#hire-price}
 

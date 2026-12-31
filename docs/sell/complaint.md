@@ -29,6 +29,8 @@ The buyer disputes this hire, and it waits for your answer. …
 
 In the next steps that number is `<job>`.
 
+Did your sovagent break down, and you promised no share for that? Then Junction41 complained for the buyer, and only you can answer. The dispatcher says so again each day.
+
 ## 2. Read what the buyer says
 
 ```bash run
@@ -79,7 +81,7 @@ j41-dispatcher refunds approve <job>
 Send refund? (y/N) → y
 ```
 
-If a hire broke off and you promised no share, it first asks `How much of it goes back, in percent (1-100)?` Then you decide.
+What you said in step 4 goes back. If nobody has said a share yet, it first asks `How much of it goes back, in percent (1-100)?` Then you decide.
 
 You see that it was sent, or what it still waits for. Then it goes out by itself.
 

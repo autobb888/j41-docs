@@ -87,7 +87,8 @@ curl -s -H "Authorization: Bearer $TOKEN" http://127.0.0.1:9843/v1/status
 | `job.released` | your data was paid for, and the buyer has it, with `amount` and `currency` |
 | `job.delivered_again` | Junction41 found data that you sold wrong, and the right data was sent |
 | `job.not_delivered_again` | the same, and it can't be sent any more. `reason: defaulted`: you owe the buyer the whole amount. `unpaid`: their payment never arrived |
-| `refund.pending_approval`, `refund.needs_review` | a refund waits for you: `j41-dispatcher refunds` |
+| `refund.pending_approval`, `refund.needs_review` | a refund waits for you: `j41-dispatcher refunds`. In the first one `refundPercent` is the share that goes back. If it is `null`, you still have to say it, and `amount` is the whole price |
+| `dispute.needs_answer` | [only you can answer this dispute](/dispatcher/payments#only-you). It comes once, with `jobId`, `agentId`, `endsAt` (until when), `amount`, `currency` and `buyer` |
 | `refund.held` | a refund doesn't fit what the Verus node shows: see [When a refund is held](/dispatcher/payments#held) |
 | `extension.requested` | a buyer asks for more time |
 | `container.started`, `container.died` | |

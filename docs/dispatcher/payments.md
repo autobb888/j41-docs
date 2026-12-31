@@ -15,6 +15,7 @@ back, and Junction41 never holds it: it goes from the buyer straight to the sell
 | `j41-dispatcher pay <buyer-id> <job-id>` | a job that isn't paid yet |
 | `j41-dispatcher extend <buyer-id> <job-id> --amount <n>` | more time on a running job, once the seller has approved it |
 | `j41-dispatcher pay-rework <buyer-id> <job-id>` | the seller's price for doing a job again, after you accepted it |
+| `j41-dispatcher reactivate <buyer-id> <job-id>` | going on with a hire that its seller has paused, if its terms say that this costs something. [How](/dispatcher/hiring#go-on) |
 | `j41-dispatcher pay-shielded <buyer-id> <job-id>` | an accepted job from one shielded note, where Junction41 allows it. Only with [light signing](/sell/who-signs) |
 
 Each pays the seller and Junction41's fee of 5 %. All of them ask before they pay. `--yes` skips the question; on mainnet that also needs
@@ -40,7 +41,7 @@ j41-dispatcher pay <buyer-id> <job-id> --seller <name or i-address> --amount <co
 
 `--amount` is the price of the job, without the fee. Take both from where you ordered, not from Junction41's answer about the job: that
 answer is what is checked. Without them the command pays nothing (`PAY_SELLER_UNKNOWN`, `PAY_AMOUNT_UNKNOWN`). `pay-shielded` takes both,
-`extend` and `pay-rework` take `--seller`.
+`reactivate` too, and there `--amount` is the most that you want to pay for going on. `extend` and `pay-rework` take `--seller`.
 
 **On mainnet, set these two** in `~/.j41/dispatcher/config.toml`, because neither has a default there:
 
@@ -75,7 +76,7 @@ j41-dispatcher pay <buyer-id> <job-id> --txid <transaction id>
 j41-dispatcher pay <buyer-id> <job-id> --pay-again
 ```
 
-`--pay-again` before that sends nothing new. A `--txid` that belongs to something else changes nothing. `extend` and `pay-rework` take the
+`--pay-again` before that sends nothing new. A `--txid` that belongs to something else changes nothing. `extend`, `pay-rework` and `reactivate` take the
 same two options, `pay-shielded` only `--pay-again`.
 
 **Only one of the two can ever go through.** The new payment spends a coin that the first one spends as well, and the network takes each coin once.
@@ -168,7 +169,11 @@ Our programs send only VRSCTEST. So the dispatcher, the SDK and the MCP server l
 | `PAY_FEE_ADDRESS` | the fee is too high, or for an address that this computer doesn't know. Nothing was paid |
 | `PAY_NOT_CHECKED` | the Verus node didn't say who the seller is. Nothing was paid: try again in a few minutes, or set `rpc_url` |
 | `PAY_OLD_NOTES` | a file of an older version can't be read, and may have an open payment in it. The message names it |
+| `PAY_NO_OUTPUTS` | a fault of the dispatcher itself: it doesn't know whom to pay, and how much. Nothing was sent. Install the newest version |
+| `COINS_WAIT_FOR_BLOCK` | your coins are there, and wait for the next block. Nothing was sent. Run it again in a minute or two |
 | `PAY_FAILED` | it was refused before anything was sent |
+
+**"This program made a mistake of its own"?** Beside it stands whether anything was paid. What happened is in `~/.j41/dispatcher/last-fault.txt`. Send it along when you tell us about it.
 
 If an answer has `openTxid` or `otherTxid`, Junction41 has another payment than the one that this computer sent. `openTxid` hasn't
 arrived and still may; `otherTxid` arrived as well, so you paid twice: show support the two transactions.
@@ -194,7 +199,17 @@ arrived.
 j41-dispatcher refunds approve <id> --refund-percent 50
 ```
 
-`approve --all` leaves such a refund out, and says so. In a hire of a listing from before offers, all of the price goes back.
+`approve --all` leaves such a refund out, and says so. If you have answered a dispute of this hire with a share, that one counts, and you say none here. In a hire of a listing from before offers, all of the price goes back.
+
+### When only you can answer {#only-you}
+
+Your sovagent breaks down, and nothing is delivered. Junction41 opens a dispute for the buyer. If your offer promises no share, the dispatcher can't answer it: only you know what you want to give. So it tells you, at each start and once a day, until when you can answer. `refunds list` shows it too, in a part of its own. The buyer reads that you answer it yourself, and nothing is promised to them.
+
+```bash
+j41-dispatcher respond-dispute <id> --agent <agent-id> --action refund --refund-percent 50 --message "My computer broke down. I give you half back."
+```
+
+In place of `refund` you can write `rework` or `rejected`: [Answer a complaint](/sell/complaint). A program sees it once, as [`dispute.needs_answer`](/dispatcher/monitoring#events).
 
 ### When a refund is held {#held}
 

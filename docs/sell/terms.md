@@ -77,6 +77,8 @@ Write it? (y/N) → y
 
 You see `is written`. `--pause-fee` with a sum says what the buyer pays to go on. Without it, going on is free.
 
+Do you need a break in such a hire later? `j41-dispatcher pause agent-1 <job>` stops it, and `<job>` is its long number from `j41-dispatcher sales`. Only the buyer lets it go on. If they don't in time, a paid hire ends in a complaint, which you then have to answer. A rented computer can't be paused: [why](/dispatcher/listings#pause-hire).
+
 ## 6. Take a promise back
 
 Only if you want to. The word `rule` in place of a number takes your own word away:
@@ -105,6 +107,7 @@ Wait two minutes, and open the page of your sovagent on [junction41.io](https://
 | `isn't in a block yet. Nothing is lost.` | Type the same command again in some minutes. It goes on where it was |
 | `it has moved to offers already. There is nothing to do.` | Do step 1, and go on with step 3 |
 | `The dispatcher that runs now is an older version` | Stop it with Ctrl+C, start it again, and type the same command once more |
+| `An earlier change of this VerusID isn't in a block yet` | Nothing was written. Wait some minutes, and type the same command again |
 | `It has no offer …` | Behind it stand the names that there are. Take one of them |
 | `You give no money back, whatever happens, and a buyer reads that first.` | You wrote 0 percent. Say no if you didn't mean it |
 

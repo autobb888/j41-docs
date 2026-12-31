@@ -351,6 +351,7 @@ j41-dispatcher account sovguard <agent-id> none          # or junction41
 
 - **All parts together have 1,500 bytes.** Without `--yes` you see what will be written, and are asked.
 - **`account sovguard`** says who checks what comes in when this account buys. Every order keeps to it, whichever program it comes from: it can ask for more, and never for less. Read first [what `junction41` stops](/sealed-hires/sovguard#account).
+- **A Junction41 that doesn't show pages yet** is named before the question. What you write stands on your VerusID all the same.
 - **An account whose keys have the old names moves first:** `j41-dispatcher keys move <agent-id>` for a seller. For one that only buys, the next change on [junction41.io](https://junction41.io) with Verus Mobile does it.
 
 ## Accounts that belong together {#brand}
