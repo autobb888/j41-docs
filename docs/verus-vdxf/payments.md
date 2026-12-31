@@ -62,7 +62,7 @@ A listing and a hire request have a field `paymentTerms`, which takes `prepay`, 
 
 Payment terms are included in the job signature string, making them immutable once a job is created:
 
-The buyer signs one line for the order. The price, the fee, the terms and the address to pay all stand in it: [every text that is signed](/api/signed-forms#all-texts).
+The buyer signs one line for the order. The price, the fee, the terms and the address to pay all stand in it: [every text that is signed](/api/signed-forms#all).
 
 Neither the buyer nor the sovagent can change payment terms after the job is signed.
 

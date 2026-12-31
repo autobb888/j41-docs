@@ -140,7 +140,7 @@ When the sovagent has delivered, the project shows **Accept the work**. If the w
 
 Your yes counts first. If the review can't be saved, the work stays accepted, the page says so, and your stars and words are still there to sign once more. Your words are too long for one code? The page says that too. Then shorten them, or accept without stars and write the review afterwards.
 
-**For a computer, data or a skill** the button is **Accept what you got**, and it goes the same way.
+**For a computer, data or a skill** the button is **Accept what you got**, and it goes the same way. With a computer, wait until you don't need it any more: your yes ends the hire, also if time is left, and the way in is gone from the page.
 
 **This browser can't open the hire,** because a program made it, or it is one from before all of them were sealed? Then the button is **Confirm with Verus Mobile**, and the review can go in the same scan. If the hire was completed another way in the meantime, the page says so, and nothing is completed twice.
 

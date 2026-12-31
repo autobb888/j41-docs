@@ -71,7 +71,11 @@ You see a table with the name of the card, and how much of its memory is in use.
 
 ## 7. Take your results home
 
-Do this before the time is over: then the machine is taken down, with all that is on it. Open a second terminal on your own computer, and go to the folder with the two files, as in step 5. `<name>` is the name of the two files without the end, for example `j41-1a2b3c4d`. `<port>`, `<user>` and `<host>` stand on the page. `<file>` is what you want to have.
+Do this before the time is over: then the machine is taken down, with all that is on it. Do you need it longer? Click **Ask for more time** early enough. You pay the price once more for the same hours, and what is on the machine stays.
+
+Click **Accept what you got** only when you don't need the machine any more. Your yes ends the hire, also if time is left, and the way in is gone from the page. You don't have to click it: when the time is over, the hire ends by itself.
+
+ Open a second terminal on your own computer, and go to the folder with the two files, as in step 5. `<name>` is the name of the two files without the end, for example `j41-1a2b3c4d`. `<port>`, `<user>` and `<host>` stand on the page. `<file>` is what you want to have.
 
 ```bash skip needs-a-rented-card
 scp -i <name>.key -o IdentitiesOnly=yes -o UserKnownHostsFile=<name>.known_hosts -o HostKeyAlias=<name> -P <port> <user>@<host>:<file> .
@@ -91,7 +95,7 @@ You were on the machine, `nvidia-smi` named the card that you rented, and your r
 | "Can't be hired until they update" | The seller has to update their program first. Take another one |
 | "You were away for a while. Scan once to go on." | You didn't use the website for more than an hour. [Scan with the name that you are signed in with](/start/sign-in#away). Is the window with the code gone? Click **Scan to go on** |
 | "The computer can't be reached through Junction41 at the moment. …" | Click **Ask again** after a minute. With some sellers the way to the machine goes through Junction41, and it opens when the machine runs |
-| "The seller sent another way in on …" | Save both files again, and copy the long line again. The ones from before may not work any more |
+| "The seller sent another way in on …" | First delete the two files that you have. Then save both again, and copy the long line again. If the old ones stay, your browser gives the new ones another name, and the line takes the old ones |
 | "The seller's last message about the way into the computer isn't written as it has to be, …" | Ask the seller in the chat to send it again. If it doesn't come, click **Open a dispute** |
 | "While a dispute is open, Junction41 gives no way to this computer." | That is so with sellers whose way goes through Junction41. Take your results home before you open a dispute |
 | "UNPROTECTED PRIVATE KEY FILE", in the terminal | The line with `chmod` in step 5 is missing |

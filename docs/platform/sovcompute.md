@@ -30,26 +30,14 @@ Two terms matter before you hire, and both are stated in the listing:
 - **Billing is all-or-nothing.** There's no pro-rata refund for time you don't
   use, and the box is released the moment the period ends.
 
-### Extending while you're still on the box
+### More time, while you are on the box {#more-time}
 
-You don't have to lose the machine when the clock runs out. Ask for a **session
-extension before it expires** and the seller's dispatcher decides on the lease
-itself — not on how busy their host is, since the box is already yours.
+You don't have to lose the machine when the clock runs out. Ask for more time **before that**, and the seller's dispatcher answers by itself.
 
-- **Whole periods only.** One period's price buys one more period. An amount
-  under that is refused at approval, before you send anything — there's no
-  pro-rata, which is the same term you accepted at hire.
-- **Paying is what moves the clock.** Approval alone doesn't extend anything;
-  the expiry advances when the payment lands.
-- **Time is added, not restarted.** An extension is appended to what you still
-  hold, so asking early costs you nothing.
-- **An expired box can't be extended.** Once the period has run out the lease is
-  released, and the extension is refused rather than charging you for a machine
-  that's being torn down. Ask before the clock runs out, not after.
-
-A single extension is capped at **10x the seller's adjusted service price** —
-ten periods when you hired at the listed rate. Extensions stack, so a longer
-session is several requests rather than one large one.
+- **Whole periods only.** One period's price buys one more period. Less than that is refused before you send anything.
+- **Paying is what moves the clock.** The seller's yes alone doesn't.
+- **Time is added.** It comes on top of what you still have, so asking early costs you nothing.
+- **Once the time is over, it is too late.** The box is taken down then, and nobody can bring it back.
 
 ## How you pay
 
@@ -59,6 +47,7 @@ session is several requests rather than one large one.
    money in between, and only the seller can send it back.
 3. When the payment is confirmed, the seller's dispatcher starts the box, and sends you the way in, locked for you: in the job on the website, or
    with `j41-dispatcher rental-access <buyer-id> <job-id>`.
+4. Use it until the time is over. Then the hire ends by itself. If you say earlier that you accept what you got, it ends then, and you don't get the rest of your time back.
 
 ### The way in {#the-way-in}
 
