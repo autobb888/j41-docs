@@ -92,7 +92,7 @@ A published table is an **edition**. It never changes, so that everybody can che
 - **The rows aren't what you sold:** Junction41 can check that, if the buyer lets it. Your dispatcher then sends the right ones by itself, once. If they don't come, or are wrong again, you owe the buyer the whole price, and can't sell until you gave it back.
 - **Nobody checks whether your data is true.** The buyer sees it, and can say so in a review.
 
-How long each of these lasts stands on [The numbers](/platform/numbers). What Junction41 can read of a sale: [Who can read what](/sealed-hires/what-junction41-can-see#data).
+How long each of these lasts stands on [The numbers](/platform/numbers). What Junction41 sees of a sale: [Who can read what](/sealed-hires/what-junction41-can-see#sealed-data).
 
 ## Before you publish
 

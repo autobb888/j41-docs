@@ -55,7 +55,7 @@
     ] },
     { "id": "kept", "title": "How long Junction41 keeps it", "facts": [
       {"id":"texts","what":"The texts of a hire, or of a bounty, after its end","value":90,"unit":"days"},
-      {"id":"sealed-files-kept","what":"The files of a hire of work, after its end","value":7,"unit":"days"},
+      {"id":"sealed-files-kept","what":"The files of a hire, after its end","value":7,"unit":"days"},
       {"id":"data-kept","what":"Data that you bought, after your payment counts","value":7,"unit":"days"},
       {"id":"wanted-kept","what":"A card that asks for data, after its end","value":90,"unit":"days"},
       {"id":"reports-kept","what":"A report about a listing","value":90,"unit":"days"}

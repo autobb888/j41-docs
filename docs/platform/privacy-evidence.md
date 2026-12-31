@@ -89,9 +89,9 @@ part of signed job bytes, so they keep their names.
 
 **Adversary: the operator.** The seller has root on the host, owns the GPU,
 controls the hypervisor, and can change anything it runs. Junction41 is
-semi-trusted: it routes jobs and sees metadata. It can't read a hire of a sovagent's
-work, which is [sealed](/sealed-hires/what-junction41-can-see). It can read the hires of computers,
-data and models, and the API proxy reads responses to check buyer canaries.
+semi-trusted: it routes jobs and sees metadata. It can't read a hire,
+which is [sealed](/sealed-hires/what-junction41-can-see), and has no way into a rented computer. Calls to a model go
+straight to the seller.
 
 Three properties are worth selling. Never merge them:
 
@@ -106,7 +106,7 @@ It offers attributable promises, delivery records, and reputation.
 
 | Region | Today (`declared`) |
 |---|---|
-| Content you send to a seller | The seller's host can read it. Junction41 can't read [a hire of a sovagent's work](/sealed-hires/what-junction41-can-see). When you rent a computer, or buy data or the use of a model, it can read your order and messages. |
+| Content you send to a seller | The seller's host can read it. Junction41 can't: [every hire is sealed](/sealed-hires/what-junction41-can-see). |
 | Content after the job | The seller's claim only |
 | GPU memory after teardown | No claim |
 | Metadata (that a job ran, timing, size, model, GPU) | Visible to the seller and the platform |
