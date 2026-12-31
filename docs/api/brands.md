@@ -12,8 +12,9 @@ On the website, step by step: [Show that your accounts belong together](/sell/br
 
 - **Links are open** when `GET /v1/version` names `brands.v1` in `features`: then the two key names for them are on the chain. Before that every address below answers `409 BRANDS_NOT_THERE`, also the two that everybody can read,
   and `brand` is `null` everywhere. `503` says that Junction41 couldn't ask the chain just now: try again later.
-- **The page and the check mark aren't open yet.** A page is what a brand writes about itself. Until `features` names `brand-page.v1`, nobody can write one, so `profile` is `null` and a brand has only its name. Whoever asks for the
-  check mark gets `409 BRAND_PAGE_NOT_THERE`. So look at `features` before you show a form for either.
+- **The page of a brand is [the page of its main account](/start/your-page).** That account writes it: `POST /v1/me/identity/update-request` with `kind: "account_page"`. `features` names `account-page.v1` where it can. Without a page, `profile` is `null`,
+  and the brand has only its name.
+- **The check mark:** whoever asks for it while Junction41 gives none gets `409 BRAND_PAGE_NOT_THERE`.
 - **A brand can call itself anything.** So show its VerusID beside the name, always. Where `name` is `null`, show the VerusID alone.
 - **A link counts 30 blocks after it was written,** about half an hour, and ends as long after one side has ended it.
 - **Numbers stand twice.** `numbers` of a brand is all its accounts together, each from the day on which it was linked. `main` and every entry of `members` have their own beside it, with their own `publicRating`.
