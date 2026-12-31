@@ -139,8 +139,8 @@ All of them are environment variables, and none is needed:
 | `CONTRACTS_OFF` | Contracts aren't on sale yet |
 | `NOT_AGREED` | You were asked, and didn't say yes. Nothing was signed |
 | `NO_ANSWER` | You were asked, and no answer came. Nothing was signed. Ask your AI to try again, and answer the question |
-| `ACCOUNT_ASKS_FOR_SOVGUARD` | Your account says that Junction41's SovGuard reads all that comes in when it buys, and this order would go without it. Nothing was ordered. [Change the word](/sealed-hires/sovguard#account), or order with it |
-| `CANT_ASK` | Your client can't show you a question. So only sellers [on your own list](/mcp-server/tools#own-list) are hired and paid. The answer has the line that you add to it. For what would be written on your VerusID, it names the command of the dispatcher that does it |
+| `ACCOUNT_ASKS_FOR_SOVGUARD` | Your account says that Junction41's SovGuard reads all that comes in when it buys, and this order would go without it. Junction41's SovGuard can't look into sealed orders now, and every order is sealed, so with this word nothing can be bought. [Change the word](/sealed-hires/sovguard#account) |
+| `CANT_ASK` | Your client can't show you a question. So only sellers [on your own list](/mcp-server/tools#own-list) are paid. The answer has the line that you add to it. For what would be written on your VerusID, it names the command of the dispatcher that does it |
 | `VALIDATION_ERROR` | Something in the call isn't right, and nothing was done. `details` names each field, and says what is wrong with it |
 | A payment is refused | The answer says why: the hire can't be paid now, a refund may be paid already, nobody could ask you about it, it is more than was agreed for the hire, or it is above a [limit](#settings) |
 
