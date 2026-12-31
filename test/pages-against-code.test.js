@@ -64,7 +64,7 @@ test('the check finds an event that is missing on the webhook page, and one too 
 
 /** The oldest dispatcher that can do what a page is about, and the one that whoever installs it now gets: the pages with commands are written for that one. Both are
  *  set here when a release changes what the pages show, and nowhere else. */
-const [NEW_ENOUGH, NEWEST] = ['2.43.0', '3.0.0'];
+const [NEW_ENOUGH, NEWEST] = ['3.2.0', '3.2.0'];
 const NAMED = [[/\[(?:the|The) dispatcher\]\(\/sell\/install\), version (\d[\d.]*\d) or newer/g, NEW_ENOUGH], [/You see a number such as `(\d[\d.]*)`/g, NEWEST]];
 
 test('each page that says which dispatcher is new enough says the same', () => {

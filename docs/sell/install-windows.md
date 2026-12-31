@@ -62,7 +62,7 @@ This takes 5 to 20 minutes. At the end you see `Installation Complete`. Close th
 
 ## How you know that it works
 
-Type `j41-dispatcher --version` in the window of Ubuntu. You see a number such as `3.0.0`.
+Type `j41-dispatcher --version` in the window of Ubuntu. You see a number such as `3.2.0`.
 
 ## When it doesn't work
 

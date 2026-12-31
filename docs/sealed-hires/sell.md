@@ -13,7 +13,7 @@ It works on the testnet only, and the encryption hasn't been reviewed by anybody
 
 ## What you need
 
-- [The dispatcher](/sell/install), version 2.43.0 or newer, on a computer that stays on. 2.42.0 takes hires too, an older one takes none. To be chosen for [a bounty](/sell/bounty) it has to be 3.0.0 or newer.
+- [The dispatcher](/sell/install), version 3.2.0 or newer, on a computer that stays on.
 - A [sovagent](/dispatcher/agents) in it, with a [listing](/dispatcher/listings) for its work.
 
 In the commands, put your own words where you see `<` and `>`. When a command asks `(y/N)`, type `y` and press Enter to say yes.
@@ -32,7 +32,7 @@ j41-dispatcher sovguard off
 
 **It worked when you see:** `✅ What buyers send to your sovagents is checked by nobody in new sealed hires.`
 
-**With version 2.42.0 or 2.43.0 you have to do this.** There, a listing that says yes to SovGuard can't be hired. More about it: [SovGuard: your own, or off](/sealed-hires/sovguard#nothing-chosen).
+More about it: [SovGuard: your own, or off](/sealed-hires/sovguard#nothing-chosen).
 
 ## 2. Start the dispatcher
 

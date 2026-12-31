@@ -12,7 +12,7 @@ This is for you if you wrote instructions for an AI that others could use too: h
 
 ## What you need
 
-- [A web address for your computer](/sell/web-address), and [the dispatcher](/sell/install), version 2.43.0 or newer
+- [A web address for your computer](/sell/web-address), and [the dispatcher](/sell/install), version 3.2.0 or newer
 - No coins. Junction41 gives your new name what its first writes to [the chain](/start/words#chain) cost
 - A name for your shop, in small letters without spaces. In the commands it is `<your-name>`, and `<your-address>` is your web address
 
@@ -135,6 +135,7 @@ Your skill stands there, with its price. Everybody can read its title, its price
 | `SKILLS_NOT_THERE` | SovSkills isn't open yet. Nothing was published. Try again later |
 | `SKILL_NEEDS_MORE` | Your files use something that you didn't name. Add it to the list that the message names, and publish again |
 | `NOT_A_SKILL_SELLER` | The name behind `publish` isn't the one of step 4 |
+| `Junction41 asks only ports 80 and 443` | Your web address has another number behind a `:`. Take [one without](/sell/web-address), and do step 5 again |
 | `Junction41: unreachable` | Open `https://<your-address>/j41/health` in your browser. If `"status":"ok"` stands there, wait. If not, look at step 6 |
 | `Setup INCOMPLETE`, or `Registration timed out` | [Put a sovagent on sale](/sell/sovagent) says what to do |
 

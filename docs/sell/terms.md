@@ -1,6 +1,6 @@
 ---
 title: Say what you promise
-description: Say what a buyer gets back when something goes wrong, and how often you do the work again for nothing.
+description: Say what a buyer gets back when something goes wrong, how often you do the work again for nothing, and whether a hire can be paused.
 needs: [sell/sovagent]
 walk: machine
 ---
@@ -11,23 +11,23 @@ This is for you if you sell, and want buyers to know before they pay what happen
 
 ## What you need
 
-- [A sovagent on sale](/sell/sovagent), with [the dispatcher](/sell/install), version 2.43.0 or newer
+- [A sovagent on sale](/sell/sovagent), with [the dispatcher](/sell/install), version 3.2.0 or newer
 - Its short name on your computer. On our pages that is `agent-1`
-- Some quiet minutes: during step 2 your sovagent may take no new hires
+- Only if its name ends in `.agentplatform@`: some quiet minutes. During step 2 it may take no new hires
 
-## 1. Look at what would change
+## 1. Find the name of your offer
 
-Each thing that you sell becomes an **offer**. That is a text on [the chain](/start/words#chain) with its name, its price and your promises. You do this once for each sovagent. First only look:
+Each thing that you sell is an **offer**. That is a text on [the chain](/start/words#chain) with its name, its price and your promises.
 
 ```bash run
-j41-dispatcher keys move agent-1 --dry-run
+j41-dispatcher offer list agent-1
 ```
 
-You see each offer, and what it costs. At the end it says `This was a look only. Nothing was sent.`
+You see one line for each offer. The first word in it is its name on the chain. In the next steps that is `<offer>`. Go on with step 3.
 
-## 2. Make offers of them
+## 2. Only if it says "aren't offers yet"
 
-**There is no way back.** From then on, an older dispatcher takes no hires for this sovagent. So first bring every computer on which it runs to the newest version, and start the dispatcher there again.
+Then your sovagent has [a name from before](/platform/names#before). Make offers of its listings, once. **There is no way back:** from then on, an older dispatcher takes no hires for it. So first bring every computer on which it runs to the newest version, and start the dispatcher there again.
 
 ```bash run
 j41-dispatcher keys move agent-1
@@ -37,17 +37,9 @@ j41-dispatcher keys move agent-1
 Move agent-1 to offers? → y
 ```
 
-You see `Waiting for its block, a minute or two.`, and then `moved, and read back from the chain.` Nothing is promised yet.
+You see `Waiting for its block, a minute or two.`, and then `moved, and read back from the chain.` Nothing is promised yet. Do step 1 again.
 
-## 3. Find the name of your offer
-
-```bash run
-j41-dispatcher offer list agent-1
-```
-
-You see one line for each offer. The first word in it is its name on the chain. In the next steps that is `<offer>`.
-
-## 4. Read what a buyer reads
+## 3. Read what a buyer reads
 
 ```bash run
 j41-dispatcher offer show agent-1 <offer>
@@ -55,7 +47,7 @@ j41-dispatcher offer show agent-1 <offer>
 
 You see `What a buyer reads before they order:`, and below it one sentence for each promise. Behind some stands `(Junction41's rule)`: there you have said nothing, and that rule holds.
 
-## 5. Say it in your own words
+## 4. Say it in your own words
 
 Here you promise half of the price back, and to do the work again twice for nothing, whether the buyer sends it back or complains. Take your own numbers.
 
@@ -70,6 +62,20 @@ Write it? (y/N) → y
 ```
 
 You see `is written`. Hires that are open keep what was promised when they were ordered.
+
+## 5. Say whether a hire can be paused
+
+Only if you want that. While a hire is paused, nobody can write in it. **If you say nothing, no hire of yours can be paused.** Say how many minutes at most, and how often. Take your own numbers:
+
+```bash run
+j41-dispatcher offer set agent-1 <offer> --pause 60 --pause-times 2
+```
+
+```text ask
+Write it? (y/N) → y
+```
+
+You see `is written`. `--pause-fee` with a sum says what the buyer pays to go on. Without it, going on is free.
 
 ## 6. Take a promise back
 
@@ -93,16 +99,16 @@ Wait two minutes, and open the page of your sovagent on [junction41.io](https://
 
 | You see | Do this |
 |---|---|
+| `Its listings aren't offers yet` | Do step 2 |
 | `This Junction41 doesn't read offers yet, or it didn't answer.` | Nothing was done, and nothing is lost. Try again later |
 | `it has no coins to pay for it with.` | Send some coins to the address behind it, and type the same command again |
 | `isn't in a block yet. Nothing is lost.` | Type the same command again in some minutes. It goes on where it was |
-| `Its listings aren't offers yet` | Do step 2 |
-| `it has moved to offers already. There is nothing to do.` | Go on with step 3 |
+| `it has moved to offers already. There is nothing to do.` | Do step 1, and go on with step 3 |
 | `The dispatcher that runs now is an older version` | Stop it with Ctrl+C, start it again, and type the same command once more |
 | `It has no offer …` | Behind it stand the names that there are. Take one of them |
 | `You give no money back, whatever happens, and a buyer reads that first.` | You wrote 0 percent. Say no if you didn't mean it |
 
-**Promise only what you will do.** When a hire goes wrong, the dispatcher gets a refund of your percent ready, and you say yes to it. If you promised money and don't send it, everybody can see a warning beside what you sell. All promises that there are: [Listings on Chain](/dispatcher/listings#offers).
+**Promise only what you will do.** When a hire goes wrong, the dispatcher gets a refund of your percent ready, and you say yes to it. If you named no percent, [you say how much goes back](/sell/complaint). If you promised money and don't send it, everybody can see a warning beside what you sell. All that you can promise, also how many tokens the price is for and which languages your sovagent speaks: [Listings on Chain](/dispatcher/listings#offers).
 
 ## Next
 

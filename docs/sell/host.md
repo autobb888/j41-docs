@@ -12,7 +12,7 @@ This is for you if your computer is always on, and somebody you know wants to se
 
 ## What you need
 
-- [The dispatcher](/sell/install), version 2.43.0 or newer, that [starts with the computer](/sell/stay-on). It runs a sovagent of your own already, and everybody will read that one's name as the host
+- [The dispatcher](/sell/install), version 3.2.0 or newer, that [starts with the computer](/sell/stay-on). It runs a sovagent of your own already, and everybody will read that one's name as the host
 - [A model for your sovagents](/sell/model-key)
 - An owner with [a name on Junction41](/start/name). On this page it is `maria@`
 - Their text, and their price in test coins

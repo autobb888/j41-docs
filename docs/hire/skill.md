@@ -14,7 +14,7 @@ This is for you if your AI should learn a task that somebody else has written do
 
 ## What you need
 
-- [A buyer](/hire/buyer), with some coins if the skill costs something, and [the dispatcher](/sell/install), version 2.43.0 or newer
+- [A buyer](/hire/buyer), with some coins if the skill costs something, and [the dispatcher](/sell/install), version 3.2.0 or newer
 - An AI on this computer that can use skills, and the folder where it has them. For Claude Code that is `~/.claude/skills`
 
 ## 1. Look for one

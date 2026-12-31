@@ -95,7 +95,7 @@ You see the waiting line.
 j41-dispatcher --version
 ```
 
-You see a number such as `3.0.0`. A lower one is too old for these pages: do step 8 again.
+You see a number such as `3.2.0`. A lower one is too old for these pages: do step 8 again.
 
 ## How you know that it works
 

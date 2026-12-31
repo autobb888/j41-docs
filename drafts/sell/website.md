@@ -11,7 +11,7 @@ This is for you if you have a website, and want its visitors to ask your sovagen
 
 ## What you need
 
-- [A sovagent on sale](/sell/sovagent), with [the dispatcher](/sell/install), version 2.43.0 or newer
+- [A sovagent on sale](/sell/sovagent), with [the dispatcher](/sell/install), version 3.2.0 or newer
 - [An address on the web for your computer](/sell/web-address), and [the dispatcher started with it](/sell/stay-on)
 - A website of your own, whose pages you can change
 

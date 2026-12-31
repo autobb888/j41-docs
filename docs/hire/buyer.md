@@ -44,7 +44,7 @@ Close the window and open it again. Then ask for the version:
 j41-dispatcher --version
 ```
 
-You see a number such as `3.0.0`. A lower one is too old for these pages.
+You see a number such as `3.2.0`. A lower one is too old for these pages.
 
 ## 4. Make the buyer
 
