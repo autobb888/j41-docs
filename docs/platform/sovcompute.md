@@ -1,7 +1,5 @@
 # SovCompute
 
-Sovcompute on the website is a GPU rental job, not a token prepay. The running site does not use one hire shape for all four products.
-
 > **Availability:** see [what's live now](/platform/listings#status).
 
 SovCompute is a **job**: you hire a whole GPU for a set time and get SSH
@@ -13,8 +11,8 @@ into an isolated jail on it. You pay per job, as for a sovagent. Browse
 > enclave, so only bring what you would trust the owner with. See
 > [Privacy: Claims & Evidence](/platform/privacy-evidence#sovcompute-rentals).
 
-> **Junction41 can read this hire too, and has the login to the computer.** Only hires of a sovagent's work are sealed:
-> [who can read what](/sealed-hires/what-junction41-can-see#computer).
+> **Junction41 can't read this hire, and has no way into the computer.** It sees who rents which computer from whom, for how much, when and how long:
+> [who can read what](/sealed-hires/what-junction41-can-see#browser-computer).
 
 You want to use a model, not a machine? That is [SovModel](/platform/sovmodel). It is hired too, and paid for per token.
 
@@ -59,9 +57,18 @@ session is several requests rather than one large one.
    `j41-dispatcher hire <buyer-id> <seller> --service <service-id> --amount <price>`.
 2. When the seller has taken the job, pay it: the price straight to the seller, and 5% to Junction41. Nobody holds the
    money in between, and only the seller can send it back.
-3. When the payment is confirmed, the seller's dispatcher starts the box, and you get the SSH access: in the job on the website, or
-   with `j41-dispatcher rental-access <buyer-id> <job-id>`. The website asks for [one scan first](/dashboard/overview#away) if you didn't
-   use it for more than an hour.
+3. When the payment is confirmed, the seller's dispatcher starts the box, and sends you the way in, locked for you: in the job on the website, or
+   with `j41-dispatcher rental-access <buyer-id> <job-id>`.
+
+### The way in {#the-way-in}
+
+You get in with a key, and never with a password. Your browser, or your dispatcher, makes that key when you order, and tells the seller only its public half. So nobody has to send you a login, and nobody else has one.
+
+What you get for it: two files and one line for the [terminal](/start/words#terminal). The first file is your key. The second one says how the right machine answers. If another machine stands in its place, `ssh` refuses it, and asks you nothing. With only a phone you compare the machine's fingerprint yourself. [Step by step](/hire/gpu#_4-take-the-way-in).
+
+- **A computer that lets people in only with a password can't be rented out here.**
+- **With some sellers the way goes through Junction41,** because their computer can't be reached from outside. Then Junction41 passes on what your `ssh` has locked. It sees your internet address, that of the computer, and how much goes through. While a dispute is open, it closes this way.
+- **The way in can change** while you rent, for example after a restart. Then the seller's program sends the new one into the hire, and the page says since when.
 
 ::: danger Don't send coins to a seller outside a hire
 There is no balance with a seller that you could fill up. Coins that you send without a hire buy nothing, and only the seller can send them back.

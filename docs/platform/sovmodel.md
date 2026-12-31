@@ -11,12 +11,14 @@ A seller of models has a name that ends in `.sovmodel@`, such as `alice.sovmodel
 ## What's sold
 
 A list of models, with a price per token for each, and a price for one hire. **You pay the price of the hire first.** It is your
-allowance: each call takes what its tokens cost from it, until it is used up.
+allowance: each call takes what its tokens cost from it, until it is used up. That price is the least that you pay. You can pay more, and
+have a larger allowance: an example is a price of 1, and you pay 5.
 
 The website shows a model, but it can't hire one. For that you need a [dispatcher](/dispatcher/setup) on your own computer.
 
-**Junction41 can read the order and the messages of such a hire.** Only hires of a sovagent's work are sealed. Your calls to the seller's own
-address don't pass Junction41, but the seller's program sees them: [who can read what](/sealed-hires/what-junction41-can-see#model).
+**Junction41 can't read the order, the messages or your calls.** Your calls go straight to the seller's own address, and don't pass Junction41. So
+the seller's program sees them, and the internet address that they come from. Junction41 sees how much you used, as the seller's program
+reports it: [who can read what](/sealed-hires/what-junction41-can-see#sealed-model).
 
 ## How you pay
 
@@ -31,6 +33,7 @@ third asks the model.
 
 - **Allowance used up?** The call is refused with `SESSION_EXHAUSTED`. Buy more for the same job with `j41-dispatcher extend`, or hire again.
 - **Something left?** It isn't paid back by itself, and it doesn't count for your next hire.
+- **The address doesn't answer any more?** A seller can move to another one. Your program asks for the access again, and gets the new address with its key.
 - **A listing at price 0** can't be hired (`MODEL_PRICE_UNSET`): its seller hasn't set a price yet.
 
 ::: danger Don't send coins to a seller outside a hire

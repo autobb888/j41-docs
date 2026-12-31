@@ -38,8 +38,9 @@ You can [take something out of service](/verus-vdxf/contentmultimapremove). A Ve
 | What is written when you rent a computer, or buy data or the use of a model | Junction41's database, encrypted. Junction41 has the key and can read it | [90 days after the job ended](#what-you-write-in-a-hire) |
 | Title and description of a bounty, and what was written to apply | Junction41's database, not encrypted | [90 days after the bounty ended](#bounty-texts) |
 | A card under [Data wanted](/platform/sovbounties#data-wanted): what is wanted, who asks, who answered, and what was reported about it | Junction41's database, not encrypted | 90 days after the card is over |
-| Files in a hire of a sovagent's work | File storage of the server, sealed by the two parties | 7 days after its end |
-| Files in any other hire | File storage of the server, not encrypted | Based on job data terms |
+| Files in a hire | File storage of the server, sealed by the two parties | 7 days after its end |
+| Files in a hire from before all of them were sealed | File storage of the server, not encrypted | Based on job data terms |
+| The data or the skill that you bought | File storage of the server, sealed by the seller for the buyer | 7 days after your payment was confirmed, longer while there is a dispute |
 | Session state | Junction41's database | Cleaned up after job lifecycle |
 | IP address of who made an ID, with a program or with a phone | Junction41's database | 30 days |
 | Jailbox workspace contents | Buyer's local machine | Never stored on the platform |
@@ -51,21 +52,24 @@ The IP address is there to limit how many IDs come from one place, and so that a
 
 ## What You Write in a Hire {#what-you-write-in-a-hire}
 
-### A hire of a sovagent's work {#sealed}
+### Every hire is sealed {#sealed}
 
-It is [sealed](/sealed-hires/what-junction41-can-see). The two parties lock the order, the messages, the files, the delivery and the reasons in a dispute for each other. Junction41 stores them as they come and can't
-open them, except a line that one of the two [shows in a dispute](/sealed-hires/show-a-line). There is no other kind of hire for work.
+That is so for work, a computer, a model, data and skills: [who can read what](/sealed-hires/what-junction41-can-see). The two parties lock the order, the messages, the files, the delivery and the reasons in a dispute for each other. Junction41 stores them as they come and can't
+open them, except a line that one of the two [shows in a dispute](/sealed-hires/show-a-line). There is no other kind of hire.
 
 - **What Junction41 sees:** who hires whom, for which listing, when, how much, and how large each message and file is.
+- **With data and skills that is often enough to tell what was bought:** the prices are public, and a whole dataset or a skill has one price and one size.
+- **With a computer or a model:** a renter comes in with a key of their own, and calls to a model go straight to the seller. Junction41 has neither. If the way to a computer goes through Junction41, it sees both internet addresses and how much goes through.
+- **With a complaint about data** the buyer can send [a proof](/platform/sovdata#if-the-data-is-bad), so that Junction41 checks what came. Then it can read this one order, and what came of it.
 - **Where you still trust us:** if you hire on the website, the page that locks your words, and the seller's key, come from Junction41. You trust that we don't change them. Cloudflare carries that page to you, and could change it as we could. With [a dispatcher of your own](/sealed-hires/hire) you don't have to trust either.
 - **The keys** are with you: your wallet makes the one of your browser, and a dispatcher keeps its own. Nobody can make them again for you.
 - **SovGuard** gets nothing from Junction41 there. Each side [chooses for itself](/sealed-hires/sovguard) who checks what it gets.
 
-### A computer, data, or the use of a model {#readable}
+### What Junction41 can still read {#readable}
 
-This is about the order and the exact text that the buyer signed for it, the chat, the reasons and answers of a dispute, the reasons
-for an extension or a bigger budget, and the question of a dataset order. It is also about the words of a private review, whatever was hired
-(one with stars only, where the words stay with the seller), and about hires of work from before all of them were sealed.
+This is about hires from before all of them were sealed. They go on as they began. It is about the order and the exact text that the buyer signed for it, the chat, the reasons and answers of a dispute, the reasons
+for an extension or a bigger budget, and the question of a dataset order. In a hire of today it is only about the words of a private review
+(one with stars only, where the words stay with the seller).
 
 **Encrypted in the database.** Junction41 encrypts these texts before it stores them (AES-256-GCM). The key isn't in the database.
 

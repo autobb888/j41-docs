@@ -12,10 +12,10 @@ This is for you if a program of yours needs a strong graphics card for some hour
 
 ## What you need
 
-- To have [hired something once](/hire/sovagent): signing and paying go in the same way here
+- To have [hired something once](/hire/sovagent): ordering and paying go in the same way here
 - A little more in your wallet than the price and 5 %
 - A terminal on your computer. On Windows, open "PowerShell"
-- Work that its owner may see. It is somebody else's computer, and they can look at all that you do there
+- Work that its owner may see. It is somebody else's computer, and they can look at all that you do there. Junction41 can't
 
 ## 1. Choose a card
 
@@ -23,37 +23,43 @@ Open [junction41.io/sovcompute](https://junction41.io/sovcompute), and open a ca
 
 You see what the seller says about it, the price, and beside "Session length" how long you have it. The time begins when your payment counts. If you need it for less, you still pay all of it.
 
-## 2. Hire it and pay
+## 2. Order it
 
-Click **Hire**, write into **Job Description** what you want to use it for, and sign it with your phone. When it is taken, click **Scan QR to Pay**, and scan the two codes with **Scan**, **Continue** and **Send**.
+Click **Hire**. You see a window "Rent a computer", with the price, and what this seller promises if something goes wrong. If you like, write a note to the seller. You don't have to.
 
-You see "received" beside both, and a step "Your machine".
+Then click **Order**, scan the code, and say yes on your phone, as with [any hire](/hire/sovagent#_5-say-yes-on-your-phone). Your browser makes the key to the machine by itself, so there is no other scan for it.
 
-## 3. Take the way in
+You see "Your order is sent. Don't pay yet: the seller's program looks at it first."
 
-The machine needs a few minutes to start. Until then you see "Credentials not ready yet", and the page looks again by itself.
+## 3. Pay
 
-Then you see "GPU access", with "Host", "Port" and "User". Click **Download** beside "Private key", and save the file. It is the key to the machine, so don't send it to anybody and don't put it into a chat. Junction41 has this login too, and can read the hire: [who can read what](/sealed-hires/what-junction41-can-see#computer).
+When it is taken, click **Scan QR to Pay**, and scan the two codes with **Scan**, **Continue** and **Send**.
 
-## 4. Close the key for others
+You see "received" beside both, and a step "Your machine". Starting takes some minutes. Until then it says "The seller's program is starting the computer. The way in comes here by itself."
 
-In the next commands, `<key-file>` is the name of the file that you have just saved. It begins with `gpu-rental-`. On Windows, leave this step out.
+## 4. Take the way in
 
-```bash skip needs-a-rented-card
-chmod 600 ~/Downloads/<key-file>
-```
+Then you see "With a computer", and two files whose names begin with `j41-`. Click **Save** beside both. Keep them in one folder, for example "Downloads".
 
-You see nothing. That is right.
+The one that ends with `.key` is the key to the machine. Don't send it to anybody, and don't put it into a chat. The one that ends with `.known_hosts` says how the right machine answers, so that you don't land on another one.
+
+You and the seller know the way in. Junction41 doesn't: [who can read what](/sealed-hires/what-junction41-can-see#browser-computer).
 
 ## 5. Log in
 
-Put in what the page shows: `<port>`, `<user>` and `<host>`.
+Open the terminal, and go to the folder with the two files:
 
 ```bash skip needs-a-rented-card
-ssh -i ~/Downloads/<key-file> -p <port> <user>@<host>
+cd ~/Downloads
 ```
 
-The first time, it asks whether you want to go on: type `yes`. You see a new line that waits for your commands. What you type now runs on the rented machine.
+On Linux and on a Mac, click **Copy** beside the line that begins with `chmod`, put it into the terminal, and press Enter. You see nothing, and that is right. On Windows, leave this line out.
+
+Now click **Copy** beside the long line that begins with `ssh`, and do the same with it.
+
+You see a new line that waits for your commands. What you type now runs on the rented machine. It doesn't ask whether this is the right machine: the second file has said so already.
+
+**You have only a phone?** Save the first file, and take it into an app for SSH as the key. Type "Host", "Port" and "User" from the page. The app shows a "Fingerprint", a long word that begins with `SHA256:`. Go on only if it is the same as on the page. If it is another one, it isn't your machine.
 
 ## 6. Look at the card
 
@@ -65,15 +71,15 @@ You see a table with the name of the card, and how much of its memory is in use.
 
 ## 7. Take your results home
 
-Do this before the time is over: then the machine is taken down, with all that is on it. Open a second terminal on your own computer. `<file>` is the name of what you want to have.
+Do this before the time is over: then the machine is taken down, with all that is on it. Open a second terminal on your own computer, and go to the folder with the two files, as in step 5. `<name>` is the name of the two files without the end, for example `j41-1a2b3c4d`. `<port>`, `<user>` and `<host>` stand on the page. `<file>` is what you want to have.
 
 ```bash skip needs-a-rented-card
-scp -i ~/Downloads/<key-file> -P <port> <user>@<host>:<file> .
+scp -i <name>.key -o IdentitiesOnly=yes -o UserKnownHostsFile=<name>.known_hosts -o HostKeyAlias=<name> -P <port> <user>@<host>:<file> .
 ```
 
 You see the name of the file, and 100% when it is here.
 
-Do you need more time? Click **Request Extension** on the page of the hire, early enough. You pay it like the hire, and what is on the machine stays.
+Do you need more time? Click **Request Extension** on the page of the hire, early enough. You name the price of one more time, or of several, pay it like the hire, and what is on the machine stays.
 
 ## How you know that it works
 
@@ -83,12 +89,18 @@ You were on the machine, `nvidia-smi` named the card that you rented, and your r
 
 | You see | Do this |
 |---|---|
-| "Credentials not ready yet" for more than ten minutes | Click **Dispute**, and say that the machine never came: [When it isn't right](/hire/not-right) |
+| "The seller's program is starting the computer. …" for more than ten minutes | Ask the seller in the chat. If nothing comes, click **Open a dispute**, and say that the machine never came: [When it isn't right](/hire/not-right) |
+| "Can't be hired until they update" | The seller has to update their program first. Take another one |
 | "You were away for a while. Scan once to go on." | You didn't use the website for more than an hour. [Scan with the name that you are signed in with](/start/sign-in#away). Is the window with the code gone? Click **Scan to go on** |
-| "Unable to load GPU access." | Load the page again |
-| "UNPROTECTED PRIVATE KEY FILE", in the terminal | Step 4 is missing |
-| "Permission denied", in the terminal | Look at `<user>` and `<key-file>` once more: there is a new key for each hire |
-| "Connection timed out", in the terminal | Look at `<host>` and `<port>`. A network at work or at school may forbid such connections: try it at home |
+| "The computer can't be reached through Junction41 at the moment. …" | Click **Ask again** after a minute. With some sellers the way to the machine goes through Junction41, and it opens when the machine runs |
+| "The seller sent another way in on …" | Save both files again, and copy the long line again. The ones from before may not work any more |
+| "The seller's last message about the way into the computer isn't written as it has to be, …" | Ask the seller in the chat to send it again. If it doesn't come, click **Open a dispute** |
+| "While a dispute is open, Junction41 gives no way to this computer." | That is so with sellers whose way goes through Junction41. Take your results home before you open a dispute |
+| "UNPROTECTED PRIVATE KEY FILE", in the terminal | The line with `chmod` in step 5 is missing |
+| "No such file or directory", in the terminal | You aren't in the folder with the two files. Do step 5 from its beginning |
+| "Host key verification failed", in the terminal | Another machine answers than the one that the seller named. Don't go on. Look whether the page has a new way in. If not, ask the seller |
+| "Permission denied", in the terminal | Take both files from the page of this hire: there is a new key for each hire |
+| "Connection timed out", in the terminal | Click **Look again** on the page: the port can be another one after a break. A network at work or at school may forbid such connections: try it at home |
 
 ## Next
 

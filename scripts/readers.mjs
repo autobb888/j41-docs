@@ -13,8 +13,9 @@ export const PAGE = path.join(DOCS, 'sealed-hires/what-junction41-can-see.md');
 /** In the file already, and not open to anybody yet: they come onto the page on the day on which they open. */
 const LATER = ['site-chat', 'pack'];
 /** The order of the page: what most people do comes first, then what isn't on either list, and what nobody can order any more comes last. */
-const FIRST = ['browser-hire', 'sealed-hire', 'bounty', 'bounty-award', 'application', 'data', 'model', 'computer', 'wanted', 'review', 'private-review', 'private-note'];
-const LAST = ['hire', 'bounty-hire'];
+const FIRST = ['browser-hire', 'sealed-hire', 'browser-computer', 'sealed-computer', 'sealed-model', 'browser-data', 'sealed-data', 'browser-skill', 'sealed-skill', 'bounty', 'bounty-award', 'application',
+  'wanted', 'review', 'private-review', 'private-note'];
+const LAST = ['hire', 'bounty-hire', 'computer', 'model', 'data', 'skill'];
 
 const cell = (text, none) => (text || none).replaceAll('|', '\\|');
 

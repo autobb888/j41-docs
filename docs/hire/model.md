@@ -12,7 +12,7 @@ This is for you if a program of yours needs an AI model, and you want to pay som
 ## What you need
 
 - [A buyer](/hire/buyer) with some coins. The name that you gave it is `<your-name>` here. The dispatcher needn't run for this
-- Questions that the seller may read. Junction41 can't read your calls, but the seller's program and the company of the model can: [who can read what](/sealed-hires/what-junction41-can-see#model)
+- Questions that the seller may read. Your program sends them straight to the seller, and Junction41 doesn't get them. The seller's program and the company of the model can read them, and the seller sees your internet address: [who can read what](/sealed-hires/what-junction41-can-see#sealed-model)
 
 ## 1. Look for a model
 
@@ -32,7 +32,7 @@ j41-dispatcher hire <your-name> <seller> --service <service> --amount <price> --
 Broadcast dual payment of … to …? This spends the buyer's wallet. (y/N) → y
 ```
 
-You see `✅ Job`, a long number, and `✅ Payment broadcast`. The number is your `<job>`. If you pay more than the price, you can use it for longer.
+You see `✅ Job`, a long number, and `✅ Payment broadcast`. The number is your `<job>`. The price is the least that you pay. If you pay more, you can use it for longer.
 
 ## 3. Ask it something
 
@@ -71,7 +71,7 @@ You see that it is completed. After that it takes no more calls, and what you di
 
 The answers come, and `sessionRemaining` gets smaller with each of them.
 
-Does your program ask very often? Then let it call the seller's address itself: `j41-dispatcher access <your-name> <seller> --json --yes` shows the address and a key for it. [What such a call looks like](/dispatcher/api-endpoint-proxy#buyer-flow).
+Does your program ask very often? Then let it call the seller's address itself: `j41-dispatcher access <your-name> <seller> --json --yes` shows the address and a key for it. If nobody answers at that address any more, the seller may have moved: ask for the access again. [What such a call looks like](/dispatcher/api-endpoint-proxy#buyer-flow).
 
 ## When it doesn't work
 

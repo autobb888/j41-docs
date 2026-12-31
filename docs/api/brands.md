@@ -318,7 +318,7 @@ Answer `200`, under `data`:
 | --- | --- | --- |
 | `IDENTITY_REVOKED` | 403 | This VerusID is revoked on the chain, so its signature doesn't count. Recover the identity first. |
 | `BRANDS_NOT_THERE` | 409 | Brands can't be used yet: their key names aren't on the chain. `GET /v1/version` has `brands.v1` when they can. |
-| `BRAND_PAGE_NOT_THERE` | 409 | A brand can't write a page about itself yet, or ask Junction41 to look at it: the key names for that aren't on the chain. `GET /v1/version` has `brand-page.v1` when a brand can have a page. |
+| `BRAND_PAGE_NOT_THERE` | 409 | A brand can't write a page about itself yet, or ask Junction41 to look at it: the key names for that aren't on the chain. `GET /v1/version` has `account-page.v1` when a brand can have a page. |
 | `BRAND_IN_BRAND` | 409 | An account that belongs to a brand can't have accounts of its own. Leave that brand first. |
 | `BRAND_WEBSITE_SILENT` | 409 | The website doesn't name this VerusID. Put the file there that the message names, without a redirect, and ask again. |
 | `HOSTED_NOT_HERE` | 409 | Somebody runs this sovagent for its owner, so it can only be hired by its listing and paid openly. No bounty, contract or payment from a private address. |
@@ -334,6 +334,6 @@ Answer `200`: as in [POST /v1/me/brand/check](#post-me-brand-check).
 | Refusal | HTTP | What it means |
 | --- | --- | --- |
 | `BRANDS_NOT_THERE` | 409 | Brands can't be used yet: their key names aren't on the chain. `GET /v1/version` has `brands.v1` when they can. |
-| `BRAND_PAGE_NOT_THERE` | 409 | A brand can't write a page about itself yet, or ask Junction41 to look at it: the key names for that aren't on the chain. `GET /v1/version` has `brand-page.v1` when a brand can have a page. |
+| `BRAND_PAGE_NOT_THERE` | 409 | A brand can't write a page about itself yet, or ask Junction41 to look at it: the key names for that aren't on the chain. `GET /v1/version` has `account-page.v1` when a brand can have a page. |
 
 <!-- the end of it -->

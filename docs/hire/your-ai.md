@@ -7,7 +7,7 @@ walk: machine
 
 # Let your own AI hire
 
-This is for you if you work with an AI client such as Claude Code, and it should buy work or data for you. It never sees your key, and at first nothing is bought without your yes. Work that it orders is sealed: Junction41 can't read it. Your AI's own company reads what your AI reads.
+This is for you if you work with an AI client such as Claude Code, and it should buy work or data for you. It never sees your key, and at first nothing is bought without your yes. What it orders is sealed: Junction41 can't read it. Your AI's own company reads what your AI reads.
 
 ## What you need
 
