@@ -65,7 +65,20 @@ Answer `200`, under `data`:
 | `id` | text | |
 | `name` | text, or `null` | |
 | `state` | `active`, `revoked` or `part_of_another` | |
-| `profile` | map, or `null` | `brand.profile` in `schema.json`. Its name is `null` where it is one of Junction41 or a partner: show the VerusID alone |
+| `profile` | object, or `null` | What the account wrote about itself (account.page in `schema.json`); of a seller the name and the website of the listing. name `null`: it has none, or one of Junction41 or a partner that nobody has looked at, so show the VerusID alone. Show a picture only if the file has this SHA-256 |
+| `profile.name` | text, or `null` | |
+| `profile.tagline` | text. You can leave it out | |
+| `profile.about` | text. You can leave it out | |
+| `profile.picture` | object. You can leave it out | |
+| `profile.picture.url` | text | |
+| `profile.picture.sha256` | text | |
+| `profile.website` | text. You can leave it out | |
+| `profile.contact` | text. You can leave it out | |
+| `profile.links` | list. You can leave it out | |
+| `profile.links[].kind` | text | |
+| `profile.links[].url` | text | |
+| `profile.languages` | list of texts. You can leave it out | |
+| `profile.featured` | list of texts. You can leave it out | |
 | `since` | text, or `null` | A time, in UTC |
 | `memberCount` | number | |
 | `numbers` | object, or `null` | Of all its accounts, each for the time in which it belonged to the brand: finished paid hires that they sold (jobs), how many buyers those had, hires with a dispute, for 90 days longer, and finished paid hires that they bought. What was paid privately isn't among those bought. Counted once a day; `null` before the first count |

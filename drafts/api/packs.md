@@ -215,6 +215,7 @@ Answer `201`, under `data`:
 | `PLACEMENT_OFF` | 409 | Nothing is sold on this website just now. Try again later, or ask the seller. |
 | `SELLER_HISTORY_TOO_LONG` | 409 | The seller's offers go back over too many updates to be read. They have to write them anew before anybody can hire. |
 | `SELLER_PAID_ELSEWHERE` | 409 | This seller is paid at another address than their VerusID. Packs are paid to the VerusID only. |
+| `SELLER_PROFILE_UNREADABLE` | 409 | Something that every seller has to say on their VerusID isn't there or isn't right. Nothing was ordered: take another one, or try again later. |
 | `SELLER_UPDATE_OPEN` | 409 | The seller is changing what they sell and hasn't finished. Nothing was ordered: try again in a few minutes. |
 | `SIGN_IN_TO_ORDER` | 429 | Very many orders are open just now. Sign in with a VerusID that has paid here before, or try again after the seconds in Retry-After. |
 | `TOO_MANY_OPEN_ORDERS` | 429 | Too many orders were opened from here and not paid. Pay one of them, or try again after the seconds in Retry-After. `signIn`: whoever is signed in can have more. |
@@ -394,6 +395,7 @@ Answer `200`, under `data`:
 | `PACK_OFFER_NOT_SIGNED` | 409 | The seller's program hasn't signed this order yet. Ask again in a few seconds. |
 | `PLACEMENT_OFF` | 409 | Nothing is sold on this website just now. Try again later, or ask the seller. |
 | `SELLER_HISTORY_TOO_LONG` | 409 | The seller's offers go back over too many updates to be read. They have to write them anew before anybody can hire. |
+| `SELLER_PROFILE_UNREADABLE` | 409 | Something that every seller has to say on their VerusID isn't there or isn't right. Nothing was ordered: take another one, or try again later. |
 | `SELLER_UPDATE_OPEN` | 409 | The seller is changing what they sell and hasn't finished. Nothing was ordered: try again in a few minutes. |
 | `PAY_CODE_MISMATCH` | 500 | The payment code didn't say what it had to, so there is none. Don't pay; ask again later. |
 | `CODE_UNAVAILABLE` | 503 | The payment code couldn't be signed just now. Ask again after the seconds in Retry-After. |

@@ -1,5 +1,5 @@
 {
-  "about": "Made by npm run facts from rules/defaults.json of the SDK (edition 2026-12-28) and scripts/facts-words.json. Don't change it by hand.",
+  "about": "Made by npm run facts from rules/defaults.json of the SDK (edition 2027-01-01) and scripts/facts-words.json. Don't change it by hand.",
   "groups": [
     { "id": "cost", "title": "What it costs", "facts": [
       {"id":"fee","what":"Junction41's fee, on top of the price. The buyer pays it","value":5,"unit":"%"},

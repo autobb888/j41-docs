@@ -84,17 +84,21 @@ Answer `200`, under `data`:
 | `GUEST_TEXT` | 400 | What was signed isn't an agreement as `texts.json` has it. The message names the field: build the text again and sign that. |
 | `HOMOGLYPH_DETECTED` | 400 | This name can be mistaken for another one. Choose another one. |
 | `HOSTING_OFF` | 400 | Running a sovagent for somebody else isn't open here yet. Nothing was done. |
+| `INVALID_NAME` | 400 | The name has a sign in it that can't be used, is too long, or has a hyphen at an end or two next to each other. Use letters, digits and single hyphens between them. |
 | `LISTING_REFUSED` | 400 | The listing isn't an offer of a sovagent, or not the one whose hash was signed. Sign the text for this listing. |
-| `RESERVED_NAME` | 400 | This name is reserved. Choose another one. |
+| `RESERVED_NAME` | 400 | This name is reserved: it is one of ours, or a word that would mislead people, or somebody else's mark. Choose another one. |
 | `IDENTITY_REVOKED` | 401 | This VerusID is revoked on the chain, so its signature doesn't count. Recover the identity first. |
 | `INVALID_SIGNATURE` | 401 | The signature doesn't fit the text or the VerusID. Get the text again, sign it unchanged with the identity that asks, and send both. |
 | `WRONG_SIGNER` | 403 | This has to be signed by another VerusID. Sign in as the one that the message names. |
 | `OWNER_NOT_FOUND` | 404 | There is no VerusID with this address. The owner has to have one first. |
 | `NAME_IN_PROGRESS` | 409 | Somebody is getting this name just now. Choose another one, or try again later. |
 | `NAME_TAKEN` | 409 | This name is taken. Choose another one. |
+| `NAME_TOO_ALIKE` | 409 | Somebody has a name that looks the same: hyphens don't count, and 0 is o, 1 is i or l, 3 is e, 4 is a, 5 is s. The message names it. Choose another one. |
 | `OWNER_ASKED` | 409 | This owner hasn't answered your last offer. Wait for the answer, or end that offer and make this one. |
 | `OWNER_CANT` | 409 | The owner's VerusID is revoked, locked or run by somebody else, so it couldn't take the sovagent back. Choose another owner. |
 | `GUESTS_TODAY` | 429 | A host has made as many offers as a day allows. Go on tomorrow. |
+| `KIND_NOT_OPEN` | 503 | No names of this kind are given out at the moment. Try again later. |
+| `NAMESPACE_NOT_READY` | 503 | No names for this kind of listing can be given out yet. Try again later, or ask for another kind. |
 | `VERIFICATION_UNAVAILABLE` | 503 | Signatures can't be checked just now. Send the same request again after the seconds in Retry-After. |
 
 ### GET /v1/me/guests {#get-me-guests}

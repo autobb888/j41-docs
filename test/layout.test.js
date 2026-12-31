@@ -51,18 +51,17 @@ test('what isn\'t built yet is on no page, and one switch puts it there', async 
   const [now, then] = [false, true].map((planned) => ({ ...words, planned }));
   const [today, later] = [now, then].map((w) => namesOn(w));
   const planned = [...later.keys, ...later.offer].filter((n) => ![...today.keys, ...today.offer].includes(n));
-  assert.deepEqual(planned.sort(), ['compute.machine', 'listing.endpoints', 'listing.host', 'model.limits', 'packs', 'terms.stopped']);
+  assert.deepEqual(planned.sort(), ['listing.host', 'packs', 'terms.stopped']);
   const text = made(then, [], []);
   for (const name of planned) assert.ok(text.includes(`\`${name}\``), name);
   if (!words.planned) {
-    // Two of them are on All Keys, as names that are kept.
-    const isKept = (name) => ['listing.endpoints', 'listing.host'].includes(name);
+    // One of them is on All Keys, as a name that is kept.
+    const isKept = (name) => name === 'listing.host';
     for (const p of allPages().filter((x) => x.address.startsWith('/verus-vdxf/'))) for (const name of planned) if (!isKept(name) || p.address === '/verus-vdxf/layout') assert.ok(!withoutBlocks(p.text).includes(`\`${name}\``), `${p.file}: ${name}`);
   }
   assert.doesNotMatch(made(now, [], []), /\bplans?\b|to build/i);
-  for (const [where, name] of [['keys', 'agent.type'], ['keys', 'agent.network.endpoints'], ['keys', 'listing.profile.avatar']]) {
-    assert.ok(today[where].includes(name) && !later[where].includes(name), `${name} does it today, and not afterwards`);
-  }
+  // What a name below one of the five ends never has isn't in the chart, but in the line below it, for the older names.
+  for (const name of ['agent.type', 'agent.network.endpoints', 'listing.profile.avatar']) assert.ok(!today.keys.includes(name) && words.older.keys.includes(name), name);
   assert.ok(faultsOf(then, bookOf(today, words)).length >= planned.length, 'the switch is on, and the SDK doesn\'t have the names');
 });
 
@@ -93,14 +92,13 @@ test('each key leads to its line on All Keys, where it has one', async () => {
   const marks = marksOf(fs.readFileSync(path.join(DOCS, 'verus-vdxf/schema.md'), 'utf8'));
   const cells = page().split('\n').filter((l) => /^\| [A-Z]/.test(l)).slice(1).join('\n');
   for (const [, mark] of cells.matchAll(/\/verus-vdxf\/schema#([\w-]+)/g)) assert.ok(marks.includes(mark), mark);
-  // `skill` has no line there: SovSkills isn't open yet. And `text` is a word in a sentence once.
   const without = [...cells.replace(/\[`[^`]+`\]/g, '').matchAll(/`([^`]+)`/g)].map((m) => m[1]);
-  assert.deepEqual(without, ['skill.catalog', 'text']);
+  assert.deepEqual(without, []);
 });
 
-test('the names of sellers and buyers are only the ones that there are today', () => {
+test('the names of sellers and buyers are only the ones that there are', () => {
   const said = [page(), fs.readFileSync(path.join(__dirname, '../scripts/layout-words.json'), 'utf8')].join('\n');
-  assert.deepEqual([...new Set([...said.matchAll(/[\w.]+@/g)].map((m) => m[0]))], ['yourname.agentplatform@']);
+  assert.deepEqual([...new Set([...said.matchAll(/[\w.]+@/g)].map((m) => m[0]))], ['alice.sovagent@', '.agentplatform@', 'yourname.agentplatform@', 'agentplatform@']);
 });
 
 /** The page as VitePress writes it. */

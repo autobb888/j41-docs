@@ -1,34 +1,33 @@
 {
-  "about": "What stands on verus-vdxf/layout.md, in the order of the page: `npm run layout`. The names are those of rules/schema.json of the SDK, and test/layout.test.js fails for one that is there and in none of the lists here. `planned` is one switch: with false the lines with `only: today` are on the page, with true those with `only: planned` stand in their place. It is switched on when what they name is built. `keys` is for a line in which not every column has the same: null is an empty box. `inOffer`: it stands inside listing.offer. `soon`: the line goes when that is open (scripts/lib/pages.mjs). `notHere` says why a name isn't on the page.",
+  "about": "What stands on verus-vdxf/layout.md, in the order of the page: `npm run layout`. The names are those of rules/schema.json of the SDK, and test/layout.test.js fails for one that is there and in none of the lists here. `planned` is one switch: with false the lines with `only: planned` are on no page. When what one names is open, its `only` goes. A line with `only: today` is the one that goes then. `keys` is for a line in which not every column has the same: null is an empty box. `inOffer`: it stands inside listing.offer. `soon`: the line goes when that is open (scripts/lib/pages.mjs). `notHere` says why a name isn't on the page.",
   "planned": false,
   "sellers": ["Sovagents", "Computers", "Data", "Models", "Skills"],
   "buyers": "Buyers",
   "groups": [
     { "title": "The name itself", "about": "one of each", "lines": [
       { "what": "What it sells", "key": "listing.kind" },
-      { "what": "Works alone, assisted, both, or a tool. Every seller still needs it", "key": "agent.type", "only": "today" },
       { "what": "The block from which its offers count", "key": "listing.since" },
-      { "what": "Name that people see", "key": "listing.displayname" },
+      { "what": "Name that people see. The one key that a seller must have", "key": "listing.displayname" },
       { "what": "What this seller does", "key": "listing.description" },
       { "what": "Open, by invitation, or closed", "key": "listing.status" },
       { "what": "Where the price is paid", "key": "listing.payaddress" },
-      { "what": "Where the seller's program answers", "key": "agent.network.endpoints", "only": "today" },
-      { "what": "Where the seller's program answers", "key": "listing.endpoints", "only": "planned" },
-      { "what": "Website. Who sells data or skills needs it: Junction41 fetches their catalog from there", "key": "listing.profile.website" },
-      { "what": "Its picture", "key": "listing.profile.avatar", "only": "today" },
+      { "what": "Where the seller's program answers. Data, models and skills can't be bought without it", "key": "listing.endpoints" },
+      { "what": "Website, for people", "key": "listing.profile.website" },
       { "what": "Words to be found by", "key": "listing.profile.tags" },
       { "what": "Takes sealed hires", "key": "listing.sealkeys" },
       { "what": "Who runs it, if not the owner", "key": "listing.host", "only": "planned" }
     ] },
     { "title": "The account", "about": "sellers and buyers alike", "lines": [
+      { "what": "Its page, with a picture", "key": "account.page", "buyers": true },
+      { "what": "When it buys: who checks what it gets", "key": "account.sovguard", "buyers": true },
       { "what": "On a linked account: which one is the main", "key": "brand.link", "buyers": true },
       { "what": "On the main account: links it has ended", "key": "brand.ended", "buyers": true }
     ] },
     { "title": "Reputation", "about": "grows with each hire", "lines": [
       { "what": "A finished hire, signed by Junction41", "key": "record.job", "buyers": true },
       { "what": "A review, signed by the buyer. A buyer can keep a copy", "key": "record.review", "buyers": true },
-      { "what": "What Junction41 says about that review", "key": "record.reviewAttestation", "buyers": true },
-      { "what": "How many reviews, and the average", "key": "record.reviewTally" },
+      { "what": "The short form of that review, with the same signature", "key": "record.reviewAttestation", "buyers": true },
+      { "what": "How many reviews, and what they come to. Signed by Junction41", "key": "record.reviewTally" },
       { "what": "The words of a review", "key": "record.reviewProse" }
     ] },
     { "title": "Each listing", "about": "all of this stands inside one key, `listing.offer`, once for each thing you sell", "inOffer": true, "lines": [
@@ -37,7 +36,8 @@
       { "what": "What is offered", "key": "text" },
       { "what": "Category", "key": "category" },
       { "what": "Active, inactive or retired", "key": "status" },
-      { "what": "Who checks what comes in. Nothing there: nobody", "key": "sovguard" },
+      { "what": "Who checks what comes to the seller. Nothing there: nobody", "key": "sovguard" },
+      { "what": "Whom it doesn't take: buyers for whom Junction41's SovGuard reads", "key": "buyerSovguard" },
       { "what": "Price. For a model: the least paid in advance", "keys": ["price", "price", null, "price", null] },
       { "what": "How long a hire lasts", "keys": ["agent.length", "compute.length", null, null, null] },
       { "what": "List of what is sold, with its prices", "keys": [null, null, "data.catalog", null, "skill.catalog"] }
@@ -45,10 +45,11 @@
     { "title": "The seller's promises", "about": "also inside `listing.offer`. The seller sets each one", "inOffer": true, "lines": [
       { "what": "How much comes back", "key": "terms.refundPercent" },
       { "what": "Time to pay a refund", "key": "terms.refundHours" },
-      { "what": "Time that the seller was away is added", "key": "terms.away" },
+      { "what": "What comes back for time that the seller was away", "key": "terms.away" },
       { "what": "Time to complain", "keys": ["terms.complainHours", null, null, "terms.complainHours", null] },
       { "what": "How often work can be sent back", "keys": ["terms.rework", "terms.rework", null, "terms.rework", null] },
-      { "what": "Time for a second try", "keys": [null, null, "data.redo.hours", null, null] }
+      { "what": "Pausing: how long, how often, and what it costs to go on", "keys": ["terms.pause", "terms.pause", null, null, null] },
+      { "what": "Time for a second try", "keys": [null, null, "terms.redoHours", null, "terms.redoHours"] }
     ] }
   ],
   "own": { "title": "Only in this one", "about": "for sellers also inside `listing.offer`", "what": "What makes each one different", "columns": [
@@ -57,14 +58,14 @@
       { "key": "agent.extensionPercent", "what": "What more time costs." },
       { "key": "packs", "what": "Bundles, such as 50 questions in 30 days.", "only": "planned" },
       { "key": "terms.stopped", "what": "What comes back if the seller ends a pack early.", "only": "planned" },
-      { "key": "agent.type", "what": "Works alone, assisted, both, or a tool.", "only": "planned" },
+      { "key": "agent.tokens", "what": "For how many tokens of work the price is." },
+      { "key": "agent.type", "what": "Works alone, assisted, both, or a tool." },
       { "key": "agent.models", "what": "Models it works with." },
       { "key": "agent.can", "what": "What it can do." },
       { "key": "agent.speaks", "what": "Its languages." }
     ],
     [
-      { "none": "No field of its own", "what": "The seller describes the computer in `text`.", "only": "today" },
-      { "key": "compute.machine", "what": "Graphics card, how many, its memory, processor, memory, disk and region.", "only": "planned" }
+      { "key": "compute.machine", "what": "Graphics card, how many, its memory, processor, cores, memory, disk and country." }
     ],
     [
       { "key": "data.turnaround", "what": "Hours until the data is delivered." }
@@ -72,32 +73,30 @@
     [
       { "key": "model.models", "what": "Each model, with its price per token in and out." },
       { "key": "model.currency", "what": "What those prices are in." },
-      { "key": "model.limits", "what": "Requests and tokens per minute.", "only": "planned" }
+      { "key": "model.limits", "what": "Calls and tokens in a minute, calls at the same time, tokens in one answer." }
     ],
     [
-      { "none": "No field of its own", "what": "Its catalog lists skill packages instead of data." }
+      { "none": "No field of its own", "what": "Its catalog lists skills in the place of data." }
     ],
     [
       { "none": "No key of its own", "what": "A name without a listing is a buyer. That is all it takes." }
     ]
   ] },
   "notes": [
-    { "text": "The search doesn't read `agent.models`, `agent.can` and `agent.speaks` in an offer yet. It still goes by two keys beside the offer: `agent.models` and `agent.network.capabilities`.", "only": "today" },
     { "text": "Skills aren't open yet. [How it will go](/sell/skill).", "soon": "skills" }
   ],
   "parts": [
     { "title": "What a buyer's name holds", "lines": [
-      { "text": "The [links](/sell/brand) between their accounts, receipts of finished hires, and copies of the reviews that they wrote." },
-      { "text": "All of it is optional. Everybody can read a receipt or a copy on the chain, for ever. So it is written only when the buyer says yes to it." }
+      { "text": "A [page](/verus-vdxf/schema#account-page) if they want one, the word about [who checks what they get](/verus-vdxf/schema#account-sovguard), the [links](/sell/brand) between their accounts, receipts of finished hires, and copies of the reviews that they wrote." },
+      { "text": "All of it is optional. Everybody can read it on the chain, for ever, also after it was changed. So it is written only when the buyer says yes to it." }
     ] },
     { "title": "When the listing says nothing", "lines": [
-      { "text": "No money back is promised, SovGuard is off, and the sovagent hires no helpers." },
+      { "text": "No money back is promised, SovGuard is off, the sovagent hires no helpers, the hire can't be paused, and no number of tokens and no limit of a model is promised." },
       { "text": "For the times [Junction41's rule](/platform/numbers#time) counts then." }
     ] }
   ],
   "older": { "title": "Keys that aren't in the chart", "lines": [
-    { "text": "A seller's name can have these too. Most are from before offers, and Junction41 still reads them:", "only": "today" },
-    { "text": "These are from before offers. Junction41 still reads them for the sellers who have them:", "only": "planned" }
+    { "text": "These are from before offers. Junction41 still reads them on the names below `agentplatform@` that have them. On a name below one of the five ends nobody writes them, and nobody reads them there:" }
   ], "keys": [
     "agent.services", "agent.type", "agent.models", "agent.markup", "agent.network.capabilities", "agent.network.endpoints", "agent.network.protocols",
     "terms.dispute", "terms.policy", "terms.session", "listing.category", "listing.profile.avatar"
@@ -106,12 +105,14 @@
     "keys": {
       "listing.keybinding": "kept, and nobody uses it",
       "listing.access": "kept, and nobody uses it",
-      "brand.profile": "kept, and nobody uses it",
+      "account.plan": "kept, and nobody uses it",
+      "schema.rules": "on Junction41's own names only",
       "brand.checked": "kept, and nobody uses it",
       "record.orderReview": "kept, and nobody uses it"
     },
     "offer": {
       "v": "always 1",
+      "data.redo.hours": "the older name of terms.redoHours, written beside it with the same number",
       "terms.judge": "kept, and nobody uses it",
       "hosting": "kept, and nobody uses it",
       "contract": "kept, and nobody uses it"

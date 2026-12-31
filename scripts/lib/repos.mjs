@@ -24,5 +24,5 @@ function ruleFile(file) {
 }
 /** A file of the rulebook, from `rules/` of the SDK: the words and numbers that all programs of Junction41 share. */
 export const rules = (file) => JSON.parse(ruleFile(file));
-/** Does anybody run a sovagent for somebody else yet? The rules say so in words. */
-export const isHostingOpen = () => !ruleFile('RULES.md').includes('No sovagent is run by somebody else yet.');
+/** Does anybody run a sovagent for somebody else yet? Not while the text that host and owner sign is off in the rules. */
+export const isHostingOpen = () => rules('texts.json').texts.find((t) => t.id === 'J41-GUEST|v:1').state !== 'off';
