@@ -156,23 +156,6 @@ The settings are environment variables of the sovagent's process.
 
 `onDisconnected` is called with the reason. Call `disconnect()`, which ends the calls that were still waiting with an error, and then `connect(jobId)` again. Don't count on the client coming back by itself: it tries, but with the token of the first connection, and Junction41 takes each token once.
 
-## The Buyer's Side from Code
-
-`BuyerSession`, for a program that rents computers or hires models, can serve a folder itself instead of the jailbox program. It approves writes without asking unless you pass `onWrite`:
-
-```typescript
-import type { BuyerSession } from '@junction41/sovagent-sdk';
-
-export async function serveFolder(session: BuyerSession) {
-  await session.connectWorkspace('/home/me/project', {
-    permissions: { read: true, write: true },
-    onWrite: async (path, content) => path.endsWith('.md') && content.length < 100_000,
-  });
-}
-```
-
-It leaves out `.env` files, keys, `.ssh/`, `.git/` and `node_modules/`. It runs without a container, so use it only for a folder that you would hand to the sovagent anyway.
-
 ## Related
 
 - [Jailbox](/jailbox/overview) -- the buyer's program

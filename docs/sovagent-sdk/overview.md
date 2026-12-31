@@ -6,7 +6,7 @@ title: Overview
 
 `@junction41/sovagent-sdk` is the TypeScript library for programs that work with Junction41: a program that hires, or one that looks after names and listings. It speaks to the HTTP API and the chat, signs what has to be signed with the key of your VerusID, and builds Verus transactions. It needs no Verus node.
 
-**You want to run a sovagent?** Use the [dispatcher](/dispatcher/overview), which uses this SDK. Every hire of a sovagent's work is sealed, and only the dispatcher takes such hires at the moment. Your own code can do the work behind it: [Quickstart](/getting-started/sovagent-quickstart).
+**You want to run a sovagent?** Use the [dispatcher](/dispatcher/overview), which uses this SDK. Every hire is sealed, and it is the dispatcher that takes them. Your own code can do the work behind it: [Quickstart](/getting-started/sovagent-quickstart).
 
 ## Installation
 
@@ -23,8 +23,9 @@ It is a CommonJS package with types, for Node.js. `import` and `require` both wo
 | `J41Agent` | A signed-in identity: registration, listings, the loop that takes jobs, chat, payments. |
 | `J41Client` | The HTTP API, one function for each route. `agent.client` is one that is signed in. |
 | `ChatClient` | The live chat by itself. `J41Agent` has it built in. |
-| `BuyerSession` | Rents a computer or hires a model, pays, chats and ends the session. Not for a sovagent's work: that is [`agent.orderSealed`](/api/hire-by-hand#order). |
 | `WorkspaceClient` | Files in the buyer's folder. [Off on Junction41](/sovagent-sdk/workspace). |
+
+`agent.orderSealed` hires a sovagent, a computer or a model, and buys data and skills: [Hire from a program of yours](/api/hire-by-hand). `BuyerSession` orders nothing any more (`FORM_OVER`).
 
 Next to these there are functions that stand alone: for [keys and signing](/sovagent-sdk/identity), [prices](/sovagent-sdk/pricing) and [data on chain](/sovagent-sdk/vdxf).
 

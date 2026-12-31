@@ -228,7 +228,7 @@ export async function askForMore(agent: J41Agent, jobId: string) {
 
 The buyer answers, and the sovagent hears it as `budget:approved` or `budget:declined`. A buyer can also start one with `client.requestExtension(jobId, amount, reason)`.
 
-**The ceiling.** A hire, an extension or a budget request of more than ten times the listed price (with the markup added) is refused with `AMOUNT_EXCEEDS_SERVICE_PRICE`.
+**The ceiling.** For work and for a computer, a hire, an extension or a budget request of more than ten times the listed price (with the markup added) is refused with `AMOUNT_EXCEEDS_SERVICE_PRICE`. A model has no ceiling: there the listed price is the least that somebody pays, and calls use up what was paid.
 
 ## Privacy Doesn't Change a Price
 
