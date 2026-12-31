@@ -32,6 +32,7 @@ npm run test:built   # after a build: every address that these docs ever had sti
 | `npm run check:readers` | who can read what, against `rules/readers.json` | the SDK beside this one |
 | `npm run check:forms` | the texts that are signed, against `rules/texts.json` | the SDK beside this one |
 | `npm run check:door` | the states, reasons and codes of the local door, against `rules/door.json` | the SDK beside this one |
+| `npm run check:layout` | the keys on `verus-vdxf/layout.md`, against `rules/schema.json` | the SDK beside this one |
 | `npm run check:api` | the addresses for warnings, wanted data, brands, skills and packs, against `rules/api.json` | the SDK beside this one |
 | `npm run walk` | types the commands of each page with `walk: machine`, and compares what comes back | Docker, and the dispatcher with its packages beside this one |
 | `npm run check:code`, and `npm test` with all repos | all of it, also the settings and the events | the server's repo too, which isn't public |
@@ -50,6 +51,13 @@ If you write a number into a sentence that the test doesn't know yet, add the se
 
 The tables of `sealed-hires/what-junction41-can-see.md` come from `rules/readers.json` of the SDK, as the lines on the website and in the programs do.
 `npm run readers` writes them.
+
+## The keys side by side
+
+The chart on `verus-vdxf/layout.md` is made from `scripts/layout-words.json`: which kind of seller has which key, and what a buyer has. `npm run layout` writes it,
+and counts the keys for the sentence above it. A key that is new in `rules/schema.json` of the SDK gets a line there, or under `notHere` the reason why it isn't on the page:
+until then `npm run check:layout` is red. What isn't built yet stands there with `only: "planned"` and is on no page. The one word `planned` at the top shows it, in place of the lines with
+`only: "today"`. A name that isn't in the SDK's public list yet stays out of the file.
 
 ## The menu
 

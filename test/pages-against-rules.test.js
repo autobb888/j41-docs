@@ -18,7 +18,8 @@ const noSdk = sdk ? false : 'no SDK beside this repo';
 const noBackend = backend ? false : 'no backend beside this repo';
 const noDispatcher = dispatcher ? false : 'no dispatcher beside this repo';
 
-const page = (name) => fs.readFileSync(path.join(HOME, 'docs', name), 'utf8');
+/** A page without the marks that stand behind a name in a table: `listing.kind`{#key-listing-kind}. */
+const page = (name) => fs.readFileSync(path.join(HOME, 'docs', name), 'utf8').replace(/(?<=`)\{#[\w-]+\}/g, '');
 const has = (name, ...texts) => { for (const t of texts) assert.ok(page(name).includes(t), `${name} doesn't say: ${t}`); };
 const hasNot = (name, ...texts) => { for (const t of texts) assert.ok(!page(name).includes(t), `${name} still says: ${t}`); };
 /** The number that a line of the backend has. A line that is gone is a failure: then somebody has to look at the pages. */

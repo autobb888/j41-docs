@@ -46,3 +46,145 @@
     color: var(--vp-c-text-2);
   }
 }
+
+/* The chart of verus-vdxf/layout.md: the keys of each kind of seller and of a buyer, side by side. markdown.mjs puts it into a box of its own, which moves
+   sideways where the screen is narrower than the chart. So the page never does. */
+.vp-doc .side-by-side {
+  --chart: 940px;
+  margin: 24px 0;
+  overflow-x: auto;
+}
+
+.vp-doc .side-by-side table {
+  display: table;
+  width: 100%;
+  min-width: var(--chart);
+  margin: 0;
+  overflow: visible;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 4px 3px;
+}
+
+.vp-doc .side-by-side tr,
+.vp-doc .side-by-side tr:nth-child(2n) {
+  border: 0;
+  background: none;
+}
+
+.vp-doc .side-by-side th,
+.vp-doc .side-by-side td {
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.4;
+  vertical-align: top;
+}
+
+.vp-doc .side-by-side thead th {
+  padding: 10px 8px;
+  font-size: 15px;
+  color: var(--vp-c-bg);
+  background: var(--vp-c-text-1);
+}
+
+.vp-doc .side-by-side th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  padding-left: 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-bg);
+  box-shadow: 0 0 0 4px var(--vp-c-bg);
+}
+
+.vp-doc .side-by-side thead th:first-child {
+  width: 18%;
+  vertical-align: bottom;
+}
+
+.vp-doc .side-by-side .group th {
+  position: static;
+  padding-top: 24px;
+  box-shadow: none;
+}
+
+/* A heading is as wide as the chart. Its words stay in sight, and end where the screen does. */
+.vp-doc .side-by-side .group div {
+  position: sticky;
+  left: 0;
+  width: fit-content;
+  max-width: calc(100vw - 56px);
+}
+
+.vp-doc .side-by-side .group strong {
+  margin-right: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc .side-by-side td {
+  background: var(--vp-c-default-soft);
+}
+
+.vp-doc .side-by-side td:empty {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--vp-c-divider);
+}
+
+.vp-doc .side-by-side td code,
+.vp-doc .side-by-side .group code {
+  padding: 0;
+  font-size: 12px;
+  color: var(--vp-c-text-1);
+  background: none;
+}
+
+.vp-doc .side-by-side td a {
+  text-decoration: none;
+}
+
+.vp-doc .side-by-side td a:hover code {
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
+}
+
+.vp-doc .side-by-side tr:last-child td {
+  padding: 10px 8px;
+  background: var(--vp-c-yellow-soft);
+}
+
+/* What only one kind has: each key on a line of its own, with its words below it. */
+.vp-doc .side-by-side tr:last-child td strong {
+  display: block;
+  margin-top: 12px;
+}
+
+.vp-doc .side-by-side tr:last-child td strong:first-child {
+  margin-top: 0;
+}
+
+/* From here on the whole chart is in sight, and its first line stays below the bar at the top. */
+@media (min-width: 1340px) {
+  .vp-doc .side-by-side {
+    overflow: visible;
+  }
+
+  .vp-doc .side-by-side thead th,
+  .vp-doc .side-by-side thead th:first-child {
+    position: sticky;
+    top: var(--vp-nav-height);
+    z-index: 2;
+    box-shadow: 0 0 0 4px var(--vp-c-bg);
+  }
+}
+
+@media (max-width: 767px) {
+  .vp-doc .side-by-side thead th:first-child {
+    width: 126px;
+  }
+}

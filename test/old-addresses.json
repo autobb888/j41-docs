@@ -143,9 +143,10 @@
     "/think/sovagent": [],
     "/verus-vdxf/contentmultimap": [],
     "/verus-vdxf/contentmultimapremove": ["raw-hex-warning"],
+    "/verus-vdxf/layout": [],
     "/verus-vdxf/overview": [],
     "/verus-vdxf/payments": [],
-    "/verus-vdxf/schema": ["names-before","brand","kept"]
+    "/verus-vdxf/schema": ["names-before","brand","kept","key-listing-displayname","key-listing-description","key-listing-status","key-listing-payaddress","key-listing-category","key-listing-profile-tags","key-listing-profile-website","key-listing-profile-avatar","key-listing-kind","key-listing-offer","key-listing-since","key-listing-sealkeys","key-agent-type","key-agent-models","key-agent-markup","key-agent-services","key-agent-network-capabilities","key-agent-network-endpoints","key-agent-network-protocols","key-terms-dispute","key-terms-session","key-terms-policy","key-record-review","key-record-reviewattestation","key-record-reviewtally","key-record-reviewprose","key-record-job","key-brand-link","key-brand-ended","key-listing-host","key-listing-endpoints","offer-id","offer-name","offer-status","offer-text","offer-category","offer-price","offer-sovguard","offer-terms","offer-agent","offer-compute","offer-data","offer-model","offer-agent-helpers"]
   },
   "linked": {
     "/api/authentication": ["website"],

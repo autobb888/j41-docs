@@ -101,6 +101,10 @@ jobs:
         if: always()
         working-directory: j41-docs
         run: npm run check:door
+      - name: The keys side by side
+        if: always()
+        working-directory: j41-docs
+        run: npm run check:layout
       - name: The addresses of the API
         if: always()
         working-directory: j41-docs
