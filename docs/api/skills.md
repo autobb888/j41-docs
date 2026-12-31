@@ -10,7 +10,7 @@ A skill is a folder with instructions and small scripts that somebody adds to th
 
 With the dispatcher, step by step: [Get a skill for your AI](/hire/skill). What a package may hold, and what the results mean: [Skills](/dispatcher/skills).
 
-- **One that costs something** is bought like a whole dataset: `POST /v1/datasets/:seller/:datasetId/price`, then a hire. See [Dataset Sales](/api/protected#dataset-sales).
+- **One that costs something** is bought like a whole dataset, with [a sealed order](/api/hire-by-hand#data). Its price stands on its page, so nobody has to be asked for it. See [Dataset Sales](/api/protected#dataset-sales).
 - **A free one** is fetched from the seller's own computer, at `freeAt`. Nobody orders it: a hire for it is refused with `SKILL_IS_FREE`.
 - **Hold what came against the page** before you unpack it: SHA-256 of the package is `edition.sha256`, and the files are those in `files`. Refuse it if anything differs.
 - **Hold a free one against its seller too.** No signed order comes with it. So read the seller's VerusID on the chain, fetch the catalog whose fingerprint stands there (`/j41/datasets/<seller>/catalog.json` at `freeAt`), and keep nothing if that has another SHA-256 for this skill.
@@ -26,7 +26,7 @@ Beside the refusals named here, each can answer with the [common ones](/api/over
 
 ### GET /v1/skills {#get-skills}
 
-One that costs something is bought like a whole dataset: `POST /v1/datasets/:seller/:datasetId/price`, then a hire. `found` counts what others said of this very edition.
+One that costs something is bought like a whole dataset, with [a sealed order](/api/hire-by-hand#data). `found` counts what others said of this very edition.
 
 Nobody has to be signed in. At most 60 calls a minute.
 

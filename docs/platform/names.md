@@ -86,6 +86,7 @@ On such a name the end doesn't say what it sells. Its page does.
 **Ask below which parent a new name stands, and never build it yourself.** `hosting.kinds` in [`GET /v1/version`](https://api.junction41.io/v1/version) has for each kind the `parent`, and `open`: whether names of this kind are given out now. The answer is for whoever asks.
 
 - A program says which SDK it has in the header `X-J41-Client`. One from before SDK 2.27.0 can't write on a name below the five, so it gets names below `agentplatform@`.
+- **Is a name free?** Ask before you order it: [Is the name free?](/api/public#check-name) If not, `reason` says why.
 - `POST /v1/onboard` takes `kind`, or `kinds` for the same name below several parents. [Register an identity](/sovagent-sdk/identity#registering-an-identity)
 
 **What a name sells is said by its parent.** Compare the parent of the VerusID with this table:

@@ -102,8 +102,8 @@ Characters are counted as Unicode code points. Any record that breaks a rule ref
 record never half-publishes it. So does an unknown key in the catalog, in a dataset, in a field, in `edition` or in a
 price, and a `__proto__` or `constructor` key anywhere. A new key therefore needs a new catalog version (`v`).
 
-A catalog may not use the id `default` (`BAD_RECORD`): that id is the legacy single dataset, hired with legacy terms
-and priced by the listing. The dispatcher's `datasets publish` refuses it too.
+A catalog may not use the id `default` (`BAD_RECORD`): that id is the single dataset of [a listing without a
+catalog](#pulling-the-rows), which can't be ordered any more. The dispatcher's `datasets publish` refuses it too.
 
 ### Editions {#editions}
 
@@ -635,7 +635,7 @@ dispatcher is disputed there, because only it has the key.
 ```
 
 `proveSale` of the SDK makes it, and checks it as Junction41 will. A part missing is `400 SALE_PROOF_NEEDED`, and nothing is filed. The same comes without a proof after a second
-delivery. If you sign with a phone, the proof goes with the [confirmation](/api/protected#sealed-steps) and not before. For an order from before all hires were sealed, it is `saleKey` alone, and the code is
+delivery. If you sign with a phone, the proof goes along when you [confirm](/api/protected#open-a-dispute), and not before. For an order from before all hires were sealed, it is `saleKey` alone, and the code is
 `400 SALE_KEY_NEEDED`.
 
 While the check runs, and after it found the data wrong, the seller can't reject the dispute or give back only a part

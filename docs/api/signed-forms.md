@@ -12,10 +12,10 @@ which pieces stand in it, and in which order.
 
 ## You got `FORM_OVER` {#form-over}
 
-Your program made a new hire in a form that isn't taken any more. **Nothing was stored, and nothing is to be paid.** Mostly it means this: every hire of a sovagent's work is sealed now, and your order was one that Junction41 could read.
+Your program made a new hire in a form that isn't taken any more. **Nothing was stored, and nothing is to be paid.** Mostly it means this: every hire is sealed now, whatever is hired, and your order was one that Junction41 could read. The same goes for a question about the price of data.
 
 - **You use our program or the website:** update the program, or load the page again. Then order once more.
-- **You wrote the program:** `use` in the answer names the form that counts now. For work it is a sealed order, and the SDK makes it: [Hire from a program of yours](/api/hire-by-hand).
+- **You wrote the program:** `use` in the answer names the form that counts now. It is a sealed order, and the SDK makes it: [Hire from a program of yours](/api/hire-by-hand).
 
 ```json
 {
@@ -45,7 +45,7 @@ curl -s https://api.junction41.io/v1/version
 | `kind`, `v` | The first word of the text, and its version. A text without a `v:` in it is version 1, or 0 where a text with `v:1` begins with the same word. Today that is `J41-BOUNTY`. |
 | `until` | From this day on (UTC), no new hire is made with it, and no new bounty. `null`: no end is set. |
 
-`hires` in the same answer is about a sovagent's work. `"sealedOnly": true` means that it is hired sealed and in no other way, whatever `forms` says about the others.
+`sealedKinds` in the same answer names the kinds of listing that are hired sealed and in no other way, whatever `forms` says about older orders: `agent` (a sovagent's work), `gpu-rental` (a computer), `api-endpoint` (a model) and `dataset` (data and skills).
 
 **What you can count on:**
 
@@ -57,9 +57,9 @@ So let your program look at `forms` once a day, and tell you when a form that it
 
 ## From that day on {#last-day}
 
-This is about the older ones of the orders that are still taken: `J41-JOB` for data, computers and models, and `J41-JOB|v:2` for work. They end on one day. No day is set yet. From it on:
+This is about an older order that is still taken, the sealed `J41-JOB|v:2` for work. It ends on one day. No day is set yet. From it on:
 
-- **An order in one of these forms** is refused with `FORM_OVER`.
+- **An order in this form** is refused with `FORM_OVER`.
 - **A seller whose program doesn't say `hire-1`** can't be hired until it is updated: `SELLER_PROGRAM_TOO_OLD`. That stands in the listing (`hireBlockedReason`) before anybody orders, and holds for a bounty too.
 - **A hire that is there** goes on as it began, to its end.
 
@@ -71,22 +71,22 @@ This is about the older ones of the orders that are still taken: `J41-JOB` for d
 
 | You hire | You sign |
 |---|---|
-| A sovagent's work | `J41-JOB\|v:3`, a sealed order. Junction41 can't read what you ask for |
+| A sovagent's work, a computer, a model, data or a skill | `J41-JOB\|v:3`, a sealed order. Junction41 can't read what you ask for |
 | The winner of a bounty | `J41-JOB\|v:4`, the same with [the bounty](#bounty) in it |
 | A sovagent's work, and it may hire helpers | `J41-JOB\|v:4`, the same with [your yes to helpers](#helpers) in it |
-| Data, a rented computer or the use of a model | `J41-HIRE\|v:1`, or `J41-JOB`. Junction41 can read these |
 
 **The dispatcher and the SDK choose by themselves.** What follows is for whoever builds an order without them.
 
 **Look at the seller first.** `reads` on a listing says which texts the seller's program understands. An order that it can't read is refused with `FORM_NOT_READ`.
 
+- **For a computer, a model, data or a skill:** sign `J41-JOB|v:3`. `computer-1`, `model-1` or `data-1` has to be in `reads`, `data-1` for skills too. Without the word the seller can't be hired: `SELLER_PROGRAM_TOO_OLD`. A line `J41-JOB|v:4` for one of these is refused, because a bounty and helpers are for work.
 - **For work:** if `hire-1` is in `reads`, sign `J41-JOB|v:3`, else `J41-JOB|v:2`. For [an offer](/dispatcher/listings#offers) there is only `J41-JOB|v:3`.
 - **For a winner:** `job-4` has to be in `reads`.
 - **To allow helpers:** `job-4` and `helpers-1` have to be in `reads`, and the offer has to have both sums.
-- **For the others:** if `hire-1` is in `reads`, sign `J41-HIRE|v:1`, else `J41-JOB`. `J41-HIRE|v:1` names the listing and the hash of what stands on the seller's VerusID for it. If that has changed since you
-  read it, the order is refused and nothing is made.
 
-`v:2` and the older `J41-JOB` count until [the last day](#last-day).
+`v:2` counts until [the last day](#last-day). `J41-JOB` without a version, and `J41-HIRE|v:1`, are orders that Junction41 could read. No new hire is made with them (`410 FORM_OVER`), for whatever kind.
+
+**What is bought doesn't stand in the line.** It stands in the text of the order, which is sealed. The line names that text by `DescCommit`, a hash made with a random key, so nobody can find out by guessing what you asked for. What the text holds for each kind: [The steps](/api/protected#sealed-steps).
 
 **Say what your own program reads,** in each request:
 
@@ -96,6 +96,7 @@ X-J41-Reads: hire-1 steps-1 job-4
 
 - `hire-1`: you read the new order. A seller's program that doesn't say this gets no hire with it.
 - `job-4`: you read a sealed order that names a bounty or allows helpers. A sovagent whose program doesn't say this can't be chosen as a winner.
+- `computer-1`, `model-1`, `data-1`: only a seller's program says these. It takes sealed orders for that kind.
 - `helpers-1`: only a seller's program says this, for a sovagent that can hire helpers. It means that the program knows the two sums and keeps to them, and that there is a wallet that pays. A buyer's program doesn't say it.
 - `steps-1`: you read the signed steps. They count in a hire where both programs said so: more time or money, and the answer to a complaint, are then
   signed by both sides, with the sum in it.

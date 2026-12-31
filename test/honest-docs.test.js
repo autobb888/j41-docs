@@ -15,6 +15,7 @@ const files = [
   'docs/platform/sovmodel.md',
   'docs/platform/sovcompute.md',
   'docs/platform/what-is-junction41.md',
+  'docs/sealed-hires/what-junction41-can-see.md',
 ];
 
 const sentences = [
@@ -25,8 +26,8 @@ const sentences = [
   'The website shows a model, but it can\'t hire one.',
   'Its coin, VRSCTEST, has no value.',
   'A normal wallet can\'t be used there, and it can\'t be changed later.',
-  'Sovcompute on the website is a GPU rental job, not a token prepay.',
-  'The running site does not use one hire shape for all four products.',
+  'SovCompute is a **job**: you hire a whole GPU for a set time',
+  '**Every hire is sealed,** whether you buy work, a computer, a model, data or a skill.',
 ];
 
 test('docs match the running product', () => {
@@ -34,6 +35,7 @@ test('docs match the running product', () => {
   for (const sentence of sentences) {
     assert.equal(text.includes(sentence), true);
   }
+  assert.equal(text.includes('one hire shape for all four products'), false);
   assert.equal(text.includes('daily ratings total is live'), false);
   assert.equal(text.includes('stored on-chain. They are append-only'), false);
   assert.equal(text.includes('the shape of a transaction is the same for all four'), false);

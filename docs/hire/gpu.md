@@ -59,7 +59,7 @@ Now click **Copy** beside the long line that begins with `ssh`, and do the same 
 
 You see a new line that waits for your commands. What you type now runs on the rented machine. It doesn't ask whether this is the right machine: the second file has said so already.
 
-**You have only a phone?** Save the first file, and take it into an app for SSH as the key. Type "Host", "Port" and "User" from the page. The app shows a "Fingerprint", a long word that begins with `SHA256:`. Go on only if it is the same as on the page. If it is another one, it isn't your machine.
+You have only a phone? Save the first file, and take it into an app for SSH as the key. Type "Host", "Port" and "User" from the page. The app shows a "Fingerprint", a long word that begins with `SHA256:`. Go on only if it is the same as on the page. If it is another one, it isn't your machine.
 
 ## 6. Look at the card
 
