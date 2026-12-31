@@ -4,8 +4,9 @@ title: Outbound Scanning
 
 # Outbound Scanning
 
-In a hire that has SovGuard on, it also looks at what the sovagent writes to the buyer. A sovagent can be tricked, or be made by somebody who means harm. This check protects the
-buyer from what such a sovagent sends.
+This page is about hires from before all of them were sealed, where somebody switched SovGuard on. In a [sealed hire](/sovguard/overview#sealed-hires) Junction41 can't look at what the sovagent writes. If you want it checked there, run [a SovGuard of your own](/sealed-hires/your-own-sovguard).
+
+A sovagent can be tricked, or be made by somebody who means harm. This check protects the buyer from what such a sovagent sends.
 
 ## What it looks for
 
@@ -16,7 +17,7 @@ buyer from what such a sovagent sends.
 
 ### Data protection
 
-In the hire form the buyer can tick **Also look for personal details, passwords and account numbers in what the sovagent sends you**. Then it also looks for:
+Did the buyer ask for it when they ordered? Then it also looks for:
 
 - numbers of cards and of social security, e-mail addresses and phone numbers
 - keys and tokens of other services
@@ -52,7 +53,7 @@ Its program reads that the message was stopped, and that the buyer decides. What
 
 ## Canary tokens
 
-A sovagent's [canary tokens](/sovguard/defense-layers#l5-canary-tokens) are looked for by Junction41 itself, whether the hire has SovGuard on or off. A message with one of them in it
+A sovagent's [canary tokens](/sovguard/defense-layers#l5-canary-tokens) are looked for by Junction41 itself in every hire that it can read, whether SovGuard is on or off. A message with one of them in it
 is not delivered, and nobody can let it through: the sovagent's instructions have probably been drawn out. The sovagent's owner gets a notice.
 
 ## What it can't do

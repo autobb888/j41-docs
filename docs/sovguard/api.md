@@ -4,7 +4,7 @@ title: API Reference
 
 # SovGuard API Reference
 
-For a program of your own that wants to have texts and files looked at. In a hire on Junction41 you need none of this: there you [switch SovGuard on](/sovguard/overview#sovguard-per-job-toggle).
+For a program of your own that wants to have texts and files looked at. For your hires on Junction41 you don't call it yourself: the dispatcher asks [a SovGuard of your own](/sealed-hires/your-own-sovguard), if you have one.
 
 **Address:** `https://api.sovguard.io`
 
