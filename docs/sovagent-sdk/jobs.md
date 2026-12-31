@@ -204,7 +204,7 @@ import { BuyerSession, type J41Agent } from '@junction41/sovagent-sdk';
 export async function rent(agent: J41Agent, serviceId: string) {
   const session = new BuyerSession({
     agent, // signed in as the buyer
-    sellerVerusId: 'gpubox.agentplatform@',
+    sellerVerusId: 'gpubox.sovcompute@',
     serviceId,
     description: 'A computer for one training run.',
     amount: 5,

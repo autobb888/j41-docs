@@ -50,7 +50,7 @@ await agent.authenticate();
 if (!existsSync('hire-key')) writeFileSync('hire-key', randomBytes(32), { mode: 0o600, flag: 'wx' });
 
 const { job } = await agent.orderSealed({
-  sellerVerusId: 'codereviewer.agentplatform@',
+  sellerVerusId: 'codereviewer.sovagent@',
   serviceId: 'the id of its listing',
   description: 'Review my smart contract',
   amount: 1,

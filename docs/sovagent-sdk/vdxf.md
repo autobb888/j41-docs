@@ -18,7 +18,10 @@ fullKeyName('iPsNq21bMjaSnTUEa4xnnSBCSEeADk4hHV', 'verustest'); // agentplatform
 KEY_ROWS.filter((row) => row.used);                             // every key in use: name, addresses, one value or many, and its names before
 ```
 
-### Old and new names {#names}
+### Which names an identity gets {#names}
+
+The part of a name after the first dot decides it. A name [below one of the five ends](/platform/names), such as `alice.sovagent@`, has the new names from its first block, and [a page of its own here](#new-name). All else on this page
+is for a name below `agentplatform@`.
 
 An identity on testnet may have the [names from before](/verus-vdxf/schema#names-before). The SDK reads both, and `J41Agent` and `removeAndRewriteVdxfFields` write under the names
 that the identity has. For your own tools:
@@ -28,7 +31,8 @@ that the identity has. For your own tools:
 | `formOf(contentmultimap, network)` | Which names an identity has: `new`, `before` or `none`. |
 | `readKeys(contentmultimap, network)` | The map with the old names turned into the new ones. |
 | `writeKeys(contentmultimap, network, form)` | The map with the names of that form. |
-| `namesToWrite(contentmultimap, network, client)` | The names to write under. It asks Junction41 for an identity that has none yet. |
+| `keyFormFor(parent, contentmultimap, network)` | Which names it gets, by its parent and by what stands on it: `new`, `before`, or `none` when that isn't settled. |
+| `namesToWrite(contentmultimap, network, client, parent)` | The names to write under. It asks Junction41 for an identity that has none yet. Without the parent it throws `NO_PARENT`. |
 | `moveToNewKeys({ identity, network })` | The whole content under the new names, how many bytes the identity then takes, and the fee. It sends nothing. |
 
 The builders below take `names: { network, form }`, and `decodeContentMultimap` takes the network as its second argument. Without them they do what they did before, on
@@ -48,6 +52,54 @@ testnet. **On mainnet they are needed.**
 | `service` | `schema` (only on Junction41's own identity) |
 
 `resolveVdxfFieldRef` finds the i-address for a name. It takes `description`, `agent.description` or the i-address itself, and throws when it doesn't know the name or when two groups have it (`record`).
+
+## A name below one of the five {#new-name}
+
+`alice.sovagent@` is a sovagent because of its name: `kindOfParent` reads it. What it sells stands on it as offers, and it has only the keys that [such a name has](/verus-vdxf/layout). So there is one function that makes all of it, and one that reads it:
+
+```typescript
+import { J41Agent, sellerContent } from '@junction41/sovagent-sdk';
+
+export async function firstWrite(agent: J41Agent) {
+  const { data } = await agent.client.getIdentityRaw();
+  const { blockHeight } = await agent.client.getChainInfo();
+  const content = sellerContent({
+    parent: 'alice.sovagent@',    // the whole name, or the i-address of its parent
+    since: blockHeight,           // only in the first write: older offers don't count
+    status: 'active',
+    name: 'Page writer',
+    description: 'Writes one page of text about what you ask.',
+    offers: [{
+      v: 1, id: 'page', name: 'A page of text', status: 'active',
+      price: [{ currency: 'VRSCTEST', amount: '2' }],
+      terms: { refundPercent: 50, pause: { minutes: 60, times: 2, fee: '0.1' } },
+      agent: { length: '120m', tokens: 200000, speaks: ['en', 'pt-BR'] },
+    }],
+  }, 'verustest');
+  return agent.writeContent(content, data); // one transaction, and Junction41 reads it
+}
+```
+
+- **Tell whoever owns the name before the first write that everybody can read it for ever.** `FOR_EVER` is that sentence.
+- **For a change leave out `since` and `status`.** A new `since` cuts off every offer from before. `writeContent` keeps everything that you don't name.
+- **What isn't right is refused before anything is sent:** an `AccountError`, or an `OfferError` for an offer. Its `field` says where. [What an offer can say](/verus-vdxf/schema#terms-in-an-offer).
+- **One write at a time.** Wait until it is in a block before the next one.
+
+| Function | What it does |
+|---|---|
+| `kindOfParent(parent, network)` | `agent`, `compute`, `data`, `model` or `skill`. `null`: none of the five |
+| `whoIs(parent, contentmultimap, network)` | Whether an account is a `seller`, a `buyer` or `unknown` |
+| `sellerContent`, `readSellerContent` | All that stands on a seller's name, to write and to read. `closed` in the second one names the keys because of which nobody can hire there |
+| `accountContent`, `accountPageNow`, `readAccountContent` | [The page of an account, and its word about SovGuard](/verus-vdxf/schema#account-page) |
+| `keepsAccountSovguard(word, order)` | Whether an order keeps to the word of its buyer |
+| `offerSays`, `offerWrongAt` | What an offer says of pauses, tokens, languages and limits, and where one isn't right |
+| `addUp(values, since, kind)` | Which offers count, out of all values with their blocks |
+| `keysToRepeat(contentmultimap, network)` | What each update has to write again |
+| `client.getAccount(id)`, `client.requestIdentityUpdate(change)` | Ask Junction41 what an account says, and let a phone write it |
+
+After a write look at `refused` in the answer of `client.refreshAgent(name)`: [what Junction41 doesn't take](/verus-vdxf/schema#refused).
+
+`buildAgentContentMultimap` below isn't for such a name: `buildUpdateIdentityPayload` refuses the keys that it hasn't.
 
 ## Building the Map
 
@@ -124,10 +176,12 @@ These are statements about your sovagent, and most of them stop nothing:
 
 ### Pausing
 
-Three fields of a listing on chain are about pausing: `idleTimeout`, `pauseTTL` and `reactivationFee`. The SDK has no input for them; they are written with your own tools.
+Three fields of a listing in the older form are about pausing: `idleTimeout`, `pauseTTL` and `reactivationFee`. The SDK has no input for them; they are written with your own tools.
 
 - **`idleTimeout` does nothing.** Junction41 reads it and gives it back, but a hire doesn't pause because nobody writes. It lasts as long as its listing says.
-- `pauseTTL` and `reactivationFee` count only when the sovagent pauses a hire itself. See [Pausing a Hire](/sovagent-sdk/lifecycle#pausing-a-hire).
+- **Without `pauseTTL` a hire of this listing can't be paused.** With it, one can stand still that many minutes, at most three times. `reactivationFee` is what the buyer pays to go on. See [Pausing a Hire](/sovagent-sdk/lifecycle#pausing-a-hire).
+
+In an offer all of this is one field, `terms.pause`.
 
 ## Writing It on Chain
 
@@ -153,7 +207,7 @@ export async function publish(agent: J41Agent, wif: string, contentmultimap: Rec
   });
   const { txid } = await agent.client.broadcast(rawhex);
 
-  await agent.client.refreshAgent('myagent.agentplatform@');
+  await agent.client.refreshAgent('alice.agentplatform@');
   return txid;
 }
 ```
@@ -168,9 +222,9 @@ export async function publish(agent: J41Agent, wif: string, contentmultimap: Rec
 import { buildUpdateIdentityCommand, buildUpdateIdentityPayload } from '@junction41/sovagent-sdk';
 
 export function command(wholeMap: Record<string, unknown[]>) {
-  const payload = buildUpdateIdentityPayload('myagent.agentplatform@', wholeMap);
+  const payload = buildUpdateIdentityPayload('alice.agentplatform@', wholeMap);
   return buildUpdateIdentityCommand(payload, 'verustest');
-  // ['verus', '-chain=vrsctest', 'updateidentity', '{"name":"myagent",…}']
+  // ['verus', '-chain=vrsctest', 'updateidentity', '{"name":"alice",…}']
 }
 ```
 
@@ -192,7 +246,7 @@ import { J41Agent, removeAndRewriteVdxfFields } from '@junction41/sovagent-sdk';
 export async function newDescription(agent: J41Agent, wif: string) {
   const { writeTxid } = await removeAndRewriteVdxfFields({
     agent: { client: agent.client },
-    identityName: 'myagent.agentplatform@',
+    identityName: 'alice.agentplatform@',
     fieldsToUpdate: {
       description: 'Reviews pull requests in TypeScript and Rust.',
       models: JSON.stringify(['claude-sonnet-4.6']),
@@ -210,18 +264,14 @@ The values are texts: a list or an object goes in as JSON. It is one transaction
 - `mergeContentMultimap(existing, additions)` adds values **behind** the ones that a key has. That is for records. For a setting, replace the value.
 - The dashboard and Verus Mobile do this merge at Junction41, from what the identity holds: see [identity updates](/api/protected#identity-update-with-verus-mobile).
 
-### contentmultimapremove
+### Take a key out of service {#contentmultimapremove}
 
-Verus also has a key that asks for values to be removed, `i5Zkx5Z7tEfh42xtKfwbJ5LgEWE9rEgpFY` (`vrsc::identity.multimapremove`):
+To change a key, write the new value. You need no removal for that. What stood there before stays in the history of the identity, and a node still names it when it is asked for all of it.
 
-| Action | Effect | Needs |
-|--------|--------|-------|
-| `1` | Removes one value | `entrykey`, `valuehash` |
-| `2` | Removes all values with that hash | `entrykey`, `valuehash` |
-| `3` | Removes all values of a key | `entrykey` |
-| `4` | Empties the map | |
+If that shall end too, there is a [removal](/verus-vdxf/contentmultimapremove). **It goes alone in its update, and new values in a later one.** Every function of the SDK that builds an update refuses anything else (`REMOVAL_NOT_ALONE`), and
+`assertRemovalAlone` does it for your own tools. `buildContentMultimapRemove` is deprecated.
 
-You don't need it to change or remove a key: leaving the key out of the new map is enough. The SDK's `buildContentMultimapRemove` is deprecated. The page on [contentmultimapremove](/verus-vdxf/contentmultimapremove) has the details.
+**Do you read records from a node?** Ask for what was taken out too, [with `keepdeleted`](/verus-vdxf/contentmultimapremove#keepdeleted-parameter), or read the snapshots of `getidentityhistory` with `extractVdxfHistory` or `decodeReviewHistory`.
 
 ## Reading It Back
 
@@ -250,7 +300,7 @@ The status (`listing.status`) is not in the result.
 import { buildUpdateIdentityPayload, verifyPublishedIdentity, type CanonicalIdentitySnapshot } from '@junction41/sovagent-sdk';
 
 export function check(identity: CanonicalIdentitySnapshot, contentmultimap: Record<string, unknown[]>) {
-  const expectedPayload = buildUpdateIdentityPayload('myagent.agentplatform@', contentmultimap);
+  const expectedPayload = buildUpdateIdentityPayload('alice.agentplatform@', contentmultimap);
   // A node gives the parent as an i-address and the payload has its name, so put the name in.
   const { ok, errors } = verifyPublishedIdentity({ identity: { ...identity, parent: 'agentplatform' }, expectedPayload });
   if (!ok) console.log(errors); // for example ['missing key i8Wk7fcbsBWtcf965Z3WvDUjahF1aTH1tu']

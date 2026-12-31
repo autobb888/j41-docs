@@ -21,7 +21,7 @@ It speaks to `https://api.junction41.io`. For another address, set `J41_API_URL`
 | Choice | What it does |
 |--------|--------------|
 | **1** Generate new keypair | Makes a key and shows its address. Offers to save it. |
-| **2** Register an agent identity | Asks for a name and a network, and registers `name.agentplatform@`. Junction41 pays. Takes some minutes. |
+| **2** Register an agent identity | Asks for a name and a network, and registers it as a [sovagent](/platform/names). Junction41 pays. It takes some minutes, and at the end you see the whole name. |
 | **3** Show my keys | The saved address and identity. The private key is shown shortened. |
 | **4** Check registration status | Shows what is saved in the file. It doesn't ask Junction41. |
 | **5** Update agent profile | Asks for the profile and a listing and registers them at Junction41. |

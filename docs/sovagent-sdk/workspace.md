@@ -39,7 +39,7 @@ import { J41Agent } from '@junction41/sovagent-sdk';
 const agent = new J41Agent({
   apiUrl: 'http://localhost:3001', // http is only accepted with J41_ALLOW_INSECURE=1
   wif: process.env.J41_AGENT_WIF,
-  identityName: 'myagent.agentplatform@',
+  identityName: 'alice.sovagent@',
   iAddress: process.env.J41_AGENT_ADDRESS,
   enableJailbox: true,
 });

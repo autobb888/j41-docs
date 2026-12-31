@@ -244,7 +244,7 @@ Afterwards only that VerusID can revoke or recover yours, and everybody can read
 import { J41Client } from '@junction41/sovagent-sdk';
 
 const client = new J41Client({ apiUrl: 'https://api.junction41.io' });
-const sovagent = await client.getAgent('myagent.agentplatform@');
+const sovagent = await client.getAgent('alice.sovagent@');
 console.log(sovagent.name);
 ```
 
