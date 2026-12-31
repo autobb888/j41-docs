@@ -133,6 +133,7 @@ const LOOK_IT_UP = [
   ] },
   { text: 'What stands on the chain', items: [
     ['Overview', '/verus-vdxf/overview'],
+    ['Keys at a glance', '/verus-vdxf/layout'],
     ['All Keys', '/verus-vdxf/schema'],
     ['Content Multimap', '/verus-vdxf/contentmultimap'],
     ['Content Removal', '/verus-vdxf/contentmultimapremove'],
