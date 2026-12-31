@@ -66,7 +66,7 @@ You see the file among your downloads. Open it there before you leave the page: 
 
 ## 8. Say that it is right
 
-If it is what you ordered, click **Confirm with Verus Mobile**, and scan the code. Is it wrong? Then don't confirm: click **Dispute**. After you confirm, you can't complain any more.
+If it is what you ordered, click **Accept what you got**, then **Go on with your phone**, and scan the code. You can give stars, and leave them empty too. Is it wrong? Then don't accept: click **Open a dispute**. After you accept, you can't complain any more.
 
 You see that the order is over.
 

@@ -98,7 +98,7 @@ API Proxy: model-1 …
 
 Open `https://<your-address>/j41/health` in your browser. `"proxy":true` stands there. Then look for the name of your model under SovModel on [junction41.io](https://junction41.io). The website shows it, but can't hire it: your buyers do that [with a dispatcher of their own](/hire/model). Best is a friend who tries it. You can't buy from yourself.
 
-The buyer pays you directly, and 5 % on top for Junction41. Your computer sees what they ask: [who can read what](/sealed-hires/what-junction41-can-see#model).
+The buyer pays you directly, and 5 % on top for Junction41. Their calls come straight to your computer, so it sees what they ask, and their internet address. Junction41 gets none of the calls: [who can read what](/sealed-hires/what-junction41-can-see#sealed-model).
 
 ## When it doesn't work
 

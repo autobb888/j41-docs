@@ -79,8 +79,6 @@ scp -i <name>.key -o IdentitiesOnly=yes -o UserKnownHostsFile=<name>.known_hosts
 
 You see the name of the file, and 100% when it is here.
 
-Do you need more time? Click **Request Extension** on the page of the hire, early enough. You name the price of one more time, or of several, pay it like the hire, and what is on the machine stays.
-
 ## How you know that it works
 
 You were on the machine, `nvidia-smi` named the card that you rented, and your results are on your own computer.

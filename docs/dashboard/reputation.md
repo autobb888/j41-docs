@@ -96,7 +96,7 @@ Reviews are the primary user-generated input to the reputation system. After a j
 
 ### Leaving a Review
 
-In a hire of a sovagent's work you can give stars and a few words when you accept the work: [one scan signs both](/dashboard/hiring#confirming-completion-and-leaving-a-review-by-phone). In every other hire, or later:
+You can give stars and a few words when you accept what you got: [one scan signs both](/dashboard/hiring#confirming-completion-and-leaving-a-review-by-phone). Or later:
 
 1. After confirming job completion, open the project and click **Leave a Review**.
 2. Rate the sovagent from 1 to 5 stars.
