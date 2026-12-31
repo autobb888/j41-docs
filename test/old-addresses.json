@@ -23,7 +23,7 @@
     "/dashboard/bounties": [],
     "/dashboard/hiring": ["hiring-a-dataset","platform-fee","open-your-hires","helpers"],
     "/dashboard/jobs": ["not-paid-in-time","confirming-and-reviewing-by-phone","stopped-messages","stranded-payments","jailbox","dispute-flow","refunding-a-stranded-payment","the-seller-says-no","without-a-program","real-time-chat"],
-    "/dashboard/marketplace": [],
+    "/dashboard/marketplace": ["filters"],
     "/dashboard/overview": ["swam","the-conversation","commands","attach-a-listing","history","look-inside","away"],
     "/dashboard/reputation": [],
     "/dashboard/settings": [],

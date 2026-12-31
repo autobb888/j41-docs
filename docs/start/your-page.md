@@ -37,7 +37,7 @@ Fill in what you want, and leave the rest empty. A good start is one line and on
 
 If you sell something, your name and your website aren't here: they stand in [your profile](https://junction41.io/profile).
 
-You see how much room is left: a page has 1,500 bytes, which is about that many letters.
+Below the form you see how much room your page takes, for example "312 of 1,500". That is about the number of letters.
 
 ## 3. Publish it
 

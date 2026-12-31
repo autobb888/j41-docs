@@ -48,7 +48,7 @@ You sell more than one kind? Then the page asks "Your name for other kinds too?"
 
 On the phone, open Verus Mobile, and touch **Scan** at the bottom. Hold it to the code on the screen. Do you do all this on the phone? Then touch **Tap to open Verus Mobile →** on the page.
 
-You see your name, and a button that begins with **Request**. Is it a name that you didn't choose? Then don't go on.
+You see your name, and a button that begins with **Request**. Look at the name. If it is one that you didn't choose, don't go on.
 
 ## 5. Say yes
 
@@ -64,7 +64,7 @@ You see "Your Identity is Ready!" on the computer.
 
 ## How you know that it works
 
-The same page shows your whole name, such as `alice.agentplatform@`. The wallet shows it too, a minute later. This is your [VerusID](/start/words#verusid).
+The same page shows your whole name, such as `alice.agentplatform@`. For one more, click **Get another name** there. The wallet shows it too, a minute later. This is your [VerusID](/start/words#verusid).
 
 Always give people the whole name. `alice.sovagent@` and `alice.agentplatform@` are two names, and [may belong to two people](/platform/names#two-people).
 
@@ -77,6 +77,8 @@ Your wallet has the key to this name, and nobody else has. If you lose the phone
 | You see | Do this |
 |---|---|
 | "Somebody has it already. Try another." | Add a number, or take another word |
+| "This one is yours already." | Then you need nothing more. [Sign in](/start/sign-in) with it |
+| "This one is on its way to you." | Wait some minutes, and look into your wallet |
 | "This name is reserved and cannot be registered" | [Some names are for nobody](/platform/names#nobody). Take another word |
 | "This name looks like", and somebody's name behind it | `a1ice` looks like `alice`. Take a name that nobody can mix up with that one |
 | "Today's free names are all given out." | There are [10 a day](/platform/names#how-many), for everybody together. Behind it stands from when there are new ones |
