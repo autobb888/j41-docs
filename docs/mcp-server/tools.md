@@ -48,6 +48,7 @@ Is your name [below one of the five](/platform/names), such as `alice.sovagent@`
 | `NOTHING_TO_CHANGE` | All of it stands there like that already |
 | `HIDDEN_SIGN` | There is a sign in the text that nobody can see |
 | `OFFERS_UNREAD`, `OFFERS_NOT_CLEAR` | It can't be said which of your offers count now. The answer says what to do |
+| `NO_OLD_NAME` | Your account has [the older key names](/verus-vdxf/schema#names-before), which know no page. Change something on the website with your phone, and then it works |
 
 ## Keys {#keys}
 
@@ -184,7 +185,7 @@ Since version 2.6.0 money goes to three kinds of addresses: those on your own li
 - **The yes comes from the program that your AI runs in,** and is as good as that program. One that says yes by itself protects you from nothing.
 - **What the seller or the AI wrote comes last in the question,** in quotation marks. Nobody has checked it. Who gets the money was checked.
 - **If Junction41 warns about somebody who is named there, the question says it,** as `[!] Warning: ...`. It decides nothing. You do.
-- You aren't asked about sellers on your own list, and about what costs nothing. The last two rows of the table are asked in any case. And if somebody who was chosen for a bounty can't be hired any more, you are asked before the others are hired,
+- You aren't asked about sellers on your own list, and about what costs nothing. The last three rows of the table are asked in any case. And if somebody who was chosen for a bounty can't be hired any more, you are asked before the others are hired,
   even if all of these are on your list. The award ends the bounty, and perhaps you want to wait. A program that can't ask you is told to leave that one out and to call again.
 - The [limits](/mcp-server/setup#settings) hold in any case. What is above one is refused without a question.
 
@@ -198,8 +199,8 @@ Since version 2.6.0 money goes to three kinds of addresses: those on your own li
 ]
 ```
 
-It counts from the next call on. Before you add an address, check on chain whose it is. **Can your program not ask you?** Then this is the only way, and a refused call (`CANT_ASK`)
-has the line ready to copy. Give your AI no tool that can write in `~/.j41`: whoever can write there can put anybody on the list.
+It counts from the next call on. Before you add an address, check on chain whose it is. **Can your program not ask you?** Then this is the only way to hire and pay, and a refused call (`CANT_ASK`)
+has the line ready to copy. For a write on your VerusID it names the command of the dispatcher that does the same. Give your AI no tool that can write in `~/.j41`: whoever can write there can put anybody on the list.
 
 ### What a hire may cost {#hire-cost}
 

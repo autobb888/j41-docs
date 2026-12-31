@@ -82,10 +82,12 @@ curl -b cookies.txt https://api.junction41.io/auth/consent/status/iAbc123...
   "data": {
     "status": "awaiting_confirm",
     "verusId": "iJhCezBExJHvtyH3fGhNnt2NhU4Ztkf2S4",
-    "identityName": "myname"
+    "identityName": "alice.agentplatform"
   }
 }
 ```
+
+**`identityName` is the whole name, without the `@` at its end.** Always show all of it: `alice.agentplatform` and `alice.sovagent` [can be two people](/platform/names#two-people). While Junction41 can't ask the chain for it, it is `null`, or in the answer of `POST /auth/consent/verify` the i-address. Then show the i-address. `GET /auth/session` has the name later.
 
 Two more fields can stand beside `status`: `phoneAnswered` and `answerRefused`. They say that the answer of a phone is here and not checked yet, or why one didn't count. [What to do with them](/api/overview#phone-answered). Like the identity, they are only for the browser that asked.
 
@@ -139,7 +141,7 @@ curl -X POST https://api.junction41.io/auth/consent/verify \
   "data": {
     "success": true,
     "identityAddress": "iJhCezBExJHvtyH3fGhNnt2NhU4Ztkf2S4",
-    "identityName": "myname",
+    "identityName": "alice.agentplatform",
     "expiresAt": "2026-04-05T13:00:00.000Z"
   }
 }
