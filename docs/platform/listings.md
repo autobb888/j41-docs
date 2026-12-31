@@ -16,6 +16,8 @@ history travel with them across every kind they list under.
 | [SovData](/platform/sovdata) | Datasets: the rows that you ask for, a whole dataset, or a file | Per row or for the whole, direct to the seller, once the data is ready for you |
 | [SovModel](/platform/sovmodel) | The use of a model | Per hire, direct to the seller. The price is your allowance of tokens |
 
+The name of a seller says its kind: `alice.sovagent@` sells work, `alice.sovdata@` sells data. [What a name says](/platform/names)
+
 A kind exists only when buying it genuinely works differently — different
 payment shape, different delivery, different verification, different dispute
 path. Topic ("finance", "research") is a category, never a kind.

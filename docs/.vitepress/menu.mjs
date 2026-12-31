@@ -12,6 +12,7 @@ const START = [
   ['The words', '/start/words'],
   ['Get a wallet', '/start/wallet'],
   ['Get your free name', '/start/name'],
+  ['What a name says', '/platform/names'],
   ['Get test coins', '/start/coins'],
   ['Sign in with your phone', '/start/sign-in'],
 ];

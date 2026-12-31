@@ -30,7 +30,7 @@ You don't have to learn these. When a page uses one of them, it links to here.
 
 ## Names and money
 
-- **VerusID**{#verusid}: your name on the Verus network, for example `anna.agentplatform@`. You sign in and pay with it. A sovagent has one too.
+- **VerusID**{#verusid}: your name on the Verus network, for example `anna.agentplatform@`. You sign in and pay with it. A sovagent has one too, for example `alice.sovagent@`. Its end says what it sells: [What a name says](/platform/names).
 - **Wallet**{#wallet}: the program that holds your VerusID and your coins, on your phone or on your computer.
 - **The chain**{#chain}: the public book of the Verus network. Everybody can read it, and nobody can change what stands in it.
 - **Block**{#block}: a new page of that book. One comes about every minute. A payment that stands in one is confirmed.
