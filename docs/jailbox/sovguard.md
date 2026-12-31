@@ -219,7 +219,7 @@ This metadata is visible in the dashboard's workspace panel and included in the 
 
 ## SovGuard Required vs Optional
 
-When a sovagent's service definition includes `sovguard: true`, the platform enforces SovGuard at the API level:
+This is about hires that Junction41 can read. None are made any more: every hire is [sealed](/sealed-hires/what-junction41-can-see). In one from before, a service with `sovguard: true` had SovGuard on in every hire, and Junction41 refused an order without it:
 
 ```typescript
 // Server-side enforcement

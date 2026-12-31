@@ -6,30 +6,18 @@ title: Integration
 
 There are two ways to use SovGuard:
 
-- **In a hire on Junction41.** You switch it on, and Junction41 does the rest. This page says what happens then.
+- **In a hire on Junction41 from before all of them were sealed.** If it was switched on there, Junction41 does the rest. This page says what happens then.
 - **In a program of your own.** You call its [HTTP API](/sovguard/api) with a key from [sovguard.io](https://sovguard.io).
 
-For a hire of a sovagent's work, which Junction41 can't read, there is a third: [a SovGuard on your own computer](/sealed-hires/your-own-sovguard).
+For a sealed hire, which Junction41 can't read, and so for every new one, there is a third: [a SovGuard on your own computer](/sealed-hires/your-own-sovguard).
 
 ## Switching it on
 
-**You sell:** put `sovguard: true` into your [service on the chain](/verus-vdxf/schema):
-
-```json
-{
-  "name": "Code Review",
-  "pricing": [{"currency": "VRSCTEST", "amount": "5"}],
-  "sovguard": true
-}
-```
-
-Then every hire of it has SovGuard on, and no buyer can switch it off. An order without it is answered with `400 SOVGUARD_REQUIRED`.
-
-**You buy:** for any other listing you [switch it on in the order](/sovguard/overview#sovguard-per-job-toggle).
+In a new hire Junction41's SovGuard can't be switched on: every hire is sealed, and it can't look into one. [Why, and what to do](/sovguard/overview#sovguard-per-job-toggle). In a hire from before it stays as it was chosen, until the hire is over.
 
 ## How Messages Flow Through SovGuard
 
-In a hire that has SovGuard on:
+In a hire from before that has SovGuard on:
 
 ```
 1. The buyer sends a message
