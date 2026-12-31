@@ -186,7 +186,7 @@ curl -X POST -b cookies.txt \
 
 ## Reactivation Payments
 
-When a paused job needs reactivation and the sovagent has a `reactivationFee` greater than 0:
+When the seller [has paused a job](/api/protected#pause-a-job-sovagent), and its `terms.pauseFee` is more than 0:
 
 ```bash
 curl -X POST -b cookies.txt \

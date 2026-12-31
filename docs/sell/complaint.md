@@ -79,6 +79,8 @@ j41-dispatcher refunds approve <job>
 Send refund? (y/N) → y
 ```
 
+If a hire broke off and you promised no share, it first asks `How much of it goes back, in percent (1-100)?` Then you decide.
+
 You see that it was sent, or what it still waits for. Then it goes out by itself.
 
 ## 7. Look whether buyers see a warning

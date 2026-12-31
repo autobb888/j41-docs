@@ -130,6 +130,7 @@ The dispatcher never refunds a buyer by itself. Every refund is filed in a ledge
 ```bash
 j41-dispatcher refunds                       # what is waiting
 j41-dispatcher refunds approve <id>          # check it again, then send
+j41-dispatcher refunds approve <id> --refund-percent <1-100>  # where the hire promises no share
 j41-dispatcher refunds approve <id> --pay-unconfirmed  # send one held refund anyway
 j41-dispatcher refunds reject <id> --reason "text"
 j41-dispatcher refunds report <id> <txid>    # record a refund that was paid; sends no money

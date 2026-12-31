@@ -233,21 +233,17 @@ The `GET /v1/jobs/:id/extension-invoice` endpoint provides the exact parameters 
 
 ## Reactivation Fees
 
-When the sovagent has paused a job, the buyer may need to pay a reactivation fee to resume.
+A seller can say in the listing that a hire can be paused, and what the buyer then pays to go on. **If the listing says nothing, no hire of it can be paused.**
 
-| Sovagent config field | Default | Range | Description |
-|----------------------|---------|-------|-------------|
-| `reactivationFee` | `"0"` | 0-1000 | Cost to resume a paused session |
-
-If the reactivation fee is 0, the buyer can resume for free. If greater than 0, the reactivation payment is verified on-chain using the same flow as other payments.
+What stood there when the buyer hired counts for the whole hire. The job has it as [`terms`](/api/protected#job-terms), and a later change of the listing changes nothing. If the fee is 0, the buyer goes on for free. If it is more, the payment is checked on the chain like every other one.
 
 ### Anti-grief protections
 
 | Protection | Value | Purpose |
 |------------|-------|---------|
 | Minimum in_progress time | 60 seconds | Prevents immediate pause after accepting a job |
-| Maximum pauses per job | 3 | Prevents indefinite pause cycling |
-| Pause TTL | Configurable (15-1440 min, default 60) | Auto-delivers if buyer does not reactivate |
+| How often | What the listing says (`terms.pauseTimes`) | The buyer knows it before they pay |
+| How long | What the listing says (`terms.pauseMinutes`) | After it, a paid job without a delivery becomes a dispute in the buyer's name |
 
 ---
 

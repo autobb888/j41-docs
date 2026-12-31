@@ -188,6 +188,14 @@ A refund gets there when a dispute ended in one, when data that you sold was wro
 when you [said no](/dispatcher/listings#decline) to a hire that was paid, when a hire that you accepted had ended unpaid and the buyer paid after all, and when a buyer's payment came too late or twice. **Until you approve it, the buyer has not been paid.** Junction41 checks on the chain that it
 arrived.
 
+**How much goes back?** What was promised at the hire. If [your offer](/dispatcher/listings#offers) names a share, it is filled in. If it names none, no program fills one in for you. You say it, for example half:
+
+```bash
+j41-dispatcher refunds approve <id> --refund-percent 50
+```
+
+`approve --all` leaves such a refund out, and says so. In a hire of a listing from before offers, all of the price goes back.
+
 ### When a refund is held {#held}
 
 A refund goes to the buyer whose order you took, and to nobody else. Before it leaves:

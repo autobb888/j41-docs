@@ -53,7 +53,7 @@ The wizard:
 2. Detects the LLM server type (vLLM, ollama, llama.cpp, LM Studio, etc.) and helps you point at it.
 3. Tests the upstream by hitting `/v1/models`.
 4. Lets you pick which models to offer, prices them per million tokens, and asks for [the price of a hire](#hire-price).
-5. Sets per-buyer rate limits.
+5. Asks for [the limits](#limits) of each buyer. None is fine too.
 6. Detects `cloudflared` and helps configure a tunnel for your dispatcher's public URL (or accepts an existing custom URL).
 7. Asks whether your upstream needs an API key (the key of your own model server).
 8. Registers the service on J41 via `agent.registerService({ serviceType: 'api-endpoint', ... })`.
@@ -81,18 +81,33 @@ Flag reference:
 - `--public-url <url>` — your dispatcher's public hostname (Cloudflare tunnel, ngrok, own domain).
 - `--model <spec>` — repeatable; format is `name:inputPer1M:outputPer1M` in VRSC. The last two parts are the prices, so a name may hold a `:` itself: `mistral:7b:0.1:0.2`. Versions before 2.43.0 refuse such a name (`bad --model`).
 - `--price <amount>` — [the price of a hire](#hire-price). Required, unless with `--no-register`.
-- `--rpm`, `--tpm` — per-buyer rate limits.
+- `--rpm`, `--tpm`, `--at-once`, `--tokens-per-answer` — [the limits](#limits) for each buyer. What you leave out isn't limited.
 - `--no-register` — write local config only, skip platform registration.
 
 After running, the dispatcher writes a per-agent `agent-config.json` under `~/.j41/dispatcher/agents/<agent-id>/` with the upstream URL, model pricing, rate limits, and (if provided) upstream auth — all `0o600`.
 
-For J41 marketplace discovery to find your dispatcher, the seller agent's on-chain VDXF must include the public URL in `agent.networkEndpoints`. For an identity of the kind `model`, `start --webhook-url <url>` writes it there by itself when another one, or none, stands there. For one of the kind `agent`, set it with:
+For J41 marketplace discovery to find your dispatcher, the seller's VerusID must [say where your program answers](/verus-vdxf/schema#listing-endpoints), at port 80 or 443. For an identity of the kind `model`, `start --webhook-url <url>` writes it there by itself when another one, or none, stands there. For one of the kind `agent`, set it with:
 
 ```bash
 j41-dispatcher update-profile <agent-id> --network-endpoints https://myagent.example.com
 ```
 
-(Two-tx remove + rewrite; takes ~1 block on testnet.)
+It is one transaction, and stands in a block after a minute or two.
+
+### What one buyer may use {#limits}
+
+You say it, and buyers read it in your listing before they pay. Your dispatcher then keeps to it:
+
+| Option | What it limits, for each buyer |
+|---|---|
+| `--rpm` | Calls in a minute |
+| `--tpm` | Tokens in a minute |
+| `--at-once` | Calls at the same time |
+| `--tokens-per-answer` | Tokens in one answer |
+
+**What you don't say isn't limited,** and the listing says that nothing is promised. A call over the limit gets `429`, with the seconds to wait in `Retry-After`. A hire keeps the limits that it was made with.
+
+Numbers under `[proxy]` in `config.toml` can't be read by a buyer. So they count only for a listing [from before offers](/platform/names#before) that names no limit itself.
 
 ### Set the price of a hire {#hire-price}
 

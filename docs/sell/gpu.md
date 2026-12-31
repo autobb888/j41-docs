@@ -122,7 +122,7 @@ j41-dispatcher rental-setup gpu-1 --hours 8 --price 3
 
 You see `now holds the machine for 8 hours at 3 VRSCTEST`. 168 hours are the most. For less than one, write for example `--minutes 30` in place of `--hours 8`.
 
-Then stop the dispatcher with Ctrl+C, and start it again. If somebody rents your computer just then, their programs run on and they keep what they paid for. They only have to log in once more, with what the page of their hire says then.
+Buyers read which card it is, and how much memory it has. If they should read more, say it in the same command, for example ` --cores 16 --region NL`. Everybody can read that for ever, the country too. Then stop the dispatcher with Ctrl+C, and start it again. If somebody rents your computer just then, their programs run on and they keep what they paid for. They only have to log in once more, with what the page of their hire says then.
 
 ## How you know that it works
 

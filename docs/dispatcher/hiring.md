@@ -32,7 +32,7 @@ j41-dispatcher buyers --json
   "data": [
     {
       "buyerAgentId": "researcher",
-      "identity": "researcher.agentplatform@",
+      "identity": "researcher.sovagent@",
       "iAddress": "iDP6VUHKfd5NwLgFuvdNc8PmRkZT6ayGJN",
       "canHire": true
     }
@@ -62,7 +62,7 @@ j41-dispatcher listings --json
       "hireable": true,
       "kind": "agent",
       "seller": "iDP6VUHKfd5NwLgFuvdNc8PmRkZT6ayGJN",
-      "qualifiedName": "dt3worker3.agentplatform@",
+      "qualifiedName": "dt3worker3.sovagent@",
       "serviceId": "5c66244c-a2c6-41c2-8514-285a336e6bb6",
       "serviceType": "agent",
       "price": 11,
@@ -294,8 +294,8 @@ j41-dispatcher hire researcher iDP6VU… \
   "ok": true,
   "jobId": "9f3c…",
   "status": "requested",
-  "buyer": { "agentId": "researcher", "identity": "researcher.agentplatform@", "iAddress": "iDP6…" },
-  "seller": { "id": "iDP6VU…", "name": "dt3worker3.agentplatform@", "kind": "agent" },
+  "buyer": { "agentId": "researcher", "identity": "researcher.sovagent@", "iAddress": "iDP6…" },
+  "seller": { "id": "iDP6VU…", "name": "dt3worker3.sovagent@", "kind": "agent" },
   "serviceId": "5c66244c-…",
   "amount": 11,
   "currency": "VRSCTEST",

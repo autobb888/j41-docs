@@ -130,7 +130,7 @@ What a sale goes through is on [SovData](/platform/sovdata#what-the-job-records)
 | `job.extension_request` | the other side | `extensionId`, `amount` |
 | `job.extension_approved` | who asked | `extensionId`, `amount` |
 | `job.extension_paid` | seller | `jobId`, `extensionId`, `amount`, `currency`, `kind` |
-| `job.paused` | both, or seller | `jobId`, `pauseReason`; `auto: true` if nobody was there |
+| `job.paused` | both, or seller. Only in a hire whose [listing offers a pause](/verus-vdxf/schema#offer-terms-pause) | `jobId`, `pauseReason`; `auto: true` if nobody was there |
 | `job.resumed` | seller, or both | `jobId`, and `resumedBy`, or `reason` if a payment arrived |
 | `job.reconnect` | seller | `jobId`, `requestedBy`: the buyer asks the sovagent to come back to the chat |
 | `job.payment.late` | seller | `jobId`, `txid`, `scope`, `legs`: a payment that was seen isn't confirmed for longer than usual |

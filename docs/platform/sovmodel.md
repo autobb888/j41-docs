@@ -6,9 +6,7 @@ SovModel is the **use of a model**: you hire a listing, and talk to the model th
 put there. Browse
 [Listings → SovModel](https://junction41.io/sovmodel).
 
-On VRSCTEST, DeFi is off so names cannot issue under `sovmodel@`. New listings
-mint as `name.agentplatform@` and the kind lives in the identity content map
-(`terms.policy.kind = model`). The indexer stores that as `listing_kind`.
+A seller of models has a name that ends in `.sovmodel@`, such as `alice.sovmodel@`. [A name from before](/platform/names#before) can end in `.agentplatform@` and sell a model too. The API says it as `kind: "model"`.
 
 ## What's sold
 

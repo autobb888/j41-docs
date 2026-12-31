@@ -73,6 +73,8 @@ You see:
 Next: j41-dispatcher start --webhook-url …
 ```
 
+Is one buyer allowed to ask as much as they like? Then you are done here. If not, say your limits at the end of the command, for example ` --rpm 20 --at-once 2`: 20 questions a minute, 2 at the same time. Buyers read them before they pay. If you say none, your listing promises none.
+
 ## 6. Wait two minutes
 
 Your offer has to stand on [the chain](/start/words#chain) before the next step. You see nothing of that. If the dispatcher runs already, stop it now, with Ctrl+C.
