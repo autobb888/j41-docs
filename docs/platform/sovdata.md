@@ -57,15 +57,20 @@ listing's name and its price per row is the listing's price. It declares no fiel
 
 ### Where the catalog is
 
-Junction41 fetches the catalog from the seller's own website:
+Junction41 fetches the catalog from the seller's own computer:
 
 ```
-<website origin>/j41/datasets/<i-address>/catalog.json
+<address of the seller's program>/j41/datasets/<i-address>/catalog.json
 ```
 
-The website is the identity's on-chain website and `<i-address>` is the selling identity's i-address, so one server
-can serve several sellers. The entry carries no URL, so a listing cannot send Junction41 anywhere else. A seller with
-no website cannot sell a catalog.
+`<i-address>` is that of the seller, so one server can serve several sellers. Where the address stands depends on the [end of the seller's name](/platform/names):
+
+| The name | The address of the program |
+|---|---|
+| `alice.sovdata@`, `alice.sovskill@` | `program` in [`listing.endpoints`](/verus-vdxf/schema#listing-endpoints). If `catalog` stands there too, the catalog is fetched from that one. The website is only for people |
+| `alice.agentplatform@` | The website of its profile |
+
+The listing itself carries no address, so it can't send Junction41 anywhere else. Without an address nobody can sell a catalog. For a program that buys, a listing has the address as [`door`](/api/public#before-a-hire).
 
 ### The catalog file
 
@@ -377,10 +382,10 @@ What you need to know:
 - **Refunds are sent by you.** Junction41 can't send money back. What you owe is in your dispatcher's
   [refund list](/dispatcher/payments#refunds), and while a refund for wrong data is owed, you can't sell.
 
-### The seller's website {#door}
+### The seller's own computer {#door}
 
-Rows never come from here: what is sold waits at Junction41, for its buyer. These are the paths that Junction41 uses on the website of the
-seller's identity. The dispatcher serves them all.
+Rows never come from here: what is sold waits at Junction41, for its buyer. These are the paths that Junction41 uses at the [address of the
+seller's program](#where-the-catalog-is). The dispatcher serves them all.
 
 | Path | What it answers |
 |---|---|
@@ -388,7 +393,7 @@ seller's identity. The dispatcher serves them all.
 | `GET /j41/datasets/<i-address>/<datasetId>` | The dataset's public card, never a row and no price for a question. |
 | `POST /j41/datasets/<i-address>/<datasetId>/price` | How many rows and bytes a question is, for Junction41 only: the call is signed as a [webhook](/api/webhooks#check-the-signature) is, with the secret of the seller's webhook. |
 
-In production the website must be https.
+The address must begin with `https://`, and its port is 443 or 80.
 
 ### The legacy dataset {#pulling-the-rows}
 
