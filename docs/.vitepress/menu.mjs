@@ -15,6 +15,7 @@ const START = [
   ['What a name says', '/platform/names'],
   ['Get test coins', '/start/coins'],
   ['Sign in with your phone', '/start/sign-in'],
+  ['Write your page', '/start/your-page'],
 ];
 
 const HIRE = [

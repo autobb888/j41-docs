@@ -108,16 +108,17 @@ test('a change of SovGuard: what counts at once and what doesn\'t', () => {
   has('sealed-hires/sovguard.md', 'at once, also in hires that run already');
 });
 
-test('nothing chosen: it is off for both sides, and a listing\'s yes changes that only once Junction41 has a SovGuard', { skip: noDispatcher }, () => {
+test('nothing chosen: it is off for both sides; a listing speaks only for what is sold, and the account for what is bought', { skip: noDispatcher }, () => {
   const code = (file) => fs.readFileSync(path.join(dispatcher, 'src/sealed-hires', file), 'utf8');
-  assert.match(code('sovguard-choice.js'), /const now = isListed \? OURS : OFF;/);
+  assert.match(code('sovguard-choice.js'), /const now = isAsked \? OURS : OFF;/);
+  assert.match(code('sovguard-choice.js'), /return isListed \? OURS : OFF;/);
   const shown = part('sealed-hires/sovguard.md', '## 1.');
-  for (const why of ['nothing entered here, and no listing on the chain', 'your listing on the chain says ', 'entered here']) assert.ok(code('sovguard-command.js').includes(why) && shown.includes(why), why);
+  for (const why of ['nothing entered here, and nothing on the chain', 'your listing on the chain says ', 'your account says on its VerusID: ', 'entered here']) assert.ok(code('sovguard-command.js').includes(why) && shown.includes(why), why);
   const table = part('sealed-hires/sovguard.md', '## When you choose nothing');
   assert.match(code('sovguard-choice.js'), /const countsOn = \(isListed, network\) => Boolean\(isListed && oursOn\(network\)\);/);
-  assert.match(table, /\| Yes \| Off, because Junction41's isn't there \| Off, because Junction41's isn't there \|/);
-  assert.match(table, /\| No, or you have no listing \| Off \| Off \|/);
-  for (const name of ['SOVGUARD_LISTING_UNREAD', 'SOVGUARD_BUYING_NEEDED']) {
+  assert.match(table, /\| Yes \| Off, because Junction41's isn't there \|\n/);
+  assert.match(table, /\| No, or you have no listing \| Off \|\n/);
+  for (const name of ['ACCOUNT_UNREAD', 'ACCOUNT_ASKS_FOR_SOVGUARD', 'ACCOUNT_SOVGUARD_UNREADABLE', 'SELLER_TAKES_NO_SOVGUARD', 'SOVGUARD_BUYING_NEEDED']) {
     assert.ok(code('errors.js').includes(`${name}:`), name);
     has('sealed-hires/sovguard.md', `\`${name}\``);
   }
@@ -319,7 +320,7 @@ test('what a seller can promise, with the smallest and the largest number of eac
     }
     const row = table.split('\n').find((l) => l.startsWith(`| \`${flag}\``));
     assert.ok(row, `no line for ${flag}`);
-    const words = how === 'between' ? [values.replace(', ', ' to ')] : values.split(', ').map((v) => v.replaceAll('\'', '`'));
+    const words = how === 'between' ? [values.split(', ').map(Number).join(' to ')] : values.split(', ').map((v) => v.replaceAll('\'', '`'));
     for (const w of words) assert.ok(row.includes(w), `${flag}: ${w}`);
   }
 });

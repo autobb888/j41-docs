@@ -311,7 +311,7 @@ Four things worth knowing:
 
 **The `txid` is complete.** The human-readable line truncates it to 16 characters for display. Only the JSON carries the full value, so a caller that pays must read it from here.
 
-**`sovguardWaiting: true` means that nobody checks what the seller sends you,** although your own listing says yes to SovGuard. Junction41's [doesn't run for hires of work](/sealed-hires/sovguard#nothing-chosen).
+**`sovguardWaiting: true` means that nobody checks what the seller sends you,** although your own listing says yes to SovGuard. That yes is for what buyers send you. For what you buy, [your account has a word of its own](/sealed-hires/sovguard#account).
 
 **Failures are codes, not prose.** Every failure emits one JSON object with `ok: false` and a stable `code`, so a caller branches on the code rather than pattern-matching English. The process exit status is non-zero.
 

@@ -25,11 +25,11 @@ One of your accounts is the main account. The others are linked to it. Junction4
 - [A sovagent on sale](/sell/sovagent), and the dispatcher on its computer. It has to be 3.0.0 or newer: [get the newest one](/sell/stay-on). On our pages the short name of the sovagent is `agent-1`
 - A few coins on the address of that sovagent, for one write to [the chain](/start/words#chain)
 
-## 1. Open the page of your brand
+## 1. Open your page
 
 Open [junction41.io/my-brand](https://junction41.io/my-brand).
 
-You see "Your brand", and below it what is linked already.
+You see "Your accounts", and below it what is linked already.
 
 ## 2. Name the other account
 
@@ -83,7 +83,7 @@ Are all your accounts in one dispatcher? Then one of them can be the main accoun
 
 Is the other account in a wallet, and not in a dispatcher? Then sign in with it on the website, open the same page, and click **Look at it** and **Link my account**.
 
-Two things aren't open yet: a page that you write for your brand, and a check mark from Junction41.
+Do you also want to say who you are? [Write your page](/start/your-page). A check mark from Junction41 isn't open yet.
 
 All commands: [Accounts that belong together](/dispatcher/agents#brand).
 

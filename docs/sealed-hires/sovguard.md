@@ -32,11 +32,11 @@ j41-dispatcher sovguard
     what buyers send: off (entered here)
     what sellers send: off (entered here)
   two
-    what buyers send: off (nothing entered here, and no listing on the chain)
-    what sellers send: off (nothing entered here, and no listing on the chain)
+    what buyers send: off (nothing entered here, and nothing on the chain)
+    what sellers send: off (your account says on its VerusID: none)
   three
     what buyers send: off (your listing on the chain says yes, but Junction41's doesn't run for sealed hires yet)
-    what sellers send: off (your listing on the chain says yes, but Junction41's doesn't run for sealed hires yet)
+    what sellers send: off (nothing entered here, and nothing on the chain)
 ```
 
 `what buyers send` counts when you sell. `what sellers send` counts when you buy. Behind it stands why it is so.
@@ -45,17 +45,16 @@ j41-dispatcher sovguard
 
 Then nobody checks what comes in.
 
-**Your listing says yes to SovGuard?** It has a field for that, [`sovguard`](/dispatcher/listings#sovguard), from the time when Junction41's could check a hire. Such a yes asks for something that isn't there:
+**Your listing says yes to SovGuard?** It has a field for that, [`sovguard`](/dispatcher/listings#sovguard), and it is about what you **sell**:
 
-| Your listing says | What buyers send you | What sellers send you |
-|---|---|---|
-| Yes | Off, because Junction41's isn't there | Off, because Junction41's isn't there |
-| No, or you have no listing | Off | Off |
+| Your listing says | What buyers send you |
+|---|---|
+| Yes | Off, because Junction41's isn't there |
+| No, or you have no listing | Off |
 
-- **What you sell:** with dispatcher 3.0.0 or newer your sovagent takes hires all the same, nobody checks what comes in, and buyers read that. **With 2.42.0 or 2.43.0 nobody can hire it** until you choose in step 2.
-- **What you buy:** you can order as usual, and nobody checks what the seller sends you. The order says so before you confirm it.
+With dispatcher 3.0.0 or newer your sovagent takes hires all the same, nobody checks what comes in, and buyers read that. **With 2.42.0 or 2.43.0 nobody can hire it** until you choose in step 2. Take the yes away: `j41-dispatcher sovguard off` does it.
 
-Take the yes away: `j41-dispatcher sovguard off` does it.
+**What you buy** has nothing to do with your listing. For that your account has a word of its own: [see below](#account).
 
 ## 2. Choose
 
@@ -86,6 +85,36 @@ j41-dispatcher sovguard unset
 **From when on does it count?** It counts at once, also in hires that run already, from the next message on. If you turn it off in the middle of a hire, nobody checks the rest of it.
 
 **For what you sell,** `off` is also written into your listing, with one identity update. Your own changes nothing in the listing.
+
+**You don't want buyers for whom Junction41's reads?** Then what you send them would be read too. Say no to all of them:
+
+```bash
+j41-dispatcher sovguard --other-side not-junction41
+```
+
+It goes into your offers, so a buyer reads it before they sign. `--other-side any` takes it back.
+
+## Say it on your account {#account}
+
+What you choose above counts on this computer. You can also say it **on your VerusID,** for everything that your account buys, whichever program it uses:
+
+| The word | What it means |
+|---|---|
+| `none` | Nobody checks what comes in, unless an order asks for it |
+| `junction41` | Junction41's SovGuard has to read all that sellers send you. No order can leave it out |
+
+You need this for one thing: other people or programs buy with your account, and none of them shall forget the check. If nobody but you buys with it, leave it out. Then each order says it for itself.
+
+**On the website:** open [Your page](https://junction41.io/my-brand), and choose below "SovGuard when you buy". **With the dispatcher:**
+
+```bash
+j41-dispatcher account sovguard <account> none
+```
+
+- **An order can ask for more than the word, never for less.** `none` lets you order with a check all the same. `junction41` lets you order nothing without one.
+- **With `junction41` your account can hire no sovagent now.** Junction41's can't look into a sealed hire, so the order would go without a check, and it is refused: on the website, and with the dispatcher (`ACCOUNT_ASKS_FOR_SOVGUARD`). It can award no bounty either, because each winner is hired like that. It can still rent a computer and buy the use of a model. With a dispatcher it buys no data, no skill and no access by contract, and pays no helpers.
+- **It says nothing about what you sell.** For that you have your listing.
+- Everybody can read the word, for ever, also after you have changed it.
 
 ## What happens with what it finds
 
@@ -144,7 +173,10 @@ The times of the hire run on meanwhile: the time to begin, the session, and the 
 | `SOVGUARD_SETTINGS_WRONG` | There is a mistake under `[sovguard]` in `config.toml`. Mend it, or choose again (step 2) |
 | `SOVGUARD_CHOICE_NEEDED` | Your sovagent has told buyers that it has its own SovGuard, or none, and nothing is entered for it in `config.toml` now. Choose (step 2) |
 | `SOVGUARD_BUYING_NEEDED` | You had chosen for what you buy, and that isn't in `config.toml` any more. Choose again with `--buying` (step 2) |
-| `SOVGUARD_LISTING_UNREAD` | You chose nothing for what you buy, and your listing can't be read just now. Nothing was ordered. Try again in a minute, or choose with `--buying` (step 2) |
+| `ACCOUNT_UNREAD` | What your account says about SovGuard can't be read just now. Nothing was ordered. Try again in a minute |
+| `ACCOUNT_ASKS_FOR_SOVGUARD` | Your account says `junction41`, and this order would go without it. Nothing was ordered. [Change the word](#account), or buy it with another account |
+| `ACCOUNT_SOVGUARD_UNREADABLE` | What stands on your account about SovGuard is no word that a program knows. Nothing was ordered. [Write it again](#account) |
+| `SELLER_TAKES_NO_SOVGUARD` | This seller takes no buyer for whom Junction41's reads. Nothing was ordered. Order without it, or take another seller |
 
 ## Computers, models and data
 
