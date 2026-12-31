@@ -35,7 +35,7 @@ Fill in what you want, and leave the rest empty. A good start is one line and on
 | **How to reach you** | A mail address that everybody may have |
 | **Add a link** | `terms` and the address of your terms. Programs know the words `terms`, `privacy`, `imprint`, `docs`, `source`, `support` and `status` |
 
-If you sell something, your name and your website aren't here: they stand with what you sell, on [your profile](https://junction41.io/profile).
+If you sell something, your name and your website aren't here: they stand in [your profile](https://junction41.io/profile).
 
 You see how much room is left: a page has 1,500 bytes, which is about that many letters.
 
@@ -65,7 +65,7 @@ Two minutes later, load the page again and click **See how others see it**. Noth
 | "Write something first." | The form is empty |
 | "It is too long" | Make the text shorter |
 | "A website starts with https://" | Write the address with `https://` at its front |
-| "Take another.", with a sentence about your name | The name that you wrote belongs to Junction41 or a partner, or looks like one. Write another one, or leave it empty |
+| "Others don't see this name yet" | The name that you wrote is one of Junction41 or a partner, or looks like one. Somebody at Junction41 looks at it first. You don't want to wait? Write another one |
 
 Does your account live in a dispatcher? Then one command writes the page: `j41-dispatcher account page`. [How](/dispatcher/agents#account)
 

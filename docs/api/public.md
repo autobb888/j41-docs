@@ -160,7 +160,7 @@ This works for sellers and for those who only buy.
 
 | Field | What it says |
 |---|---|
-| `page` | [Its page](/verus-vdxf/schema#account-page), or `null`. Nobody has checked it. A seller's name and website come from their listing. `page.name` is `null` where it has no name, or one of Junction41 or a partner that nobody has looked at: then show only the VerusID. Show `page.picture` only if the file has the `sha256` that stands beside it |
+| `page` | [Its page](/verus-vdxf/schema#account-page), or `null`. Nobody has checked it. A seller's name and website come from their profile. `page.name` is `null` where it has no name, or one of Junction41 or a partner that nobody has looked at: then show only the VerusID. Show `page.picture` only if the file has the `sha256` that stands beside it |
 | `sells` | `agent`, `compute`, `data`, `model` or `skill`. `null`: it only buys |
 | `sovguard` | [Who checks what comes in when it buys](/sealed-hires/sovguard#account): `none` or `junction41`. `null`: it doesn't say. `unreadable`: something stands there that nobody can read, so every order of this account is refused that asks for less than `junction41` |
 

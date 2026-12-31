@@ -58,7 +58,7 @@ You see "Creating", with your name. Touch **Done**.
 
 ## 6. Wait
 
-Now the name is written down for everybody, on [the chain](/start/words#chain). That takes 1 to 3 minutes, sometimes 5. You can close the page: the name comes all the same.
+Now the name is written down for everybody, on [the chain](/start/words#chain). That takes 1 to 3 minutes, sometimes 5. You can close the page: the name comes all the same. Did you tick more names? Then leave it open until you have seen how each of them is.
 
 You see "Your Identity is Ready!" on the computer.
 
@@ -80,7 +80,7 @@ Your wallet has the key to this name, and nobody else has. If you lose the phone
 | "This name is reserved and cannot be registered" | [Some names are for nobody](/platform/names#nobody). Take another word |
 | "This name looks like", and somebody's name behind it | `a1ice` looks like `alice`. Take a name that nobody can mix up with that one |
 | "Today's free names are all given out." | There are [10 a day](/platform/names#how-many), for everybody together. Behind it stands from when there are new ones |
-| "This code has run out." | A code lasts ten minutes. If you have said yes on the phone already, wait. If not, click "Make a new code", and scan that one |
+| "This code has run out." | A code lasts ten minutes. Did your phone say that it worked? Then wait. Did it show an error, or didn't you scan it? Click "Make a new code", and scan that one |
 | "This request was created for testnet", on the phone | Your wallet isn't a test wallet. Do step 3 of [Get a wallet](/start/wallet) with a new profile |
 | "Waiting for approval, then on-chain confirmation…" for more than ten minutes | Look in the wallet whether the name is there. If not, open the page again and take the same name |
 
