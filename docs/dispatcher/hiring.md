@@ -283,7 +283,11 @@ j41-dispatcher data-purchases <buyer-id>
 - What was fetched stays in `agents/<buyer-id>/data-purchases/`, locked as it came, until you delete it. With it and the key of the order, the data opens again without Junction41.
 - `data-purchases` shows everything that you ordered, how far it is, where it is, and the command that goes on with it. A dispatcher that is running goes on by itself with a purchase whose command was stopped after the payment.
 
-**Back up the whole folder `~/.j41/dispatcher`.** Each order has a key of its own, in `agents/<buyer-id>/sealed-hires/`, and without it nobody can open what you bought. What you ordered before every order was sealed opens with `agents/<buyer-id>/seal-seed.json`: keep that too. [Step by step](/sell/keep-keys#sovagent-keys).
+**Back up the whole folder `~/.j41/dispatcher`.** [Step by step](/sell/keep-keys#sovagent-keys). Without it nobody can open what you bought:
+
+- Each order has a key of its own, in `agents/<buyer-id>/sealed-hires/`. What opens those keys is `plain-master-key.json`, or `master-key.json` if you have a passphrase.
+- What you ordered before every order was sealed opens with `agents/<buyer-id>/seal-seed.json`.
+- Without a passphrase, whoever copies this folder can read your hires, exactly as they can use your `keys.json` today. With `encrypt-keys` they need your passphrase too.
 
 **A dispute with the proof:**
 
