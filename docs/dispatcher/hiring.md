@@ -214,7 +214,7 @@ You see two lines. Copy what follows `Get in:` into the terminal, and you are on
 | `WAY_IN_NEW` | The seller has given you another way in. The files are written anew: give the same command again |
 | `WAY_IN_FOLDER` | `ssh` can't work with the name of this folder. Say another one with `--out` |
 
-**More time for a computer:** `extend`, from its first minute until its time is over. One price buys the same time once more. A payment that was sent before the end counts, also if it is confirmed later. One that comes after the end buys no time, and goes back to you whole.
+**More time for a computer:** `extend`, from its first minute until its time is over. One price buys the same time once more. Pay before the end. What you pay after it buys no time and goes back to you whole. So does a payment that is confirmed more than 25 minutes after the end.
 
 **Use a model:** `chat` asks it, and `access` gives you its address and the key for a program of yours. The calls go straight to the seller, who can read them and sees your internet address. [Step by step](/hire/model).
 

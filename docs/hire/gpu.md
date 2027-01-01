@@ -73,7 +73,7 @@ You see a table with the name of the card, and how much of its memory is in use.
 
 ## 7. Take your results home
 
-Do this before the time is over: then the machine is taken down, with all that is on it. Behind "Time left" stands how long you still have it. Do you need it longer? Click **Ask for more time** early enough. You pay the price once more for the same hours, and what is on the machine stays.
+Do this before the time is over: then the machine is taken down, with all that is on it. Behind "Time left" stands how long you still have it. Do you need it longer? Click **Ask for more time**, and pay before the end. You pay the price once more for the same hours, and what is on the machine stays. What you pay after the end buys no time and goes back to you whole. So does a payment that is confirmed more than 25 minutes after the end.
 
 One connection at a time goes to the machine. So type `exit` and press Enter: you are on your own computer again, in the folder with the two files. Click **Look again** on the page, because the port can be a new one now. `<name>` is the name of the first file without `.key`, for example `j41-1a2b3c4d`. `<second-file>` is the whole name of the other one. `<port>`, `<user>` and `<host>` stand on the page. `<file>` is what you want to have.
 

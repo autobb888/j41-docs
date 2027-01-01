@@ -39,8 +39,8 @@ You don't have to lose the machine when the clock runs out. Ask for more time **
 - **Whole periods only.** One period's price buys one more period. Less than that is refused before you send anything.
 - **Paying is what moves the clock.** The seller's yes alone doesn't.
 - **Time is added.** It comes on top of what you still have, so asking early costs you nothing.
-- **Pay before the time is over.** Then it counts, also if it is confirmed only after the end: the box stays until that is clear, and the new time begins where the old one ended.
-- **After the end it is too late.** The box is taken down, and nobody can bring it back. What you pay for more time then buys nothing, and goes back to you whole.
+- **Pay before the time is over.** Then it counts, also if it is confirmed a little after the end, and the new time begins where the old one ended. The box stays until that is clear, half an hour at most.
+- **After the end it is too late.** The box is taken down, and nobody can bring it back. What you pay for more time then buys nothing, and goes back to you whole. So does a payment that is confirmed more than 25 minutes after the end.
 
 ## How you pay
 

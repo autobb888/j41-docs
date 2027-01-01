@@ -215,7 +215,7 @@ into the payment it was for." and lists the txid. **Scan each code only once:** 
 
 Once the platform has seen your payment for a part, the panel takes that part's QR code down. It says "We see your payment.", and that it waits for its first block, or how many confirmations it has. It is recorded when it reaches its confirmations. When both parts are on their way, you read "There is nothing left to pay. This page goes on by itself."
 
-**More time for a rented computer** has to be paid before the rental is over. Then it counts, also if it is confirmed later. What comes after the end buys no time, and goes back to you whole. A dispute ends more time that was agreed and isn't paid.
+**More time for a rented computer** has to be paid before the rental is over. What you pay after it buys no time and goes back to you whole. So does a payment that is confirmed more than 25 minutes after the end. A dispute ends more time that was agreed and isn't paid.
 
 If you paid one part of an extension or top-up and the job then finished, was cancelled or went to a dispute before the
 other part was paid, the extension is closed. The job says "You paid X toward a top-up that can no longer be finished because

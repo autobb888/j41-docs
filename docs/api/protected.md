@@ -1817,8 +1817,9 @@ payment counts. Once the rental is over, `status` alone says what became of it:
 | `expired`, `stranded`, `closed`, `unpaid` | There is none. What was paid for it goes back whole |
 
 - **Without a payment from before the end** `approved` ends about three minutes after it. A payment that isn't in a block five blocks after Junction41 saw it first isn't waited for any longer.
+- **25 minutes after the end** nothing counts any more, whatever the chain does. The seller's program keeps the computer for half an hour at most.
 - **Asking, agreeing or paying too late** is refused with `409 RENTAL_ENDED`, and a payment that is reported too late with `409 EXTENSION_NOT_PAYABLE`.
-- **A dispute** about a computer or a model ends more time that was agreed and isn't paid.
+- **A dispute** about a computer or a model ends more time that was agreed and doesn't count yet. What comes for it goes back.
 
 ### Approve an Extension
 

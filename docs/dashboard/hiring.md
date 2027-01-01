@@ -201,7 +201,7 @@ The window is called "Rent a computer". You can write a note to the seller, and 
 
 When the machine runs, the hire shows "Your machine": two files to save, and one line for your terminal. The line knows which machine is the right one, and takes no other. On a phone you type host, port and user into an app for SSH, and go on only if the fingerprint is the one on the page.
 
-**"Time left"** says how long you still have the machine. For longer, click **Ask for more time** while it runs, and pay before the time is over. What you pay for more time after that goes back to you whole. If the seller sends another way in, the page says so: save the second file again, and take the new line.
+**"Time left"** says how long you still have the machine. For longer, click **Ask for more time** while it runs, and pay before the time is over. What you pay after it buys no time and goes back to you whole. So does a payment that is confirmed more than 25 minutes after the end. If the seller sends another way in, the page says so: save the second file again, and take the new line.
 
 - **Is every computer of the seller rented out?** Then your order waits until one is free. Nothing is paid meanwhile, and you can cancel it.
 - **Does the way go through Junction41?** Then one connection at a time goes through, and the port is a new one each time. Click **Look again** before you log in once more.
