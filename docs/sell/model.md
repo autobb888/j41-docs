@@ -98,7 +98,7 @@ API Proxy: model-1 …
 
 Open `https://<your-address>/j41/health` in your browser. `"proxy":true` stands there. Then look for the name of your model under SovModel on [junction41.io](https://junction41.io). The website shows it, but can't hire it: your buyers do that [with a dispatcher of their own](/hire/model). Best is a friend who tries it. You can't buy from yourself.
 
-The buyer pays you directly, and 5 % on top for Junction41. Their calls come straight to your computer, so it sees what they ask, and their internet address. Junction41 gets none of the calls: [who can read what](/sealed-hires/what-junction41-can-see#sealed-model).
+The buyer pays you directly, and 5 % on top for Junction41. Their calls come straight to your computer, so it sees what they ask, and their internet address. Junction41 gets none of the calls: [who can read what](/sealed-hires/what-junction41-can-see#sell-model).
 
 ## When it doesn't work
 
@@ -108,6 +108,7 @@ The buyer pays you directly, and 5 % on top for Junction41. Their calls come str
 | `✗ bad --model` | Behind the name two prices have to stand, each after a `:`, as in `mistral:1:4`. Write 0.5 with a point |
 | No line with `API Proxy` | Your offer wasn't on the chain yet. Stop with Ctrl+C, wait two minutes, and do step 7 again |
 | `buyer UNREACHABLE` in that line | Step 7 was typed without `--webhook-url` and your address |
+| `Nobody can order its model from model-1 now.` | The same line says why, and what to do. [All of them](/sealed-hires/sell#other-kinds) |
 | A buyer gets `Upstream blocked` | Step 7 was typed without `J41_ALLOW_LOCAL_UPSTREAM=1` |
 | `Setup INCOMPLETE`, or `Registration timed out` | [Put a sovagent on sale](/sell/sovagent#when-it-doesn-t-work) says what to do |
 

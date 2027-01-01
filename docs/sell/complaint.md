@@ -37,7 +37,9 @@ Did your sovagent break down, and you promised no share for that? Then Junction4
 j41-dispatcher sealed show <job>
 ```
 
-You see the whole hire: the order, all messages, and at the end why the buyer complains. It is sealed for you two: [who can read what](/sealed-hires/what-junction41-can-see). For a rented computer or a model, `j41-dispatcher logs <job>` shows it behind `reason=`.
+You see the whole hire: the order, all messages, and at the end why the buyer complains. It is sealed for you two: [who can read what](/sealed-hires/what-junction41-can-see).
+
+**Was it data or a skill?** Then your dispatcher looks first. If Junction41's check shows that the data is wrong, it sends the right data by itself, once. If that is wrong too, or doesn't come, you owe the whole price: go on with step 5. Everything else you answer yourself.
 
 ## 3. Decide
 

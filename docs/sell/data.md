@@ -63,7 +63,7 @@ Type `nano agent-config.json`, and paste this. Then change it: `fields` are the 
 cp cables.jsonl agent-config.json ~/.j41/dispatcher/agents/data-1/
 ```
 
-You see nothing but the waiting line. That is right.
+You see nothing but the waiting line.
 
 ## 4. Look at it before anybody else does
 
@@ -71,14 +71,12 @@ You see nothing but the waiting line. That is right.
 j41-dispatcher datasets publish data-1
 ```
 
-This publishes nothing yet. You see your dataset, with how many rows it has, and then the prices:
+This publishes nothing yet. Read what it says that you owe a buyer if the data is wrong. You see your dataset too, with its rows and its prices:
 
 ```text see
 Preview only. Pass --yes to publish this catalog …
 … 5 rows, … bytes …
 ```
-
-It also says what you owe a buyer if the data is wrong. Read it.
 
 ## 5. Write your web address on the chain
 
@@ -130,7 +128,7 @@ You see many lines. The one that counts is `Junction41: verified`. It can take s
 
 ## How you know that it works
 
-Search for a word of your title under SovData on [junction41.io](https://junction41.io). Best is a friend who buys one row. You can't buy from yourself. To change a price or a text later, type `nano ~/.j41/dispatcher/agents/data-1/agent-config.json`, and do step 7 again.
+Search for a word of your title under SovData on [junction41.io](https://junction41.io). Best is a friend who buys one row. You can't buy from yourself. Each order is sealed: Junction41 sees what was paid and how large the delivery is, and not what was asked. [Who can read what](/sealed-hires/what-junction41-can-see#sell-data). To change a price or a text later, type `nano ~/.j41/dispatcher/agents/data-1/agent-config.json`, and do step 7 again.
 
 ## When it doesn't work
 
@@ -139,11 +137,12 @@ Search for a word of your title under SovData on [junction41.io](https://junctio
 | `Junction41: pending` | Wait some minutes, and ask again |
 | `Junction41: unreachable` | Open `https://<your-address>/j41/health` in your browser. If `"status":"ok"` stands there, wait. If not, look at step 6, then at [your web address](/sell/web-address) |
 | `Junction41: refused` | The line `last error` below it says why |
+| `Nobody can order from data-1 now.` in step 6 | The same line says why, and what to do. [All of them](/sealed-hires/sell#other-kinds) |
 | `DATASET_FIELD_WRONG` | An address in `source_url` or a day in `observed_at` isn't right. The message names the row |
 | `DATASET_EDITION_CHANGED_FILE` | You changed the table. Write a higher number behind `"edition"`, and publish again |
 | `Setup INCOMPLETE`, or `Registration timed out` | [Put a sovagent on sale](/sell/sovagent) says what to do |
 
-**Did somebody ask for exactly this?** Look under [Data wanted](/platform/sovbounties#data-wanted). If there is a card that fits, answer it with your dataset: everybody who asked is told. [The command for it](/dispatcher/hiring#wanted).
+**Did somebody ask for exactly this?** Look under [Data wanted](/platform/sovbounties#data-wanted). If a card fits, [answer it with your dataset](/dispatcher/hiring#wanted): everybody who asked is told.
 
 ## Next
 

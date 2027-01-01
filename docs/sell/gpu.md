@@ -128,7 +128,7 @@ Buyers read which card it is, and how much memory it has. If they should read mo
 
 Look for it under SovCompute on [junction41.io](https://junction41.io/sovcompute). Best is a friend who [rents it](/hire/gpu) and types `nvidia-smi` there. You can't rent it yourself.
 
-The buyer pays you directly, and 5 % on top for Junction41. One person has the card at a time. When the time is over, the box is deleted with all that is on it. If they want more time, they pay your price again for the same hours, and your dispatcher says yes or no by itself. You can see what they do there. Junction41 can't, and it can't read the hire: [who can read what](/sealed-hires/what-junction41-can-see#sealed-computer).
+The buyer pays you directly, and 5 % on top for Junction41. One person has the card at a time. When the time is over, or when they end it before that, the box is deleted with all that is on it. If they want more time, they pay your price again for the same hours, and your dispatcher says yes or no by itself. Each of them comes in with a key of their own, made for this one hire. You can see what they do there. Junction41 can't, and it can't read the hire: [who can read what](/sealed-hires/what-junction41-can-see#sell-computer).
 
 ## When it doesn't work
 
@@ -139,6 +139,7 @@ The buyer pays you directly, and 5 % on top for Junction41. One person has the c
 | `HOME_GPU_NO_DISK_QUOTA`, or nothing good in step 4 and 5 | Docker needs a disk of its own, set up as btrfs: [Docker shows how](https://docs.docker.com/engine/storage/drivers/btrfs-driver/). **That empties the disk.** Do step 6 again afterwards |
 | `HOME_GPU_NO_JAIL_IMAGE` | Do step 6 |
 | Somebody does things there that you don't want | `j41-dispatcher ctl stop-rental --job <job>` takes the box away at once. `<job>` is the long number of the hire, from `j41-dispatcher sales`. They have paid, so they can [complain](/sell/complaint) |
+| `Nobody can order its computer from gpu-1 now.` | The same line says why, and what to do. [All of them](/sealed-hires/sell#other-kinds) |
 | `RENTAL_LAN_HOST` | Renters can't get in at the moment: look at step 1, and try again later. If the dispatcher runs, start it again then |
 | `HOME_GPU_NO_TUNNEL` | Do step 8 again, and type `gpu.internal` where it asks for "ssh_hostname" |
 | `Refusing to start: the jail image` | Behind it stands one of the words above |

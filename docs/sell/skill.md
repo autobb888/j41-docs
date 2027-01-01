@@ -126,13 +126,14 @@ You see many lines. The one that counts is `Junction41: verified`. It can take s
 j41-dispatcher listings --kind skill -q "Clear letters"
 ```
 
-Your skill stands there, with its price. Everybody can read its title, its price, and the names of its files. What is in them only a buyer gets.
+Your skill stands there, with its price. Everybody can read its title, its price, and the names of its files. What is in them only a buyer gets: [who can read what](/sealed-hires/what-junction41-can-see#sell-skill).
 
 ## When it doesn't work
 
 | You see | Do this |
 |---|---|
 | `SKILLS_NOT_THERE` | SovSkills isn't open yet. Nothing was published. Try again later |
+| `Nobody can order from my-skills now.` in step 6 | The same line says why, and what to do. [All of them](/sealed-hires/sell#other-kinds) |
 | `SKILL_NEEDS_MORE` | Your files use something that you didn't name. Add it to the list that the message names, and publish again |
 | `NOT_A_SKILL_SELLER` | The name behind `publish` isn't the one of step 4 |
 | `Junction41 asks only ports 80 and 443` | Your web address has another number behind a `:`. Take [one without](/sell/web-address), and do step 5 again |
