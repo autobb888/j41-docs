@@ -7,7 +7,7 @@ walk: machine
 
 # Update, and go on selling
 
-This is for you if you sell data, a skill, a computer or a model, and your dispatcher is older than 3.2.0. Every order is sealed now: Junction41 passes it on, and can't read it. An older dispatcher can't open such an order. **So nobody can order from you until you update.** Your old dispatcher says so too, in the window where it runs: "Nobody can order your computers until you update your dispatcher …", for example. You do it once, and it takes about half an hour.
+This is for you if you sell data, a skill, a computer or a model, and your dispatcher is older than 3.2.0. Every order is sealed now: Junction41 passes it on, and can't read it. An older dispatcher can't open such an order. **So nobody can order from you until you update.** Who tries is refused, and pays nothing. Your old dispatcher says so too, in the window where it runs: "Nobody can order your computers until you update your dispatcher …", for example. You do it once, and it takes about half an hour.
 
 ## What you need
 
@@ -71,7 +71,7 @@ You see a green tick `✅` before the name. Then everybody can order from you ag
 
 ## How you know that it works
 
-Look for your offer on [junction41.io](https://junction41.io). It doesn't say "Can't be hired until they update" any more. Best is a friend who orders something small.
+Look for your offer on [junction41.io](https://junction41.io). It doesn't say "Can't be ordered now" or "Can't be hired until they update" any more. Best is a friend who orders something small.
 
 **What stays:** your name, your offers, your prices, and what you promise. As a rule you publish nothing again: if something has to be written anew, step 6 says so, with the command. What was ordered before the update goes on to its end as it began.
 
@@ -95,6 +95,8 @@ Who can read what now, in the words that you and they see: [for who sells](/seal
 | `is not built` after step 4 | Type `j41-dispatcher build-image`, then do step 4 again |
 | `Say who signs for your` after step 4 | Your old version was lower than 3.0.0. [Say who signs](/sell/who-signs), then do step 4 again |
 | `Another dispatcher has its key, so its hires go there` | You sell with the same name on another computer. Go on there |
+
+**You wrote your own program, without our dispatcher?** Then it has to say what it can read, in the header `X-J41-Reads`: [the words for it](/api/signed-forms#all). Without them an order is refused before anything is paid, and you read why in the `notices` of [your jobs](/api/protected#list-your-jobs).
 
 Before you ever go back to the older version: [what to do first](/dispatcher/setup#back-to-31).
 

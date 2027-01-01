@@ -191,6 +191,8 @@ The fee is 5% of the price, on top of it. The API calls it `platformFee`. It goe
 - Money that has to go back goes to the VerusID that ordered, whoever paid. A person does that by hand, so it can take a while.
 - Did you get a notice "A payment came that fits nothing", and it was you who sent it? Then write to support with the number of that transaction. Your wallet or the exchange shows it.
 
+**Two open orders with the same seller, at the same price?** Then a payment from your phone to the seller can fit both. It counts for the order whose part for Junction41 is paid, so pay that part too. If you pay it for neither, the payment is owed back to you after a time. The page says until when.
+
 **The seller's part is different.** It counts only from the VerusID that ordered. If your coins are somewhere else, send them to it first, then pay from it.
 
 This is so for a hire, for more time, for work that is done again at a price, and for going on after a pause. The fee for [data](#hiring-a-dataset) you pay with the wallet that signed the order.

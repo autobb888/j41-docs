@@ -158,7 +158,8 @@ Our programs send only VRSCTEST. So the dispatcher, the SDK and the MCP server l
 | `PAY_NOT_REPORTED` | it went out, and Junction41 has not recorded it yet; the same command reports it again |
 | `PAY_LOCAL_WRITE_FAILED` | it went out, and this computer couldn't write that down; the answer has the transaction. Make room on the disk and run the command again |
 | `PAY_PENDING`, `PAY_BUSY` | another payment is leaving this wallet, or another program is paying for the same. Nothing was sent; `--wait` waits up to 3 minutes |
-| `PAY_ALREADY_PAID`, `PAY_ALREADY_SENT` | Junction41 has a payment for it already, or this computer sent one. The message says if the platform fee is still missing: pay that on the website |
+| `PAY_ALREADY_PAID`, `PAY_ALREADY_SENT` | Junction41 has a payment for it already, or has seen one that waits for its block, such as one from a phone: then look again in a few minutes. Or this computer sent one. Nothing was sent now, and `--pay-again` doesn't change that. The message says if the platform fee is still missing: pay that on the website |
+| `PAY_UNPLACED` | a payment of yours fits this order and another one, so Junction41 can't say which it paid. Nothing was sent. Don't pay the seller again: pay Junction41's part of the order that it is for, on the website, and it counts |
 | `PAY_FEE_ALREADY_PAID` | only the platform fee is paid; pay the seller on the website |
 | `PAY_NOT_PAYABLE` | the job is over or disputed, or doesn't exist |
 | `PAY_SELLER_DIFFERS` | Junction41 names another seller than the one you ordered from. Nothing was paid. Don't pay in another way either: tell support |
@@ -178,7 +179,7 @@ Our programs send only VRSCTEST. So the dispatcher, the SDK and the MCP server l
 If an answer has `openTxid` or `otherTxid`, Junction41 has another payment than the one that this computer sent. `openTxid` hasn't
 arrived and still may. `otherTxid` arrived as well, so you paid twice.
 
-**You paid twice?** Then you get the second one back. Once it is confirmed enough, the page of the hire says who sends it: the seller their part, and Junction41 its fee. The seller says yes to it first, and a person at Junction41 sends the fee by hand, so it can take a while.
+**You paid twice?** Then you get the second one back. Once it is confirmed enough, the page of the hire says who sends it: the seller their part, and Junction41 its fee. The seller says yes to it first, and a person at Junction41 sends the fee by hand, so it can take a while. `j41-dispatcher inspect <buyer-id> <job-id>` says how it stands.
 
 ## Sending money back {#refunds}
 
@@ -194,6 +195,8 @@ j41-dispatcher refunds reject <id> --reason "<why>"
 A refund gets there when a dispute ended in one, when data that you sold was wrong and no right data came in time (then all of it goes back), when a paid hire couldn't go on after a crash,
 when you [said no](/dispatcher/listings#decline) to a hire that was paid, when a hire that you accepted had ended unpaid and the buyer paid after all, when a buyer paid you twice, and when they paid for more time of a computer after its time was over. You have to look for none of these: each comes into the list by itself. **Until you approve it, the buyer has not been paid.** Junction41 checks on the chain that it
 arrived.
+
+**A buyer paid you twice?** Then the second payment stands in `refunds list` with an id of its own, `hire:<job-id>:again:<txid>`. `refunds approve <that id>` sends it back. It is no fault of yours, and the refund of the hire itself is another one.
 
 **How much goes back?** What was promised at the hire. If [your offer](/dispatcher/listings#offers) names a share, it is filled in. If it names none, no program fills one in for you. You say it, for example half:
 

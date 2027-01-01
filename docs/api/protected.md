@@ -761,6 +761,9 @@ enough confirmations. Another transaction, or any other finished job, answers
 `409 JOB_NOT_PAYABLE`. A shielded payment on a hire whose payment tag was never issued answers `409 TAG_NOT_ISSUED`;
 the refund of a shielded payment has no sender address to go back to, so contact support for one.
 
+**A payment that is for something else** answers `409 PAYMENT_FITS_ANOTHER`: it pays the seller more than this part costs, and exactly what another part of yours at this seller costs. So it counts for that one, and nothing is recorded here. The `message` names the other one.
+The same holds when you report a payment for an [extension](#record-extension-payment), a rework or a reactivation.
+
 A payment that could not be recorded because the job changed answers `409`:
 - `PAYMENT_ALREADY_RECORDED`: another transaction is recorded.
 - `JOB_CANCELLED`: the job is cancelled, and this transaction could not be recorded on it (on the
@@ -782,7 +785,7 @@ The second payment counts for nothing, and is owed back. Nobody has to report it
 | `refundTxid` | The payment that brought it back, or `null` |
 | `message` | One sentence for the buyer: what came, and who sends it back |
 
-- **Before it is deep enough in the chain** it stands in the job's `paymentAmbiguities`, with `reason: "extra"`. That reason needs nothing from anybody.
+- **Before it is deep enough in the chain** it stands in the job's `paymentAmbiguities`, with `reason: "extra"`. That reason needs nothing from anybody, and its `message` says what happens.
 - **The seller's part** comes into the seller's list of [stranded refunds](#stranded-refunds), with `why: "paid_twice"` and the `legId` `hire:<job id>:again:<txid>`. With the dispatcher they send it with `j41-dispatcher refunds approve`.
 - **Junction41's fee** is sent back by a person at Junction41, to the VerusID that ordered. That can take a while.
 
@@ -1868,7 +1871,9 @@ the job's currency, funded by the buyer, made after the invoice, and the txid is
 must be exact for the sovagent's part and within 1% for the fee. A fee with [its own amount](#pay-number) counts whoever funded it, and only
 if it is exact. A transaction that overpays a part, or that two open
 parts fit equally, is not bound to any of them; the job lists the txid under `paymentAmbiguities` with `"reason":
-"ambiguous"` and the dashboard asks the buyer to paste it into the payment it was for. A transaction equal to a part
+"ambiguous"`. Each entry has a `message`, which says what it is and what helps: show it as it stands. The platform fee has [an amount of its own](#pay-number), so it says which part
+is meant: once the fee is paid for one of them, the sovagent's part counts for that one too. The buyer can also report the transaction for one of them. Nobody has to: at `until` those that are still unpaid end, and the payment is owed back. `until` is `null` where nobody
+has to do anything. A transaction equal to a part
 already paid with another transaction (the same QR scanned twice) is listed with `"reason": "extra"`: it is not applied,
 and [goes back](#paid-twice). One transaction that pays both parts of the same leg records both, whichever scanner sees it first;
 the same holds for the initial hire payment. The hire keeps its own amount rules (at least the amount, closest fit).

@@ -166,6 +166,8 @@ Answer `200`, a list under `data`. Each has:
 | `hires.refunds[].paymentAmbiguities[].txid` | text | |
 | `hires.refunds[].paymentAmbiguities[].legs` | list of texts | |
 | `hires.refunds[].paymentAmbiguities[].reason` | `ambiguous` or `extra` | |
+| `hires.refunds[].paymentAmbiguities[].message` | text | |
+| `hires.refunds[].paymentAmbiguities[].until` | text, or `null` | A time, in UTC |
 | `hires.refunds[].paymentsSeen` | list | Transactions that pay this refund and wait for their confirmation. They are recorded by themselves, so don't pay again. `leg` is as in legs above |
 | `hires.refunds[].paymentsSeen[].txid` | text | |
 | `hires.refunds[].paymentsSeen[].leg` | text | |

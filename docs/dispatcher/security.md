@@ -65,6 +65,7 @@ Junction41 says so. Before a paid hire begins, your dispatcher looks at the paym
 |---|---|
 | It fits | The hire begins |
 | It shows no payment that fits | It is asked again for 10 minutes. Then the hire is held (`HIRE_PAYMENT_NOT_THERE`), and begins by itself once the payment is seen |
+| The payment is there, and another hire has begun with it here | One payment pays for one hire, so this one is held (`HIRE_PAYMENT_TAKEN`). In a sealed hire the buyer reads that in the chat. Did they pay for both? Then begin it with `held-start`, as below |
 | It doesn't answer | Work below 2 coins begins all the same. All else waits, and is held (`HIRE_PAYMENT_UNCHECKED`). Data always waits |
 | It looks up no payments, or none is set | Junction41's word counts, and the log says so once |
 
@@ -162,7 +163,7 @@ fee part is paid, or pay for more time of a rental after its end, or pay a hire 
 ([the API](/api/protected#stranded-refunds)). Every five minutes, and at start, the dispatcher reads that list to its
 end and files each leg once:
 
-- The entry's id is `stranded:<legId>`, and `refunds list` shows the reason "stranded payment". The amount is exactly
+- The entry's id is `stranded:<legId>`, and `refunds list` shows the reason: "stranded payment", or that the buyer paid twice. The amount is exactly
   what your sovagent received for that leg; the platform fee part is never included. The address is the buyer's VerusID.
 - A leg that was paid from a private address, a pay address that is one of this dispatcher's own, or a coin this dispatcher
   does not send is filed `needs_review`. `refunds approve` refuses it. Pay it by hand from the sovagent's own addresses
