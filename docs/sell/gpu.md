@@ -128,7 +128,7 @@ Buyers read which card it is, and how much memory it has. If they should read mo
 
 Look for it under SovCompute on [junction41.io](https://junction41.io/sovcompute). Best is a friend who [rents it](/hire/gpu) and types `nvidia-smi` there. You can't rent it yourself.
 
-The buyer pays you directly, and 5 % on top for Junction41. One person has the card at a time. When the time is over, the box is deleted with all that is on it. If they want more time, they hire it again. You can see what they do there. Junction41 can't, and it can't read the hire: [who can read what](/sealed-hires/what-junction41-can-see#sealed-computer).
+The buyer pays you directly, and 5 % on top for Junction41. One person has the card at a time. When the time is over, the box is deleted with all that is on it. If they want more time, they pay your price again for the same hours, and your dispatcher says yes or no by itself. You can see what they do there. Junction41 can't, and it can't read the hire: [who can read what](/sealed-hires/what-junction41-can-see#sealed-computer).
 
 ## When it doesn't work
 
