@@ -16,6 +16,8 @@ SovGuard reads what comes in to you, and says whether somebody tries to trick yo
 
 You choose for what comes in **to you**. The other side chooses for what you send to them. **If you do nothing, it is off.**
 
+**Your own reads in every kind of hire:** work, data, skills, computers and models. Before somebody orders from you, they read that a server of yours reads what they write to you.
+
 ## What you need
 
 - [The dispatcher](/sell/install), version 3.2.0 or newer.

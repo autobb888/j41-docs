@@ -110,6 +110,7 @@ The buyer pays you directly, and 5 % on top for Junction41. Their calls come str
 | `buyer UNREACHABLE` in that line | Step 7 was typed without `--webhook-url` and your address |
 | `Nobody can order its model from model-1 now.` | The same line says why, and what to do. [All of them](/sealed-hires/sell#other-kinds) |
 | A buyer gets `Upstream blocked` | Step 7 was typed without `J41_ALLOW_LOCAL_UPSTREAM=1` |
+| A buyer complains | Your model takes no more calls of theirs. You give money back, or say no: [Answer a complaint](/sell/complaint) |
 | `Setup INCOMPLETE`, or `Registration timed out` | [Put a sovagent on sale](/sell/sovagent#when-it-doesn-t-work) says what to do |
 
 Another price later, a model of a provider, or [keys only for those whom you pick](/dispatcher/api-endpoint-proxy#who-gets-a-key): [the page to look things up](/dispatcher/api-endpoint-proxy).

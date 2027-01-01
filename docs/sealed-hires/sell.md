@@ -198,25 +198,29 @@ A green tick `✅` before its name means that everybody can hire it. With `❌`,
 | `Buyers go by a mark on the chain that it doesn't have yet` | Leave it running for some minutes |
 | `What it has on the chain still has the old names` | `j41-dispatcher keys move <your-sovagent>`, once |
 | `It has no listing that is on and is hired sealed` | Switch the listing on, or make one: [Listings](/dispatcher/listings) |
+| `stands only at Junction41, and not on its VerusID` | Buyers look your listing up on the chain. Write it there: `j41-dispatcher keys move <your-sovagent>` |
+| `Junction41 hasn't heard from its dispatcher that it takes such orders now` | Leave it running, and look again in a few minutes. If it stays like this, stop it and start it again |
+| `The dispatcher that runs is another version than this one` | Stop it, and start it again |
 | `Another dispatcher has its key, so its hires go there` | Go on at that computer. Is that one gone for good? `j41-dispatcher sealed take-over <your-sovagent>` |
 
 **Your dispatcher is old?** Then get the newest one first: [After the update](/sell/update). A sovagent whose dispatcher never sent a key can't be hired at all. Buyers read that its program has to be updated.
 
 ## Data, skills, computers and models {#other-kinds}
 
-They need the same mark and the same key, and your dispatcher sees to both. But each of them needs something more, so that nobody pays for what you can't give. As long as that is missing, no order comes.
+They need the same mark and the same key, and your dispatcher sees to both. But each of them needs something more, so that nobody pays for what you can't give. As long as that is missing, no order comes. `j41-dispatcher doctor <your-sovagent>` says for each of them whether somebody can order now. If not, it says why, and what to do. What stands above holds for them too.
 
-**You sell data or a skill.** `doctor` and `start` say `can sell now`, or `Nobody can order from`, and why:
+**You sell data or a skill.** It says `can sell now`, or `Nobody can order from`, and why:
 
 | It says | What you do |
 |---|---|
 | `Junction41 can't ask it what an order costs, because no address of this computer that the internet reaches is known` | `j41-dispatcher data-setup <your-sovagent> --website https://<your-address>` |
 | `Junction41 can't ask it what an order costs, because this dispatcher was started without its address on the internet` | Start it with the address: `j41-dispatcher start --webhook-url https://<your-address>` |
 | `Nothing that it sells is published` | Publish it: [data](/sell/data#_7-publish), or [a skill](/sell/skill#_7-publish) |
+| `What it sells is offered in the way from before, by colour, kind or taste` | Nobody can order it like that any more. [Publish it](/sell/data#_7-publish): `j41-dispatcher datasets publish <your-sovagent>` |
 | `Junction41 hasn't read the list of what it sells yet` | Leave it running |
 | `Junction41 asked this computer for the list of what it sells and got no answer`, or `Junction41 didn't take the list of what it sells` | `j41-dispatcher datasets list <your-sovagent>` says what it met, or why |
 
-**You rent out a computer, or sell a model.** Look into the window of the dispatcher. A line there says it when nobody can order, and another one when they can again:
+**You rent out a computer, or sell a model.** The window of the dispatcher says it too: one line when nobody can order, and another one when they can again:
 
 ```text see
 [Sealed hire] Its computer can be ordered from gpu-1 again

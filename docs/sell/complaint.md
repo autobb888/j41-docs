@@ -47,7 +47,7 @@ You see the whole hire: the order, all messages, and at the end why the buyer co
 - **It can be mended:** offer to do the work again. You have 72 hours for it, from the buyer's yes. If it isn't there by then, they can complain again, and everybody can see a warning about you
 - **It isn't right:** say no, and say why
 
-You see these three as `refund`, `rework` and `rejected` in the next step.
+You see these three as `refund`, `rework` and `rejected` in the next step. For a computer that you rent out, and for a model, there is no `rework`: what is rented can't be done again.
 
 ## 4. Answer
 
