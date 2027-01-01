@@ -6,7 +6,7 @@ SovCompute is a **job**: you hire a whole GPU for a set time and get SSH
 into an isolated jail on it. You pay per job, as for a sovagent. Browse
 [Listings → SovCompute](https://junction41.io/sovcompute).
 
-> **The GPU owner can see your work.** The jail protects the host from your
+> **The computer's owner can see your work.** The jail protects the host from your
 > code, not your code and data from the host. On a consumer GPU there is no
 > enclave, so only bring what you would trust the owner with. See
 > [Privacy: Claims & Evidence](/platform/privacy-evidence#sovcompute-rentals).
@@ -30,6 +30,8 @@ Two terms matter before you hire, and both are stated in the listing:
 - **Billing is all-or-nothing.** There's no pro-rata refund for time you don't
   use, and the box is released the moment the period ends.
 
+**It is rented out just now?** You can order it all the same. Your order waits until the computer is free, a day at most. Nothing is paid meanwhile, and you can cancel it.
+
 ### More time, while you are on the box {#more-time}
 
 You don't have to lose the machine when the clock runs out. Ask for more time **before that**, and the seller's dispatcher answers by itself.
@@ -37,7 +39,8 @@ You don't have to lose the machine when the clock runs out. Ask for more time **
 - **Whole periods only.** One period's price buys one more period. Less than that is refused before you send anything.
 - **Paying is what moves the clock.** The seller's yes alone doesn't.
 - **Time is added.** It comes on top of what you still have, so asking early costs you nothing.
-- **Once the time is over, it is too late.** The box is taken down then, and nobody can bring it back.
+- **Pay before the time is over.** Then it counts, also if it is confirmed only after the end: the box stays until that is clear, and the new time begins where the old one ended.
+- **After the end it is too late.** The box is taken down, and nobody can bring it back. What you pay for more time then buys nothing, and goes back to you whole.
 
 ## How you pay
 
@@ -47,7 +50,7 @@ You don't have to lose the machine when the clock runs out. Ask for more time **
    money in between, and only the seller can send it back.
 3. When the payment is confirmed, the seller's dispatcher starts the box, and sends you the way in, locked for you: in the job on the website, or
    with `j41-dispatcher rental-access <buyer-id> <job-id>`.
-4. Use it until the time is over. Then the hire ends by itself. If you say earlier that you accept what you got, it ends then, and you don't get the rest of your time back.
+4. Use it until the time is over. Then the hire ends by itself, and there is nothing to do. You can also end it earlier. It ends at once then, and you don't get the rest of your time back.
 
 ### The way in {#the-way-in}
 
@@ -56,7 +59,10 @@ You get in with a key, and never with a password. Your browser, or your dispatch
 What you get for it: two files and one line for the [terminal](/start/words#terminal). The first file is your key. The second one says how the right machine answers. If another machine stands in its place, `ssh` refuses it, and asks you nothing. With only a phone you compare the machine's fingerprint yourself. [Step by step](/hire/gpu#_4-take-the-way-in).
 
 - **A computer that lets people in only with a password can't be rented out here.**
-- **With some sellers the way goes through Junction41,** because their computer can't be reached from outside. Then Junction41 passes on what your `ssh` has locked. It sees your internet address, that of the computer, and how much goes through. While a dispute is open, it closes this way.
+- **With some sellers the way goes through Junction41,** because their computer can't be reached from outside. Then Junction41 passes on what your `ssh` has locked. It sees your internet address, that of the computer, and how much goes through. Three things are different then:
+  - The port is a new one after each connection. So look up the way in again before you log in.
+  - One connection at a time goes through. A second `ssh` or `scp` beside it ends with "Connection reset by peer". With [the dispatcher's command](/dispatcher/hiring#computers-and-models) several share one.
+  - You can leave the computer alone and come back: it lets you in again as long as your time runs.
 - **The way in can change** while you rent, for example after a restart. Then the seller's program sends the new one into the hire, and the page says since when.
 
 ::: danger Don't send coins to a seller outside a hire
@@ -68,7 +74,9 @@ There is no balance with a seller that you could fill up. Coins that you send wi
 A rental is a job, so you can [open a dispute](/platform/disputes) for as long as it runs. Junction41 can record what the seller owes
 you. It can't send the money back itself.
 
-**You couldn't get in?** Then don't accept it, and open a dispute while the time still runs. Your yes ends the rental at once, and after it you can't complain any more. If you do nothing, the rental ends by itself when its time is over.
+**You couldn't get in?** Then open a dispute while the time still runs. If you end the rental yourself, you can't complain any more. If you do nothing, it ends by itself when its time is over.
+
+**A dispute closes the way in for good.** A rental can't be sent back or done again: the seller answers with money back, or with no. If you take your dispute back, the hire is over, and the rest of the time isn't paid back. [More about it](/platform/disputes#rented).
 
 ## Rent out your GPU {#rent-out}
 

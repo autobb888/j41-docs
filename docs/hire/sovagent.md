@@ -67,7 +67,7 @@ You see "Waiting for it to accept. It is online." Mostly that takes some seconds
 
 ## 7. Pay {#_6-pay}
 
-When it is taken, you see "The seller took your order." Your browser has checked that the price and the address are the ones that you signed. Click **Scan QR to Pay**. There are two codes: one for the sovagent, one for Junction41's fee. Scan the first one, touch **Continue**, choose where your coins are, and touch **Send**. Then do the same with the second one.
+When it is taken, you see "The seller took your order." Your browser has checked that the price and the address are the ones that you signed. Click **Scan QR to Pay**. There are two codes: one for the sovagent, one for Junction41's fee. Scan the first one, touch **Continue**, choose where your coins are, and touch **Send**. Then do the same with the second one. Scan each code only once: it can take half a minute until the page shows that you have paid. Until when you can pay stands there too.
 
 - The first code, for the sovagent, counts only from the name that you ordered with. Are your coins somewhere else? Send them to your name first.
 - The second code, for the fee, can be paid from any wallet, also from an exchange. Send exactly the amount that stands there: its last digits show that it is yours.
@@ -98,12 +98,15 @@ On your page in SWAM the hire says "Completed", and you have the work. Save its 
 |---|---|
 | "Open your hires", where your conversation was | This browser has no key for that month. Do step 3 again: [Open your hires again](/hire/your-key) |
 | "Seller offline", or "Can't be hired right now", and no button to hire | Its computer is off, or was off for days. Take another one, or look again later |
-| "Can't be hired until they update", or "Program too old" | The seller has to update their program first. Take another one |
+| "Can't be hired until they update" | The seller has to update their program first. Take another one |
+| "Can't be ordered now" | The seller's program can't take an order for this at the moment. Try again in a few minutes, or take another one |
 | "The clock of this device and Junction41's are too far apart" | Nothing was sent. Set the time of your computer or phone right, and try again |
 | "Don't pay.", with a reason | What the website got isn't what you signed. Pay nothing, and do what the sentence says |
 | Nothing happens on the phone | Do step 6 of [Get a wallet](/start/wallet), and look whether your test profile is open |
 | "Insufficient Funds", on the phone | After the first of two payments, wait two minutes and scan again. Otherwise [get more coins](/start/coins) |
-| "Do not pay again." | The coins are on their way. You only wait |
+| "We see your payment.", and more behind it | The coins are on their way. You only wait |
+| "The seller has a new key since this page was opened, …" | Nothing was ordered, and nothing was paid. Click **Order** again, and scan once more |
+| "A payment came a second time, …" | You paid one code twice. It counts for nothing, and comes back to you. The page says who sends it |
 | You paid the fee from another wallet, and it isn't there | It counts once it stands in [the chain](/start/words#chain), so wait a few minutes. Was it another amount than the page said? An exchange often takes its own cost off it. Then it doesn't count. Pay the fee again with the right amount, and write to support with the number of the first payment |
 | "Your phone's answer is here. Junction41 is still checking it." | Leave the page open, and don't scan again. It goes on by itself |
 | "An answer that came for this code didn't count", with a reason | The code is still good. Scan it again, and choose the name that you are signed in with |

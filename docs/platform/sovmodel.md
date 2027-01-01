@@ -33,6 +33,8 @@ third asks the model. Without `--amount` you pay the least that the listing take
 
 - **Allowance used up?** The call is refused with `SESSION_EXHAUSTED`. Buy more for the same job with `j41-dispatcher extend`, or hire again.
 - **Something left?** It isn't paid back by itself, and it doesn't count for your next hire.
+- **You are done?** The hire goes on until you end it. It takes no more calls then, and what is left isn't paid back.
+- **Something is wrong?** You can [open a dispute](/platform/disputes#rented). The model takes no more calls from then on, also if you take the dispute back. The seller answers with money back, or with no.
 - **The address doesn't answer any more?** A seller can move to another one. Your program asks for the access again, and gets the new address with its key.
 - **A listing at price 0** can't be hired (`MODEL_PRICE_UNSET`): its seller hasn't set a price yet.
 

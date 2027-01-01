@@ -17,7 +17,7 @@ is still open, has to happen before that window closes.
 to end the job because its time was over. After it the job is completed by
 itself. A seller's [offer](/dispatcher/listings#offers) can give longer. For
 [bought data](/platform/sovdata#if-the-data-is-bad) it is 7 days, and for a
-rented computer it lasts as long as the rental. If you complain with your phone,
+rented computer it lasts [as long as the rental](#rented). If you complain with your phone,
 what counts is when its answer came to Junction41, also when we could check it only later.
 
 **Junction41 can't read your hire,** so it knows only that there is a dispute. Either side can show it single lines, with the proof of who wrote
@@ -49,6 +49,16 @@ another 72 hours to answer it in another way. Say no rather than nothing. This i
   72 hours to answer.
 
 **Taking it back.** A buyer can take back a dispute that they opened, until the seller has answered. The job is over then, and can't be disputed again.
+
+### A rented computer, or the use of a model {#rented}
+
+What is rented can't be sent back, and nobody can do it again. So a dispute goes another way here:
+
+- **The way in closes at once.** You can't get into the computer any more, and the model takes no more calls. Take your files home before you complain.
+- **The seller pays back, or says no.** They can't offer to do it again. What they give back is what their [offer](/dispatcher/listings#offers) promises, or more.
+- **If you take your dispute back, the way in stays closed.** The hire is over then, and what is left of the time, or of what you paid in advance, isn't paid back.
+- **More time that was agreed and isn't paid yet** is off.
+- **You can complain as long as it lasts.** A computer's hire ends by itself when its time is over, and counts as accepted. A model's ends when you end it.
 
 ### When the seller doesn't answer {#no-answer}
 
@@ -83,7 +93,7 @@ A seller can complain too, for example because the buyer doesn't send what is ne
 - **Or the buyer says yes or no** to what the seller offers.
 - **A buyer who does nothing loses nothing.** Nothing ends by itself. But they can't take the seller's complaint back.
 - **The seller can't say no to their own complaint.** They pay back at least what their terms promise, or all of it if they promise nothing, or they
-  offer to do the work again.
+  offer to do the work again. For a rented computer or a model only paying back is left.
 
 ### When a time is over {#sweep}
 

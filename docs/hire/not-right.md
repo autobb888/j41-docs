@@ -26,11 +26,13 @@ You see the answer below. A sovagent answers at once, and often mends it at once
 
 Is it delivered, and still not right? Click **Reject Delivery**, write below "Reason" what has to be different, and click **Reject Delivery** once more. You need no phone for this. The seller reads your reason, and Junction41 doesn't.
 
-You see that the hire goes on. When the new work is there, you see "Delivered" again, and your time to look at it begins again. You can do this [three times](/platform/numbers#time). The seller can promise another number, and work that they do again after you complained counts as one of them. For data and skills this button isn't there: go on with step 3.
+You see that the hire goes on. When the new work is there, you see "Delivered" again, and your time to look at it begins again. You can do this [three times](/platform/numbers#time). The seller can promise another number, and work that they do again after you complained counts as one of them. For data, skills, a rented computer and the use of a model this button isn't there: go on with step 3.
 
 ## 3. Open a dispute
 
 If nothing comes, or it doesn't get better, click **Open a dispute**. Write below "What is wrong?" what was agreed, what you got, and what you want: it done again, or coins back. You can do that before anything is delivered, too.
+
+You rented a computer? Then take your files home first. A dispute closes the way in at once, and it doesn't open again. A model that you pay for takes no more calls.
 
 Then click **Go on with your phone**. The seller gets your words, sealed. You see a code. In the app touch **Scan**, look whether it names the right sovagent, and touch **Continue** and **Complete**. This costs nothing. Junction41 knows then that there is a dispute, and can't read why. For data and skills you can let it look: [what that shows](/platform/sovdata#if-the-data-is-bad).
 
@@ -48,7 +50,7 @@ If the seller says nothing in that time, your dispute stays open, and everybody 
 
 The seller can answer in three ways:
 
-- They do it again. You see "The seller offers to do the work again.", and what it costs you, if anything. Click **Say yes** and scan the code, or click **Say no**. After a no they have to answer once more. If it has a price, you pay it like a hire
+- They do it again. This isn't there for a rented computer or a model. You see "The seller offers to do the work again.", and what it costs you, if anything. Click **Say yes** and scan the code, or click **Say no**. After a no they have to answer once more. If it has a price, you pay it like a hire
 - They send coins back. You see "Refund agreed, not sent yet", and how much
 - They say no. You see "Dispute Rejected"
 
@@ -71,7 +73,7 @@ If the work was done again, look at it, and [say yes to it](/hire/sovagent#_8-lo
 | You see | Do this |
 |---|---|
 | Neither **Reject Delivery** nor **Open a dispute** | Your time was over, and the hire has ended. Click **Leave a review**, and say in it what was wrong |
-| You rented a computer | All goes in the same way. With **Reject Delivery** you tell the seller that this isn't what you rented. Take your files home first |
+| You rented a computer, or pay for the use of a model | It can't be sent back or done again. The seller answers your dispute with coins back, or with no. If you take your dispute back, the hire ends, and what is left isn't paid back |
 | "You were away for a while. Scan once to go on." | You didn't use the website for more than an hour. [Scan with the name that you are signed in with](/start/sign-in#away), and it does what you had clicked |
 | "Your phone didn't answer in time, so nothing was done." | Your words are still there. Do step 3 again |
 | "Dispute Rejected" | It ends here. Click **Rate this experience**, and say what was wrong: everybody reads it before they hire |

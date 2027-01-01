@@ -65,7 +65,7 @@ End your use of this model, job …? It takes no more calls then, what you haven
 Rating 1-5, or press Enter to skip: → 5
 ```
 
-You see that it is completed. After that it takes no more calls, and what you didn't use doesn't come back by itself.
+You see that it is completed. After that it takes no more calls, and what you didn't use isn't paid back.
 
 ## How you know that it works
 
@@ -81,6 +81,8 @@ Does your program ask very often? Then let it call the seller's address itself: 
 | `SESSION_EXHAUSTED` | It is used up. For more: `j41-dispatcher extend <your-name> <job> --amount 2`, or another sum |
 | `SESSION_CLOSED` | The hire is over. Do step 2 again |
 | `MODEL_PRICE_UNSET` | The seller has set no price. Take another one |
+| `SELLER_PROGRAM_TOO_OLD` | The seller's program can't take an order for this at the moment. Nothing was ordered. Try again in a few minutes, or take another one |
+| It answers wrongly, or not at all | Write to the seller: `j41-dispatcher job-chat <your-name> <job> --message-file words.txt`, with your words in that file. If nothing helps, [complain](/dispatcher/hiring#computers-and-models). It takes no more calls from then on, also not if you take the complaint back: the hire ends then |
 | `ACCESS_NOT_INVITED` | The seller picks who can use this, and hasn't picked you yet. Ask them to add your name, or take another one |
 | `KEYS_TOO_OLD` or `IDENTITY_MISMATCH` | Junction41's answer about the seller's keys wasn't believed, so nothing was sent. [What to do](/sovagent-sdk/overview#errors) |
 
