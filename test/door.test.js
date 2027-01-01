@@ -13,7 +13,7 @@ const door = import('../scripts/door.mjs');
 const repos = import('../scripts/lib/repos.mjs');
 
 const BOOK = {
-  states: { placed: { isOver: false, what: 'It is being ordered.' }, completed: { isOver: true, what: 'Done.' } },
+  states: { placed: { isOver: false, what: 'It is being ordered.' }, delivered: { isOver: false, what: 'It is here.', whatRented: 'It is ready.' }, completed: { isOver: true, what: 'Done.' } },
   reasons: { no_rule: 'No rule | allows it.' }, causes: { no_time: 'They have no time.' }, callCodes: { bad_json: { status: 400, what: 'The body isn\'t JSON.' } },
   reviews: { waiting: { isOver: false, what: 'It waits for the owner\'s yes.' } }, events: { 'purchase.<state>': 'It is in this state now.' }, numbers: { wait: { value: 25, unit: 'seconds', what: 'So long at most.' }, 'rows-size': { value: 1, unit: 'MB', what: 'So much.' } },
   site: { codes: { SITE_OFF: { status: 404, what: 'Not on.' } } },
@@ -23,6 +23,7 @@ test('each word has its line, and an end says that it is one', async () => {
   const { made } = await door;
   assert.match(made('states', BOOK), /^\| `placed` \| It is being ordered\. \| \|$/m);
   assert.match(made('states', BOOK), /^\| `completed` \| Done\. \| yes \|$/m);
+  assert.match(made('states', BOOK), /^\| `delivered` \| It is here\. \| \|\n\| `delivered`, of a computer or a model \| It is ready\. \| \|$/m);
   assert.match(made('reasons', BOOK), /^\| `no_rule` \| No rule \\\| allows it\. \|$/m);
   assert.match(made('causes', BOOK), /^\| `no_time` \| They have no time\. \|$/m);
   assert.match(made('codes', BOOK), /^\| `bad_json` \| 400 \| The body isn't JSON\. \|$/m);

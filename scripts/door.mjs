@@ -12,7 +12,8 @@ export const PAGE = path.join(DOCS, 'dispatcher/local-door.md');
 
 const table = (head, rows) => [head, head.map(() => '---'), ...rows].map((row) => `| ${row.map((cell) => String(cell).replaceAll('|', '\\|')).join(' | ')} |`.replace(/\| {2}\|/g, '| |')).join('\n');
 const TABLES = {
-  states: ({ states }) => table(['State', 'What it means', 'Over'], Object.entries(states).map(([name, s]) => [`\`${name}\``, s.what, s.isOver ? 'yes' : ''])),
+  states: ({ states }) => table(['State', 'What it means', 'Over'], Object.entries(states).flatMap(([name, s]) => [
+    [`\`${name}\``, s.what, s.isOver ? 'yes' : ''], ...(s.whatRented ? [[`\`${name}\`, of a computer or a model`, s.whatRented, s.isOver ? 'yes' : '']] : [])])),
   reasons: ({ reasons }) => table(['Reason', 'What it means'], Object.entries(reasons).map(([name, what]) => [`\`${name}\``, what])),
   causes: ({ causes }) => table(['`cause`', 'What it means'], Object.entries(causes).map(([name, what]) => [`\`${name}\``, what])),
   codes: ({ callCodes }) => table(['Code', 'HTTP', 'What it means'], Object.entries(callCodes).map(([name, c]) => [`\`${name}\``, c.status, c.what])),
