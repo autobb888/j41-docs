@@ -44,6 +44,9 @@ export function made(readers, isOpen = isHostingOpen()) {
   const names = Object.keys(readers.kinds).filter((k) => !LATER.includes(k));
   const at = (k) => (FIRST.includes(k) ? FIRST.indexOf(k) : FIRST.length + (LAST.includes(k) ? names.length + LAST.indexOf(k) : names.indexOf(k)));
   const kinds = withSellers(names.sort((a, b) => at(a) - at(b)).map((k) => [k, readers.kinds[k]]), readers.sellers);
+  // In a hire of today such words go as a sealed note (private-note), so this kind is only of hires from before.
+  const old = kinds.find(([k]) => k === 'private-review');
+  if (old && !/from before/.test(old[1].what)) old[1] = { ...old[1], what: `${old[1].what}, in a hire from before` };
   const rows = kinds.map(([k, r]) => `| [${r.what}](#${k}) | ${cell(r.can, 'Nothing')} | ${cell(r.cannot, 'Nothing')} |`);
   const parts = kinds.map(([k, r]) => [`### ${r.what} {#${k}}`, `**${r.short}.**${r.aside ? ` ${r.aside}` : ''}`, `Who else can read it:\n\n${r.others.map((o) => `- ${o}`).join('\n')}`, r.kept].filter(Boolean).join('\n\n'));
   if (readers.helpers) {

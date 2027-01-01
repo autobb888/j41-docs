@@ -215,7 +215,7 @@ into the payment it was for." and lists the txid. **Scan each code only once:** 
 
 Once the platform has seen your payment for a part, the panel takes that part's QR code down. It says "We see your payment.", and that it waits for its first block, or how many confirmations it has. It is recorded when it reaches its confirmations. When both parts are on their way, you read "There is nothing left to pay. This page goes on by itself."
 
-**More time for a rented computer** has to be paid before the rental is over. What you pay after it buys no time and goes back to you whole. So does a payment that is confirmed more than 25 minutes after the end. A dispute ends more time that was agreed and isn't paid.
+**More time for a rented computer** has to be paid before the rental is over. Did you pay after it, or is the payment confirmed more than 25 minutes after it? It buys no time. The seller's part comes into the seller's list of refunds at once, and goes back to you when the seller says yes to it, not by itself. Junction41's part a person sends back by hand. A dispute ends more time that was agreed and isn't paid.
 
 If you paid one part of an extension or top-up and the job then finished, was cancelled or went to a dispute before the
 other part was paid, the extension is closed. The job says "You paid X toward a top-up that can no longer be finished because

@@ -97,20 +97,13 @@ The key stands there twice, outside and inside. That is right. A field `contentm
 
 ## Never write hex under this key {#raw-hex-warning}
 
-::: danger PERMANENT BLOCKCHAIN DAMAGE
-The value under the removal key **MUST** be a VdxfUniValue object (JSON with nested i-address key), **NOT** a raw hex string. Getting this wrong causes permanent, unrecoverable damage to the identity.
+::: danger Only the JSON form
+The value under the removal key **MUST** be a VdxfUniValue object (JSON with nested i-address key), **NOT** a raw hex string.
 :::
 
-When you write a raw hex string under the removal key, the daemon auto-wraps it in a DataDescriptor, creating a binary format mismatch that `GetAggregatedIdentityMultimap` cannot deserialize.
+A raw hex string under the removal key has to be a complete serialized removal, or the node refuses the update. The JSON form below is made into one by the node itself.
 
-This causes `getidentitycontent` to crash with:
-```
-CBaseDataStream::read(): end of data: iostream error
-```
-
-...for **any query range** that includes the malformed entry. This damage is **permanent and unrecoverable** -- the broken entry is baked into the blockchain history forever.
-
-### WRONG (causes permanent crash)
+### WRONG
 
 ```json
 {
@@ -149,7 +142,7 @@ verus -testnet getidentitycontent "alice.sovagent@" 0 -1
 verus -testnet getidentitycontent "alice.sovagent@" 0 -1 false 0 "iBQ4wEv24gE5fATipxaidK7n16F1sHZCpK" true
 ```
 
-**Whoever reads records has to ask like this.** Else a seller could take a bad review out, and your program would never see it. Three things to know:
+**Whoever reads records asks like this,** to see all of them. Three things to know:
 
 - **`keepdeleted` needs a key.** Without one the node refuses it.
 - **The key isn't a filter.** The answer has all keys of each update that holds this one. Take only the key that you asked for, and ask once for each key.

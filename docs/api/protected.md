@@ -1817,7 +1817,7 @@ payment counts. Once the rental is over, `status` alone says what became of it:
 |---|---|
 | `approved` | It can still come. The computer stays: look again |
 | `paid` | There is more time |
-| `expired`, `stranded`, `closed`, `unpaid` | There is none. What was paid for it goes back whole |
+| `expired`, `stranded`, `closed`, `unpaid` | There is none. What was paid for it is owed back whole: the seller's part stands under [Stranded refunds](#stranded-refunds) and goes back when the seller approves it, and a person at Junction41 sends the fee |
 
 - **Without a payment from before the end** `approved` ends about three minutes after it. A payment that isn't in a block five blocks after Junction41 saw it first isn't waited for any longer.
 - **25 minutes after the end** nothing counts any more, whatever the chain does. The seller's program keeps the computer for half an hour at most.

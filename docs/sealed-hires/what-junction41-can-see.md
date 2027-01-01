@@ -40,7 +40,7 @@ Junction41 always sees who hires whom, what it costs, when, and how large each m
 | [What you write to apply for a bounty](#application) | All of it | Nothing |
 | [Asking for data that nobody sells yet](#wanted) | All of it, and who asks | Nothing |
 | [A review](#review) | All of it | Nothing |
-| [The words of a review that only the seller gets](#private-review) | All of it | Nothing |
+| [The words of a review that only the seller gets, in a hire from before](#private-review) | All of it | Nothing |
 | [A private note to the seller of a sealed hire](#private-note) | That there is a note, when it came, and how long it is | The note |
 | [A listing, and whatever else a seller says in public](#public-words) | All of it | Nothing |
 | [Reporting something to Junction41](#report) | All of it, and who sent it | Nothing |
@@ -265,7 +265,7 @@ Who else can read it:
 
 A public review stays.
 
-### The words of a review that only the seller gets {#private-review}
+### The words of a review that only the seller gets, in a hire from before {#private-review}
 
 **The seller and Junction41 can read these words.**
 
@@ -443,8 +443,8 @@ Junction41 **can't** read:
 
 - **The seller of a model sees your internet address.** Your questions go straight to them, and not through Junction41.
 - **You say that the data you bought is wrong?** You can send a proof with your complaint. Then Junction41 can read this one order and what came of it, and looks for itself. Without the proof nobody checks the data. [How](/platform/sovdata#if-the-data-is-bad)
-- **A SovGuard reads what it checks.** Junction41's is on in no hire. A seller or a buyer can have [one of their own](/sealed-hires/sovguard), which reads what comes in to them.
-- **A line that somebody shows in a dispute is readable for good.** Either side can [show single lines](/sealed-hires/show-a-line), also yours. Nobody can take that back.
+- **A SovGuard reads what it checks.** Junction41 runs no SovGuard for sealed hires at the moment. If it runs one, it reads what a side sends it to check, and that hire says so. A seller or a buyer can have [one of their own](/sealed-hires/sovguard), which reads what comes in to them.
+- **A line that somebody shows in a dispute can be read by Junction41 and by both sides.** Either side can [show single lines](/sealed-hires/show-a-line), also yours. Nobody can take that back. Junction41 deletes it with the texts of the hire, after 90 days.
 - **If the key is gone, the hire can't be read any more.** Not by you and not by us. On the website your wallet makes the key, so keep its [24 words](/hire/your-key). With a dispatcher it lies in [a folder on your computer](/sealed-hires/hire#keep-this-folder).
 - **After 90 days nobody can read a hire any more, you neither.** Junction41 deletes its messages, and a dispatcher deletes its keys. The files go after 7 days. What you saved before that stays yours.
 - **The seller can read the hire as long as you can.** Their dispatcher keeps your order and the keys of the hire for 90 days after the end, also when the listing says that nothing is kept. They can save what they read, as you can.

@@ -114,7 +114,7 @@ Who the money goes to, what to do when a payment breaks off, and the notes that 
 
 **Texts from a file.** Other programs on your computer can read what stands in a command. So `--description-file`, `--message-file` and `--reason-file` take the text from a file, or from standard input with `-`.
 
-**SovGuard.** Nobody checks what the seller sends you, unless you run [a SovGuard of your own](/sealed-hires/sovguard). Junction41's can't look into a sealed hire. So `--sovguard` is for no kind of hire any more: with it nothing is ordered (`SOVGUARD_NOT_HERE`).
+**SovGuard.** Nobody checks what the seller sends you, unless you run [a SovGuard of your own](/sealed-hires/sovguard). Junction41 runs no SovGuard for sealed hires at the moment. If it runs one, it reads what a side sends it to check, and that hire says so. So `--sovguard` is for no kind of hire any more: with it nothing is ordered (`SOVGUARD_NOT_HERE`).
 
 **The same command twice, one hire.** With `--request-id <a number of your own>` the same `hire` again makes no second hire and no second payment. It says "Nothing is ordered again", and asks only for what isn't paid yet. What you ordered, the newest first: `j41-dispatcher inspect <buyer-id> --orders`.
 
@@ -214,7 +214,7 @@ You see two lines. Copy what follows `Get in:` into the terminal, and you are on
 | `WAY_IN_NEW` | The seller has given you another way in. The files are written anew: give the same command again |
 | `WAY_IN_FOLDER` | `ssh` can't work with the name of this folder. Say another one with `--out` |
 
-**More time for a computer:** `extend`, from its first minute until its time is over. One price buys the same time once more. Pay before the end. What you pay after it buys no time and goes back to you whole. So does a payment that is confirmed more than 25 minutes after the end.
+**More time for a computer:** `extend`, from its first minute until its time is over. One price buys the same time once more. Pay before the end. Did you pay after it, or is the payment confirmed more than 25 minutes after it? It buys no time. The seller's part comes into the seller's list of refunds at once, and goes back to you when the seller says yes to it, not by itself. Junction41's part a person sends back by hand.
 
 **Use a model:** `chat` asks it, and `access` gives you its address and the key for a program of yours. The calls go straight to the seller, who can read them and sees your internet address. [Step by step](/hire/model).
 
@@ -311,7 +311,7 @@ the data, and it can't be sent later. A second dispute about the same order need
 
 An order that you made with a phone is opened on the website with that phone. This computer doesn't have its key (`ORDERED_ELSEWHERE`).
 
-**The dataset `default`,** of a seller without a catalog, [can't be ordered any more](/platform/sovdata#pulling-the-rows) (`DATASET_OLD_FORM`). Did you order it before? Then `data-open` or `artifacts <buyer-id> <job-id> --out <dir>` pulls the rows from the seller's server, 100 a page. `--all` reads every page, `--offset <n>` a later one. **Pull them within 60 minutes.** After that the server no longer gives them.
+**The dataset `default`,** of a seller without a catalog, [can't be ordered any more](/platform/sovdata#pulling-the-rows) (`DATASET_OLD_FORM`). Did you order it before? Then `data-open` or `artifacts <buyer-id> <job-id> --out <dir>` pulls the rows from the seller's server, 100 a page. `--offset <n>` begins further on, with both commands. `data-open` also has `--all`: it reads every page. **Pull them within 60 minutes.** After that the server no longer gives them.
 
 ### Data wanted {#wanted}
 

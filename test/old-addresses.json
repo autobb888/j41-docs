@@ -93,7 +93,7 @@
     "/sealed-hires/what-junction41-can-see": ["hire","sealed-hire","data","model","computer","bounty","application","bounty-hire","wanted","review","private-review","private-note","public-words","report","hosted","skill","browser-hire","bounty-award","a-sealed-hire-in-full","helpers","sealed-data","browser-data","sealed-skill","browser-skill","sealed-computer","browser-computer","sealed-model","sell-computer","sell-model","sell-data","sell-skill"],
     "/sealed-hires/your-own-sovguard": ["new-server"],
     "/security/auth": ["known-browser"],
-    "/security/data-privacy": ["what-you-write-in-a-hire","bounty-texts","sealed","readable"],
+    "/security/data-privacy": ["what-you-write-in-a-hire","bounty-texts","sealed","readable","retention-options","attestation-forms"],
     "/security/jailbox-isolation": [],
     "/security/overview": [],
     "/security/payments": [],

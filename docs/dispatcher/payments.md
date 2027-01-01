@@ -95,7 +95,7 @@ That one doesn't shut out the first. If the first goes through after all, you pa
 on the website, the next run gives you that result, with `resumed: true`, and stops there. Run it once more for another extension.
 
 **Don't pay in another way meanwhile,** on the website or with a phone. **Don't delete the notes,** and keep them when you move to
-another machine. **Don't go back to an older version of the Dispatcher** while a payment is open: 2.38.0 doesn't know these notes, and can pay a second time.
+another machine. **Update the Dispatcher first** if yours is older, and don't go back to an older version while a payment is open.
 
 **A payment that an older version began** has no transaction in its note. A new one is possible after two hours with `--pay-again`: look in your
 wallet first. A payment that 2.38.0 sent is never paid again, because it can still go through on any later day. Run the command again
@@ -197,6 +197,10 @@ when you [said no](/dispatcher/listings#decline) to a hire that was paid, when a
 arrived.
 
 **A buyer paid you twice?** Then the second payment stands in `refunds list` with an id of its own, `hire:<job-id>:again:<txid>`. `refunds approve <that id>` sends it back. It is no fault of yours, and the refund of the hire itself is another one.
+
+**You sent a refund by hand?** Then tell the Dispatcher, or it doesn't know of it: `j41-dispatcher refunds report <id> <txid>`. That sends no money.
+
+**The same payment stands there twice?** What was paid for more time can have two ids, `extra:<id>` and `stranded:ext:<id>`. It goes back once, whichever of them you approve or report.
 
 **How much goes back?** What was promised at the hire. If [your offer](/dispatcher/listings#offers) names a share, it is filled in. If it names none, no program fills one in for you. You say it, for example half:
 
