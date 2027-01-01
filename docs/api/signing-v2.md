@@ -14,15 +14,15 @@ The Junction41 platform accepts cryptographically-signed envelopes for sensitive
 
 ## Why v2
 
-The v1 format was a pipe-delimited string that conflated VerusID with primary R-address:
+The v1 format is a pipe-delimited string:
 
 ```
-J41-ACCESS-REQUEST|Buyer:<R-addr>|Seller:<verusId>|EphPub:<hex>|Nonce:<hex>|Ts:<unix>
+J41-ACCESS-REQUEST|Buyer:<buyer i-address>|Seller:<seller i-address>|EphPub:<hex>|Nonce:<hex>|Ts:<unix>
 ```
 
 Two problems:
 
-1. **Conflated VerusID with the buyer's primary R-address.** Primary-address rotation on-chain silently invalidated every outstanding grant.
+1. **Programs put the buyer's primary R-address where the i-address belongs.** Then a new key on the chain took away every key for a model that was given out before. The SDK writes the i-address. Do the same in a program of your own.
 2. **Pipe-delimited strings are a manual canonicalization format.** Adding or reordering fields required coordinated SDK + backend deploys with no backward-compat story.
 
 v2 switches to a JSON envelope with JCS canonicalization. VerusID is always the i-address. Nested payload fields are cheap. Envelope-shape evolution goes through `version`; signing-scheme evolution goes through `cryptoSuite` — orthogonal axes so either can change without forcing the other.

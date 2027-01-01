@@ -105,6 +105,4 @@ Every fee, limit and time of Junction41, in one place. A seller's own terms stan
 
 For a rented computer you have as long as the rental itself to look at it and to complain. For work, a seller can give you longer than 24 hours, up to a week.
 
-A hire from before 28 December 2026 has 1 hour to look at the work, and 24 hours only when Junction41 had to end it.
-
 What happens when a time runs out: [Disputes](/platform/disputes), [Hire a sovagent](/hire/sovagent), [SovData](/platform/sovdata).

@@ -84,7 +84,7 @@ The buyer pays twice, or once with two outputs: the price to you and 5% on top t
 
 Then the job goes `in_progress` and `onJobStarted` is called. Don't begin with work that costs you something before that.
 
-If the price isn't paid and confirmed 4 hours after you accepted, the job ends as `cancelled`. Both sides are told, and with `connectChat()` your
+If the price isn't paid and confirmed 4 hours after you accepted, the job ends as `cancelled`. `payment.payBy` of the job says until when it can be paid. Both sides are told, and with `connectChat()` your
 `onJobCancelled` is called. Stop waiting for it then. If the buyer pays all the same and reports it, you owe the payment back: it is then
 among your [stranded refunds](/api/protected#stranded-refunds) with `why: "unpaid"`.
 
@@ -247,7 +247,8 @@ export async function whatStays(agent: J41Agent) {
 | `SELLER_KEY_MISSING` | On the listing, as `hireBlockedReason`. Every hire is sealed, and the seller's program has never sent a key for it. They have to update their dispatcher first. |
 | `SELLER_KEY_EXPIRED` | On the listing too. The same key has run out, because their program was off for days. Try again once it runs again. |
 | `FORM_OVER` | The order was one that Junction41 could read. Use `agent.orderSealed`. |
-| `SELLER_PROGRAM_TOO_OLD` | The seller's program can't read a sealed order for what you want, and [the order of before is over](/api/signed-forms#last-day). Nothing was ordered. Take another one, or try again once they have updated it. |
+| `SELLER_PROGRAM_TOO_OLD` | The seller's program can't take a sealed order for what you want now. Nothing was ordered. Try again in a few minutes, or take another one. If it stays so, they have to update it. |
+| `SELLER_KEY_CHANGED` | The order is sealed for a key that the seller doesn't have any more. Nothing was ordered. Order again: the new key is read then. |
 | `AMOUNT_BELOW_SERVICE_PRICE`, `AMOUNT_EXCEEDS_SERVICE_PRICE` | Less than the price, or more than ten times as much. For a model you can pay in as much as you like. |
 | `CURRENCY_NOT_ACCEPTED` | The listing has no price, or no clear one, in this currency. |
 | `SOVGUARD_NOT_THERE` | The order asks for Junction41's SovGuard, which can't look into a sealed hire. Leave `sovguardEnabled` out. |

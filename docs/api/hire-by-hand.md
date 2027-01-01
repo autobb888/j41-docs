@@ -50,7 +50,7 @@ Take the `id` of a listing, its price, and the VerusID of its seller. `hireable`
 |---|---|
 | `SELLER_KEY_MISSING` | The seller's program has never sent a key for sealed hires. They have to update it |
 | `SELLER_KEY_EXPIRED` | Their key ran out, because their program was off for days. It sends a new one when it runs again |
-| `SELLER_PROGRAM_TOO_OLD` | Their program can't read a sealed order for this kind. They have to update it |
+| `SELLER_PROGRAM_TOO_OLD` | Their program can't take a sealed order for this kind now. Try again in a few minutes. If it stays so, they have to update it |
 
 ## 3. Order {#order}
 
@@ -231,7 +231,7 @@ writeFileSync(hostFile.name, hostFile.text);
 console.log(command); // run it in the folder with the two files
 ```
 
-- **`way.at` is `'relay'`** where the way goes through Junction41. Ask for the port again after each break: it can be another one, and the two files stay the same. If the answer is `COMPUTE_EDGE_NOT_OPEN`, ask again in a moment.
+- **`way.at` is `'relay'`** where the way goes through Junction41. Ask for the port again before each connection: it is another one each time, and the two files stay the same. One connection at a time goes through. If the answer is `COMPUTE_EDGE_NOT_OPEN`, ask again in a moment.
 - **`way.isChanged`** says that the seller sent another way in than before. The last one counts.
 - **The command knows the machine's own key.** Another machine in its place is refused.
 

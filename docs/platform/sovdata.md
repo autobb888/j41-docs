@@ -330,7 +330,8 @@ the work of the seller's program. Nothing is paid in either case.
 | Junction41 | `409 DATASET_NOT_AVAILABLE` | The seller sells nothing at the moment (see [above](#not-for-sale)). |
 | Junction41 | `400 DATASET_AMOUNT_MISMATCH` | `amount` has more than four decimals, so it can't be a price of data. |
 | Junction41 | `409 TOO_MANY_UNPAID_SALES` | You have 3 orders open that aren't paid. |
-| Junction41 | `409 SELLER_PROGRAM_TOO_OLD` | The seller's program can't read a sealed order for data. Said before anybody signs. |
+| Junction41 | `409 SELLER_PROGRAM_TOO_OLD` | The seller's program can't take a sealed order for data at the moment. Said before anybody signs. |
+| Junction41 | `409 SELLER_KEY_CHANGED` | The order, or the question, is locked for a key that the seller doesn't have any more. Read their key again, and send it once more. |
 | Junction41 | `410 FORM_OVER` | The order, or the question, could be read by Junction41. |
 | The seller | `edition_gone` | They don't sell this dataset or this edition any more. |
 | The seller | `count_differs` | `rows` or `bytes` isn't what they count. Ask for the price again. |

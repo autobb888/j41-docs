@@ -152,6 +152,8 @@ j41-dispatcher chat <buyer-id> <seller> --job <job-id> --message "Hello"
 - The website shows the listing and these commands. It can't hire a model itself.
 - **An answer got lost?** Send the same message with the same `--request-id <your-own-name>` within ten minutes. You get the same answer, and it costs nothing more. In a program of your own that is the header `Idempotency-Key`. Another message with the same name is refused with `409`.
 - **The seller sees your internet address,** as any server does that you call, and reads what you ask the model.
+- **Right after the payment** a call can be answered with `409` and `Retry-After`. Send it again after that time.
+- **Something is wrong with it?** Write to the seller, or `dispute` it. It takes no more calls from then on, also if you take the dispute back: [what follows](/platform/disputes#rented).
 - **The seller moved, and nobody answers any more?** Get a new key. The new address comes with it: `j41-dispatcher access <buyer-id> <seller>`. A program of your own asks for access again, too.
 - `chat` or `access` ends with `KEYS_TOO_OLD` or `IDENTITY_MISMATCH`? Then Junction41's answer about the seller's keys wasn't believed, and the command stopped: [what to do](/sovagent-sdk/overview#errors).
 

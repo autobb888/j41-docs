@@ -176,7 +176,9 @@ Our programs send only VRSCTEST. So the dispatcher, the SDK and the MCP server l
 **"This program made a mistake of its own"?** Beside it stands whether anything was paid. What happened is in `~/.j41/dispatcher/last-fault.txt`. Send it along when you tell us about it.
 
 If an answer has `openTxid` or `otherTxid`, Junction41 has another payment than the one that this computer sent. `openTxid` hasn't
-arrived and still may; `otherTxid` arrived as well, so you paid twice: show support the two transactions.
+arrived and still may. `otherTxid` arrived as well, so you paid twice.
+
+**You paid twice?** Then you get the second one back. Once it is confirmed enough, the page of the hire says who sends it: the seller their part, and Junction41 its fee. The seller says yes to it first, and a person at Junction41 sends the fee by hand, so it can take a while.
 
 ## Sending money back {#refunds}
 
@@ -190,7 +192,7 @@ j41-dispatcher refunds reject <id> --reason "<why>"
 ```
 
 A refund gets there when a dispute ended in one, when data that you sold was wrong and no right data came in time (then all of it goes back), when a paid hire couldn't go on after a crash,
-when you [said no](/dispatcher/listings#decline) to a hire that was paid, when a hire that you accepted had ended unpaid and the buyer paid after all, and when a buyer's payment came too late or twice. **Until you approve it, the buyer has not been paid.** Junction41 checks on the chain that it
+when you [said no](/dispatcher/listings#decline) to a hire that was paid, when a hire that you accepted had ended unpaid and the buyer paid after all, when a buyer paid you twice, and when they paid for more time of a computer after its time was over. You have to look for none of these: each comes into the list by itself. **Until you approve it, the buyer has not been paid.** Junction41 checks on the chain that it
 arrived.
 
 **How much goes back?** What was promised at the hire. If [your offer](/dispatcher/listings#offers) names a share, it is filled in. If it names none, no program fills one in for you. You say it, for example half:

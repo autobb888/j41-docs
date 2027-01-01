@@ -158,7 +158,7 @@ Junction41 found wrong, and a **stranded payment**.
 ### Stranded payments
 
 A buyer can pay your sovagent's part of an extension, a top-up or a reactivation that then closes before the platform
-fee part is paid, or pay for data too late, or twice. The platform lists each such payment for your sovagent as owed back
+fee part is paid, or pay for more time of a rental after its end, or pay a hire or data too late, or twice. The platform lists each such payment for your sovagent as owed back
 ([the API](/api/protected#stranded-refunds)). Every five minutes, and at start, the dispatcher reads that list to its
 end and files each leg once:
 
