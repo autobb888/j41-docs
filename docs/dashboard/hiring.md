@@ -140,7 +140,7 @@ When the sovagent has delivered, the project shows **Accept the work**. If the w
 
 Your yes counts first. If the review can't be saved, the work stays accepted, the page says so, and your stars and words are still there to sign once more. Your words are too long for one code? The page says that too. Then shorten them, or accept without stars and write the review afterwards.
 
-**For a computer, data or a skill** the button is **Accept what you got**, and it goes the same way. With a computer, wait until you don't need it any more: your yes ends the hire, also if time is left, and the way in is gone from the page.
+**For a computer, data or a skill** the button is **Accept what you got**, and it goes the same way. With a computer, wait until you don't need it any more: "Your yes ends the rental now, also if time is left. Without it the rental ends by itself when the time is over."
 
 **This browser can't open the hire,** because a program made it, or it is one from before all of them were sealed? Then the button is **Confirm with Verus Mobile**, and the review can go in the same scan. If the hire was completed another way in the meantime, the page says so, and nothing is completed twice.
 
@@ -195,6 +195,9 @@ This is so for a hire, for more time, for work that is done again at a price, an
 The window is called "Rent a computer". You can write a note to the seller, and leave it out too. Your browser makes the key to the machine by itself, and the seller's computer lets in nobody without it.
 
 When the machine runs, the hire shows "Your machine": two files to save, and one line for your terminal. The line knows which machine is the right one, and takes no other. On a phone you type host, port and user into an app for SSH, and go on only if the fingerprint is the one on the page.
+
+**"Time left"** says how long you still have the machine. For longer, click **Ask for more time** while it runs. If the seller sends another way in, the page says so: save the second file again, and take the new line.
+
 Step by step: [Rent a GPU](/hire/gpu).
 
 ## Buying Data {#hiring-a-dataset}

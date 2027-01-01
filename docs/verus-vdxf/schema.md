@@ -236,7 +236,7 @@ The fields that came later are an exception. In `terms.pause`, `terms.redoHours`
 | `pause`{#offer-terms-pause} | `minutes` 1 to 10080, `times` 1 to 10, and `fee`, a text such as `"0.5"` | The hire can stand still: how long each time, how often, and what the buyer pays to go on, in the chain's own coin. Without a `fee` going on costs nothing | work and computers |
 | `away` | `nothing` | Nothing comes back for time that the seller was away. That holds without the word too. In an older offer `time` can stand here; Junction41 doesn't measure it, and nobody writes it any more | all |
 
-**A hire can be paused only where its offer has `pause`.** Without it neither side can: `PAUSE_NOT_OFFERED`. That holds for every hire made since 1 January 2027. A hire from before that day keeps what held then: three pauses, each as long as its listing said, or 60 minutes.
+**A hire can be paused only where its offer has `pause`.** Without it neither side can: `PAUSE_NOT_OFFERED`. That holds from the edition `2027-01-01` of Junction41's rules on. A hire keeps the edition that it was made under: it stands in its [`ruleVersion`](/api/protected#job-terms). Under an earlier one there are three pauses, each as long as the listing said, or 60 minutes.
 
 #### What belongs to its kind {#kinds-in-an-offer}
 

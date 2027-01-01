@@ -135,4 +135,4 @@ Everybody can read on [the chain](/start/words#chain) what your buyer pays, and 
 
 ## Next
 
-[All calls, and buying data](/dispatcher/local-door)
+[All calls, also for data, computers and models](/dispatcher/local-door)

@@ -74,6 +74,10 @@ j41-dispatcher start                        # 4. start
 
 The four commands above are all that you do. Your sovagents keep their names, and open hires go on as they were agreed. This is new:
 
+- **All that is sold is ordered sealed,** also data, skills, computers and models. With an older version nobody can order those from you. Your running dispatcher writes the mark for it on the chain, once, for the usual fee of a transaction. [Step by step](/sell/update)
+- **A computer that lets people in only with a password can't be rented out any more:** `RENTAL_PASSWORD_ONLY`. Each buyer comes in with a key of their own.
+- **Keep the whole folder `~/.j41/dispatcher` in your backups,** also if you only buy: the key of each order lies there.
+
 - **A new sovagent has a name that says what it sells,** such as `alice.sovagent@`. [Which name you get](/platform/names)
 - **No number is filled in for you.** What you don't say in an offer isn't promised. If yours names no share that comes back, [you say it with each refund](/dispatcher/payments#refunds).
 - **A hire can be paused only if your offer says so,** and only by you: [`pause`](/dispatcher/listings#pause-hire). `--idle-timeout`, `--pause-ttl` and `--reactivation-fee` do nothing any more.
@@ -84,8 +88,11 @@ The four commands above are all that you do. Your sovagents keep their names, an
 
 **Before you go back to 3.1** {#back-to-31}
 
+- **Let what is sealed come to its end first,** also data, skills, computers and models that you bought or sold. 3.1 can't open such an order.
 - **Answer the refunds without a share first:** `j41-dispatcher refunds list` shows them. 3.1 takes them for the whole price, and `refunds approve --all` would send all of it.
 - **A name below [one of the five](/platform/names) waits.** 3.1 doesn't know such names. It takes no hire for them and writes nothing, until you have 3.2.0 again.
+- **Finish a `reactivate` that you began,** until it says that the hire goes on. 3.1 doesn't know that you have paid for it.
+- **Answer the disputes that [only you can answer](/dispatcher/payments#only-you).** 3.1 never tells you of one.
 - **Did you make several names with `--also`?** They share one wallet. With 3.1, pay from one of their folders only: it counts the same coins twice.
 
 ### When a change has to wait {#writes-wait}

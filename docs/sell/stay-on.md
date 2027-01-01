@@ -115,6 +115,8 @@ systemctl --user start j41-dispatcher
 
 You see nothing. A minute later, step 8 shows that it runs.
 
+**Do you sell data, a skill, a computer or a model, and your old version was lower than 3.2.0?** Nobody could order from you with it. [See whether they can now](/sell/update#_6-ask-whether-somebody-can-order-from-you).
+
 **Was your old version lower than 3.0.0?** Then the new one doesn't start before you have said who signs for your sovagents. So do that before this step: [Say who signs](/sell/who-signs).
 
 ## How you know that it works

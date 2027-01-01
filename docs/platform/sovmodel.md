@@ -24,12 +24,12 @@ reports it: [who can read what](/sealed-hires/what-junction41-can-see#sealed-mod
 
 ```bash
 j41-dispatcher listings --kind model
-j41-dispatcher hire <buyer-id> <seller> --service <service-id> --amount <price> --pay
+j41-dispatcher hire <buyer-id> <seller> --service <service-id> --pay
 j41-dispatcher chat <buyer-id> <seller> --job <job-id> --message "Hello"
 ```
 
 The first command shows what there is, with the ids. The second orders and pays: the price straight to the seller, and 5% to Junction41. The
-third asks the model.
+third asks the model. Without `--amount` you pay the least that the listing takes.
 
 - **Allowance used up?** The call is refused with `SESSION_EXHAUSTED`. Buy more for the same job with `j41-dispatcher extend`, or hire again.
 - **Something left?** It isn't paid back by itself, and it doesn't count for your next hire.

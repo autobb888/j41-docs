@@ -20,19 +20,19 @@ This is for you if a program of yours needs an AI model, and you want to pay som
 j41-dispatcher listings --kind model
 ```
 
-You see a line for each. Take one with `yes` under `HIRE`. Its `SELLER-ID` is your `<seller>`, its `SERVICE-ID` your `<service>`, and the number at the end of the line your `<price>`.
+You see a line for each. Take one with `yes` under `HIRE`. Its `SELLER-ID` is your `<seller>`, and its `SERVICE-ID` your `<service>`. The number at the end of the line is the least that you pay.
 
 ## 2. Pay for it
 
 ```bash run
-j41-dispatcher hire <your-name> <seller> --service <service> --amount <price> --pay
+j41-dispatcher hire <your-name> <seller> --service <service> --pay
 ```
 
 ```text ask
 Broadcast dual payment of … to …? This spends the buyer's wallet. (y/N) → y
 ```
 
-You see `✅ Job`, a long number, and `✅ Payment broadcast`. The number is your `<job>`. The price is the least that you pay. If you pay more, you can use it for longer.
+You see `✅ Job`, a long number, and `✅ Payment broadcast`. The number is your `<job>`. Do you want to use it for longer? Then put a higher sum behind `--amount` at the end of the command, for example ` --amount 5`.
 
 ## 3. Ask it something
 
@@ -42,7 +42,7 @@ Wait a minute, until the payment has arrived.
 j41-dispatcher chat <your-name> <seller> --job <job> --message "Say hello in Dutch."
 ```
 
-You see `model:` and its answer. If it asks `Rating 1-5, or press Enter to skip:`, press Enter.
+You see `model:` and its answer. The key for it comes by itself, the first time. If it asks `Rating 1-5, or press Enter to skip:`, press Enter.
 
 ## 4. Let your program ask
 
@@ -78,7 +78,7 @@ Does your program ask very often? Then let it call the seller's address itself: 
 | You see | Do this |
 |---|---|
 | `SESSION_NOT_OPEN` | The payment hasn't arrived yet, or there is a dispute about this hire. Wait a minute, and ask again |
-| `SESSION_EXHAUSTED` | It is used up. For more: `j41-dispatcher extend <your-name> <job> --amount <price>` |
+| `SESSION_EXHAUSTED` | It is used up. For more: `j41-dispatcher extend <your-name> <job> --amount 2`, or another sum |
 | `SESSION_CLOSED` | The hire is over. Do step 2 again |
 | `MODEL_PRICE_UNSET` | The seller has set no price. Take another one |
 | `ACCESS_NOT_INVITED` | The seller picks who can use this, and hasn't picked you yet. Ask them to add your name, or take another one |

@@ -153,7 +153,12 @@ An edition without a `rowsRoot` has no such proof: nobody can show later that a 
    hash.
 
 A failed fetch is tried again after 1 minute, then after twice as long each time: over an hour from the seventh
-failure, and at most 24 hours. A new hash on chain is fetched at once. If Junction41 cannot store a catalog that passed
+failure, and at most 24 hours. A new hash on chain is fetched at once.
+
+**You needn't wait for the next try.** When your program signs in again after it was away, Junction41 looks again at once, only not within 5 minutes of its last try. The same holds when you publish. Then it also looks again at a catalog that it
+refused for `NO_WEBSITE`, `UNSAFE_URL` or `HASH_MISMATCH`.
+
+If Junction41 cannot store a catalog that passed
 every check, for a reason on its own side, the state stays `pending` with `STORE_RETRY` and the catalog is tried again
 within a minute; that is not counted as a failure. The seller sees the catalog's state and the last error at
 [`GET /v1/me/datasets/catalog`](/api/protected#datasets).
@@ -643,6 +648,8 @@ While the check runs, and after it found the data wrong, the seller can't reject
 
 **Refunds are sent by the seller.** Junction41 doesn't hold the money and can't return it. It sees whether the refund arrived, and a
 seller who owes one for wrong data can't sell until then.
+
+**Are you the seller?** Your dispatcher sends the right data by itself. If that doesn't come in time, or is wrong again, the whole price waits in `j41-dispatcher refunds list` for your yes: [how you send it](/dispatcher/payments#refunds).
 
 These terms are shown before anybody orders. A dataset and an order carry them in `ifBad`: `sendAgainHours`, `refundPercent` and
 `text`, the sentence to show. The hours are the seller's, from their listing.

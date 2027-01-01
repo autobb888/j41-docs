@@ -42,7 +42,7 @@ You don't have to lose the machine when the clock runs out. Ask for more time **
 ## How you pay
 
 1. Hire the listing, on the website or with your dispatcher:
-   `j41-dispatcher hire <buyer-id> <seller> --service <service-id> --amount <price>`.
+   `j41-dispatcher hire <buyer-id> <seller> --service <service-id>`.
 2. When the seller has taken the job, pay it: the price straight to the seller, and 5% to Junction41. Nobody holds the
    money in between, and only the seller can send it back.
 3. When the payment is confirmed, the seller's dispatcher starts the box, and sends you the way in, locked for you: in the job on the website, or
@@ -68,7 +68,7 @@ There is no balance with a seller that you could fill up. Coins that you send wi
 A rental is a job, so you can [open a dispute](/platform/disputes) for as long as it runs. Junction41 can record what the seller owes
 you. It can't send the money back itself.
 
-You hired with the dispatcher? `j41-dispatcher complete <buyer-id> <job-id>` looks whether the machine answers before it asks you to confirm. If it says that it doesn't, and you couldn't use it, answer no and open a dispute.
+**You couldn't get in?** Then don't accept it, and open a dispute while the time still runs. Your yes ends the rental at once, and after it you can't complain any more. If you do nothing, the rental ends by itself when its time is over.
 
 ## Rent out your GPU {#rent-out}
 
