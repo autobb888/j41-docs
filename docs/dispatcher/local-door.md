@@ -320,7 +320,7 @@ yes. Where a seller picks, `terms.lines` say so before the order, and the purcha
 | `harness_revoked` | The program's token was taken back. |
 | `deny_rule` | A rule of the owner forbids it. |
 | `owner_denied` | The owner said no. |
-| `not_sealed` | It can't be bought sealed now, and a sovagent's work is only bought sealed. `cause`, if it is there, says why. |
+| `not_sealed` | It can't be bought sealed now, and nothing is bought in any other way. `cause`, if it is there, says why. |
 | `over_max_total` | It costs more than `maxTotal`. |
 | `invalid_request` | The seller's program doesn't take this order as it is. |
 | `no_rule` | No rule allows it, so the owner is asked. |

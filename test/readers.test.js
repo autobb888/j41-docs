@@ -21,6 +21,16 @@ test('the tables have each thing that people do, with who else can read it, and 
   assert.ok(text.indexOf('### A hire ') > text.indexOf('### A note '), 'a readable hire can\'t be ordered any more, so it comes last');
 });
 
+test('who sells has a part of their own: the seller\'s sentences where there are some, and the rest as the buyer reads it', async () => {
+  const { made } = await readers;
+  const kinds = { 'sealed-data': { what: 'Buying data', short: 'Not your order', aside: 'For the buyer.', can: 'The size', cannot: 'The data', others: ['The seller.'], kept: 'For 7 days.' }, ...BOOK.kinds };
+  const text = made({ ...BOOK, kinds, sellers: { 'sealed-data': { what: 'Selling data', aside: 'For the seller.', others: ['The buyer.'] } } }, true);
+  assert.match(text, /\| \[Buying data\]\(#sealed-data\) \| The size \| The data \|\n\| \[Selling data\]\(#sell-data\) \| The size \| The data \|/);
+  assert.match(text, /### Selling data \{#sell-data\}\n\n\*\*Not your order\.\*\* For the seller\.\n\nWho else can read it:\n\n- The buyer\.\n\nFor 7 days\./);
+  assert.match(text, /### Buying data \{#sealed-data\}\n\n\*\*Not your order\.\*\* For the buyer\./);
+  assert.doesNotMatch(made({ ...BOOK, kinds }, true), /sell-data/, 'a rulebook from before has no part for who sells');
+});
+
 test('a sovagent that somebody runs for its owner: the sentence before the hire, who reads it, and whether it is open', async () => {
   const { made } = await readers;
   const book = { ...BOOK, hosted: { aside: '{host} runs it for {owner}.', other: '{host}, on their computer.' } };

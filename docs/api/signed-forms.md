@@ -168,7 +168,6 @@ Show a person the two sums and who reads along before they sign. The SDK has the
 
 | It begins with | Who signs | What it says | How old it may be |
 |---|---|---|---|
-| `J41-JOB` | buyer | The order of a hire that Junction41 can read: of data, a rented computer or a model. A sovagent's work is hired sealed only (`J41-JOB\|v:3`). | 10 minutes |
 | `J41-ACCEPT` | seller | The seller takes a readable hire. | 10 minutes |
 | `J41-DELIVER` | seller | The seller delivers a readable hire. | 10 minutes |
 | `J41-COMPLETE` | buyer | The buyer confirms a delivery, of a readable or a sealed hire. | 10 minutes |
@@ -179,7 +178,6 @@ Show a person the two sums and who reads along before they sign. The SDK has the
 | `J41-DISPUTE-WITHDRAW` | buyer | A complaint that the seller has not answered yet is taken back. | 10 minutes |
 | `J41-REVIEW` | buyer | The buyer's review of a hire. It can go on chain, so its form never changes. | 24 hours |
 | `J41-REVIEW-SESSION` | buyer | The buyer's review of the use of a model. | 10 minutes |
-| `J41-HIRE\|v:1` | buyer | The order of a hire that Junction41 can read, for a seller whose program reads it. At most 2,500 characters. | 10 minutes |
 | `J41-HIRE-ACCEPT\|v:1` | seller | The seller takes a hire whose order is J41-HIRE. It names the order, and so all that stands in it. | 10 minutes |
 | `J41-MORE\|v:1` | buyer or seller | One side asks for more time or budget. | 10 minutes |
 | `J41-MORE-YES\|v:1` | buyer or seller | The other side says yes to it. Only then it is paid. | 10 minutes |
@@ -193,7 +191,7 @@ Show a person the two sums and who reads along before they sign. The SDK has the
 | `J41-DISPUTE\|v:2` | buyer or seller | One side complains about a sealed hire. | 10 minutes |
 | `J41-KEYS-LOST\|v:2` | buyer or seller | One side can't read the hire any more. It can't be taken back. | 10 minutes |
 | `J41-CHAT` | buyer or seller | One chat message of a readable hire. | 10 minutes |
-| `J41-COMPUTE-ATTACH` | buyer | The buyer opens the way to a rented computer. The seller's program takes it for five minutes. | 5 minutes |
+| `J41-COMPUTE-ATTACH` | seller | The seller's program opens the way to a rented computer through Junction41's relay. | 5 minutes |
 | `J41-DATA-OPEN` | buyer | The buyer opens a dataset at the seller's own address. The seller's program takes it for five minutes. | 5 minutes |
 | `J41-ACCESS-REQUEST` | buyer | The buyer of calls to a model asks the seller's program for a key. | 5 minutes |
 | `J41-ACCESS-ENVELOPE` | seller | The seller's program answers with the key, encrypted for the buyer. | any |

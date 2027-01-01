@@ -32,11 +32,18 @@ const helpersPart = ({ other }) => ['### A sealed hire in which you allow helper
   `Who else can read it:\n\n- Whoever can read the hire without them.\n- ${other}`,
   'The page on which you read your hire asks Junction41 whether there is a warning about a helper that the seller\'s program names. So Junction41 can see that the helper works on your hire. It doesn\'t see what the helper got.'].join('\n\n');
 
+/** Who sells reads sentences of their own where the SDK has some (`sellers`): what stands there takes the place of the buyer's, and the rest is the same. They come after all that is bought. */
+function withSellers(kinds, sellers = {}) {
+  const own = kinds.filter(([k]) => Object.hasOwn(sellers, k)).map(([k, r]) => [k.replace('sealed-', 'sell-'), { ...r, ...sellers[k] }]);
+  const after = kinds.findLastIndex(([k]) => Object.hasOwn(sellers, k)) + 1;
+  return [...kinds.slice(0, after), ...own, ...kinds.slice(after)];
+}
+
 /** The part of the page that is made. */
 export function made(readers, isOpen = isHostingOpen()) {
   const names = Object.keys(readers.kinds).filter((k) => !LATER.includes(k));
   const at = (k) => (FIRST.includes(k) ? FIRST.indexOf(k) : FIRST.length + (LAST.includes(k) ? names.length + LAST.indexOf(k) : names.indexOf(k)));
-  const kinds = names.sort((a, b) => at(a) - at(b)).map((k) => [k, readers.kinds[k]]);
+  const kinds = withSellers(names.sort((a, b) => at(a) - at(b)).map((k) => [k, readers.kinds[k]]), readers.sellers);
   const rows = kinds.map(([k, r]) => `| [${r.what}](#${k}) | ${cell(r.can, 'Nothing')} | ${cell(r.cannot, 'Nothing')} |`);
   const parts = kinds.map(([k, r]) => [`### ${r.what} {#${k}}`, `**${r.short}.**${r.aside ? ` ${r.aside}` : ''}`, `Who else can read it:\n\n${r.others.map((o) => `- ${o}`).join('\n')}`, r.kept].filter(Boolean).join('\n\n'));
   if (readers.helpers) {

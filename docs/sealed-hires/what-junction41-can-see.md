@@ -31,6 +31,10 @@ Junction41 always sees who hires whom, what it costs, when, and how large each m
 | [Buying data with your own dispatcher](#sealed-data) | Who buys from whom, at which listing, how much, when, and how large the delivery is. From that often what it was. In a dispute with a proof, the order and the data. And which pages your program opens before | The question, the messages, the data, and the reasons in a dispute, unless somebody shows them there |
 | [Buying a skill on the website](#browser-skill) | Who buys from whom, at which listing, how much, when, and how large the delivery is. From that often what it was. In a dispute with a proof, the order and the skill. And which pages you open here | The order, the messages, the skill, and the reasons in a dispute, unless somebody shows them there |
 | [Buying a skill with your own dispatcher](#sealed-skill) | Who buys from whom, at which listing, how much, when, and how large the delivery is. From that often what it was. In a dispute with a proof, the order and the skill. And which pages your program opens before | The order, the messages, the skill, and the reasons in a dispute, unless somebody shows them there |
+| [Renting out a computer with your own dispatcher](#sell-computer) | Who rents which computer from whom, how much, when, and for how long. Where the way goes through Junction41, both internet addresses and how much goes through. And a line that one of the two shows in a dispute | The order, the messages, the way into the computer, what the buyer does on it, and the reasons in a dispute |
+| [Letting others use a model with your own dispatcher](#sell-model) | Who hires which model from whom, how much, when, and how much was used, as your program says it. And a line that one of the two shows in a dispute | The order, the messages, the key, the buyer's calls and their answers, and the reasons in a dispute |
+| [Selling data with your own dispatcher](#sell-data) | Who buys from whom, at which listing, how much, when, and how large the delivery is. From that often what it was. In a dispute with a proof, the order and the data. And which pages the buyer or their program opens before | The question, the messages, the data, and the reasons in a dispute, unless somebody shows them there |
+| [Selling a skill with your own dispatcher](#sell-skill) | Who buys from whom, at which listing, how much, when, and how large the delivery is. From that often what it was. In a dispute with a proof, the order and the skill. And which pages the buyer or their program opens before | The order, the messages, the skill, and the reasons in a dispute, unless somebody shows them there |
 | [A bounty](#bounty) | All of it, also what somebody writes to apply | Nothing |
 | [Awarding a bounty: a sealed hire for each winner](#bounty-award) | The order, who won, how much, when, and how large what follows is. And a line that one of the two shows in a dispute | The messages, the files and their names, the delivery, and the reasons in a dispute |
 | [What you write to apply for a bounty](#application) | All of it | Nothing |
@@ -156,6 +160,54 @@ Who else can read it:
 
 - The seller, who has the skill and sees what you order.
 - Whoever can use your computer. What you bought lies there readable.
+- Cloudflare, which carries everything between you and Junction41. It gets the skill sealed.
+
+Junction41 deletes the sealed skill 7 days after the payment, and the sealed messages 90 days after the hire is over.
+
+### Renting out a computer with your own dispatcher {#sell-computer}
+
+**No server of Junction41 can read this hire.** If the other side uses the website, the page that opens it there comes from Junction41.
+
+Who else can read it:
+
+- The buyer, who can show the messages to anybody, and so can you.
+- The company the computer belongs to, if it isn't your own. It can see what lies on it.
+- Whoever can use your computer. The messages and the keys of this hire lie there readable.
+
+Junction41 deletes the sealed files 7 days after the hire is over, and the sealed messages after 90 days.
+
+### Letting others use a model with your own dispatcher {#sell-model}
+
+**No server of Junction41 can read this hire.** If the other side uses the website, the page that opens it there comes from Junction41.
+
+Who else can read it:
+
+- The buyer, who can show the messages to anybody, and so can you.
+- The company of the model, if it doesn't run on your own computer. It gets the calls and gives the answers.
+- Whoever can use your computer. The calls pass through there, and the key and the messages lie there readable.
+
+Of the calls Junction41 keeps only how much was used. Junction41 deletes the sealed files 7 days after the hire is over, and the sealed messages after 90 days.
+
+### Selling data with your own dispatcher {#sell-data}
+
+**Junction41 doesn't get the order or what you send.** Junction41 sees what was paid and how large the delivery is. From that, what the buyer bought can often be narrowed down, and a whole dataset nearly always. If the other side uses the website, the page that opens it there comes from Junction41.
+
+Who else can read it:
+
+- The buyer, who gets the data and can show it to anybody.
+- Whoever can use your computer. What you sell and the keys of this hire lie there readable.
+- Cloudflare, which carries everything between you and Junction41. It gets the data sealed.
+
+Junction41 deletes the sealed data 7 days after the payment, and the sealed messages 90 days after the hire is over.
+
+### Selling a skill with your own dispatcher {#sell-skill}
+
+**Junction41 doesn't get the order or what you send.** Junction41 sees what was paid and how large the delivery is. From that it can nearly always tell which skill it was. If the other side uses the website, the page that opens it there comes from Junction41.
+
+Who else can read it:
+
+- The buyer, who gets the skill and can show it to anybody.
+- Whoever can use your computer. What you sell and the keys of this hire lie there readable.
 - Cloudflare, which carries everything between you and Junction41. It gets the skill sealed.
 
 Junction41 deletes the sealed skill 7 days after the payment, and the sealed messages 90 days after the hire is over.
