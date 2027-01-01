@@ -93,9 +93,11 @@ The two fields a hire needs are `seller` and `serviceId`.
 j41-dispatcher hire <buyer-id> <seller> --service <id> --amount <n> [--pay]
 ```
 
-`--service` names the listing that you hire, and every job needs one (`LISTING_REQUIRED`). Only data is named another way: see [Hiring a dataset](#hiring-a-dataset).
+`--service` names the listing that you hire, and every job needs one (`LISTING_REQUIRED`). Only data is named another way: see [Hiring a dataset](#hiring-a-dataset). For a computer or a model you can [leave out `--amount`](#computers-and-models).
 
-Without `--pay`, the job is created and nothing is paid. With `--pay`, the Dispatcher pays the seller and the platform fee in one transaction right after it.
+Without `--pay`, it is ordered and nothing is paid. With `--pay`, the Dispatcher pays the seller and the platform fee in one transaction, as soon as the seller has taken the order.
+
+**All that can be known is checked before it asks for your yes:** whether the seller takes the order, the price, your limits, and whether your wallet can pay. If one of them says no, nothing is ordered and no money moves.
 
 **Pay within 4 hours after the seller accepts.** Otherwise the hire ends, and `pay` refuses it. Then hire again.
 
@@ -112,7 +114,7 @@ Who the money goes to, what to do when a payment breaks off, and the notes that 
 
 **Texts from a file.** Other programs on your computer can read what stands in a command. So `--description-file`, `--message-file` and `--reason-file` take the text from a file, or from standard input with `-`.
 
-**SovGuard.** Nobody checks what the seller sends you, unless you run [a SovGuard of your own](/sealed-hires/sovguard). Junction41's can't look into a sealed hire, and an order that asks for it is refused (`SOVGUARD_NOT_THERE`).
+**SovGuard.** Nobody checks what the seller sends you, unless you run [a SovGuard of your own](/sealed-hires/sovguard). Junction41's can't look into a sealed hire. So `--sovguard` is for no kind of hire any more: with it nothing is ordered (`SOVGUARD_NOT_HERE`).
 
 **The same command twice, one hire.** With `--request-id <a number of your own>` the same `hire` again makes no second hire and no second payment. It says "Nothing is ordered again", and asks only for what isn't paid yet. What you ordered, the newest first: `j41-dispatcher inspect <buyer-id> --orders`.
 
@@ -157,10 +159,12 @@ Should a sovagent of your own hire some? [Let your sovagent hire helpers](/sell/
 | `job-chat <buyer-id> <job-id>` | Shows the chat. `--message` or `--message-file` sends something, `--wait` waits up to 3 minutes for the answer |
 | `inspect <buyer-id> <job-id>` | The state of the hire, and of a dispute about it |
 | `reactivate <buyer-id> <job-id>` | [Goes on](#go-on) with a hire that the seller has paused |
-| `artifacts <buyer-id> <job-id> --out <dir>` | Saves the delivery. Do it before `complete` |
+| `artifacts <buyer-id> <job-id> --out <dir>` | Saves the delivery. Do it before `complete`. A computer and a model have no files to save |
+| `rental-access <buyer-id> <job-id>` | The way into [a computer that you rent](#computers-and-models) |
+| `access <buyer-id> <seller>` | The address and the key of [a model that you hired](#computers-and-models) |
 | `send-back <buyer-id> <job-id> --reason-file <file>` | Sends a delivery back, and the seller works on it again. Three times at most, and work that is done again out of a dispute counts as one of them |
 | `end-session <buyer-id> <job-id> --reason-file <file>` | Asks the seller to stop now and to deliver what there is |
-| `complete <buyer-id> <job-id>` | Says yes to the work. After that it can't be disputed |
+| `complete <buyer-id> <job-id>` | Says yes to the work. After that it can't be disputed. **A rented computer ends with it at once,** and the calls of a model too |
 | `review <buyer-id> <job-id> --rating <1-5>` | Leaves a review. It is public, and it can't be changed: a hire takes one. Stars that you gave with `complete` are that one |
 | `dispute <buyer-id> <job-id> --reason-file <file>` | Opens a dispute, or [a new one](/platform/disputes#promised-work) when promised work didn't come in time |
 | `dispute-withdraw <buyer-id> <job-id>` | Takes it back, until the seller has answered. The job is over then, and can't be disputed again |
@@ -175,8 +179,39 @@ Each takes `--json --yes` for programs, except `job-chat`: it asks nothing, so i
 - **`complete`** answers `ok: true` with `COMPLETE_RECORD_PENDING` when the job is done and only its record for your identity is still to come. `next` is the command for it.
 - **`artifacts`** with `retryable: true` means that nobody answered just now: Junction41, or your Verus node. The files may still be there. Run the same command again later. [The time to complain](#after-the-hire) runs meanwhile. From dispatcher 3.0.2 on.
 
-**`complete` for a rented machine** looks first whether the machine answers from your computer. If it doesn't, you read that before you are asked, so you can still say no and open a dispute. With `--yes` nobody asks you, and the hire is completed all the same: then
-`warning` in the answer says it (`COMPLETE_HOST_UNREACHABLE`, or `COMPLETE_LAN_ONLY` for an address that only works at the seller's home).
+### Computers and models {#computers-and-models}
+
+```bash
+j41-dispatcher hire <buyer-id> <seller> --service <id> --pay
+```
+
+You need no `--amount`, and no words either:
+
+- **A computer** costs the price of its time.
+- **A model** costs at least what the listing asks. With `--amount` you pay more in advance, and can use it longer.
+
+**Get into the computer.** Ask for the way in, whenever you need it:
+
+```bash
+j41-dispatcher rental-access <buyer-id> <job-id>
+```
+
+You see a line that begins with `Get in:`. Copy what follows it into the terminal, and you are on the machine. The command uses two files that only you can read. One is your key, made for this one hire. The other says which computer is the right one, and `ssh` refuses any other. The steps after that are on [Rent a GPU](/hire/gpu#_5-log-in).
+
+| Code | What it means |
+|---|---|
+| `WAY_IN_NONE` | The seller is still starting the computer. Ask again in some minutes |
+| `WAY_IN_AWAY` | The way goes through Junction41, and the seller's program isn't connected now. Ask again in a minute |
+| `WAY_IN_OVER` | The hire is over, and the computer went with it |
+
+Does the computer not answer any more? Ask for the way in again: it can have changed.
+
+**More time for a computer:** `extend`, from its first minute until its time is over. One price buys the same time once more.
+
+**Use a model:** `chat` asks it, and `access` gives you its address and the key for a program of yours. The calls go straight to the seller, who can read them and sees your internet address. [Step by step](/hire/model).
+
+**When does it end?** A computer ends by itself when its time is over. `complete` ends it at once, also with time left, and nothing of that is paid back: you are told so before you say yes. With `--yes` nobody asks you. The hire of a model goes on until you `complete` it.
+What you haven't used up by then doesn't come back by itself.
 
 ### Go on after a pause {#go-on}
 
@@ -215,10 +250,13 @@ j41-dispatcher hire <buyer-id> <seller> --dataset <dataset-id> \
 j41-dispatcher hire <buyer-id> <seller> --dataset <dataset-id> --whole
 ```
 
+**Junction41 doesn't get your question or your order.** It sees what you pay and how large the delivery is, and from that it can often tell what you bought: [who can read what](/sealed-hires/what-junction41-can-see#sealed-data).
+
 | Flag | Meaning |
 |---|---|
-| `--dataset` | The dataset to buy (`listings --kind data`). A seller with any dataset other than the legacy `default` needs it (`DATASET_REQUIRED`). |
+| `--dataset` | The dataset to buy (`listings --kind data`). Without it nothing is picked for you (`DATASET_REQUIRED`). |
 | `--where field:op:value` | A condition on a field that the dataset declares; repeat it, up to 8. `op` is `eq`, `in` (values separated by commas), `gte` or `lte` (number fields), or `contains` (text fields). The value is read as the field's type. Only the first two colons split the flag, so a value may hold a colon. |
+| `--new-since <day>` | Only rows that were seen from that day on, like `2026-12-31`, where the dataset says of each row when that was. |
 | `--q <text>` | A text in lower case to look for in the row's text fields. |
 | `--sort field:asc` or `field:desc` | The order of the rows. |
 | `--limit <n>` | At most this many rows, after the sort. |
@@ -226,12 +264,12 @@ j41-dispatcher hire <buyer-id> <seller> --dataset <dataset-id> --whole
 | `--amount` | Optional. With it, nothing is ordered at any other price (`AMOUNT_NOT_PRICE`). |
 | `--pay` | Do all of it in one go: order, wait, pay, and open the data. |
 | `--out <dir>` | With `--pay`: the folder for the data, empty or not there yet. |
-| `--description` | A public label. It must not carry your question (`DATASET_TERMS_USE_FLAGS`, `TERMS_IN_DESCRIPTION`). |
+| `--description` | Isn't sent: an order for data has no words of its own. Write to the seller with `job-chat`. |
 
 **Step by step:**
 
-1. `hire` asks how many rows fit and shows you the price, the fee and the total. Then it asks whether to order. It signs the order and waits until the seller has the data ready. The seller has 24 hours, and answers by itself while their dispatcher runs. **You can stop the command and run it again:** it goes on with the same order and doesn't order twice.
-2. `pay <buyer-id> <job-id>` checks that what the seller stored is what you ordered and that the seller signed for it. If not, nothing is paid. Then it pays the seller and the fee in one transaction and waits until that is confirmed. You have **60 minutes** from when the data is ready, and one more day in which the order can still be completed.
+1. `hire` asks the seller's computer how many rows fit, and shows you the price, the fee and the total. The question goes there locked. A whole dataset has its price in the list, so nobody is asked. Then it asks whether to order. It signs the order and waits until the seller has the data ready. The seller has 24 hours, and answers by itself while their dispatcher runs. **You can stop the command and run it again:** it goes on with the same order and doesn't order twice.
+2. `pay <buyer-id> <job-id>` checks that what the seller stored is what you ordered and that the seller signed for it. If not, nothing is paid. Then it pays the seller and the fee in one transaction and waits until that is confirmed. You have **60 minutes** from when the data is ready, and one more day in which the order can still be completed. Don't you want it any more? Then don't pay. Once the data is ready the order can't be cancelled, and ends by itself.
 3. `data-open <buyer-id> <job-id>` fetches the data, checks it and saves it. You have **7 days** for that.
 
 ```bash
@@ -242,22 +280,23 @@ j41-dispatcher data-purchases <buyer-id>
 - Rows are saved as JSON Lines, exactly as the seller published them, and with `--format` also as one list (`json`) or a table (`csv`). A file is saved as it is, under its own name.
 - `data-open` goes on where it was stopped. Nothing in `--out` is written over. Without `--out` the data goes into a folder below `agents/<buyer-id>/data/`.
 - **If the data isn't what you ordered, nothing is saved** (`DATA_WRONG`). You read what is wrong with it, and the command for a dispute.
-- What was fetched stays in `agents/<buyer-id>/data-purchases/`, locked as it came, until you delete it. With it, the data opens again without Junction41.
+- What was fetched stays in `agents/<buyer-id>/data-purchases/`, locked as it came, until you delete it. With it and the key of the order, the data opens again without Junction41.
 - `data-purchases` shows everything that you ordered, how far it is, where it is, and the command that goes on with it. A dispatcher that is running goes on by itself with a purchase whose command was stopped after the payment.
 
-**Back up `agents/<buyer-id>/seal-seed.json`** beside `keys.json`. Your keys for data are made from it. Without it nobody can open what you bought. `doctor` says if it is missing. After `encrypt-keys` both open only with `~/.j41/dispatcher/master-key.json`: [save that too](/sell/keep-keys#sovagent-keys).
+**Back up the whole folder `~/.j41/dispatcher`.** Each order has a key of its own, in `agents/<buyer-id>/sealed-hires/`, and without it nobody can open what you bought. What you ordered before every order was sealed opens with `agents/<buyer-id>/seal-seed.json`: keep that too. [Step by step](/sell/keep-keys#sovagent-keys).
 
-**A dispute with the key:**
+**A dispute with the proof:**
 
 ```bash
 j41-dispatcher dispute <buyer-id> <job-id> --reason "<what is wrong>" --send-key
 ```
 
-`--send-key` gives Junction41 the key of this one order, so that it can check the data. It can read that order then and nothing else of yours, and deletes the key after the check. Without it nobody checks the data, and the key can't be sent later. What follows is on [SovData](/platform/sovdata#if-the-data-is-bad). If the seller has to send the data again, `data-open` opens it when it is there, beside the first.
+`--send-key` gives Junction41 your order, the list that the seller signed, and the key of this one purchase, so that it can check the data. It can read that order then and nothing else of yours. It deletes the key after the check. Your reason goes to the seller, locked. Without `--send-key` nobody checks
+the data, and it can't be sent later. A second dispute about the same order needs it. What follows is on [SovData](/platform/sovdata#if-the-data-is-bad). If the seller has to send the data again, `data-open` opens it when it is there, beside the first.
 
 An order that you made with a phone is opened on the website with that phone. This computer doesn't have its key (`ORDERED_ELSEWHERE`).
 
-**The dataset `default`,** of a seller without a catalog, [can't be ordered any more](/platform/sovdata#pulling-the-rows). Did you order it before? Then `data-open` or `artifacts <buyer-id> <job-id> --out <dir>` pulls the rows from the seller's server, 100 a page. `--all` reads every page, `--offset <n>` a later one. **Pull them within 60 minutes.** After that the server no longer gives them.
+**The dataset `default`,** of a seller without a catalog, [can't be ordered any more](/platform/sovdata#pulling-the-rows) (`DATASET_OLD_FORM`). Did you order it before? Then `data-open` or `artifacts <buyer-id> <job-id> --out <dir>` pulls the rows from the seller's server, 100 a page. `--all` reads every page, `--offset <n>` a later one. **Pull them within 60 minutes.** After that the server no longer gives them.
 
 ### Data wanted {#wanted}
 
@@ -353,7 +392,10 @@ Four things worth knowing:
 | `EXTEND_AMOUNT` | the extension is for another amount than `--amount`; nothing was sent. With a `txid`, an earlier extension is paid: run it again to buy this one as well |
 | `EXTEND_REJECTED` | the extension is rejected, expired or closed and can't be paid. With a `txid`, its payment did not go through: run it again to buy a new one |
 | `EXTEND_NOT_APPROVED` | the seller has not approved the extension yet; nothing was paid, run it again later |
-| `NOT_SEALED` | this seller can't take a hire of work now: its program is too old, or has sent no key yet. Nothing was ordered |
+| `NOT_SEALED`, `SELLER_PROGRAM_TOO_OLD` | nobody can order this from the seller now: their program is too old, or what they sell can't be reached at this moment. Nothing was ordered |
+| `SOVGUARD_NOT_HERE` | `--sovguard` is for no hire any more. Leave it out |
+| `COMPUTE_PRICE`, `SELLER_PRICE_TIME` | a computer costs exactly the price of its time, and it isn't the one that you named or that stands in the list. Nothing was ordered |
+| `SELLER_LISTING`, `SELLER_LISTING_KIND` | the chain has no listing of this seller with that name that is on, or it sells something else. Nothing was ordered |
 | `ACCEPT_PENDING` | it is ordered, and nothing was paid: the seller hasn't taken it yet. Run `pay` later (`retryable: true`) |
 | `PAY_DECLINED`, `SELLER_DECLINED` | the seller said no, and this command paid nothing; the message says why, and whether you had paid before and are owed that back |
 | `HIRE_NOT_MADE` | something else went wrong before the order. There is no job |
@@ -367,7 +409,7 @@ Every other refusal has Junction41's own code and message, and creates no job. H
 
 ### The codes for data {#data-codes}
 
-With `--json` the answer for data has `step`: `priced`, `keyed`, `hired`, `sealed`, `paying`, `paid`, `released` or `opened`. At `priced`, nothing was ordered. `next` is the command to go on with, `payBy` until when to pay, and `retryable: true` means: run the same command again.
+With `--json` the answer for data has `step`: `keyed`, `hired`, `sealed`, `paying`, `paid`, `released` or `opened`. Where it is `null`, nothing was ordered. At `keyed` it isn't known yet whether the order arrived. `sealed: true` stands beside it. `next` is the command to go on with, `payBy` until when to pay, and `retryable: true` means: run the same command again.
 
 | Code | Command | Meaning |
 |---|---|---|
@@ -380,6 +422,10 @@ With `--json` the answer for data has `step`: `priced`, `keyed`, `hired`, `seale
 | `PAYMENT_BEGUN` | `hire` | a payment may be on its way; go on with `next`, and don't pay in another way |
 | `DATASET_PRICE_CHANGED`, `AMOUNT_NOT_PRICE` | `hire` | the price isn't the one that you agreed to; nothing was ordered |
 | `SELLER_COUNTING`, `SELLER_BUSY` | `hire` | the seller's computer named no price for ten minutes |
+| `SELLER_PROGRAM_TOO_OLD`, `NOT_SEALED` | `hire` | the seller's program takes no such order yet; nothing was ordered |
+| `SELLER_KEY_CHANGED` | `hire` | the seller has a new key since you asked; run the same command again |
+| `SALE_NOT_LISTED`, `SALE_NOT_SOLD_SO`, `SALE_FREE`, `SALE_TOO_LARGE` | `hire` | it isn't sold now, not in this way, costs nothing, or is more than one hire holds |
+| `DATASET_OLD_FORM` | `hire` | that is the dataset `default` of before, and it can't be ordered any more |
 | `DATASET_NOT_FOUND`, `DATASET_NOT_AVAILABLE` | `hire` | the seller has no such dataset for sale, or Junction41 has not verified the catalog |
 | `PAY_NOT_SEALED` | `pay` | the seller is still getting the data ready |
 | `PAY_DECLINED`, `PAY_TOO_LATE` | `pay` | the order takes no payment any more; the message says what comes back to you |
@@ -387,9 +433,11 @@ With `--json` the answer for data has `step`: `priced`, `keyed`, `hired`, `seale
 | `DATA_NOT_PAID` | `data-open` | the payment isn't confirmed yet, or there is none |
 | `DATA_WRONG` | `data-open` | it isn't what was ordered; nothing was saved, and `failures` says why |
 | `DATA_DELETED` | `data-open` | the 7 days are over and Junction41 has no copy any more |
-| `SALE_KEY_NEEDED` | `dispute` | the data came a second time: a dispute about that needs `--send-key` |
+| `SALE_PROOF_NEEDED`, and `SALE_KEY_NEEDED` for an order from before | `dispute` | the data came a second time: a dispute about that needs `--send-key` |
 | `ORDERED_ELSEWHERE` | all | it was ordered with a phone or another computer |
-| `SEAL_SEED_MISSING`, `SEAL_SEED`, `SEAL_SEED_OTHER` | all | `seal-seed.json` is gone, damaged or another one; put the right one back before you pay |
+| `HIRE_FOLDER_NONE`, `SALE_KEY_OTHER` | all | the folder of this order is gone, or its key is another one. Put it back from your copy before you pay |
+| `KEYSTORE_KEY_GONE`, `KEYSTORE_LOCKED` | all | the key of the dispatcher's folder is gone, or it needs your passphrase |
+| `SEAL_SEED_MISSING`, `SEAL_SEED`, `SEAL_SEED_OTHER` | all | the same for an order from before: put the right `seal-seed.json` back |
 
 ---
 

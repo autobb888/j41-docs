@@ -46,7 +46,8 @@ test('the page says what the rulebook in the SDK says', async (t) => {
 
 /** The names in an answer, with those inside it: `terms.lines`, `asks[]`. */
 const namesOf = (x, at = '') => (Array.isArray(x) ? x.slice(0, 1).flatMap((y) => namesOf(y, `${at}[]`)) : x && typeof x === 'object' ? Object.entries(x).flatMap(([k, v]) => [`${at}.${k}`, ...namesOf(v, `${at}.${k}`)]) : []);
-const answersIn = (text) => [...text.matchAll(/```json[^\n]*\n(\{"data": [^]*?)\n```/g)].map(([, json]) => namesOf(JSON.parse(json)).sort());
+/** One block can have several, each from the start of a line. */
+const answersIn = (text) => [...text.matchAll(/```json[^\n]*\n(\{"data": [^]*?)\n```/g)].flatMap(([, block]) => block.split(/\n(?=\{"data": )/)).map((json) => namesOf(JSON.parse(json)).sort());
 
 test('its calls and the fields of its answers are those of the dispatcher', async (t) => {
   const dispatcher = (await repos).repo('dispatcher');
@@ -58,7 +59,7 @@ test('its calls and the fields of its answers are those of the dispatcher', asyn
   assert.deepEqual([...new Set(said)].sort(), [...new Set(served)].sort());
 
   const own = answersIn(fs.readFileSync(path.join(dispatcher, 'docs/local-door.md'), 'utf8')); // its own test holds them to what the door answers
-  assert.equal(own.length, 2);
+  assert.equal(own.length, 4);
   assert.deepEqual(answersIn(page), own);
 });
 

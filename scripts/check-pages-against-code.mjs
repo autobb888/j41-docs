@@ -98,6 +98,7 @@ for (const [method, route, inCode] of [
   ['POST', '/j41/datasets/open', "req.method === 'POST' && datasetPath === '/j41/datasets/open'"],
   ['GET', '/j41/datasets/{p}/{p}', "req.method === 'GET' ? DATASET_AGENT_ROUTE.exec(datasetPath)"],
   ['POST', '/j41/datasets/{p}/{p}/price', "req.method === 'POST' && /^\\/j41\\/datasets\\/(i[1-9A-HJ-NP-Za-km-z]{25,40})\\/([^/]+)\\/price$/"],
+  ['POST', '/j41/datasets/{p}/question', "req.method === 'POST' && /^\\/j41\\/datasets\\/(i[1-9A-HJ-NP-Za-km-z]{25,40})\\/question$/"],
 ]) {
   if (!door.includes(inCode)) { console.error(`check-pages-against-code: ${method} ${route} isn't in the dispatcher's webhook-server.js any more`); process.exit(1); }
   if (!routes.some((r) => r.method === method && r.parts.join('/') === route)) routes.push({ method, parts: route.split('/') });
