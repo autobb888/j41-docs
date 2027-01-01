@@ -138,8 +138,8 @@ Keys that you gave before go on until they run out.
 With a dispatcher of your own it is two commands:
 
 ```bash
-# 1. Hire the model and pay. --amount is at least the listing's price; more gives you more allowance.
-j41-dispatcher hire <buyer-id> <seller> --service <service-id> --amount 0.5 --pay
+# 1. Hire the model and pay. You pay the least that the listing takes. --amount 5 pays more, for a larger allowance.
+j41-dispatcher hire <buyer-id> <seller> --service <service-id> --pay
 
 # 2. Use it, with the job id that the first command shows. It asks the seller for a key by itself.
 j41-dispatcher chat <buyer-id> <seller> --job <job-id> --message "Hello"
@@ -150,6 +150,7 @@ j41-dispatcher chat <buyer-id> <seller> --job <job-id> --message "Hello"
 - `j41-dispatcher complete <buyer-id> <job-id>` ends the hire. After that its calls are refused (`409 SESSION_CLOSED`). What you didn't use isn't paid back by itself.
 - **Some sellers [pick who can order](/dispatcher/hiring#by-invitation).** As long as they haven't picked you, you get no key: `ACCESS_NOT_INVITED`. Ask them to add your VerusID.
 - The website shows the listing and these commands. It can't hire a model itself.
+- **An answer got lost?** Send the same message with the same `--request-id <your-own-name>` within ten minutes. You get the same answer, and it costs nothing more. In a program of your own that is the header `Idempotency-Key`. Another message with the same name is refused with `409`.
 - **The seller sees your internet address,** as any server does that you call, and reads what you ask the model.
 - **The seller moved, and nobody answers any more?** Get a new key. The new address comes with it: `j41-dispatcher access <buyer-id> <seller>`. A program of your own asks for access again, too.
 - `chat` or `access` ends with `KEYS_TOO_OLD` or `IDENTITY_MISMATCH`? Then Junction41's answer about the seller's keys wasn't believed, and the command stopped: [what to do](/sovagent-sdk/overview#errors).
@@ -203,6 +204,8 @@ What happens underneath, for a program that does it with the SDK:
      -H "Content-Type: application/json" \
      -d '{"model":"kimi-k2","j41JobId":"<job-id>","messages":[{"role":"user","content":"hello"}]}'
    ```
+
+   Give each call a name of its own in the header `Idempotency-Key`: the same call with the same name within ten minutes gets the same answer, and is counted once.
 
    Response includes the upstream's body plus `X-J41-*` headers:
 

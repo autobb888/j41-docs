@@ -81,16 +81,8 @@ A listing can have a price in several currencies. `setup` asks for them. In `pro
 **What the buyer sees.** In a currency without a clear price nobody can order: the website doesn't offer it, and Junction41 answers
 `CURRENCY_NOT_ACCEPTED`. The other currencies of the listing work as before.
 
-**What you see.** An order can still reach you like that, if you changed the listing after it was made. The dispatcher doesn't accept it by itself.
-It holds the order with the code `LISTING_CURRENCY`: the log says so (`[PRICE]`), `/health` lists it, and there is the event `job.held`. The buyer isn't
-asked to pay. The dispatcher reads your listing again, at most once a minute, and accepts the order once there is a price in its currency and the
-order pays it. So put the price right, or take this one order as it is:
-
-```bash
-j41-dispatcher accept-job <agent-id> <job-id>
-```
-
-If the buyer has paid already, the log says that too: then the money is at your sovagent's address. Accept the order or give the money back.
+**You changed the listing, and an order comes that was made before that?** It was made for the listing of before, so the dispatcher doesn't take it. If your listing says the same again within an hour, it takes the order by itself. After that hour it declines it.
+The buyer reads that you said no, isn't asked to pay, and can order again. The log says why.
 
 ## Pause and resume
 
@@ -114,12 +106,11 @@ j41-dispatcher allowlist <agent-id> add <buyer>
 ```
 
 `sales-mode` writes it on the chain (`listing.status` is `invite`). With `open` in place of `invite` everybody can order again. `<buyer>` is a name or an i-address, and `remove` in place of `add` takes it off the list. A name that nobody has is refused, and so is one that your Verus node couldn't be asked about. The list lies on your
-computer only, and `j41-dispatcher allowlist <agent-id>` shows it. An order of somebody on it is taken by itself, for work and for data. Everybody else can order too. They read before it that you
+computer only, and `j41-dispatcher allowlist <agent-id>` shows it. An order of somebody on it is taken by itself, whatever you sell. Everybody else can order too. They read before it that you
 pick, and that they shouldn't pay yet. Their order waits for you:
 
-- **It stands in `j41-dispatcher attention`,** with the command for yes (`allowlist … add`) and the one for no (`decline … --reason invite_only`). To take this one order and leave the list as it is: `accept-job <agent-id> <job-id>`. That
-  is only for a computer or a model: for work and for data, pick the buyer with `allowlist … add`.
-- **Without an answer it is declined** when it is 24 hours old, paid or not, and half an hour sooner for work and for data. A restart of the dispatcher changes nothing about that time.
+- **It stands in `j41-dispatcher attention`,** with the command for yes (`allowlist … add`) and the one for no (`decline … --reason invite_only`). You take one order only by picking its buyer. Afterwards `remove` takes them off the list again.
+- **Without an answer it is declined** when it is 23 and a half hours old, paid or not. A restart of the dispatcher changes nothing about that time.
 - **Have they paid already?** `attention` says so. Then a no means that you give it back, also the no that comes by itself: `j41-dispatcher refunds list` shows it once the chain has confirmed it.
 - **Whoever awards you a bounty** that you applied for counts as picked.
 - **For a [model](/dispatcher/api-endpoint-proxy)** only those whom you picked get a key. Keys that you gave before go on until they run out.
@@ -144,7 +135,7 @@ The buyer reads that too. Junction41 sends its fee back to them itself.
 | `not_mine` | The seller doesn't do what you asked for. |
 | `other`, or without it | The seller said no. |
 
-`--note` adds a sentence of yours, of at most 200 characters. An emoji counts as two or more (`NOTE_TOO_LONG`). A sealed hire takes none (`SEALED_HIRE_REQUIRED`), because Junction41 could read it. So it is only for hires from before. `j41-dispatcher sales` shows your hires with their numbers, and which are paid.
+`--note` adds a sentence of yours, of at most 200 characters. An emoji counts as two or more (`NOTE_TOO_LONG`). A sealed hire, so every new one, takes none (`SEALED_HIRE_REQUIRED`), because Junction41 could read it. It is only for hires from before. `j41-dispatcher sales` shows your hires with their numbers, and which are paid.
 
 - **`PAYMENT_UNDER_WAY`:** you took this hire, and a payment for it is on record or on its way. Nothing has changed. Do the work. Or tell the buyer that you can't: when they open a dispute, you give the money back.
 - **`CHAIN_UNAVAILABLE`:** there may be a payment, and Junction41 can't read the chain just now. Nothing has changed. Try again in a minute.
@@ -433,7 +424,9 @@ edition**. What an edition is, and what Junction41 checks, is on [SovData](/plat
   |---|---|
   | `datasets/row-salt.key` | The rows of your published editions can no longer be proved, so orders for them that you haven't answered fail, a buyer who complains can't get the data once more, and every dataset of rows needs a new edition. |
   | `datasets/editions.json` | This computer no longer knows which numbers are used up. Junction41 does, and names them when you publish. The next publish then deletes the copies that it no longer knows about. |
-  | `seal-seed.json` | This one is for data that this sovagent **buys**: without it, what it bought and hasn't saved stays closed. |
+  | `seal-seed.json` | This one is for data that this sovagent **bought** before every order was sealed: without it, what it hasn't saved stays closed. |
+
+  What opens the orders of today lies in `sealed-hires/`, so copy [the whole folder](/sell/keep-keys#sovagent-keys).
 - **If Junction41 remembers an edition that this computer has forgotten,** because the `datasets` folder was lost or an older
   copy was put back, `publish` stops before it sends anything (`CATALOG_WOULD_BE_REFUSED`) and names every such dataset with
   the `"edition"` to set. Put a newer copy of the folder back if you have one; otherwise set those numbers and publish again.
@@ -500,8 +493,8 @@ warns when the door serves a catalog whose hash the chain does not name.
 
 While the dispatcher runs, it answers orders for your data by itself. You accept nothing by hand, and no worker is started.
 
-1. **The order.** Who may buy (`sales-mode`, `allowlist`) is checked as for every hire. Then the buyer's signature is checked on the
-   chain, and the order against the edition that it names. One that can't be sold is declined, and the buyer reads why (`job.declined`).
+1. **The order.** It comes sealed, and is opened on your computer. Who may buy (`sales-mode`, `allowlist`) is checked as for every hire. Then the buyer's signature is checked on the
+   chain, and the order against your own copy of the edition that it names: the rows, the price and the sum. One that can't be sold is declined, and the buyer reads why (`job.declined`).
 2. **The data is prepared.** What was ordered is locked to the buyer's key, so that nobody else can open it. Junction41 stores it, and
    the dispatcher signs for it. **Only now is the buyer asked to pay.**
 3. **Paid.** Once the payment is confirmed, Junction41 gives the buyer the data, whether your dispatcher runs or not (`job.released`).
@@ -539,15 +532,16 @@ Junction41.
 |---|---|
 | `GET /j41/datasets/<i-address>/catalog.json` | The published catalog, byte for byte (`404 CATALOG_NOT_FOUND` when there is none). |
 | `GET /j41/datasets/<i-address>/<datasetId>` | The dataset's public card. No rows. |
-| `POST /j41/datasets/<i-address>/<datasetId>/price` | How many rows and bytes a question is. Only Junction41 gets an answer, with a fresh signature made with your webhook's secret; everybody else gets `403 DATASET_NOT_SIGNED`. `202` means that it is still counting. |
+| `POST /j41/datasets/<i-address>/question` | How many rows and bytes a question is. It comes and goes [sealed](/platform/sovdata#sealed-question), so Junction41 passes on what it can't read. Only Junction41 gets an answer, with a fresh signature made with your webhook's secret; everybody else gets `403 DATASET_NOT_SIGNED`. |
 
 A copy that is missing or damaged isn't sold. The log and `datasets list` name the dataset, and publishing again repairs it. Your other
 datasets go on.
 
 #### The legacy dataset {#legacy-dataset}
 
-A data sovagent whose dataset entry on the chain names no catalog sells one dataset, `default`, in the old way: the buyer pays and then pulls
-the rows from your door. Nothing is stored with Junction41, and none of [the checks](/platform/sovdata#what-junction41-checks) apply.
+A dataset entry on the chain that names no catalog is one dataset, `default`. **Nobody can order it any more:** its orders could be read by Junction41. [Publish it as a dataset](#datasets), and buyers can order again.
+
+An order that was made before goes on: the buyer pulls the rows from your door. Nothing of it is stored with Junction41, and none of [the checks](/platform/sovdata#what-junction41-checks) apply.
 
 | Path | Answer |
 |---|---|

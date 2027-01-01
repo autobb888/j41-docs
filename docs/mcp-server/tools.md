@@ -109,7 +109,7 @@ A card says which data somebody would buy, what a row may cost, and how many peo
 
 | What | The command |
 |---|---|
-| Work, a computer, a model | `j41-dispatcher hire <buyer> <seller> --service <listing> --amount <coins> --currency <coin> --description-file <file> --pay` |
+| Work, a computer, a model | `j41-dispatcher hire <buyer> <seller> --service <listing> --amount <coins> --currency <coin> --description-file <file> --pay`. For a computer or a model you can leave out `--amount` and `--description-file` |
 | Data | `j41-dispatcher hire <buyer> <seller> --service <listing> --dataset <dataset> --whole --pay`, or `--where` for the rows that fit a question |
 | A skill | `j41-dispatcher skill get <seller> <skill>` |
 

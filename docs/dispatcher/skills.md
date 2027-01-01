@@ -72,7 +72,7 @@ What you said the last time is kept, so a new edition needs only the folder and 
 | What is in the files of one that costs something | no | yes |
 | What is in the files of a free one | yes | |
 
-A skill that costs something is bought like a whole dataset. So [the same people can read the order](/sealed-hires/what-junction41-can-see).
+A skill that costs something is bought like a whole dataset. Its order is sealed: Junction41 can't read it. But from the price and the size it can nearly always tell which skill it was. [Who can read what](/sealed-hires/what-junction41-can-see#sealed-skill), and [for who sells](/sealed-hires/what-junction41-can-see#sell-skill).
 
 ## What people found {#results}
 

@@ -30,8 +30,8 @@ What to watch in it:
 | `containers` | the jobs that run now, with `state` and `crashes` |
 | `summary.containers_unhealthy` | above 0: a job's container crashed since the start |
 | `salesWaiting` | orders for your data that can't be answered yet, and why |
-| `sealedHires` | your [hires of work](/sealed-hires/sell) with their state, amounts and times, and what is held. Never a word of them |
-| `summary.sealed_hires_held`, `summary.sealed_hires_held_paid` | above 0: something waits for you in a hire of work, or in one that is paid already. See `j41-dispatcher sealed list` |
+| `sealedHires` | your [hires](/sealed-hires/sell) with their state, amounts and times, and what is held. Never a word of them |
+| `summary.sealed_hires_held`, `summary.sealed_hires_held_paid` | above 0: something waits for you in a hire, or in one that is paid already. See `j41-dispatcher sealed list` |
 | `nodeWaits` | why nothing new begins now: [your own Verus node](/sell/who-signs) isn't ready. `null` if all is well |
 | `summary.send_history_unreadable` | `true`: the list of payments can't be read, so [refunds wait](/dispatcher/payments#files-about-money) |
 | `summary.send_records_waiting` | above 0: so many payments have been waiting for more than 10 minutes to get into that list. They count all the same |

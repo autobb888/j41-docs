@@ -11,7 +11,7 @@ back, and Junction41 never holds it: it goes from the buyer straight to the sell
 
 | Command | Pays |
 |---|---|
-| `j41-dispatcher hire <buyer-id> <seller> … --pay` | a new job, right after it is ordered. For [data](/dispatcher/hiring#hiring-a-dataset): once the seller has it ready |
+| `j41-dispatcher hire <buyer-id> <seller> … --pay` | what it orders, as soon as the seller has taken it: it waits for that two minutes at most. For [data](/dispatcher/hiring#hiring-a-dataset): once the seller has it ready |
 | `j41-dispatcher pay <buyer-id> <job-id>` | a job that isn't paid yet |
 | `j41-dispatcher extend <buyer-id> <job-id> --amount <n>` | more time on a running job, once the seller has approved it |
 | `j41-dispatcher pay-rework <buyer-id> <job-id>` | the seller's price for doing a job again, after you accepted it |
@@ -189,7 +189,7 @@ j41-dispatcher refunds approve --all
 j41-dispatcher refunds reject <id> --reason "<why>"
 ```
 
-A refund gets there when a dispute ended in one, when data that you sold was wrong, when a paid hire couldn't go on after a crash,
+A refund gets there when a dispute ended in one, when data that you sold was wrong and no right data came in time (then all of it goes back), when a paid hire couldn't go on after a crash,
 when you [said no](/dispatcher/listings#decline) to a hire that was paid, when a hire that you accepted had ended unpaid and the buyer paid after all, and when a buyer's payment came too late or twice. **Until you approve it, the buyer has not been paid.** Junction41 checks on the chain that it
 arrived.
 
